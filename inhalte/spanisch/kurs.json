@@ -1057,6 +1057,575 @@
      ]
     }
    ]
+  },
+  {
+   "id": "k07",
+   "titel": "Smalltalk",
+   "beschreibung": "Familie, Arbeit, Menschen beschreiben, Wetter.",
+   "kultur": "Dominikaner sind neugierig und offen. Fragen nach Familie, Kindern und Beziehung sind normal und freundlich gemeint. Ein Gespräch über Baseball (»la pelota«) öffnet viele Türen: Es ist Nationalsport, noch vor Fußball. Ein Witz über das eigene Spanisch wird immer gut aufgenommen.",
+   "lektionen": [
+    {
+     "id": "k07l1",
+     "titel": "Familie",
+     "grammatik": "g20",
+     "woerter": [
+      "w173",
+      "w174",
+      "w175",
+      "w176",
+      "w177",
+      "w178",
+      "w179",
+      "w180",
+      "w181"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Doña Ana",
+       "es": "¿Tienes familia en Alemania?",
+       "de": "Hast du Familie in Deutschland?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Sí, mis padres y mi hermana viven en Berlín.",
+       "de": "Ja, meine Eltern und meine Schwester wohnen in Berlin."
+      },
+      {
+       "sprecher": "Doña Ana",
+       "es": "¿Y tienes hijos?",
+       "de": "Und hast du Kinder?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "No, no tengo hijos. ¿Y usted?",
+       "de": "Nein, ich habe keine Kinder. Und Sie?"
+      },
+      {
+       "sprecher": "Doña Ana",
+       "es": "Tengo cuatro hijos y nueve nietos.",
+       "de": "Ich habe vier Kinder und neun Enkel."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¡Qué familia tan grande!",
+       "de": "Was für eine große Familie!"
+      }
+     ],
+     "sprechen": [
+      "Mis padres viven en Berlín.",
+      "¿Tienes hijos?",
+      "¡Qué familia tan grande!"
+     ],
+     "notiz": "»Doña« und »Don« vor dem Vornamen sind respektvolle Anreden für ältere Menschen."
+    },
+    {
+     "id": "k07l2",
+     "titel": "Arbeit und Menschen",
+     "grammatik": "g19",
+     "woerter": [
+      "w182",
+      "w183",
+      "w184",
+      "w185",
+      "w186",
+      "w187",
+      "w188",
+      "w189",
+      "w190"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Luis",
+       "es": "¿A qué te dedicas, Daniel?",
+       "de": "Was machst du beruflich, Daniel?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Trabajo en una oficina. ¿Y tú?",
+       "de": "Ich arbeite in einem Büro. Und du?"
+      },
+      {
+       "sprecher": "Luis",
+       "es": "Soy guía turístico. Trabajo en Samaná.",
+       "de": "Ich bin Reiseführer. Ich arbeite in Samaná."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¡Qué chévere! ¿Te gusta tu trabajo?",
+       "de": "Wie cool! Gefällt dir deine Arbeit?"
+      },
+      {
+       "sprecher": "Luis",
+       "es": "Sí, mucho. La gente es simpática y el pueblo es muy tranquilo.",
+       "de": "Ja, sehr. Die Leute sind nett und der Ort ist sehr ruhig."
+      }
+     ],
+     "sprechen": [
+      "¿A qué te dedicas?",
+      "Trabajo en una oficina.",
+      "¡Qué chévere!"
+     ]
+    },
+    {
+     "id": "k07l3",
+     "titel": "Über das Wetter reden",
+     "grammatik": "g21",
+     "woerter": [
+      "w191",
+      "w192",
+      "w193",
+      "w194",
+      "w195",
+      "w196"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Carmen",
+       "es": "¿Qué tal en Alemania? ¿Hace frío?",
+       "de": "Wie ist es in Deutschland? Ist es kalt?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Sí, ahora hace mucho frío. Aquí hace calor.",
+       "de": "Ja, jetzt ist es sehr kalt. Hier ist es heiß."
+      },
+      {
+       "sprecher": "Carmen",
+       "es": "¿Te gusta el calor?",
+       "de": "Magst du die Hitze?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Sí, pero tengo mucho calor en la tarde.",
+       "de": "Ja, aber nachmittags ist mir sehr heiß."
+      },
+      {
+       "sprecher": "Carmen",
+       "es": "Y mira, va a llover. En diciembre llueve un poco.",
+       "de": "Und schau, es wird regnen. Im Dezember regnet es ein bisschen."
+      }
+     ],
+     "sprechen": [
+      "Hace mucho calor.",
+      "Tengo calor.",
+      "¿Va a llover?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k08",
+   "titel": "Strand und Freizeit",
+   "beschreibung": "Am Strand, Ausflüge, Musik und Ausgehen.",
+   "kultur": "Alle Strände sind in der Dominikanischen Republik öffentlich, auch vor großen Hotels. Am Wochenende fahren Familien mit Musik, Essen und Kühlbox an den Strand oder Fluss. In der Bucht von Samaná kann man von etwa Januar bis März Buckelwale beobachten. Merengue und Bachata sind dominikanische Musikstile, man hört sie überall: im Colmado, im Bus, auf der Straße.",
+   "lektionen": [
+    {
+     "id": "k08l1",
+     "titel": "Am Strand",
+     "grammatik": "g22",
+     "woerter": [
+      "w197",
+      "w198",
+      "w199",
+      "w200",
+      "w201",
+      "w202",
+      "w207"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Vendedor",
+       "es": "¿Una sombrilla y dos sillas? Quinientos pesos todo el día.",
+       "de": "Ein Sonnenschirm und zwei Stühle? Fünfhundert Pesos für den ganzen Tag."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Está bien. ¿El mar está tranquilo hoy?",
+       "de": "In Ordnung. Ist das Meer heute ruhig?"
+      },
+      {
+       "sprecher": "Vendedor",
+       "es": "Sí, está perfecto para bañarse.",
+       "de": "Ja, perfekt zum Baden."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¡Qué bien! Primero me pongo protector solar.",
+       "de": "Sehr gut! Zuerst creme ich mich ein."
+      }
+     ],
+     "sprechen": [
+      "¿El mar está tranquilo?",
+      "¿Nos bañamos?",
+      "Quiero alquilar una sombrilla."
+     ]
+    },
+    {
+     "id": "k08l2",
+     "titel": "Einen Ausflug machen",
+     "grammatik": "g23",
+     "woerter": [
+      "w203",
+      "w204",
+      "w205",
+      "w206"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Daniel",
+       "es": "Buenas. Quiero hacer la excursión para ver las ballenas.",
+       "de": "Hallo. Ich möchte den Ausflug zu den Walen machen."
+      },
+      {
+       "sprecher": "Guía",
+       "es": "Claro. Sale mañana a las ocho. Tiene que estar aquí a las siete y media.",
+       "de": "Klar. Er startet morgen um acht. Sie müssen um halb acht hier sein."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¿Hay que llevar algo?",
+       "de": "Muss man etwas mitbringen?"
+      },
+      {
+       "sprecher": "Guía",
+       "es": "Protector solar, agua y una gorra.",
+       "de": "Sonnencreme, Wasser und eine Mütze."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¿Y después vamos a la cascada?",
+       "de": "Und danach gehen wir zum Wasserfall?"
+      },
+      {
+       "sprecher": "Guía",
+       "es": "Sí, al Salto del Limón.",
+       "de": "Ja, zum Salto del Limón."
+      }
+     ],
+     "sprechen": [
+      "¿Hay que llevar algo?",
+      "Tengo que estar aquí a las siete.",
+      "Quiero hacer la excursión."
+     ]
+    },
+    {
+     "id": "k08l3",
+     "titel": "Abends ausgehen",
+     "grammatik": "g24",
+     "woerter": [
+      "w208",
+      "w209",
+      "w210",
+      "w211",
+      "w212",
+      "w213",
+      "w214",
+      "w215"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Luis",
+       "es": "¿Qué estás haciendo? ¡Vamos al colmado, hay música!",
+       "de": "Was machst du gerade? Komm zum Colmado, da ist Musik!"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Estoy comiendo. Ahorita voy.",
+       "de": "Ich esse gerade. Ich komme gleich."
+      },
+      {
+       "sprecher": "Luis",
+       "es": "¡Dale! Están poniendo bachata.",
+       "de": "Okay! Sie spielen gerade Bachata."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Un ron con cola, por favor. ¡Salud!",
+       "de": "Einen Rum-Cola, bitte. Prost!"
+      },
+      {
+       "sprecher": "Luis",
+       "es": "¡Salud! ¿Qué te parece? ¿Jevi, verdad?",
+       "de": "Prost! Was meinst du? Cool, oder?"
+      }
+     ],
+     "sprechen": [
+      "Estoy comiendo.",
+      "¡Salud!",
+      "Me gusta la bachata."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k09",
+   "titel": "Gesundheit und Notfall",
+   "beschreibung": "Apotheke, Beschwerden, Hilfe holen.",
+   "kultur": "Die Notrufnummer ist 911. Für Touristen gibt es eine eigene Touristenpolizei (CESTUR) an vielen Stränden und in Ferienorten. Apotheken (»farmacias«) sind gut sortiert und liefern oft nach Hause. Gegen Mücken hilft Spray mit DEET. Trink viel Wasser aus Flaschen, die Sonne ist stärker, als man denkt.",
+   "lektionen": [
+    {
+     "id": "k09l1",
+     "titel": "In der Apotheke",
+     "grammatik": "g25",
+     "woerter": [
+      "w216",
+      "w217",
+      "w218",
+      "w219",
+      "w220",
+      "w221",
+      "w223",
+      "w224",
+      "w225",
+      "w226"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Farmacéutica",
+       "es": "Buenas, ¿en qué le puedo ayudar?",
+       "de": "Hallo, wie kann ich Ihnen helfen?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Me duele mucho la cabeza y tengo una quemadura de sol.",
+       "de": "Ich habe starke Kopfschmerzen und einen Sonnenbrand."
+      },
+      {
+       "sprecher": "Farmacéutica",
+       "es": "¿Tiene fiebre?",
+       "de": "Haben Sie Fieber?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "No, creo que no.",
+       "de": "Nein, ich glaube nicht."
+      },
+      {
+       "sprecher": "Farmacéutica",
+       "es": "Tome una pastilla cada ocho horas. Y esta crema para la quemadura.",
+       "de": "Nehmen Sie alle acht Stunden eine Tablette. Und diese Creme für den Sonnenbrand."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Gracias. ¿Tiene también repelente?",
+       "de": "Danke. Haben Sie auch Mückenspray?"
+      }
+     ],
+     "sprechen": [
+      "Me duele la cabeza.",
+      "Tengo fiebre.",
+      "¿Tiene repelente?"
+     ]
+    },
+    {
+     "id": "k09l2",
+     "titel": "Hilfe holen",
+     "grammatik": "g26",
+     "woerter": [
+      "w222",
+      "w227",
+      "w228",
+      "w229",
+      "w230",
+      "w231",
+      "w232",
+      "w233",
+      "w234"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Daniel",
+       "es": "¡Ayuda! ¿Me puede ayudar? Es una emergencia.",
+       "de": "Hilfe! Können Sie mir helfen? Es ist ein Notfall."
+      },
+      {
+       "sprecher": "Señora",
+       "es": "¿Qué pasó?",
+       "de": "Was ist passiert?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Mi amigo está muy enfermo. Necesitamos un médico.",
+       "de": "Mein Freund ist sehr krank. Wir brauchen einen Arzt."
+      },
+      {
+       "sprecher": "Señora",
+       "es": "Espere aquí. Voy a llamar al 911.",
+       "de": "Warten Sie hier. Ich rufe den Notruf an."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Gracias. Él es alérgico a la penicilina.",
+       "de": "Danke. Er ist allergisch gegen Penicillin."
+      },
+      {
+       "sprecher": "Señora",
+       "es": "Está bien. Tranquilo, la ambulancia viene.",
+       "de": "In Ordnung. Ruhig, der Krankenwagen kommt."
+      }
+     ],
+     "sprechen": [
+      "¡Ayuda!",
+      "Es una emergencia.",
+      "Necesito un médico.",
+      "Soy alérgico a…"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k10",
+   "titel": "Probleme lösen",
+   "beschreibung": "Etwas funktioniert nicht, etwas ist weg, Missverständnisse.",
+   "kultur": "Freundlichkeit und Geduld lösen in der Dominikanischen Republik fast jedes Problem schneller als Beschwerden. Ein »Perdón, tengo un problema« mit einem Lächeln wirkt Wunder. Stromausfälle (»Se fue la luz«) gehören in manchen Gegenden zum Alltag. Viele Hotels und Häuser haben Generatoren oder Inverter.",
+   "lektionen": [
+    {
+     "id": "k10l1",
+     "titel": "Etwas funktioniert nicht",
+     "grammatik": "g28",
+     "woerter": [
+      "w235",
+      "w236",
+      "w237",
+      "w238",
+      "w245",
+      "w242"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Daniel",
+       "es": "Perdón, tengo un problema con la habitación.",
+       "de": "Entschuldigung, ich habe ein Problem mit dem Zimmer."
+      },
+      {
+       "sprecher": "Recepción",
+       "es": "Dígame.",
+       "de": "Sagen Sie."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "La ducha no funciona y se fue la luz.",
+       "de": "Die Dusche funktioniert nicht und der Strom ist weg."
+      },
+      {
+       "sprecher": "Recepción",
+       "es": "Lo siento. La luz vuelve en cinco minutos. Y la ducha… ahorita la arreglamos.",
+       "de": "Tut mir leid. Der Strom kommt in fünf Minuten wieder. Und die Dusche … die reparieren wir gleich."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¿Puedo cambiar de habitación?",
+       "de": "Kann ich das Zimmer wechseln?"
+      },
+      {
+       "sprecher": "Recepción",
+       "es": "Sí, claro. Aquí tiene la llave de la catorce.",
+       "de": "Ja, natürlich. Hier ist der Schlüssel für die Vierzehn."
+      }
+     ],
+     "sprechen": [
+      "Tengo un problema.",
+      "La ducha no funciona.",
+      "¿Puedo cambiar de habitación?"
+     ]
+    },
+    {
+     "id": "k10l2",
+     "titel": "Etwas verloren",
+     "grammatik": "g27",
+     "woerter": [
+      "w239",
+      "w240",
+      "w241",
+      "w243",
+      "w244"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Daniel",
+       "es": "Perdón, perdí mi teléfono. ¿Lo encontraron?",
+       "de": "Entschuldigung, ich habe mein Handy verloren. Haben Sie es gefunden?"
+      },
+      {
+       "sprecher": "Camarero",
+       "es": "¿Cuándo estuvo aquí?",
+       "de": "Wann waren Sie hier?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Ayer en la noche. Comí aquí con un amigo.",
+       "de": "Gestern Abend. Ich habe hier mit einem Freund gegessen."
+      },
+      {
+       "sprecher": "Camarero",
+       "es": "Un momento… ¿Es este?",
+       "de": "Moment … Ist es das hier?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¡Sí! ¡Muchísimas gracias!",
+       "de": "Ja! Vielen, vielen Dank!"
+      }
+     ],
+     "sprechen": [
+      "Perdí mi teléfono.",
+      "Ayer comí aquí.",
+      "¡Muchísimas gracias!"
+     ]
+    },
+    {
+     "id": "k10l3",
+     "titel": "Missverständnisse klären",
+     "grammatik": null,
+     "woerter": [
+      "w246",
+      "w247",
+      "w248",
+      "w249",
+      "w250",
+      "w251",
+      "w252"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Luis",
+       "es": "Esa vaina está jevi.",
+       "de": "Das Ding ist cool."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Perdón, ¿qué significa «vaina»?",
+       "de": "Entschuldigung, was bedeutet »vaina«?"
+      },
+      {
+       "sprecher": "Luis",
+       "es": "Es como «cosa». Lo decimos mucho aquí.",
+       "de": "Das ist wie »Sache«. Das sagen wir hier oft."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¿Me lo puede escribir? Así lo aprendo.",
+       "de": "Kannst du es mir aufschreiben? Dann lerne ich es."
+      },
+      {
+       "sprecher": "Luis",
+       "es": "Claro. Y no te preocupes, hablas muy bien.",
+       "de": "Klar. Und keine Sorge, du sprichst sehr gut."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Gracias. Bueno… ¡poco a poco!",
+       "de": "Danke. Na ja … nach und nach!"
+      }
+     ],
+     "sprechen": [
+      "¿Qué significa…?",
+      "¿Cómo se dice … en español?",
+      "Lo siento.",
+      "Poco a poco."
+     ]
+    }
+   ]
   }
  ],
  "woerter": [
@@ -2930,6 +3499,877 @@
     "de": "Heute Abend gibt es eine Party."
    },
    "genus": "f"
+  },
+  {
+   "id": "w173",
+   "es": "la familia",
+   "de": "die Familie",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Mi familia vive en Alemania.",
+    "de": "Meine Familie wohnt in Deutschland."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w174",
+   "es": "el padre / la madre",
+   "de": "der Vater / die Mutter",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Mi madre se llama Eva.",
+    "de": "Meine Mutter heißt Eva."
+   },
+   "genus": "m/f",
+   "notiz": "Umgangssprachlich: papá, mamá."
+  },
+  {
+   "id": "w175",
+   "es": "el hermano / la hermana",
+   "de": "der Bruder / die Schwester",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Tengo una hermana.",
+    "de": "Ich habe eine Schwester."
+   },
+   "genus": "m/f"
+  },
+  {
+   "id": "w176",
+   "es": "el hijo / la hija",
+   "de": "der Sohn / die Tochter",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Tienes hijos?",
+    "de": "Hast du Kinder?"
+   },
+   "genus": "m/f",
+   "notiz": "los hijos = die Kinder (eigene)."
+  },
+  {
+   "id": "w177",
+   "es": "el esposo / la esposa",
+   "de": "der Ehemann / die Ehefrau",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Ella es mi esposa.",
+    "de": "Sie ist meine Frau."
+   },
+   "genus": "m/f"
+  },
+  {
+   "id": "w178",
+   "es": "el novio / la novia",
+   "de": "der feste Freund / die feste Freundin",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Tienes novia?",
+    "de": "Hast du eine Freundin?"
+   },
+   "genus": "m/f"
+  },
+  {
+   "id": "w179",
+   "es": "mi / mis",
+   "de": "mein / meine",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "Mis hermanos viven en Berlín.",
+    "de": "Meine Geschwister wohnen in Berlin."
+   }
+  },
+  {
+   "id": "w180",
+   "es": "tu / tus",
+   "de": "dein / deine",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "¿Cómo se llama tu hermana?",
+    "de": "Wie heißt deine Schwester?"
+   },
+   "notiz": "Ohne Akzent! tú (mit) = du."
+  },
+  {
+   "id": "w181",
+   "es": "su / sus",
+   "de": "sein / ihr / Ihr",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "¿Es su maleta?",
+    "de": "Ist das Ihr Koffer?"
+   },
+   "notiz": "Mehrdeutig, der Zusammenhang entscheidet."
+  },
+  {
+   "id": "w182",
+   "es": "trabajar",
+   "de": "arbeiten",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Trabajo en una oficina.",
+    "de": "Ich arbeite in einem Büro."
+   },
+   "notiz": "Regelmäßig auf -ar."
+  },
+  {
+   "id": "w183",
+   "es": "el trabajo",
+   "de": "die Arbeit",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Qué tal el trabajo?",
+    "de": "Wie läuft die Arbeit?"
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w184",
+   "es": "¿A qué te dedicas?",
+   "de": "Was machst du beruflich?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¿A qué te dedicas? – Soy ingeniero.",
+    "de": "Was machst du beruflich? – Ich bin Ingenieur."
+   }
+  },
+  {
+   "id": "w185",
+   "es": "simpático / simpática",
+   "de": "nett / sympathisch",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "Tu amiga es muy simpática.",
+    "de": "Deine Freundin ist sehr nett."
+   }
+  },
+  {
+   "id": "w186",
+   "es": "bonito / bonita",
+   "de": "schön / hübsch",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "¡Qué bonito es el pueblo!",
+    "de": "Wie schön das Dorf ist!"
+   }
+  },
+  {
+   "id": "w187",
+   "es": "nuevo / nueva",
+   "de": "neu",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "El hotel es nuevo.",
+    "de": "Das Hotel ist neu."
+   }
+  },
+  {
+   "id": "w188",
+   "es": "viejo / vieja",
+   "de": "alt",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "La ciudad vieja es muy bonita.",
+    "de": "Die Altstadt ist sehr schön."
+   },
+   "notiz": "Bei Menschen höflicher: mayor."
+  },
+  {
+   "id": "w189",
+   "es": "tranquilo / tranquila",
+   "de": "ruhig / entspannt",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "¿Qué lo que? – Tranquilo.",
+    "de": "Was geht? – Alles entspannt."
+   },
+   "notiz": "In der DR auch die Standardantwort auf »¿Qué lo que?«."
+  },
+  {
+   "id": "w190",
+   "es": "chévere",
+   "de": "toll / cool",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "¡La fiesta está chévere!",
+    "de": "Die Party ist super!"
+   },
+   "notiz": "Karibisch, sehr häufig.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w191",
+   "es": "hace calor",
+   "de": "es ist heiß",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Hoy hace mucho calor.",
+    "de": "Heute ist es sehr heiß."
+   }
+  },
+  {
+   "id": "w192",
+   "es": "hace sol",
+   "de": "die Sonne scheint",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Hace sol, vamos a la playa.",
+    "de": "Die Sonne scheint, gehen wir an den Strand."
+   }
+  },
+  {
+   "id": "w193",
+   "es": "llueve",
+   "de": "es regnet",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "En la tarde llueve mucho.",
+    "de": "Am Nachmittag regnet es viel."
+   },
+   "notiz": "Grundform: llover."
+  },
+  {
+   "id": "w194",
+   "es": "el tiempo",
+   "de": "das Wetter / die Zeit",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Qué tiempo hace?",
+    "de": "Wie ist das Wetter?"
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w195",
+   "es": "el huracán",
+   "de": "der Hurrikan",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "La temporada de huracanes es de junio a noviembre.",
+    "de": "Die Hurrikansaison geht von Juni bis November."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w196",
+   "es": "¿Qué tal?",
+   "de": "Wie geht's? / Wie war's?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¿Qué tal tu viaje?",
+    "de": "Wie war deine Reise?"
+   }
+  },
+  {
+   "id": "w197",
+   "es": "el mar",
+   "de": "das Meer",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El mar está muy tranquilo hoy.",
+    "de": "Das Meer ist heute sehr ruhig."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w198",
+   "es": "bañarse",
+   "de": "baden / schwimmen gehen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "¿Nos bañamos?",
+    "de": "Gehen wir baden?"
+   },
+   "notiz": "Reflexiv: me baño, te bañas, se baña …"
+  },
+  {
+   "id": "w199",
+   "es": "nadar",
+   "de": "schwimmen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "No nado muy bien.",
+    "de": "Ich schwimme nicht sehr gut."
+   }
+  },
+  {
+   "id": "w200",
+   "es": "la sombrilla",
+   "de": "der Sonnenschirm",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Cuánto cuesta alquilar una sombrilla?",
+    "de": "Was kostet es, einen Sonnenschirm zu mieten?"
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w201",
+   "es": "alquilar",
+   "de": "mieten",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Quiero alquilar una silla.",
+    "de": "Ich möchte einen Stuhl mieten."
+   }
+  },
+  {
+   "id": "w202",
+   "es": "el protector solar",
+   "de": "die Sonnencreme",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Necesito protector solar.",
+    "de": "Ich brauche Sonnencreme."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w203",
+   "es": "la excursión",
+   "de": "der Ausflug",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "La excursión sale a las siete.",
+    "de": "Der Ausflug startet um sieben."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w204",
+   "es": "las ballenas",
+   "de": "die Wale",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "En Samaná se ven ballenas en invierno.",
+    "de": "In Samaná sieht man im Winter Wale."
+   },
+   "genus": "f",
+   "notiz": "Buckelwale in der Bucht von Samaná, etwa Januar bis März."
+  },
+  {
+   "id": "w205",
+   "es": "la cascada",
+   "de": "der Wasserfall",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Vamos a la cascada.",
+    "de": "Wir gehen zum Wasserfall."
+   },
+   "genus": "f",
+   "notiz": "In der DR oft: el salto."
+  },
+  {
+   "id": "w206",
+   "es": "tener que",
+   "de": "müssen",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Tengo que comprar agua.",
+    "de": "Ich muss Wasser kaufen."
+   },
+   "notiz": "tener que + Infinitiv."
+  },
+  {
+   "id": "w207",
+   "es": "levantarse",
+   "de": "aufstehen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Mañana me levanto a las seis.",
+    "de": "Morgen stehe ich um sechs auf."
+   },
+   "notiz": "Reflexiv."
+  },
+  {
+   "id": "w208",
+   "es": "la música",
+   "de": "die Musik",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "La música está muy alta.",
+    "de": "Die Musik ist sehr laut."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w209",
+   "es": "el merengue",
+   "de": "der Merengue",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El merengue es de la República Dominicana.",
+    "de": "Merengue kommt aus der Dominikanischen Republik."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w210",
+   "es": "la bachata",
+   "de": "die Bachata",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Me gusta la bachata.",
+    "de": "Ich mag Bachata."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w211",
+   "es": "estoy + -ando",
+   "de": "ich bin gerade am …",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Estoy comiendo.",
+    "de": "Ich esse gerade."
+   }
+  },
+  {
+   "id": "w212",
+   "es": "el ron",
+   "de": "der Rum",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Un ron con cola, por favor.",
+    "de": "Einen Rum-Cola, bitte."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w213",
+   "es": "¡Salud!",
+   "de": "Prost! / Gesundheit!",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¡Salud, amigos!",
+    "de": "Prost, Freunde!"
+   }
+  },
+  {
+   "id": "w214",
+   "es": "la vaina",
+   "de": "das Ding / die Sache",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Qué es esa vaina?",
+    "de": "Was ist das für ein Ding?"
+   },
+   "genus": "f",
+   "notiz": "Dominikanisches Allzweckwort, sehr umgangssprachlich.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w215",
+   "es": "jevi",
+   "de": "cool / klasse",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "¡Qué jevi tu sombrero!",
+    "de": "Cooler Hut!"
+   },
+   "notiz": "Von engl. »heavy«. Sehr umgangssprachlich.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w216",
+   "es": "la farmacia",
+   "de": "die Apotheke",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Hay una farmacia cerca?",
+    "de": "Gibt es hier eine Apotheke?"
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w217",
+   "es": "me duele",
+   "de": "mir tut … weh",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Me duele la cabeza.",
+    "de": "Ich habe Kopfschmerzen."
+   },
+   "notiz": "Bei Mehrzahl: me duelen los pies."
+  },
+  {
+   "id": "w218",
+   "es": "la cabeza",
+   "de": "der Kopf",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Me duele la cabeza.",
+    "de": "Mir tut der Kopf weh."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w219",
+   "es": "el estómago",
+   "de": "der Magen",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Me duele el estómago.",
+    "de": "Ich habe Magenschmerzen."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w220",
+   "es": "la fiebre",
+   "de": "das Fieber",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Tengo fiebre.",
+    "de": "Ich habe Fieber."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w221",
+   "es": "enfermo / enferma",
+   "de": "krank",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "Estoy enfermo.",
+    "de": "Ich bin krank."
+   },
+   "notiz": "Zustand → estar."
+  },
+  {
+   "id": "w222",
+   "es": "el médico / la médica",
+   "de": "der Arzt / die Ärztin",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Necesito un médico.",
+    "de": "Ich brauche einen Arzt."
+   },
+   "genus": "m/f",
+   "notiz": "Auch: el doctor / la doctora."
+  },
+  {
+   "id": "w223",
+   "es": "la pastilla",
+   "de": "die Tablette",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Tome una pastilla cada ocho horas.",
+    "de": "Nehmen Sie alle acht Stunden eine Tablette."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w224",
+   "es": "la quemadura de sol",
+   "de": "der Sonnenbrand",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Tengo una quemadura de sol.",
+    "de": "Ich habe einen Sonnenbrand."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w225",
+   "es": "el mosquito",
+   "de": "die Mücke",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Hay muchos mosquitos.",
+    "de": "Es gibt viele Mücken."
+   },
+   "genus": "m",
+   "notiz": "Insektenschutz: el repelente."
+  },
+  {
+   "id": "w226",
+   "es": "el repelente",
+   "de": "das Mückenspray",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Tiene repelente?",
+    "de": "Haben Sie Mückenspray?"
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w227",
+   "es": "¡Ayuda!",
+   "de": "Hilfe!",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¡Ayuda, por favor!",
+    "de": "Hilfe, bitte!"
+   }
+  },
+  {
+   "id": "w228",
+   "es": "la policía",
+   "de": "die Polizei",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Llame a la policía.",
+    "de": "Rufen Sie die Polizei."
+   },
+   "genus": "f",
+   "notiz": "Für Touristen gibt es die Touristenpolizei CESTUR (früher POLITUR). Notruf: 911."
+  },
+  {
+   "id": "w229",
+   "es": "la emergencia",
+   "de": "der Notfall",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Es una emergencia.",
+    "de": "Es ist ein Notfall."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w230",
+   "es": "el hospital",
+   "de": "das Krankenhaus",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Dónde está el hospital?",
+    "de": "Wo ist das Krankenhaus?"
+   },
+   "genus": "m",
+   "notiz": "h stumm: »ospitál«."
+  },
+  {
+   "id": "w231",
+   "es": "llamar",
+   "de": "anrufen / rufen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Llame a un médico, por favor.",
+    "de": "Rufen Sie bitte einen Arzt."
+   },
+   "notiz": "Regelmäßig auf -ar."
+  },
+  {
+   "id": "w232",
+   "es": "el seguro",
+   "de": "die Versicherung",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Tengo seguro de viaje.",
+    "de": "Ich habe eine Reiseversicherung."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w233",
+   "es": "alérgico / alérgica",
+   "de": "allergisch",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "Soy alérgico a la penicilina.",
+    "de": "Ich bin allergisch gegen Penicillin."
+   },
+   "notiz": "Dauerhafte Eigenschaft → ser."
+  },
+  {
+   "id": "w234",
+   "es": "ayudar",
+   "de": "helfen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "¿Me puede ayudar?",
+    "de": "Können Sie mir helfen?"
+   }
+  },
+  {
+   "id": "w235",
+   "es": "No funciona.",
+   "de": "Es funktioniert nicht.",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "La ducha no funciona.",
+    "de": "Die Dusche funktioniert nicht."
+   }
+  },
+  {
+   "id": "w236",
+   "es": "la ducha",
+   "de": "die Dusche",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "No hay agua caliente en la ducha.",
+    "de": "Es gibt kein warmes Wasser in der Dusche."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w237",
+   "es": "la luz",
+   "de": "das Licht / der Strom",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Se fue la luz.",
+    "de": "Der Strom ist weg."
+   },
+   "genus": "f",
+   "notiz": "Stromausfälle (»apagones«) kommen vor. »Se fue la luz« hört man oft."
+  },
+  {
+   "id": "w238",
+   "es": "el problema",
+   "de": "das Problem",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Tengo un problema con la habitación.",
+    "de": "Ich habe ein Problem mit dem Zimmer."
+   },
+   "genus": "m",
+   "notiz": "Endet auf -a, ist aber männlich."
+  },
+  {
+   "id": "w239",
+   "es": "perder",
+   "de": "verlieren",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Perdí mi teléfono.",
+    "de": "Ich habe mein Handy verloren."
+   },
+   "notiz": "Vergangenheit: perdí (ich verlor)."
+  },
+  {
+   "id": "w240",
+   "es": "el teléfono",
+   "de": "das Telefon / Handy",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Puedo cargar mi teléfono?",
+    "de": "Kann ich mein Handy laden?"
+   },
+   "genus": "m",
+   "notiz": "Auch: el celular."
+  },
+  {
+   "id": "w241",
+   "es": "la cartera",
+   "de": "die Brieftasche / Handtasche",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "No encuentro mi cartera.",
+    "de": "Ich finde meine Brieftasche nicht."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w242",
+   "es": "encontrar",
+   "de": "finden",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "No encuentro la llave.",
+    "de": "Ich finde den Schlüssel nicht."
+   },
+   "notiz": "o → ue: encuentro, encuentras …"
+  },
+  {
+   "id": "w243",
+   "es": "ayer",
+   "de": "gestern",
+   "wortart": "adverb",
+   "beispiel": {
+    "es": "Ayer llegué a Santo Domingo.",
+    "de": "Gestern bin ich in Santo Domingo angekommen."
+   }
+  },
+  {
+   "id": "w244",
+   "es": "olvidar",
+   "de": "vergessen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Olvidé mi pasaporte en el hotel.",
+    "de": "Ich habe meinen Pass im Hotel vergessen."
+   }
+  },
+  {
+   "id": "w245",
+   "es": "cambiar",
+   "de": "wechseln / tauschen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "¿Puedo cambiar de habitación?",
+    "de": "Kann ich das Zimmer wechseln?"
+   }
+  },
+  {
+   "id": "w246",
+   "es": "¿Qué significa…?",
+   "de": "Was bedeutet …?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¿Qué significa «vaina»?",
+    "de": "Was bedeutet »vaina«?"
+   }
+  },
+  {
+   "id": "w247",
+   "es": "¿Cómo se dice…?",
+   "de": "Wie sagt man …?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¿Cómo se dice «Schlüssel» en español?",
+    "de": "Wie sagt man »Schlüssel« auf Spanisch?"
+   }
+  },
+  {
+   "id": "w248",
+   "es": "equivocarse",
+   "de": "sich irren",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Perdón, me equivoqué.",
+    "de": "Entschuldigung, ich habe mich geirrt."
+   }
+  },
+  {
+   "id": "w249",
+   "es": "lo siento",
+   "de": "es tut mir leid",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Lo siento mucho.",
+    "de": "Es tut mir sehr leid."
+   }
+  },
+  {
+   "id": "w250",
+   "es": "No pasa nada.",
+   "de": "Macht nichts.",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Perdón. – No pasa nada.",
+    "de": "Entschuldigung. – Macht nichts."
+   }
+  },
+  {
+   "id": "w251",
+   "es": "otra vez",
+   "de": "noch einmal",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¿Puede explicarlo otra vez?",
+    "de": "Können Sie es noch einmal erklären?"
+   }
+  },
+  {
+   "id": "w252",
+   "es": "escribir",
+   "de": "schreiben",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "¿Me lo puede escribir?",
+    "de": "Können Sie es mir aufschreiben?"
+   },
+   "notiz": "Regelmäßig auf -ir."
   }
  ],
  "grammatik": [
@@ -3863,64 +5303,6 @@
    ]
   },
   {
-   "id": "g19",
-   "titel": "Adjektive anpassen",
-   "kurz": "Das Adjektiv folgt dem Nomen.",
-   "erklaerung": "Adjektive stehen meist **hinter** dem Nomen und passen sich in Geschlecht und Zahl an:\n\n- *un sombrero caro* – *una camiseta cara*\n- *los sombreros caros* – *las camisetas caras*\n\nAdjektive auf **-e** (wie *grande*) oder auf Konsonant ändern sich nur in der Mehrzahl: *una casa grande – dos casas grandes*.\n\nSteigerung mit **más** (mehr) und **menos** (weniger): *más barato* = billiger, *menos caro* = weniger teuer.",
-   "beispiele": [
-    {
-     "es": "una camiseta barata",
-     "de": "ein günstiges T-Shirt"
-    },
-    {
-     "es": "los mercados grandes",
-     "de": "die großen Märkte"
-    },
-    {
-     "es": "Es más barato aquí.",
-     "de": "Hier ist es günstiger."
-    }
-   ],
-   "uebungen": [
-    {
-     "typ": "luecke",
-     "satz": "La camiseta es muy ___ (caro).",
-     "loesung": [
-      "cara"
-     ],
-     "hinweis": "camiseta ist weiblich → cara.",
-     "de": "Das T-Shirt ist sehr teuer."
-    },
-    {
-     "typ": "luecke",
-     "satz": "Los sombreros son ___ (barato).",
-     "loesung": [
-      "baratos"
-     ],
-     "hinweis": "männlich, Mehrzahl → baratos.",
-     "de": "Die Hüte sind günstig."
-    },
-    {
-     "typ": "luecke",
-     "satz": "Las playas son ___ (bonito).",
-     "loesung": [
-      "bonitas"
-     ],
-     "hinweis": "weiblich, Mehrzahl → bonitas.",
-     "de": "Die Strände sind schön."
-    },
-    {
-     "typ": "uebersetzen",
-     "de": "Das ist günstiger.",
-     "loesung": [
-      "Es más barato.",
-      "Es más barata."
-     ],
-     "hinweis": "billiger = más barato."
-    }
-   ]
-  },
-  {
    "id": "g14",
    "titel": "Zahlen bis 1000",
    "kurz": "Preise verstehen.",
@@ -4238,6 +5620,895 @@
      ],
      "hinweis": "usted → puede + Infinitiv."
     }
+   ]
+  },
+  {
+   "id": "g20",
+   "titel": "mi, tu, su – Besitz",
+   "kurz": "mein, dein, sein.",
+   "erklaerung": "| | Einzahl | Mehrzahl |\n|---|---|---|\n| mein | **mi** hermano | **mis** hermanos |\n| dein | **tu** hermana | **tus** hermanas |\n| sein / ihr / Ihr | **su** casa | **sus** casas |\n| unser | **nuestro / nuestra** | **nuestros / nuestras** |\n\n*mi, tu, su* richten sich nur nach der **Zahl** des Besitzes, nicht nach dem Besitzer: *mis maletas* = meine Koffer.\n\n**su** ist mehrdeutig (sein, ihr, Ihr). Wird es unklar, sagt man *la maleta de él / de ella / de usted*.",
+   "beispiele": [
+    {
+     "es": "Mi hermana vive en Berlín.",
+     "de": "Meine Schwester wohnt in Berlin."
+    },
+    {
+     "es": "¿Cómo se llama tu novia?",
+     "de": "Wie heißt deine Freundin?"
+    },
+    {
+     "es": "Sus hijos son muy simpáticos.",
+     "de": "Ihre Kinder sind sehr nett."
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "___ hermanos viven en Alemania. (meine)",
+     "loesung": [
+      "Mis"
+     ],
+     "hinweis": "Mehrzahl → mis.",
+     "de": "Meine Geschwister wohnen in Deutschland."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Cómo se llama ___ madre? (deine)",
+     "loesung": [
+      "tu"
+     ],
+     "hinweis": "Einzahl → tu (ohne Akzent).",
+     "de": "Wie heißt deine Mutter?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Es ___ pasaporte, señor? (Ihr)",
+     "loesung": [
+      "su"
+     ],
+     "hinweis": "usted → su.",
+     "de": "Ist das Ihr Pass, mein Herr?"
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Welche Form ist »dein«?",
+     "optionen": [
+      "tu",
+      "tú"
+     ],
+     "richtig": 0,
+     "hinweis": "tu = dein, tú = du."
+    }
+   ]
+  },
+  {
+   "id": "g19",
+   "titel": "Adjektive anpassen",
+   "kurz": "Das Adjektiv folgt dem Nomen.",
+   "erklaerung": "Adjektive stehen meist **hinter** dem Nomen und passen sich in Geschlecht und Zahl an:\n\n- *un sombrero caro* – *una camiseta cara*\n- *los sombreros caros* – *las camisetas caras*\n\nAdjektive auf **-e** (wie *grande*) oder auf Konsonant ändern sich nur in der Mehrzahl: *una casa grande – dos casas grandes*.\n\nSteigerung mit **más** (mehr) und **menos** (weniger): *más barato* = billiger, *menos caro* = weniger teuer.\n\nAusruf mit **qué**: *¡Qué bonito!* – Wie schön!",
+   "beispiele": [
+    {
+     "es": "una playa bonita",
+     "de": "ein schöner Strand"
+    },
+    {
+     "es": "los pueblos tranquilos",
+     "de": "die ruhigen Dörfer"
+    },
+    {
+     "es": "¡Qué simpática es tu amiga!",
+     "de": "Wie nett deine Freundin ist!"
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "La playa es muy ___ (bonito).",
+     "loesung": [
+      "bonita"
+     ],
+     "hinweis": "playa ist weiblich → bonita.",
+     "de": "Der Strand ist sehr schön."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Los hoteles son ___ (nuevo).",
+     "loesung": [
+      "nuevos"
+     ],
+     "hinweis": "männlich, Mehrzahl → nuevos.",
+     "de": "Die Hotels sind neu."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Mis hermanas son muy ___ (simpático).",
+     "loesung": [
+      "simpáticas"
+     ],
+     "hinweis": "weiblich, Mehrzahl → simpáticas.",
+     "de": "Meine Schwestern sind sehr nett."
+    },
+    {
+     "typ": "uebersetzen",
+     "de": "Wie schön!",
+     "loesung": [
+      "¡Qué bonito!",
+      "¡Qué bonita!"
+     ],
+     "hinweis": "Ausruf mit qué + Adjektiv."
+    }
+   ]
+  },
+  {
+   "id": "g21",
+   "titel": "Wetter mit hacer",
+   "kurz": "Wie ist das Wetter?",
+   "erklaerung": "Für das Wetter benutzt Spanisch meist **hace** (von *hacer*, machen):\n\n- *Hace calor.* – Es ist heiß.\n- *Hace sol.* – Die Sonne scheint.\n- *Hace viento.* – Es ist windig.\n- *Hace buen tiempo.* – Das Wetter ist schön.\n\nFür Regen gibt es ein eigenes Verb: *Llueve.* – Es regnet. *Va a llover.* – Es wird regnen.\n\nWenn **dir** heiß ist, sagt man nicht *estoy caliente* (das ist zweideutig!), sondern **Tengo calor.**",
+   "beispiele": [
+    {
+     "es": "Hace mucho calor hoy.",
+     "de": "Heute ist es sehr heiß."
+    },
+    {
+     "es": "¿Va a llover?",
+     "de": "Wird es regnen?"
+    },
+    {
+     "es": "Tengo calor.",
+     "de": "Mir ist heiß."
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "Hoy ___ mucho sol.",
+     "loesung": [
+      "hace"
+     ],
+     "hinweis": "Wetter → hace.",
+     "de": "Heute scheint viel die Sonne."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Mir ist heiß.",
+     "optionen": [
+      "Estoy caliente.",
+      "Tengo calor."
+     ],
+     "richtig": 1,
+     "hinweis": "Körpergefühl → tener calor. »Estoy caliente« hat eine andere Bedeutung."
+    },
+    {
+     "typ": "luecke",
+     "satz": "En la tarde ___ (regnen).",
+     "loesung": [
+      "llueve"
+     ],
+     "hinweis": "Regen → llueve.",
+     "de": "Am Nachmittag regnet es."
+    },
+    {
+     "typ": "uebersetzen",
+     "de": "Das Wetter ist schön.",
+     "loesung": [
+      "Hace buen tiempo."
+     ],
+     "hinweis": "hacer + buen tiempo."
+    }
+   ],
+   "typische_fehler": [
+    "*Estoy caliente* heißt nicht »mir ist heiß«, sondern hat eine sexuelle Bedeutung. Richtig: **Tengo calor.**"
+   ]
+  },
+  {
+   "id": "g22",
+   "titel": "Reflexive Verben",
+   "kurz": "me baño, me levanto.",
+   "erklaerung": "Manche Verben haben ein **se** am Ende der Grundform: *bañarse* (baden), *levantarse* (aufstehen), *llamarse* (heißen).\n\nDas *se* wandert vor das Verb und passt sich der Person an:\n\n| bañarse | |\n|---|---|\n| **me** baño | ich bade |\n| **te** bañas | du badest |\n| **se** baña | er / sie / Sie badet |\n| **nos** bañamos | wir baden |\n| **se** bañan | sie / Sie baden |\n\nDu kennst das schon: *Me llamo Daniel* = wörtlich »Ich nenne mich Daniel«.",
+   "beispiele": [
+    {
+     "es": "Me levanto temprano.",
+     "de": "Ich stehe früh auf."
+    },
+    {
+     "es": "¿Nos bañamos en el mar?",
+     "de": "Gehen wir im Meer baden?"
+    },
+    {
+     "es": "¿Cómo se llama usted?",
+     "de": "Wie heißen Sie?"
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "Yo ___ levanto a las siete.",
+     "loesung": [
+      "me"
+     ],
+     "hinweis": "ich → me.",
+     "de": "Ich stehe um sieben auf."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿___ bañas en el mar? (du)",
+     "loesung": [
+      "Te"
+     ],
+     "hinweis": "du → te.",
+     "de": "Badest du im Meer?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "Nosotros ___ bañamos en la cascada.",
+     "loesung": [
+      "nos"
+     ],
+     "hinweis": "wir → nos.",
+     "de": "Wir baden am Wasserfall."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Cómo ___ llama tu amiga?",
+     "loesung": [
+      "se"
+     ],
+     "hinweis": "sie → se.",
+     "de": "Wie heißt deine Freundin?"
+    }
+   ]
+  },
+  {
+   "id": "g23",
+   "titel": "tener que – müssen",
+   "kurz": "Sagen, was man tun muss.",
+   "erklaerung": "**tener que** + Grundform = müssen.\n\n- *Tengo que comprar protector solar.* – Ich muss Sonnencreme kaufen.\n- *¿Tienes que trabajar mañana?* – Musst du morgen arbeiten?\n\nAllgemein (»man muss«): **hay que** + Grundform. *Hay que llegar temprano.* – Man muss früh da sein.",
+   "beispiele": [
+    {
+     "es": "Tengo que levantarme temprano.",
+     "de": "Ich muss früh aufstehen."
+    },
+    {
+     "es": "Hay que pagar en efectivo.",
+     "de": "Man muss bar bezahlen."
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "___ que comprar agua. (ich)",
+     "loesung": [
+      "Tengo"
+     ],
+     "hinweis": "ich → tengo que.",
+     "de": "Ich muss Wasser kaufen."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Tienes ___ trabajar hoy?",
+     "loesung": [
+      "que"
+     ],
+     "hinweis": "tener que + Infinitiv.",
+     "de": "Musst du heute arbeiten?"
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Man muss Eintritt bezahlen.",
+     "optionen": [
+      "Hay que pagar la entrada.",
+      "Tiene que pagar la entrada."
+     ],
+     "richtig": 0,
+     "hinweis": "Allgemein »man muss« → hay que."
+    },
+    {
+     "typ": "uebersetzen",
+     "de": "Wir müssen um sechs aufstehen.",
+     "loesung": [
+      "Tenemos que levantarnos a las seis."
+     ],
+     "hinweis": "tenemos que + levantarnos (Pronomen hängt am Infinitiv)."
+    }
+   ]
+  },
+  {
+   "id": "g24",
+   "titel": "estar + -ando/-iendo: gerade dabei sein",
+   "kurz": "Was passiert gerade?",
+   "erklaerung": "Für »gerade dabei sein« nimmt man **estar** + Verlaufsform:\n\n- -ar → **-ando**: *hablar → hablando*\n- -er / -ir → **-iendo**: *comer → comiendo*, *escribir → escribiendo*\n\n*Estoy comiendo.* – Ich esse gerade. *¿Qué estás haciendo?* – Was machst du gerade?\n\nDie Form wird nur für das benutzt, was **jetzt gerade** passiert, nicht für Gewohnheiten.",
+   "beispiele": [
+    {
+     "es": "Estoy bailando.",
+     "de": "Ich tanze gerade."
+    },
+    {
+     "es": "¿Qué estás haciendo?",
+     "de": "Was machst du gerade?"
+    },
+    {
+     "es": "Está lloviendo.",
+     "de": "Es regnet gerade."
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "Estoy ___ (comer).",
+     "loesung": [
+      "comiendo"
+     ],
+     "hinweis": "-er → -iendo.",
+     "de": "Ich esse gerade."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Ella está ___ (bailar).",
+     "loesung": [
+      "bailando"
+     ],
+     "hinweis": "-ar → -ando.",
+     "de": "Sie tanzt gerade."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Qué ___ haciendo? (du)",
+     "loesung": [
+      "estás"
+     ],
+     "hinweis": "du → estás.",
+     "de": "Was machst du gerade?"
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Ich trinke jeden Tag Kaffee.",
+     "optionen": [
+      "Estoy bebiendo café todos los días.",
+      "Bebo café todos los días."
+     ],
+     "richtig": 1,
+     "hinweis": "Gewohnheit → einfaches Präsens."
+    }
+   ]
+  },
+  {
+   "id": "g25",
+   "titel": "doler – wenn etwas wehtut",
+   "kurz": "Me duele la cabeza.",
+   "erklaerung": "**doler** funktioniert wie *gustar*: Spanisch sagt »mir tut der Kopf weh«.\n\n- ein Körperteil → **duele**: *Me duele la cabeza.*\n- mehrere → **duelen**: *Me duelen los pies.*\n\nVor dem Körperteil steht der **Artikel**, nicht »mein«: *Me duele **la** cabeza* (nicht *mi cabeza*).\n\nAndere Beschwerden mit **tener**: *Tengo fiebre* (Fieber), *Tengo diarrea* (Durchfall), *Tengo tos* (Husten).",
+   "beispiele": [
+    {
+     "es": "Me duele el estómago.",
+     "de": "Ich habe Magenschmerzen."
+    },
+    {
+     "es": "Me duelen los pies.",
+     "de": "Mir tun die Füße weh."
+    },
+    {
+     "es": "Tengo fiebre.",
+     "de": "Ich habe Fieber."
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "Me ___ la cabeza.",
+     "loesung": [
+      "duele"
+     ],
+     "hinweis": "ein Körperteil → duele.",
+     "de": "Ich habe Kopfschmerzen."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Me ___ los pies.",
+     "loesung": [
+      "duelen"
+     ],
+     "hinweis": "mehrere → duelen.",
+     "de": "Mir tun die Füße weh."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Mein Magen tut weh.",
+     "optionen": [
+      "Me duele mi estómago.",
+      "Me duele el estómago."
+     ],
+     "richtig": 1,
+     "hinweis": "Bei Körperteilen Artikel statt Possessiv."
+    },
+    {
+     "typ": "luecke",
+     "satz": "___ fiebre. (ich)",
+     "loesung": [
+      "Tengo"
+     ],
+     "hinweis": "Fieber → tener.",
+     "de": "Ich habe Fieber."
+    }
+   ]
+  },
+  {
+   "id": "g26",
+   "titel": "Höfliche Aufforderungen",
+   "kurz": "Bitten und Anweisungen mit usted.",
+   "erklaerung": "In Notfällen und bei Wegbeschreibungen hörst du die **usted-Befehlsform**. Bei *-ar*-Verben endet sie auf **-e**, bei *-er/-ir* auf **-a** (die Vokale tauschen):\n\n- *llamar → **llame*** – Rufen Sie!\n- *tomar → **tome*** – Nehmen Sie!\n- *esperar → **espere*** – Warten Sie!\n- *escribir → **escriba*** – Schreiben Sie!\n\nUnregelmäßig und häufig: **siga** (gehen Sie weiter), **venga** (kommen Sie), **vaya** (gehen Sie).\n\nSelbst bittest du am einfachsten mit **¿Puede …?** – *¿Puede llamar a un médico?*",
+   "beispiele": [
+    {
+     "es": "Llame a la policía.",
+     "de": "Rufen Sie die Polizei."
+    },
+    {
+     "es": "Tome una pastilla.",
+     "de": "Nehmen Sie eine Tablette."
+    },
+    {
+     "es": "Espere aquí, por favor.",
+     "de": "Warten Sie bitte hier."
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "___ a un médico, por favor. (llamar)",
+     "loesung": [
+      "Llame"
+     ],
+     "hinweis": "-ar → -e.",
+     "de": "Rufen Sie bitte einen Arzt."
+    },
+    {
+     "typ": "luecke",
+     "satz": "___ aquí, por favor. (esperar)",
+     "loesung": [
+      "Espere"
+     ],
+     "hinweis": "-ar → -e.",
+     "de": "Warten Sie bitte hier."
+    },
+    {
+     "typ": "luecke",
+     "satz": "___ la dirección, por favor. (escribir)",
+     "loesung": [
+      "Escriba"
+     ],
+     "hinweis": "-ir → -a.",
+     "de": "Schreiben Sie bitte die Adresse auf."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Was heißt »Siga derecho«?",
+     "optionen": [
+      "Gehen Sie geradeaus weiter.",
+      "Bleiben Sie stehen."
+     ],
+     "richtig": 0,
+     "hinweis": "siga = gehen Sie weiter."
+    }
+   ]
+  },
+  {
+   "id": "g27",
+   "titel": "Vergangenheit: was passiert ist",
+   "kurz": "Erste Formen des pretérito indefinido.",
+   "erklaerung": "Für abgeschlossene Ereignisse (gestern, letzte Woche) benutzt man das **pretérito indefinido**. Für den Anfang reichen die *ich*-Formen:\n\n| | -ar | -er / -ir |\n|---|---|---|\n| ich | lleg**é**, olvid**é**, pagu**é** | perd**í**, com**í**, escrib**í** |\n| er / sie / Sie | lleg**ó** | perdi**ó** |\n\nWichtige unregelmäßige Formen: **fui** (ich ging / war), **tuve** (ich hatte), **hice** (ich machte).\n\nAchtung Betonung: *llego* (ich komme an) – *llegó* (er kam an). Der Akzent ändert die Bedeutung!\n\nWo man im Deutschen »ich habe … verloren« sagt, nimmt man in Lateinamerika fast immer diese Form: *Perdí mi teléfono.*",
+   "beispiele": [
+    {
+     "es": "Ayer llegué a Santo Domingo.",
+     "de": "Gestern bin ich in Santo Domingo angekommen."
+    },
+    {
+     "es": "Perdí mi cartera.",
+     "de": "Ich habe meine Brieftasche verloren."
+    },
+    {
+     "es": "Ayer fui a la playa.",
+     "de": "Gestern war ich am Strand."
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "Ayer ___ (llegar, ich) al hotel.",
+     "loesung": [
+      "llegué"
+     ],
+     "hinweis": "-ar, ich → -é (mit u: llegué).",
+     "de": "Gestern kam ich im Hotel an."
+    },
+    {
+     "typ": "luecke",
+     "satz": "___ (perder, ich) mi teléfono.",
+     "loesung": [
+      "Perdí"
+     ],
+     "hinweis": "-er, ich → -í.",
+     "de": "Ich habe mein Handy verloren."
+    },
+    {
+     "typ": "luecke",
+     "satz": "___ (olvidar, ich) la llave en la habitación.",
+     "loesung": [
+      "Olvidé"
+     ],
+     "hinweis": "-ar, ich → -é.",
+     "de": "Ich habe den Schlüssel im Zimmer vergessen."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Gestern war ich am Strand.",
+     "optionen": [
+      "Ayer voy a la playa.",
+      "Ayer fui a la playa."
+     ],
+     "richtig": 1,
+     "hinweis": "ir in der Vergangenheit → fui."
+    },
+    {
+     "typ": "uebersetzen",
+     "de": "Ich habe zu Mittag gegessen.",
+     "loesung": [
+      "Comí.",
+      "Ya comí."
+     ],
+     "hinweis": "comer, ich → comí."
+    }
+   ]
+  },
+  {
+   "id": "g28",
+   "titel": "lo, la – »es« und »ihn«",
+   "kurz": "Objekte ersetzen.",
+   "erklaerung": "Um ein Nomen nicht zu wiederholen, ersetzt man es durch **lo** (männlich) oder **la** (weiblich), Mehrzahl **los / las**. Sie stehen **vor** dem Verb:\n\n- *¿Tienes la llave? – Sí, **la** tengo.* – Ja, ich habe ihn.\n- *¿Dónde está mi teléfono? No **lo** encuentro.* – Ich finde es nicht.\n\nBei Grundform oder *-ando* darf es auch hinten dranhängen: *¿Me **lo** puede escribir?* = *¿Puede escribír**melo**?*\n\n**me** (mir/mich) funktioniert genauso: *¿Me ayuda?* – Helfen Sie mir?",
+   "beispiele": [
+    {
+     "es": "No lo encuentro.",
+     "de": "Ich finde es nicht."
+    },
+    {
+     "es": "¿La tiene usted?",
+     "de": "Haben Sie sie?"
+    },
+    {
+     "es": "¿Me lo puede explicar?",
+     "de": "Können Sie es mir erklären?"
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "¿El pasaporte? No ___ encuentro.",
+     "loesung": [
+      "lo"
+     ],
+     "hinweis": "el pasaporte (männlich) → lo.",
+     "de": "Den Pass? Ich finde ihn nicht."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿La llave? Sí, ___ tengo.",
+     "loesung": [
+      "la"
+     ],
+     "hinweis": "la llave (weiblich) → la.",
+     "de": "Den Schlüssel? Ja, ich habe ihn."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Las maletas? ___ tengo aquí.",
+     "loesung": [
+      "Las"
+     ],
+     "hinweis": "las maletas → las.",
+     "de": "Die Koffer? Ich habe sie hier."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Wo steht lo?",
+     "optionen": [
+      "No lo encuentro.",
+      "No encuentro lo."
+     ],
+     "richtig": 0,
+     "hinweis": "Vor dem konjugierten Verb."
+    }
+   ]
+  }
+ ],
+ "aussprache": [
+  {
+   "id": "a01",
+   "titel": "Die fünf Vokale",
+   "text": "Spanisch hat nur fünf Vokale: a, e, i, o, u. Sie klingen immer gleich, kurz und klar, nie gedehnt wie im Deutschen »Saal« oder »Boot«. Es gibt keine Umlaute.",
+   "beispiele": [
+    "casa",
+    "mesa",
+    "sí",
+    "todo",
+    "uno",
+    "Buenos días"
+   ]
+  },
+  {
+   "id": "a02",
+   "titel": "Betonung und Akzent",
+   "text": "Regel 1: Wörter auf Vokal, -n oder -s werden auf der vorletzten Silbe betont: ca-sa, ha-blan. Regel 2: Alle anderen auf der letzten: ho-tel, ha-blar. Wo ein Akzentstrich steht, wird genau dort betont: ca-fé, a-quí, ha-bi-ta-ción. Der Akzent ist also eine Ausspracheanleitung.",
+   "beispiele": [
+    "playa",
+    "hablan",
+    "hotel",
+    "hablar",
+    "café",
+    "aquí",
+    "habitación"
+   ]
+  },
+  {
+   "id": "a03",
+   "titel": "r und rr",
+   "text": "Ein einfaches r zwischen Vokalen ist ein einzelner Zungenschlag, fast wie das »tt« im amerikanischen »better«: pero. Am Wortanfang und bei rr wird die Zunge mehrmals gerollt: perro, rico. Tipp: Sag schnell »edda« – so fühlt sich das einfache r an.",
+   "beispiele": [
+    "pero",
+    "perro",
+    "caro",
+    "carro",
+    "rico",
+    "arroz"
+   ]
+  },
+  {
+   "id": "a04",
+   "titel": "j und g",
+   "text": "j klingt wie das deutsche »ch« in »Bach«, in der Karibik oft weicher, fast wie ein h: jugo. g vor e und i klingt genauso: gente. Sonst ist g wie im Deutschen: gato, guagua.",
+   "beispiele": [
+    "jugo",
+    "ajo",
+    "gente",
+    "gracias",
+    "guagua"
+   ]
+  },
+  {
+   "id": "a05",
+   "titel": "ll und y",
+   "text": "ll und y klingen in Lateinamerika gleich: wie das deutsche j in »ja«, manchmal etwas weicher. llave, playa, pollo.",
+   "beispiele": [
+    "llave",
+    "playa",
+    "pollo",
+    "calle",
+    "yo"
+   ]
+  },
+  {
+   "id": "a06",
+   "titel": "c, z und s",
+   "text": "In Lateinamerika und der Karibik klingen s, z und c (vor e und i) alle wie ein scharfes s. Das gelispelte »th« gibt es nur in Spanien. c vor a, o, u ist ein k: casa. h ist immer stumm: hola, hotel.",
+   "beispiele": [
+    "cerveza",
+    "gracias",
+    "azúcar",
+    "casa",
+    "hola",
+    "hotel"
+   ]
+  },
+  {
+   "id": "a07",
+   "titel": "b und v",
+   "text": "b und v klingen gleich. Am Wortanfang wie ein deutsches b. Zwischen Vokalen weicher, die Lippen berühren sich kaum: bueno, vamos, la vaina, habichuelas.",
+   "beispiele": [
+    "bueno",
+    "vamos",
+    "vaina",
+    "habichuelas",
+    "cerveza"
+   ]
+  },
+  {
+   "id": "a08",
+   "titel": "ñ",
+   "text": "ñ klingt wie »nj« in »Cognac« oder »Champignon«: año, mañana, España.",
+   "beispiele": [
+    "mañana",
+    "año",
+    "señora",
+    "baño"
+   ]
+  },
+  {
+   "id": "a09",
+   "titel": "Dominikanisch verstehen",
+   "text": "Im dominikanischen Alltag wird schnell gesprochen und viel verschluckt. Das s am Silben- oder Wortende fällt oft weg: »¿Cómo tú 'tá?« statt »¿Cómo tú estás?«. »para« wird zu »pa'«. Das d zwischen Vokalen verschwindet: »cansao« statt »cansado«. Im Norden (Cibao) klingt r oder l am Silbenende manchmal wie i: »poique« statt »porque«. Du musst das nicht nachmachen, aber erkennen.",
+   "beispiele": [
+    "¿Cómo tú estás?",
+    "Vamos para la playa.",
+    "Estoy cansado.",
+    "porque"
+   ],
+   "dominikanisch": [
+    [
+     "¿Cómo tú 'tá?",
+     "¿Cómo tú estás?"
+    ],
+    [
+     "Vamo' pa' la playa.",
+     "Vamos para la playa."
+    ],
+    [
+     "Toy cansao.",
+     "Estoy cansado."
+    ],
+    [
+     "¿Qué lo que?",
+     "¿Qué es lo que hay?"
+    ]
+   ]
+  }
+ ],
+ "spickzettel": [
+  {
+   "situation": "Grundlagen",
+   "saetze": [
+    [
+     "Hola, buenos días.",
+     "Hallo, guten Morgen."
+    ],
+    [
+     "Por favor. / Gracias.",
+     "Bitte. / Danke."
+    ],
+    [
+     "No entiendo.",
+     "Ich verstehe nicht."
+    ],
+    [
+     "Más despacio, por favor.",
+     "Langsamer, bitte."
+    ],
+    [
+     "¿Habla inglés?",
+     "Sprechen Sie Englisch?"
+    ],
+    [
+     "¿Me lo puede escribir?",
+     "Können Sie es mir aufschreiben?"
+    ]
+   ]
+  },
+  {
+   "situation": "Unterwegs",
+   "saetze": [
+    [
+     "¿Cuánto cuesta a …?",
+     "Was kostet es nach …?"
+    ],
+    [
+     "¿Cómo llego a …?",
+     "Wie komme ich zu …?"
+    ],
+    [
+     "¿Dónde está la parada?",
+     "Wo ist die Haltestelle?"
+    ],
+    [
+     "¿Puede parar aquí, por favor?",
+     "Können Sie bitte hier halten?"
+    ],
+    [
+     "¿A qué hora sale la guagua?",
+     "Wann fährt der Bus?"
+    ]
+   ]
+  },
+  {
+   "situation": "Unterkunft",
+   "saetze": [
+    [
+     "Tengo una reserva a nombre de …",
+     "Ich habe eine Reservierung auf den Namen …"
+    ],
+    [
+     "¿Hay agua caliente?",
+     "Gibt es warmes Wasser?"
+    ],
+    [
+     "El aire no funciona.",
+     "Die Klimaanlage funktioniert nicht."
+    ],
+    [
+     "¿Cuál es la clave del wifi?",
+     "Wie ist das WLAN-Passwort?"
+    ],
+    [
+     "¿A qué hora es el desayuno?",
+     "Wann gibt es Frühstück?"
+    ]
+   ]
+  },
+  {
+   "situation": "Essen",
+   "saetze": [
+    [
+     "Una mesa para dos, por favor.",
+     "Einen Tisch für zwei, bitte."
+    ],
+    [
+     "¿Qué me recomienda?",
+     "Was empfehlen Sie mir?"
+    ],
+    [
+     "Soy vegetariano.",
+     "Ich bin Vegetarier."
+    ],
+    [
+     "Agua de botella, por favor.",
+     "Wasser aus der Flasche, bitte."
+    ],
+    [
+     "La cuenta, por favor.",
+     "Die Rechnung, bitte."
+    ]
+   ]
+  },
+  {
+   "situation": "Einkaufen",
+   "saetze": [
+    [
+     "¿Cuánto cuesta?",
+     "Wie viel kostet das?"
+    ],
+    [
+     "Es muy caro. ¿Me hace un descuento?",
+     "Das ist zu teuer. Geben Sie mir einen besseren Preis?"
+    ],
+    [
+     "¿Acepta tarjeta?",
+     "Nehmen Sie Karte?"
+    ],
+    [
+     "Solo estoy mirando.",
+     "Ich schaue nur."
+    ],
+    [
+     "¿Dónde hay un cajero?",
+     "Wo gibt es einen Geldautomaten?"
+    ]
+   ]
+  },
+  {
+   "situation": "Notfall",
+   "saetze": [
+    [
+     "¡Ayuda!",
+     "Hilfe!"
+    ],
+    [
+     "Llame al 911, por favor.",
+     "Rufen Sie bitte den Notruf."
+    ],
+    [
+     "Necesito un médico.",
+     "Ich brauche einen Arzt."
+    ],
+    [
+     "Me duele aquí.",
+     "Hier tut es weh."
+    ],
+    [
+     "Soy alérgico a …",
+     "Ich bin allergisch gegen …"
+    ],
+    [
+     "¿Dónde está el hospital?",
+     "Wo ist das Krankenhaus?"
+    ],
+    [
+     "Perdí mi pasaporte.",
+     "Ich habe meinen Pass verloren."
+    ]
    ]
   }
  ]

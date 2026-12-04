@@ -141,6 +141,6 @@ Vokal bekommt neben der HTML-Datei zwei kleine Hilfsdateien: einen Service Worke
 
 ## 12. Was als Nächstes kommt
 
-- **Schritt 2, Inhalte:** erste Version mit 10 Kapiteln, etwa 350 Wörtern und Wendungen, 18 Grammatikthemen und 10 Dialogen, plus Aussprache-Lektionen und Reise-Spickzettel.
+- **Schritt 2, Inhalte:** erledigt: 10 Kapitel, 29 Lektionen mit Dialog, 252 Wörter und Wendungen, 28 Grammatikthemen mit 130 Übungen, 9 Aussprache-Lektionen und Reise-Spickzettel (siehe inhalte/spanisch/UEBERSICHT.md). Weitere Wörter kommen in späteren Versionen dazu.
 - **Schritt 3, Bau:** die HTML-Datei nach diesem Konzept, getestet in iPhone-Darstellung.
 - **Schritt 4:** Test auf deinem iPhone und Feinschliff.

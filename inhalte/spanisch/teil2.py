@@ -139,16 +139,6 @@ GRAMMATIK = [
        L("Nosotros ___ (vivir) en Alemania.", "vivimos", "-ir, wir → -imos", de="Wir wohnen in Deutschland."),
        L("Nosotros ___ (comer) a las ocho.", "comemos", "-er, wir → -emos", de="Wir essen um acht."),
        U("Ich wohne in Berlin.", ["Vivo en Berlín.", "Yo vivo en Berlín."], "vivir, ich → vivo.")]),
-    G("g19", "Adjektive anpassen", "Das Adjektiv folgt dem Nomen.",
-      "Adjektive stehen meist **hinter** dem Nomen und passen sich in Geschlecht und Zahl an:\n\n"
-      "- *un sombrero caro* – *una camiseta cara*\n- *los sombreros caros* – *las camisetas caras*\n\n"
-      "Adjektive auf **-e** (wie *grande*) oder auf Konsonant ändern sich nur in der Mehrzahl: *una casa grande – dos casas grandes*.\n\n"
-      "Steigerung mit **más** (mehr) und **menos** (weniger): *más barato* = billiger, *menos caro* = weniger teuer.",
-      [("una camiseta barata", "ein günstiges T-Shirt"), ("los mercados grandes", "die großen Märkte"), ("Es más barato aquí.", "Hier ist es günstiger.")],
-      [L("La camiseta es muy ___ (caro).", "cara", "camiseta ist weiblich → cara.", de="Das T-Shirt ist sehr teuer."),
-       L("Los sombreros son ___ (barato).", "baratos", "männlich, Mehrzahl → baratos.", de="Die Hüte sind günstig."),
-       L("Las playas son ___ (bonito).", "bonitas", "weiblich, Mehrzahl → bonitas.", de="Die Strände sind schön."),
-       U("Das ist günstiger.", ["Es más barato.", "Es más barata."], "billiger = más barato.")]),
     G("g14", "Zahlen bis 1000", "Preise verstehen.",
       "**21–29** schreibt man zusammen: veintiuno, veintidós, veintitrés …\n\n"
       "**Ab 31** mit *y*: treinta **y** uno, cuarenta **y** cinco, noventa **y** nueve.\n\n"
