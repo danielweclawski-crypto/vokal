@@ -1,5 +1,5 @@
 // Vokal Service Worker: hält die App offline verfügbar. Keine App-Logik.
-const CACHE = "vokal-a40bec9312";
+const CACHE = "vokal-fddea896c0";
 const DATEIEN = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });

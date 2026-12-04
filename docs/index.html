@@ -207,15 +207,36 @@ function stimme(){
   for (const code of K().meta.stimmen) { const v = stimmen.find(v => v.lang.replace("_","-").toLowerCase() === code.toLowerCase()); if (v) return v; }
   return stimmen.find(v => v.lang.toLowerCase().startsWith(K().meta.sprache)) || null;
 }
-function sprich(text, langsam = false){
-  if (!("speechSynthesis" in window)) return Promise.resolve();
+// iOS ignoriert die Sprechgeschwindigkeit bei manchen Stimmen. Darum spricht »Langsam«
+// den Satz zusätzlich in Wortgruppen mit kurzen Pausen, so wird er auf jeden Fall langsamer.
+let sprechLauf = 0;
+function sprichTeil(text, rate){
   return new Promise(ok => {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(String(text).replace(/…/g, "").replace(/\s\/\s/g, ", "));
+    const u = new SpeechSynthesisUtterance(text);
     const v = stimme(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = K().meta.stimmen[0];
-    u.rate = langsam ? 0.6 : 0.88; u.onend = ok; u.onerror = ok; speechSynthesis.speak(u);
+    u.rate = rate; u.onend = ok; u.onerror = ok; speechSynthesis.speak(u);
     setTimeout(ok, 15000);
   });
+}
+function wortgruppen(text){
+  const woerter = text.split(/\s+/).filter(Boolean);
+  if (woerter.length <= 2) return [text];
+  const gruppen = []; let g = [];
+  for (const w of woerter) { g.push(w); if (g.length >= 2 || /[,.;:?!]$/.test(w)) { gruppen.push(g.join(" ")); g = []; } }
+  if (g.length) gruppen.push(g.join(" "));
+  return gruppen;
+}
+async function sprich(text, langsam = false){
+  if (!("speechSynthesis" in window)) return;
+  const lauf = ++sprechLauf;
+  speechSynthesis.cancel();
+  const t = String(text).replace(/…/g, "").replace(/\s\/\s/g, ", ").trim();
+  if (!langsam) return sprichTeil(t, 0.9);
+  for (const teil of wortgruppen(t)) {
+    if (lauf !== sprechLauf) return;
+    await sprichTeil(teil, 0.5);
+    await new Promise(r => setTimeout(r, 450));
+  }
 }
 const lautKnoepfe = (text) => `<button class="laut" data-sprich="${esc(text)}">▶ Hören</button><button class="laut" data-sprich="${esc(text)}" data-langsam="1">Langsam</button>`;
 document.addEventListener("click", e => { const b = e.target.closest("[data-sprich]"); if (b) { e.preventDefault(); sprich(b.dataset.sprich, !!b.dataset.langsam); } });
