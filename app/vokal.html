@@ -182,6 +182,7 @@ details.info{margin-bottom:10px}
 .g-satz+.g-satz{border-top:1px solid var(--li)}
 .g-zeile{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.g-de{flex-basis:100%}
 .liste-knopf.gesperrt{opacity:.5;cursor:default}
+.wr-block{padding:10px 0 4px;border-top:1px solid var(--li);margin-top:8px}.wr-block .oben{margin:0 0 4px}
 .zahl{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1;color:var(--ak);margin-bottom:4px}
 .raster{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .raster .karte{margin:0;padding:16px 8px;text-align:center}
@@ -654,6 +655,11 @@ function seiteHeute(){
   html += `</div>`;
   const offenerTest = E().kapitel.filter(k => !k.dialekt && kapitelFertig(k) && !ks.kapitelTest?.[k.id]).pop();
   if (offenerTest) html += `<div class="karte"><p class="oben">Kapitel geschafft</p><p class="klein" style="margin:.2em 0 .8em">Du hast „${esc(offenerTest.titel)}“ abgeschlossen. Magst du einen kurzen Rückblick machen? Etwa 10 Aufgaben, ohne Note.</p><button class="knopf zwei" id="kap-test" data-kid="${offenerTest.id}">Rückblick starten</button></div>`;
+  const montag = (() => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return datumStr(d); })();
+  let wocheAngebot = null;
+  if (ks.wocheGesehen !== montag && Object.keys(ks.tage || {}).length) { const gestern = new Date(montag + "T12:00:00"); gestern.setDate(gestern.getDate() - 1);
+    const w = wocheDaten(gestern); if (w.lerntage) wocheAngebot = w; }
+  if (wocheAngebot) html += `<div class="karte"><p class="oben">Deine Woche</p><p class="klein" style="margin:.2em 0 .8em">Eine neue Woche beginnt. Magst du kurz zurückschauen, was du letzte Woche gelernt hast?</p><div class="reihe"><button class="knopf zwei" id="woche-zu">Später</button><button class="knopf" id="woche-auf">Ansehen</button></div></div>`;
   const neueG = (K().geschichten || []).find(g => geschichteFrei(g) && !ks.geschichten?.[g.id]);
   if (neueG) html += `<div class="karte"><p class="oben">Neue Geschichte</p><p class="klein" style="margin:.2em 0 .8em"><span class="es-k">„${esc(neueG.titel)}“</span> ist frei. Eine kurze Geschichte zum Hören und Lesen, mit Wörterbuch zum Antippen.</p><button class="knopf zwei" id="neue-g" data-g="${neueG.id}">Geschichte öffnen</button></div>`;
   const reise = reiseEinschaetzung();
@@ -662,6 +668,8 @@ function seiteHeute(){
   app(html);
   $("#install-ok")?.addEventListener("click", () => { S.installHinweis = true; speichern(); zeige(); });
   $("#start")?.addEventListener("click", () => Sitzung.start(baueSitzung(p)));
+  $("#woche-auf")?.addEventListener("click", () => { KS().wocheGesehen = montag; speichern(); aktualisieren(); wocheBlatt(wocheAngebot); });
+  $("#woche-zu")?.addEventListener("click", () => { KS().wocheGesehen = montag; speichern(); aktualisieren(); });
   $("#neue-g")?.addEventListener("click", ev => { ansicht = "bibliothek"; unterAnsicht = "gesch:" + ev.currentTarget.dataset.g; zeige(); });
   $("#kap-test")?.addEventListener("click", ev => kapitelTestStarten(E().kapitel.find(k => k.id === ev.currentTarget.dataset.kid), "heute"));
   $("#niv-weiter")?.addEventListener("click", ev => { niveauWechseln(ev.currentTarget.dataset.niv); zeige(); });
@@ -1370,6 +1378,45 @@ function wortBlatt(form, g){
   sprich(form);
 }
 
+/* ---------- Wochenrückblick ----------
+   Ruhige Zusammenfassung der letzten sieben Tage: was neu dazukam, was abgeschlossen ist, was als Nächstes kommt.
+   Keine Punkte, keine Serien, kein Vergleich. Montags einmal auf „Heute“, sonst jederzeit im Fortschritt. */
+const datumStr = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function wocheDaten(bis = new Date()){
+  const ks = KS(), ix = index(), tage = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(bis); d.setDate(d.getDate() - i); tage.push(datumStr(d)); }
+  const inWoche = x => typeof x === "string" && tage.includes(x.slice(0, 10));
+  const t = tage.map(d => ks.tage?.[d]).filter(Boolean);
+  return {
+    von: tage[0], bis: tage[6],
+    lerntage: t.filter(x => (x.sek || 0) > 30 || x.wdh || x.neu).length,
+    minuten: Math.round(t.reduce((a, x) => a + (x.sek || 0), 0) / 60),
+    neu: t.reduce((a, x) => a + (x.neu || 0), 0), wdh: t.reduce((a, x) => a + (x.wdh || 0), 0),
+    lektionen: Object.entries(ks.lektionen).filter(([id, l]) => inWoche(l.fertig) && ix.l[id]).map(([id]) => ix.l[id].titel),
+    grammatik: Object.entries(ks.grammatik).filter(([id, g]) => inWoche(g.fertig) && ix.g[id]).map(([id]) => ix.g[id].titel),
+    geschichten: Object.entries(ks.geschichten || {}).filter(([, d]) => inWoche(d)).map(([id]) => (K().geschichten || []).find(g => g.id === id)?.titel).filter(Boolean),
+    rueckblicke: Object.entries(ks.kapitelTest || {}).filter(([, x]) => inWoche(x.datum)).map(([id]) => E().kapitel.find(k => k.id === id)?.titel).filter(Boolean),
+  };
+}
+function wocheHtml(w, ohneFehler = false){
+  const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("de-DE", { day:"numeric", month:"long" });
+  const liste = (titel, l, es) => l.length ? `<div class="wr-block"><p class="oben">${titel}</p>${l.map(x => `<div class="${es ? "es-k" : ""}" style="padding:3px 0">${esc(x)}</div>`).join("")}</div>` : "";
+  const naechste = naechsteLektion(), fehler = ohneFehler ? null : fehlerListe()[0];
+  if (!w.lerntage) return `<p class="leise">${fmt(w.von)} bis ${fmt(w.bis)}</p><p>In diesen sieben Tagen hast du nicht geübt. Das ist in Ordnung. Wenn du wieder einsteigst, verteilt Vokal die fälligen Karten auf mehrere Tage, damit es nicht zu viel wird.</p>`;
+  return `<p class="leise" style="margin-top:0">${fmt(w.von)} bis ${fmt(w.bis)}</p>
+    <p>Du hast an ${w.lerntage === 1 ? "einem Tag" : `${w.lerntage} Tagen`} geübt${w.minuten ? `, zusammen etwa ${w.minuten} Minuten` : ""}.
+      ${w.neu ? `${w.neu} ${w.neu === 1 ? "Wort ist" : "Wörter sind"} neu dazugekommen` : "Neue Wörter gab es keine"}${w.wdh ? `, und du hast ${w.wdh} Karten wiederholt` : ""}.</p>
+    ${liste("Abgeschlossene Lektionen", w.lektionen)}${liste("Grammatik", w.grammatik)}${liste("Gelesene Geschichten", w.geschichten, true)}${liste("Kapitelrückblicke", w.rueckblicke)}
+    ${fehler ? `<div class="wr-block"><p class="oben">Eine Stelle für die neue Woche</p><div class="fp-zeile"><span class="${fehler.art === "grammatik" || fehler.art === "zahl" ? "" : "es-k"}">${esc(fehlerText(fehler))}</span><button class="knopf zwei fp-ueben" data-fp="${fehler.art}|${encodeURIComponent(fehler.ref)}">Diese Stelle üben</button></div></div>` : ""}
+    ${naechste ? `<div class="wr-block"><p class="oben">Als Nächstes</p><div>${esc(index().l[naechste].titel)} <span class="leise klein">(${esc(index().lk[naechste].titel)})</span></div></div>` : ""}`;
+}
+function wocheBlatt(w){
+  const o = document.createElement("div"); o.className = "blatt"; o.setAttribute("role", "dialog");
+  o.innerHTML = `<div class="blatt-innen"><h2 style="margin-top:0">Deine Woche</h2>${wocheHtml(w)}<button class="knopf" data-zu style="margin-top:16px">Schließen</button></div>`;
+  o.addEventListener("click", e => { if (e.target === o || e.target.closest("[data-zu]") || e.target.closest("[data-fp]")) o.remove(); });
+  document.body.appendChild(o);
+}
+
 /* ---------- Dialog mitspielen ---------- */
 function schrittMitspielen(s, kopf){
   const l = index().l[s.lid], rollen = [...new Set(l.dialog.map(z => z.sprecher))];
@@ -1622,6 +1669,7 @@ function seiteFortschritt(){
       ${info("Wiederholungen", "Jede gelernte Karte kommt nach einer Weile zurück, damit du sie nicht vergisst. Vokal plant sie automatisch in deine Tageseinheit ein, du musst dir nichts merken. „Heute“ enthält auch Karten, die schon früher fällig waren.")}
       <p class="klein leise" style="margin:0 0 4px">So viele Karten kommen in den nächsten Tagen zurück.</p>
       ${tage.some(n => n > 0) ? wocheAnzeige(tage, jetzt, kurz) : `<p class="klein" style="margin:8px 0 0">Noch nichts geplant. Sobald du Wörter gelernt hast, siehst du hier, wann sie wiederkommen.</p>`}</div>
+    <div class="karte">${info("Letzte 7 Tage", "Eine ruhige Zusammenfassung, ohne Punkte und ohne Serien. Montags bietet dir „Heute“ einmal den Rückblick auf die vergangene Woche an.")}${wocheHtml(wocheDaten(), true)}</div>
     ${fehlerKarteHtml()}
     ${probleme.length ? `<div class="karte"><h3>Problemwörter</h3><p class="klein leise">Diese Wörter wurden oft vergessen. Sie kommen mit Erklärung wieder.</p>${probleme.map(wortZeile).join("")}</div>` : ""}`);
 }

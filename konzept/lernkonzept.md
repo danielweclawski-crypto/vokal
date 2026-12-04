@@ -235,3 +235,7 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 
 ## 25. A2 eingebunden (2026-12-04)
 - Inhalte aus inhalte/spanisch/a2 (10 Kapitel, 30 Lektionen, 476 Wörter, 30 Grammatikthemen). Kapitel mit eigenem Feld „abschlusstest“ nutzen im Kapitelrückblick diese 8 Aufgaben plus 2 Wörter und 2 Hörsätze.
+
+## 26. Wochenrückblick (2026-12-04)
+- Montags (bzw. beim ersten Öffnen in einer neuen Woche) einmal auf „Heute“: Rückblick auf die vergangenen sieben Tage, nur wenn geübt wurde. „Später“ blendet ihn für diese Woche aus.
+- Inhalt: Übungstage und Minuten, neue Wörter, Wiederholungen, abgeschlossene Lektionen und Grammatik, gelesene Geschichten, Kapitelrückblicke, eine Stelle aus dem Fehlerprofil, die nächste Lektion. Keine Punkte, keine Serien. Im Fortschritt jederzeit als „Letzte 7 Tage“.
