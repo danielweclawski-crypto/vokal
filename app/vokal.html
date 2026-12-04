@@ -642,12 +642,15 @@ function seiteHeute(){
     html += `<button class="knopf" id="start">Beginnen</button>`;
   }
   html += `</div>`;
+  const offenerTest = E().kapitel.filter(k => !k.dialekt && kapitelFertig(k) && !ks.kapitelTest?.[k.id]).pop();
+  if (offenerTest) html += `<div class="karte"><p class="oben">Kapitel geschafft</p><p class="klein" style="margin:.2em 0 .8em">Du hast „${esc(offenerTest.titel)}“ abgeschlossen. Magst du einen kurzen Rückblick machen? Etwa 10 Aufgaben, ohne Note.</p><button class="knopf zwei" id="kap-test" data-kid="${offenerTest.id}">Rückblick starten</button></div>`;
   const reise = reiseEinschaetzung();
   if (reise) html += `<div class="karte"><p class="oben">Deine Reise</p><p class="klein" style="margin:0">${esc(reise.text)}</p></div>`;
   html += `<div class="karte ruhig"><div class="zahl">${sicher}</div><div class="leise klein">${sicher === 1 ? "Wort sitzt" : "Wörter sitzen"} sicher im Langzeitgedächtnis.</div></div>`;
   app(html);
   $("#install-ok")?.addEventListener("click", () => { S.installHinweis = true; speichern(); zeige(); });
   $("#start")?.addEventListener("click", () => Sitzung.start(baueSitzung(p)));
+  $("#kap-test")?.addEventListener("click", ev => kapitelTestStarten(E().kapitel.find(k => k.id === ev.currentTarget.dataset.kid), "heute"));
   $("#niv-weiter")?.addEventListener("click", ev => { niveauWechseln(ev.currentTarget.dataset.niv); zeige(); });
   $("#extra")?.addEventListener("click", () => { const q = planHeute(); const st = KS().lektionen[q.lid] || {teile:{}}; const t = lektionsTeile(q.lid).filter(x => !st.teile?.[x]).slice(0,2); Sitzung.start(baueSitzung({ ...q, wdh:[], teile:t, neuFrei: Math.max(q.neuFrei, 5) })); });
 }
@@ -696,7 +699,7 @@ const Sitzung = {
     const ks = KS(), tag = ks.tage[heute()] = ks.tage[heute()] || { neu:0, wdh:0 };
     tag.sek = (tag.sek || 0) + d/1000; speichern(); return tag;
   },
-  start(schritte, zurueck = "heute"){ this.t = Date.now(); this.zurueck = zurueck; this.aktiv = true; this.schritte = schritte; this.pos = 0; this.stat = { neu:0, wdh:0, richtig:0, lektionen:[], grammatik:[] }; zeige(); },
+  start(schritte, zurueck = "heute"){ this.testErgebnis = []; this.t = Date.now(); this.zurueck = zurueck; this.aktiv = true; this.schritte = schritte; this.pos = 0; this.stat = { neu:0, wdh:0, richtig:0, lektionen:[], grammatik:[] }; zeige(); },
   ende(){ if (this.aktiv) this.zeitBuchen(); this.aktiv = false; window.speechSynthesis?.cancel(); ansicht = this.zurueck || "heute"; zeige(); },
   weiter(){
     const tag = this.zeitBuchen(), jetzt = this.schritte[this.pos], naechster = this.schritte[this.pos + 1];
@@ -713,7 +716,7 @@ const Sitzung = {
     const anteil = Math.round(this.pos / Math.max(1, this.schritte.length - 1) * 100);
     const kopf = `<div class="kopf"><button class="schliessen" id="abbrechen" aria-label="Sitzung beenden">${ICON.zu}</button><div class="fortschritt-balken"><i style="width:${anteil}%"></i></div></div>`;
     const f = { karte:schrittKarte, dialog:schrittDialog, denkfrage:schrittDenkfrage, erklaerung:schrittErklaerung, uebung:schrittUebung,
-                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss, zeit:schrittZeit, hoeren:schrittHoeren, zahl:schrittZahl, mitspielen:schrittMitspielen }[s.typ];
+                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss, zeit:schrittZeit, hoeren:schrittHoeren, zahl:schrittZahl, testintro:schrittTestIntro, testende:schrittTestEnde, mitspielen:schrittMitspielen }[s.typ];
     f(s, kopf);
     $("#abbrechen")?.addEventListener("click", () => this.ende());
   }
@@ -845,7 +848,7 @@ function grammatikHtml(g){
 function schrittErklaerung(s, kopf){
   const g = index().g[s.gid];
   app(kopf + grammatikHtml(g) + `<button class="knopf" id="ok">Zu den Übungen</button>`);
-  $("#ok").onclick = () => { KS().grammatik[g.id] = { gesehen: Date.now() }; speichern(); Sitzung.weiter(); };
+  $("#ok").onclick = () => { KS().grammatik[g.id] = { ...(KS().grammatik[g.id] || {}), gesehen: Date.now() }; speichern(); Sitzung.weiter(); };
 }
 function uebungFrageHtml(u){
   if (u.typ === "luecke") { const [a,b] = u.satz.split("___"); return `<p class="es-m">${esc(a)}<span class="luecke" id="luecke" aria-live="polite"></span>${esc(b)}</p>${u.de?`<p class="leise klein">${esc(u.de)}</p>`:""}`; }
@@ -862,7 +865,7 @@ function loesungText(u){
 function schrittUebung(s, kopf){
   const g = s.g || index().g[s.gid], u = s.u || g.uebungen[s.i];
   const id = s.id || `g:${g.id}:${s.i}`;
-  const titel = s.karte ? (id.startsWith("m:") ? `Mischrunde: ${g.titel}` : `Grammatik: ${g.titel}`) : `Übung zu: ${g.titel}`;
+  const titel = s.test ? `Kapitelrückblick · ${s.test.art === "wort" ? "Wortschatz" : "Grammatik: " + g.titel}` : s.karte ? (id.startsWith("m:") ? `Mischrunde: ${g.titel}` : `Grammatik: ${g.titel}`) : `Übung zu: ${g.titel}`;
   let html = kopf + (s.neu ? hinweis("uebung") : "") + `<p class="oben">${esc(titel)}</p><div class="karte">${uebungFrageHtml(u)}</div>`;
   if (g.erklaerung) html += `<button class="knopf text" id="erkl-lesen" style="margin:-6px 0 4px;width:auto">Erklärung nochmal lesen</button>`;
   if (u.typ === "auswahl") html += u.optionen.map((o,i) => `<button class="wahl" data-i="${i}">${esc(o)}</button>`).join("");
@@ -886,6 +889,8 @@ function schrittUebung(s, kopf){
       ${lautKnopf(satz)}<button class="knopf" id="ok">Weiter</button>`;
     sprich(satz);
     $("#ok").onclick = () => {
+      if (s.test) { Sitzung.testErgebnis.push({ ...s.test, ok: stufe !== "fehl" }); return Sitzung.weiter(); }
+      if (s.frei) { Sitzung.stat.wdh++; if (stufe === "gut") Sitzung.stat.richtig++; if (stufe === "fehl" && !s.wieder) Sitzung.nochmal({ ...s, wieder:true }); return Sitzung.weiter(); }
       const gNote = { gut:3, fast:2, fehl:1 }[stufe];
       bewerte(id, gNote); Sitzung.stat.wdh++; if (gNote >= 3) Sitzung.stat.richtig++;
       if (gNote === 1 && !s.wieder) Sitzung.nochmal({ typ:"karte", id });
@@ -1057,6 +1062,7 @@ function schrittHoeren(s, kopf){
       document.querySelectorAll("[data-h]").forEach(x => { x.disabled = true; if (s.optionen[+x.dataset.h] === s.de) x.classList.add("richtig"); });
       if (!ok) b.classList.add("falsch");
       merken(); Sitzung.stat.wdh++; if (ok) Sitzung.stat.richtig++;
+      if (s.test) Sitzung.testErgebnis.push({ ...s.test, ok });
       $("#aus").innerHTML = aufloesung(ok ? "gut" : "fehl");
       $("#ok").onclick = () => Sitzung.weiter();
     });
@@ -1161,6 +1167,59 @@ function schrittZahl(s, kopf){
   $("#ein").addEventListener("keydown", e => { if (e.key === "Enter") $("#pruef")?.click(); });
   $("#weiss-nicht").onclick = () => fertig("");
   sprich(s.es);
+}
+
+/* ---------- Kapitelrückblick (Abschlusstest ohne Note) ----------
+   Nach dem letzten Teil eines Kapitels: etwa 10 Aufgaben aus Wörtern, Grammatik und Dialogen des Kapitels.
+   Keine Punkte, keine Note. Am Ende steht, was sitzt und was du dir noch einmal ansehen kannst. Die Antworten
+   ändern die Wiederholungsplanung nicht; die offenen Stellen kannst du direkt danach gezielt üben. */
+function kapitelFertig(kap){ const ks = KS(); return kap.lektionen.every(l => ks.lektionen[l.id]?.fertig); }
+function kapitelTestSchritte(kap){
+  const ix = index(), schritte = [];
+  const woerter = mischen([...new Set(kap.lektionen.flatMap(l => l.woerter || []))].filter(w => ix.w[w])).slice(0, 5);
+  woerter.forEach(wid => { const w = ix.w[wid];
+    schritte.push({ typ:"uebung", g:{ id:"test", titel:"Wortschatz" }, u:{ typ:"uebersetzen", de:w.de, loesung:[w.es], hinweis:w.notiz || "" }, id:"test", test:{ kid:kap.id, art:"wort", ref:wid, text:`${w.es} – ${w.de}` } }); });
+  const gids = [...new Set(kap.lektionen.map(l => l.grammatik).filter(Boolean))];
+  const proThema = gids.length === 1 ? 3 : gids.length === 2 ? 2 : 1;
+  gids.forEach(gid => { const g = ix.g[gid]; mischen(g.uebungen.map((u, i) => i)).slice(0, proThema).forEach(i =>
+    schritte.push({ typ:"uebung", gid, i, test:{ kid:kap.id, art:"grammatik", ref:gid, i, text:g.titel } })); });
+  const zeilen = kap.lektionen.flatMap(l => l.dialog || []).filter(z => z.es && z.de && z.es.split(" ").length >= 3);
+  const pool = hoerPool();
+  mischen(zeilen).slice(0, 2).forEach(z => { const andere = mischen([...zeilen, ...pool].filter(x => x.de !== z.de)).slice(0, 2).map(x => x.de);
+    schritte.push({ typ:"hoeren", art:"verstehen", es:z.es, de:z.de, optionen: mischen([z.de, ...andere]), test:{ kid:kap.id, art:"hoeren", ref:z.es, text:z.es } }); });
+  return [{ typ:"testintro", kid:kap.id, anzahl:schritte.length }, ...schritte, { typ:"testende", kid:kap.id }];
+}
+function kapitelTestStarten(kap, zurueck){ Sitzung.start(kapitelTestSchritte(kap), zurueck); }
+function schrittTestIntro(s, kopf){
+  const kap = E().kapitel.find(k => k.id === s.kid);
+  app(kopf + `<div class="karte"><p class="oben">Kapitelrückblick</p><h2>${esc(kap.titel)}</h2>
+    <p>${s.anzahl} kurze Aufgaben aus dem ganzen Kapitel: Wörter, Grammatik und Sätze aus den Dialogen.</p>
+    <p class="leise">Es gibt keine Note und keine Punkte. Am Ende siehst du, was schon sitzt und was du dir noch einmal ansehen kannst.</p></div>
+    <button class="knopf" id="ok">Los geht's</button>`);
+  $("#ok").onclick = () => Sitzung.weiter();
+}
+function schrittTestEnde(s, kopf){
+  const kap = E().kapitel.find(k => k.id === s.kid), ix = index(), erg = Sitzung.testErgebnis || [];
+  const gut = erg.filter(x => x.ok), offen = erg.filter(x => !x.ok);
+  const ks = KS(); ks.kapitelTest = ks.kapitelTest || {}; ks.kapitelTest[s.kid] = { datum: heute(), offen: offen.length, gesamt: erg.length }; speichern();
+  const zeile = x => `<div class="zeile"><span>${x.art === "grammatik" ? "Grammatik: " : x.art === "hoeren" ? "Hören: " : ""}<span class="${x.art === "grammatik" ? "" : "es-k"}">${esc(x.text)}</span></span>${x.art === "grammatik" ? `<button class="knopf text" style="width:auto;padding:0" data-erkl="${x.ref}">Erklärung</button>` : lautKnopf(x.art === "wort" ? ix.w[x.ref].es : x.ref, false, true)}</div>`;
+  const offenEindeutig = offen.filter((x, i) => offen.findIndex(y => y.art === x.art && y.ref === x.ref) === i);
+  app(`<h1>Rückblick: ${esc(kap.titel)}</h1>
+    <div class="karte"><p class="oben">Das sitzt</p>${gut.length ? `<p style="margin:.2em 0 0">${gut.length === erg.length ? "Alles aus diesem Rückblick hast du gewusst. Das Kapitel sitzt." : `${gut.length} von ${erg.length} Aufgaben hast du sicher gelöst.`}</p>` : `<p class="leise" style="margin:.2em 0 0">Diesmal war noch nichts ganz sicher. Das ist normal direkt nach einem Kapitel, die Wiederholungen festigen es.</p>`}</div>
+    ${offenEindeutig.length ? `<div class="karte"><p class="oben">Noch einmal ansehen</p>${offenEindeutig.map(zeile).join("")}
+      <button class="knopf" id="ueben" style="margin-top:14px">Diese Stellen jetzt üben</button></div>` : ""}
+    <button class="knopf ${offenEindeutig.length ? "zwei" : ""}" id="fertig">Fertig</button>`);
+  document.querySelectorAll("[data-erkl]").forEach(b => b.onclick = () => erklaerungBlatt(ix.g[b.dataset.erkl]));
+  $("#fertig").onclick = () => Sitzung.ende();
+  $("#ueben")?.addEventListener("click", () => {
+    const schritte = [];
+    offenEindeutig.forEach(x => {
+      if (x.art === "wort") { const w = ix.w[x.ref]; schritte.push({ typ:"uebung", g:{ id:"frei", titel:"Wortschatz" }, u:{ typ:"uebersetzen", de:w.de, loesung:[w.es], hinweis:[w.notiz, w.beispiel ? `${w.beispiel.es} – ${w.beispiel.de}` : ""].filter(Boolean).join(" ") }, id:"frei", frei:true }); }
+      if (x.art === "grammatik") { schritte.push({ typ:"erklaerung", gid:x.ref }); schritte.push({ typ:"uebung", gid:x.ref, i:x.i, frei:true }); }
+      if (x.art === "hoeren") { schritte.push({ typ:"hoeren", art:"diktat", es:x.ref, de: kap.lektionen.flatMap(l => l.dialog || []).find(z => z.es === x.ref)?.de || "" }); }
+    });
+    Sitzung.start([...schritte, { typ:"abschluss" }], Sitzung.zurueck);
+  });
 }
 
 /* ---------- Dialog mitspielen ---------- */
@@ -1308,8 +1367,12 @@ function seiteBibliothek(){
   if (art === "kap") {
     const kap = k.kapitel.find(x => x.id === id);
     app(zurueck + `<h1>${esc(kap.titel)}</h1>${kap.kultur ? `<div class="kasten klein">${esc(kap.kultur)}</div>` : `<p class="leise">${esc(kap.beschreibung)}</p>`}<div class="karte">${kap.lektionen.map(l =>
-      `<button class="liste-knopf" data-u="lek:${l.id}"><span>${esc(l.titel)}</span><span class="leise klein">${ks.lektionen[l.id]?.fertig ? "erledigt" : ""}</span></button>`).join("")}</div>`);
-    return binden();
+      `<button class="liste-knopf" data-u="lek:${l.id}"><span>${esc(l.titel)}</span><span class="leise klein">${ks.lektionen[l.id]?.fertig ? "erledigt" : ""}</span></button>`).join("")}</div>
+      <div class="karte"><p class="oben">Kapitelrückblick</p>${kapitelFertig(kap)
+        ? `<p class="klein" style="margin:.3em 0 .8em">Etwa 10 Aufgaben aus dem ganzen Kapitel, ohne Note.${ks.kapitelTest?.[kap.id] ? ` Zuletzt am ${new Date(ks.kapitelTest[kap.id].datum).toLocaleDateString("de-DE")}.` : ""}</p><button class="knopf zwei" id="kap-test">Rückblick starten</button>`
+        : `<p class="klein leise" style="margin:.3em 0 0">Wird frei, sobald alle Lektionen dieses Kapitels geschafft sind.</p>`}</div>`);
+    binden(); $("#kap-test")?.addEventListener("click", () => kapitelTestStarten(kap, "bibliothek"));
+    return;
   }
   if (art === "lek") {
     const l = ix.l[id], g = l.grammatik ? ix.g[l.grammatik] : null;

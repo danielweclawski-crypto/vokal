@@ -218,3 +218,8 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 ## 21. Zahlen, Preise, Uhrzeit (2026-12-04)
 - Die App liest eine Zahl (0 bis 2030), einen Preis in Pesos oder eine Uhrzeit (Es la una, y media, menos cuarto) vor, man tippt Ziffern. Zahlen werden als Wörter an die Stimme gegeben (eigene Umwandlung, inkl. un/veintiún vor Nomen).
 - Prüfung tolerant bei Schreibweise (3:30, 330, 15.30). Bibliothek: 10er-Runden je Art. Tagessitzung: ab zwei fertigen Lektionen etwa jeden dritten Tag 1–2 Aufgaben.
+
+## 22. Kapitelrückblick (2026-12-04)
+- Wird frei, wenn alle Lektionen eines Kapitels geschafft sind (Bibliothek › Kapitel, zusätzlich ruhiges Angebot auf „Heute“, bis er einmal gemacht ist).
+- Etwa 10 Aufgaben: 5 Wörter (Deutsch → Spanisch tippen), 3–4 Grammatikübungen des Kapitels, 2 Dialogsätze hören. Keine Note, keine Punkte, ändert die FSRS-Planung nicht.
+- Ende: „Das sitzt“ und „Noch einmal ansehen“ (mit Anhören bzw. Erklärung) und „Diese Stellen jetzt üben“ (freie Übungsrunde, ebenfalls ohne Einfluss auf die Planung).
