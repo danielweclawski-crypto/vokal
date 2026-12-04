@@ -111,6 +111,9 @@ p{margin:0 0 .8em}
   font:italic 700 .82rem/22px var(--serif);text-align:center}
 .hinweis .knopf{margin:8px 0 0 -10px;padding:6px 10px;min-height:36px;width:auto;display:inline-flex;background:none;color:var(--ak);box-shadow:none;font-size:.92rem}
 [hidden]{display:none!important}
+#mitlesen{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:40;max-width:calc(100% - 32px);
+  background:var(--tx);color:var(--bg);border-radius:16px;padding:10px 16px;font:500 1.25rem/1.4 var(--serif);box-shadow:var(--schatten-gross);text-align:center;pointer-events:none}
+#mitlesen span{opacity:.45;transition:opacity .15s} #mitlesen span.an{opacity:1;text-decoration:underline;text-underline-offset:4px}
 .leiste[hidden]{display:none}
 .leiste{position:fixed;left:0;right:0;bottom:0;background:var(--leiste-bg);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);
   border-top:.5px solid var(--li);display:flex;justify-content:space-around;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
@@ -304,6 +307,7 @@ function sprichTeil(text, rate){
     setTimeout(ok, 15000);
   });
 }
+const pause = ms => new Promise(r => setTimeout(r, ms));
 function wortgruppen(text){
   const woerter = text.split(/\s+/).filter(Boolean);
   if (woerter.length <= 2) return [text];
@@ -312,17 +316,84 @@ function wortgruppen(text){
   if (g.length) gruppen.push(g.join(" "));
   return gruppen;
 }
+/* Spanische Silbentrennung (vereinfacht, aber regelgerecht für den Kurswortschatz):
+   Digraphen ch/ll/rr/qu/gu(e,i) bleiben zusammen, Diphthonge aus schwachem Vokal ohne Akzent bleiben eine Silbe,
+   zwischen Vokalen: V-CV, VC-CV, aber untrennbare Anlaute (pr, bl, tr …) gehen zur nächsten Silbe. */
+function silben(wort){
+  const w = wort.toLowerCase();
+  const vok = c => /[aeiouáéíóúü]/.test(c), stark = c => /[aeoáéíóú]/.test(c);
+  const teile = [];   // {t, v}
+  for (let i = 0; i < w.length; i++) {
+    const zwei = w.slice(i, i + 2), n = w[i + 2];
+    if (["ch","ll","rr"].includes(zwei) || ((zwei === "qu" || zwei === "gu") && /[eiéí]/.test(n || ""))) { teile.push({ t: wort.slice(i, i + 2), v:false }); i++; continue; }
+    const c = w[i];
+    const istVokal = vok(c) || (c === "y" && (i === w.length - 1 || !vok(w[i + 1] || "")) && i > 0);
+    teile.push({ t: wort[i], v: istVokal });
+  }
+  // Kerne bilden
+  const kerne = []; // Indizes [start, ende] von Vokalfolgen, getrennt bei Hiatus
+  for (let i = 0; i < teile.length; i++) {
+    if (!teile[i].v) continue;
+    let j = i;
+    while (j + 1 < teile.length && teile[j + 1].v) {
+      const a = teile[j].t.toLowerCase(), b = teile[j + 1].t.toLowerCase();
+      if (stark(a) && stark(b)) break;   // zwei starke oder betonter schwacher Vokal: Hiatus
+      j++;
+    }
+    kerne.push([i, j]); i = j;
+  }
+  if (kerne.length <= 1) return [wort];
+  const untrennbar = /^(pr|br|tr|dr|cr|gr|fr|pl|bl|cl|gl|fl)$/i;
+  const grenzen = [];
+  for (let k = 0; k < kerne.length - 1; k++) {
+    const von = kerne[k][1] + 1, bis = kerne[k + 1][0];   // Konsonanten dazwischen: von..bis-1
+    const anz = bis - von;
+    let g;
+    if (anz <= 1) g = von;
+    else {
+      const letzteZwei = teile.slice(bis - 2, bis).map(x => x.t).join("");
+      g = untrennbar.test(letzteZwei) ? bis - 2 : bis - 1;
+    }
+    grenzen.push(g);
+  }
+  const erg = []; let start = 0;
+  for (const g of grenzen) { erg.push(teile.slice(start, g).map(x => x.t).join("")); start = g; }
+  erg.push(teile.slice(start).map(x => x.t).join(""));
+  return erg.filter(Boolean);
+}
+/* Mitlesen: zeigt beim langsamen Vorlesen, welcher Teil gerade gesprochen wird */
+function mitlesen(teile, aktiv){
+  let m = $("#mitlesen");
+  if (!teile) { m?.remove(); return; }
+  if (!m) { m = document.createElement("div"); m.id = "mitlesen"; m.setAttribute("aria-live", "polite"); document.body.appendChild(m); }
+  m.innerHTML = teile.map((t, i) => `<span class="${i === aktiv ? "an" : ""}">${esc(t)}</span>`).join(teile.trenner || " ");
+}
 async function sprich(text, langsam = false){
   if (!("speechSynthesis" in window)) return;
   const lauf = ++sprechLauf;
-  speechSynthesis.cancel();
+  speechSynthesis.cancel(); mitlesen(null);
   const t = String(text).replace(/…/g, "").replace(/\s\/\s/g, ", ").trim();
   if (!langsam) return sprichTeil(t, 0.9);
-  for (const teil of wortgruppen(t)) {
-    if (lauf !== sprechLauf) return;
-    await sprichTeil(teil, 0.5);
-    await new Promise(r => setTimeout(r, 450));
-  }
+  const weiter = () => lauf === sprechLauf;
+  const stufe = S.einstellungen.langsam || "sehr";
+  try {
+    if (stufe === "langsam") {
+      const g = wortgruppen(t);
+      for (let i = 0; i < g.length; i++) { if (!weiter()) return; mitlesen(g, i); await sprichTeil(g[i], 0.4); await pause(500); }
+      return;
+    }
+    // Sehr langsam: Wort für Wort mit langen Pausen; ein einzelnes Wort zusätzlich in Silben
+    const woerter = t.split(/\s+/).filter(Boolean);
+    const sauber = w => w.replace(/[¿?¡!.,;:«»"()]/g, "");
+    if (woerter.length === 1) {
+      const s = silben(sauber(woerter[0])); s.trenner = " · ";
+      if (s.length > 1) for (let i = 0; i < s.length; i++) { if (!weiter()) return; mitlesen(s, i); await sprichTeil(s[i], 0.3); await pause(550); }
+      if (!weiter()) return; mitlesen([woerter[0]], 0); await sprichTeil(sauber(woerter[0]), 0.3);
+      return;
+    }
+    for (let i = 0; i < woerter.length; i++) { if (!weiter()) return; mitlesen(woerter, i); await sprichTeil(sauber(woerter[i]), 0.3); await pause(650); }
+    if (!weiter()) return; mitlesen(woerter, -1); await pause(250); await sprichTeil(t, 0.55);   // zum Schluss der ganze Satz, ruhig
+  } finally { if (lauf === sprechLauf) setTimeout(() => { if (lauf === sprechLauf) mitlesen(null); }, 600); }
 }
 const ICON = {
   laut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
@@ -438,6 +509,7 @@ let ansichtHalten = false;
 function aktualisieren(){ const y = window.scrollY; ansichtHalten = true; try { zeige(); } finally { ansichtHalten = false; } window.scrollTo(0, y); }
 function zeige(){
   document.querySelectorAll(".blatt").forEach(x => x.remove());
+  if ($("#mitlesen")) { sprechLauf++; window.speechSynthesis?.cancel(); mitlesen(null); }
   if (!ansichtHalten) window.scrollTo(0,0);
   if (!S.einstellungen.onboarding) return onboarding();
   if (Sitzung.aktiv) { leiste(false); return Sitzung.zeigen(); }
@@ -1223,6 +1295,10 @@ function seiteEinstellungen(){
       <p class="klein leise">Eintippen trainiert das Gedächtnis stärker. Aufdecken ist praktisch unterwegs.</p></div>
     <div class="karte"><h3>Stimme</h3>${st.length ? `<select class="eingabe" id="stimme"><option value="">Automatisch (lateinamerikanisch bevorzugt)</option>${st.map(v => `<option value="${esc(v.voiceURI)}" ${e.stimme===v.voiceURI?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select>` : `<p class="leise">Keine spanische Stimme gefunden.</p>`}
       <p class="klein leise">Gerade aktiv: ${esc(stimme()?.name || "keine")} ${stimme() ? "("+esc(stimme().lang)+")" : ""}</p><button class="knopf zwei" data-sprich="Hola, ¿cómo estás? Bienvenido a la República Dominicana.">Probe hören</button></div>
+    <div class="karte"><h3>Langsames Vorlesen</h3><p class="klein leise">So klingt der Knopf „Langsam“.</p><div class="wahlreihe">
+      <button class="wahl ${(e.langsam||"sehr")==="langsam"?"an":""}" data-langsam-stufe="langsam">Langsam<br><span class="klein leise">in kurzen Wortgruppen</span></button>
+      <button class="wahl ${(e.langsam||"sehr")==="sehr"?"an":""}" data-langsam-stufe="sehr">Sehr langsam<br><span class="klein leise">Wort für Wort, einzelne Wörter in Silben</span></button></div>
+      <p class="klein leise" style="margin:12px 0 4px">Zum Ausprobieren:</p><div>${["¿Dónde está la parada?","gracias"].map(x => `<button class="laut" data-sprich="${esc(x)}" data-langsam="1">${ICON.langsam}${esc(x)}</button>`).join("")}</div></div>
     <div class="karte"><h3>Zusatzpakete</h3><p class="klein leise">Vokal lehrt lateinamerikanisches Standardspanisch. Regionale Ausdrücke kannst du hier dazunehmen. Sie kommen dann als eigene Lektionen nach und nach in deine Lerneinheiten.</p>
       ${(K().dialekte||[]).map(d => { const an = (e.dialekte||[]).includes(d.id); return `<button class="wahl ${an?"an":""}" data-dialekt="${d.id}"><b>${esc(d.name)}</b> <span class="leise klein">· ${an ? "eingeschaltet" : "aus"}</span><br><span class="klein leise">${esc(d.beschreibung)}</span></button>`; }).join("") || `<p class="leise">Für diesen Kurs gibt es noch keine Zusatzpakete.</p>`}
       <p class="klein leise">Weitere Pakete, zum Beispiel Mexikanisch, kommen bei Bedarf dazu. Ausschalten pausiert die Wörter, dein Fortschritt bleibt gespeichert.</p></div>
@@ -1238,6 +1314,7 @@ function seiteEinstellungen(){
   document.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { e.minuten = +b.dataset.min; speichern(); aktualisieren(); });
   document.querySelectorAll("[data-dialekt]").forEach(b => b.onclick = () => { const id = b.dataset.dialekt, l = e.dialekte = e.dialekte || []; const i = l.indexOf(id); if (i >= 0) l.splice(i,1); else l.push(id); speichern(); aktualisieren(); });
   document.querySelectorAll("[data-ein]").forEach(b => b.onclick = () => { e.eingabe = b.dataset.ein; speichern(); aktualisieren(); });
+  document.querySelectorAll("[data-langsam-stufe]").forEach(b => b.onclick = () => { e.langsam = b.dataset.langsamStufe; speichern(); aktualisieren(); });
   $("#stimme")?.addEventListener("change", ev => { e.stimme = ev.target.value; speichern(); aktualisieren(); });
   /* Das Datumsfeld wird nie neu gezeichnet: iOS setzt beim Öffnen des leeren Pickers sofort das heutige Datum,
      ein Neuzeichnen würde den offenen Picker schließen. Darum nur Text und Knopf daneben anpassen. */
@@ -1322,7 +1399,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (34273f9c)";
+const APP_VERSION = "04.12.2026 (3aea244d)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});

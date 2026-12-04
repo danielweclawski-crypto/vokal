@@ -193,3 +193,8 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - **Hörverstehen** nutzt nur Sätze, die Daniel schon kennt: Dialogzeilen aus Lektionen mit erledigtem Dialog und Beispielsätze eingeführter Wörter. Zwei Arten im Wechsel: Satz ohne Text hören und Bedeutung aus drei Möglichkeiten wählen; Diktat mit wortweisem Vergleich (grün richtig, gelb nur Akzent, rot fehlt). Pro Tageseinheit 1/2/3 Sätze je nach Lernzeit (5/10/≥20 Min.), am Ende der Einheit. Zusätzlich „Hörtraining“ (10 Sätze) in der Bibliothek. Kein FSRS, zuletzt gehörte Sätze kommen später wieder.
 - **Dialog mitspielen** am Ende des Sprechen-Teils jeder Lektion (überspringbar) und in der Bibliothek bei jeder Lektion. Rolle wählen, die App spricht die anderen Rollen, bei der eigenen Rolle steht der deutsche Satz, Spanisch per „Hilfe“, danach Original hören. Keine Aufnahme, keine Bewertung.
 - **Fortschritt:** Die 7-Tage-Übersicht zeigt Zeilen mit Heute/Morgen/Datum und „x Karten“ statt eines Balkendiagramms, mit Erklärung.
+
+## 17. Langsames Vorlesen neu (2026-12-04)
+- Daniel: „Langsam“ war auf dem iPhone viel zu schnell, Feinheiten nicht hörbar. iOS setzt die Sprechgeschwindigkeit je nach Stimme nur teilweise um, darum hängt die Lösung nicht mehr an der Geschwindigkeit allein.
+- Einstellung „Langsames Vorlesen“: **Sehr langsam** (Standard) = Wort für Wort mit 0,65 s Pause, ein einzelnes Wort zuerst Silbe für Silbe (spanische Silbentrennung im Code, z. B. ha·bi·ta·ción), zum Schluss der ganze Satz ruhig. **Langsam** = Wortgruppen mit Pausen.
+- Beim langsamen Vorlesen zeigt eine Mitlese-Leiste unten, welches Wort bzw. welche Silbe gerade klingt.
