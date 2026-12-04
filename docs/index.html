@@ -1078,7 +1078,7 @@ function seiteEinstellungen(){
     <div class="karte"><h3>Zusatzpakete</h3><p class="klein leise">Vokal lehrt lateinamerikanisches Standardspanisch. Regionale Ausdrücke kannst du hier dazunehmen. Sie kommen dann als eigene Lektionen nach und nach in deine Lerneinheiten.</p>
       ${(K().dialekte||[]).map(d => { const an = (e.dialekte||[]).includes(d.id); return `<button class="wahl ${an?"an":""}" data-dialekt="${d.id}"><b>${esc(d.name)}</b> <span class="leise klein">· ${an ? "eingeschaltet" : "aus"}</span><br><span class="klein leise">${esc(d.beschreibung)}</span></button>`; }).join("") || `<p class="leise">Für diesen Kurs gibt es noch keine Zusatzpakete.</p>`}
       <p class="klein leise">Weitere Pakete, zum Beispiel Mexikanisch, kommen bei Bedarf dazu. Ausschalten pausiert die Wörter, dein Fortschritt bleibt gespeichert.</p></div>
-    <div class="karte"><h3>Reise</h3><label class="klein leise" for="reise">Reisedatum (optional)</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div><p class="klein leise" style="margin:10px 0 0">${esc(reiseEinschaetzung()?.text || "Mit Datum zeigt dir die Startseite, wie weit du bis zur Abreise voraussichtlich kommst.")}</p></div>
+    <div class="karte"><h3>Reise</h3><label class="klein leise" for="reise">Reisedatum (optional)</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div><p class="klein leise" style="margin:10px 0 0">${esc(reiseEinschaetzung()?.text || "Mit Datum zeigt dir die Startseite, wie weit du bis zur Abreise voraussichtlich kommst.")}</p>${e.reisedatum ? `<button class="knopf zwei" id="reise-weg">Reisedatum entfernen</button>` : ""}</div>
     <div class="karte"><h3>Sicherung</h3>
       <p class="klein">Speicher geschützt: <b>${S.speicherGeschuetzt === true ? "ja" : S.speicherGeschuetzt === false ? "nein" : "unbekannt"}</b>. ${S.speicherGeschuetzt === true ? "iOS löscht deine Daten nicht von selbst." : "iOS kann Website-Daten in seltenen Fällen löschen. Sichere ab und zu."}</p>
       <p class="klein leise">Letzte Sicherung: ${S.letzterExport ? new Date(S.letzterExport).toLocaleDateString("de-DE") : "noch keine"}</p>
@@ -1091,7 +1091,10 @@ function seiteEinstellungen(){
   document.querySelectorAll("[data-dialekt]").forEach(b => b.onclick = () => { const id = b.dataset.dialekt, l = e.dialekte = e.dialekte || []; const i = l.indexOf(id); if (i >= 0) l.splice(i,1); else l.push(id); speichern(); zeige(); });
   document.querySelectorAll("[data-ein]").forEach(b => b.onclick = () => { e.eingabe = b.dataset.ein; speichern(); zeige(); });
   $("#stimme")?.addEventListener("change", ev => { e.stimme = ev.target.value; speichern(); zeige(); });
-  $("#reise").onchange = ev => { e.reisedatum = ev.target.value; speichern(); zeige(); };
+  const reiseSetzen = wert => { if ((wert || "") === (e.reisedatum || "")) return; e.reisedatum = wert || ""; speichern(); zeige(); };
+  $("#reise").addEventListener("change", ev => reiseSetzen(ev.target.value));
+  $("#reise").addEventListener("blur", ev => reiseSetzen(ev.target.value));   // iOS „Zurücksetzen“ meldet sich teils nur so
+  $("#reise-weg")?.addEventListener("click", () => reiseSetzen(""));
   $("#export").onclick = async () => { $("#sich-msg").textContent = (await sichern()) ? "Gesichert. Bewahre die Datei z. B. in iCloud Drive auf." : "Sicherung abgebrochen."; };
   $("#import").onchange = async ev => {
     const f = ev.target.files[0]; if (!f) return;
@@ -1129,6 +1132,7 @@ function onboarding(){
   $("#skip")?.addEventListener("click", weiter);
   document.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { e.minuten = +b.dataset.min; speichern(); weiter(); });
   $("#reise")?.addEventListener("change", ev => { e.reisedatum = ev.target.value; speichern(); });
+  $("#reise")?.addEventListener("blur", ev => { e.reisedatum = ev.target.value; speichern(); });
   $("#null")?.addEventListener("click", weiter);
   $("#check")?.addEventListener("click", () => einstufung(weiter));
   $("#mik")?.addEventListener("click", async () => {
@@ -1165,7 +1169,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (50b0eed3)";
+const APP_VERSION = "04.12.2026 (c1eed5c4)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
