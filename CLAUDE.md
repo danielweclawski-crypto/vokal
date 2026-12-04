@@ -14,7 +14,7 @@ Jede Sprache ist ein eigener Kurs. Erster Kurs: lateinamerikanisches Standardspa
 - NUR Standardspanisch (lateinamerikanisch neutral). Dialekte (Dominikanisch, später z. B. Mexikanisch) nur als optionale Zusatzpakete in inhalte/<sprache>/dialekt_*.py, standardmäßig aus. Keine Dialektwörter im Basiskurs.
 - Lernzeit, Ziel, Reisebezug usw. fragt die App beim ersten Start in einem ruhigen Onboarding ab
   (inkl. kurzer Einführung in Karteikarten und Sprechen). Alles später in den Einstellungen änderbar.
-- Sprechen: Selbstbewertung (Vorlesen, Aufnahme, Vergleich). Spracherkennung nur als optionaler Zusatz.
+- Sprechen: KEINE Selbstbewertung (Daniel: für Anfänger zu viel). Vorlesen, Aufnahme, Original und eigene Aufnahme nacheinander, konkrete Hörhinweise. Spracherkennung nur als optionaler, ehrlicher Test ohne Note.
 - Wiederholung per FSRS, Details in konzept/lernkonzept.md.
 - Daniel will, dass Claude sich selbst organisiert: Details selbst entscheiden und begründen, nur bei Berührung der festen Regeln fragen.
 - Ablage zusätzlich auf Daniels Mac unter ~/Downloads/Vokal.

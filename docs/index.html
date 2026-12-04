@@ -303,7 +303,7 @@ const HINWEISE = {
   bewerten:"Nicht gewusst: kommt heute noch einmal. Mühsam: kommt bald wieder. Gewusst: normaler Abstand. Leicht: längerer Abstand.",
   dialog:"Hör dir den Dialog an und lies mit. Du musst noch nicht alles verstehen. Die neuen Wörter lernst du gleich.",
   denkfrage:"Kurz raten, bevor die Erklärung kommt. Das wird nicht bewertet. Raten hilft dem Gedächtnis, auch wenn es falsch ist.",
-  sprechen:"Hör den Satz, nimm dich auf und vergleiche. Du entscheidest selbst, wie nah du dran bist.",
+  sprechen:"Hör den Satz, sprich ihn nach und hör dann Original und dich direkt hintereinander. Es gibt keine Note. Die Hinweise sagen dir, worauf du achten kannst.",
   mitsprechen:"Die Aufnahme ist gerade nicht verfügbar. Dann sprich einfach laut mit, während oder direkt nachdem du den Satz hörst.",
   mikrofon:"iOS fragt nach dem Mikrofon, manchmal auch nach jedem Neustart der App. Die Aufnahme bleibt nur auf deinem iPhone und wird nicht gespeichert.",
   uebung:"Grammatik-Übungen kommen später in der Wiederholung zurück, damit die Regel sitzt.",
@@ -636,21 +636,68 @@ function schrittUebung(s, kopf){
 }
 
 /* --- Sprechen --- */
+/* Konkrete Hörhinweise aus dem Satz ableiten, statt eine Selbstbewertung zu verlangen */
+function hoerhinweise(text){
+  const t = text.toLowerCase(), h = [];
+  const woerter = t.replace(/[¿?¡!.,;:…"«»]/g, " ").split(/\s+/).filter(Boolean);
+  const finde = re => [...new Set(woerter.filter(w => re.test(w)))].slice(0, 3);
+  let w;
+  if ((w = finde(/rr|^r/)).length) h.push(`Gerolltes r in <b>${w.join(", ")}</b>: Die Zungenspitze flattert mehrmals hinter den oberen Zähnen.`);
+  else if ((w = finde(/[aeiouáéíóú]r[aeiouáéíóú]/)).length) h.push(`Kurzes r in <b>${w.join(", ")}</b>: nur ein einzelner Zungenschlag, wie »dd« in »Edda«.`);
+  if ((w = finde(/j|g[eéií]/)).length) h.push(`<b>${w.join(", ")}</b>: j bzw. g vor e/i klingt wie »ch« in »Bach«.`);
+  if ((w = finde(/^h/)).length) h.push(`Das h in <b>${w.join(", ")}</b> bleibt stumm.`);
+  if ((w = finde(/ll|y/)).length) h.push(`ll und y in <b>${w.join(", ")}</b> klingen wie das deutsche j in »ja«.`);
+  if ((w = finde(/ñ/)).length) h.push(`ñ in <b>${w.join(", ")}</b> klingt wie »nj« in »Champignon«.`);
+  if ((w = finde(/z|c[eéií]/)).length) h.push(`z und c vor e/i in <b>${w.join(", ")}</b> sind ein scharfes s, nicht »ts«.`);
+  if ((w = finde(/v/)).length) h.push(`v in <b>${w.join(", ")}</b> klingt wie b, nicht wie »w«.`);
+  if ((w = finde(/qu/)).length) h.push(`qu in <b>${w.join(", ")}</b> ist ein einfaches k, das u wird nicht gesprochen.`);
+  if ((w = finde(/[áéíóú]/)).length) h.push(`Betonung: In <b>${w.join(", ")}</b> liegt sie auf der Silbe mit dem Akzentstrich.`);
+  if (h.length < 2) h.push("Vokale kurz und klar sprechen, nicht dehnen: a, e, i, o, u klingen immer gleich.");
+  if (/[?]$/.test(text.trim())) h.push("Frage: Die Stimme geht am Ende nach oben.");
+  return h.slice(0, 3);
+}
+
+/* Optionale Spracherkennung: nur eine ehrliche Zusatz-Rückmeldung, nie eine Note */
+const Erkennung = {
+  verfuegbar(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); },
+  hoeren(){
+    return new Promise((ok, fehl) => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const r = new SR(); r.lang = (stimme()?.lang) || K().meta.stimmen[0]; r.interimResults = false; r.maxAlternatives = 3;
+      let fertig = false;
+      r.onresult = e => { fertig = true; ok([...e.results[0]].map(a => a.transcript)); };
+      r.onerror = e => { fertig = true; fehl(e.error || "fehler"); };
+      r.onend = () => { if (!fertig) fehl("nichts gehört"); };
+      try { r.start(); } catch(e){ fehl("start"); }
+      setTimeout(() => { if (!fertig) { try { r.stop(); } catch(_){} } }, 8000);
+    });
+  }
+};
+function erkennungAuswerten(soll, alternativen){
+  const zerlegen = x => ohneAkzent(norm(x)).split(" ").filter(Boolean);
+  const ziel = zerlegen(soll);
+  let bestes = { treffer:-1, text:"" };
+  for (const a of alternativen) { const g = new Set(zerlegen(a)); const t = ziel.filter(w => g.has(w)).length; if (t > bestes.treffer) bestes = { treffer:t, text:a }; }
+  return { ...bestes, gesamt:ziel.length, fehlend: ziel.filter(w => !new Set(zerlegen(bestes.text)).has(w)) };
+}
+
 function schrittSprechen(s, kopf){
   const ohneAufnahme = !Aufnahme.moeglich() || Sitzung.aufnahmeKaputt;
+  const hinweise = hoerhinweise(s.text);
   app(kopf + hinweis("sprechen") + (ohneAufnahme ? hinweis("mitsprechen") : hinweis("mikrofon")) +
     `<p class="leise klein">Sprechen</p><div class="karte"><p class="es">${esc(s.text)}</p>${lautKnoepfe(s.text)}</div>
-     <div id="sp"></div><div id="bew" hidden><p class="leise klein">Wie nah warst du dran?</p>
-     <div class="reihe"><button class="knopf zwei" data-s="1">Nochmal</button><button class="knopf zwei" data-s="2">Fast</button><button class="knopf zwei" data-s="3">Klingt gleich</button></div></div>`);
+     <div class="kasten"><b>Worauf du achten kannst</b>${hinweise.map(x => `<p class="klein" style="margin:.4em 0 0">${x}</p>`).join("")}</div>
+     <div id="sp"></div>
+     ${Erkennung.verfuegbar() && !Sitzung.erkennungKaputt ? `<div id="erk-box"><button class="knopf zwei" id="erk">Versteht mich das iPhone? (Test)</button><p class="klein leise" id="erk-txt">Optional: Sprich den Satz, das iPhone schreibt auf, was es verstanden hat. Das ist keine Bewertung, Spracherkennung irrt sich oft.</p></div>` : ""}
+     <div class="reihe"><button class="knopf zwei" id="nochmal">Nochmal üben</button><button class="knopf" id="weiter">Weiter</button></div>`);
   sprich(s.text);
-  const bew = () => { $("#bew").hidden = false; };
   const mitsprechen = (grund) => {
-    $("#sp").innerHTML = `${grund ? `<p class="leise klein">${esc(grund)}</p>` : ""}<p>Hör den Satz und sprich laut mit. Dann noch einmal allein.</p><button class="knopf" id="mit">Hören und mitsprechen</button>`;
-    $("#mit").onclick = async () => { await sprich(s.text, true); await sprich(s.text); bew(); };
+    $("#sp").innerHTML = `${grund ? `<p class="leise klein">${esc(grund)}</p>` : ""}<p>Hör zu und sprich laut mit. Dann sag den Satz noch einmal allein.</p><button class="knopf" id="mit">Langsam hören und mitsprechen</button>`;
+    $("#mit").onclick = async () => { await sprich(s.text, true); await new Promise(r => setTimeout(r, 400)); await sprich(s.text); };
   };
   if (ohneAufnahme) mitsprechen("");
   else {
-    $("#sp").innerHTML = `<button class="aufnahme" id="rec" aria-label="Aufnahme">Aufn.</button><p class="leise klein" style="text-align:center" id="rec-txt">Tippen, sprechen, nochmal tippen.</p>`;
+    $("#sp").innerHTML = `<button class="aufnahme" id="rec" aria-label="Aufnahme">Aufn.</button><p class="leise klein" style="text-align:center" id="rec-txt">Tippen, Satz sprechen, nochmal tippen. Danach hörst du erst das Original, dann dich.</p>`;
     let laeuft = false;
     $("#rec").onclick = async () => {
       const knopf = $("#rec");
@@ -662,16 +709,26 @@ function schrittSprechen(s, kopf){
       laeuft = false; knopf.classList.remove("laeuft"); knopf.textContent = "Aufn.";
       try {
         await Aufnahme.stopp();
-        $("#rec-txt").innerHTML = `<button class="knopf zwei" id="vgl">Vergleichen: Original, dann du</button>`;
-        $("#vgl").onclick = async () => { await sprich(s.text); await new Promise(r => setTimeout(r, 300)); await Aufnahme.abspielen(); bew(); };
-        $("#vgl").click();
+        $("#rec-txt").innerHTML = `<button class="knopf zwei" id="vgl">Nochmal vergleichen: Original, dann du</button><span class="klein leise">Achte auf die Punkte oben. Klingt etwas anders, nimm dich einfach noch einmal auf.</span>`;
+        const vergleichen = async () => { await sprich(s.text); await new Promise(r => setTimeout(r, 300)); await Aufnahme.abspielen(); };
+        $("#vgl").onclick = vergleichen; vergleichen();
       } catch(e){ Sitzung.aufnahmeKaputt = true; mitsprechen("Die Aufnahme hat nicht geklappt. Das passiert in iOS manchmal. Wir machen ohne Aufnahme weiter."); }
     };
   }
-  document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
-    if (b.dataset.s === "1" && !s.wieder) Sitzung.nochmal({ ...s });
-    Sitzung.weiter();
+  $("#erk")?.addEventListener("click", async () => {
+    const txt = $("#erk-txt"); window.speechSynthesis?.cancel();
+    txt.textContent = "Ich höre zu … sprich jetzt den Satz.";
+    try {
+      const alt = await Erkennung.hoeren(); const r = erkennungAuswerten(s.text, alt);
+      txt.innerHTML = `Das iPhone hat verstanden: <b>${esc(r.text)}</b><br>` + (r.fehlend.length === 0 ? "Alle Wörter wurden erkannt."
+        : `${r.treffer} von ${r.gesamt} Wörtern erkannt. Nicht erkannt: <b>${esc(r.fehlend.join(", "))}</b>. Hör dir diese Stellen noch einmal langsam an.`);
+    } catch(e){
+      if (e === "not-allowed" || e === "service-not-allowed" || e === "start") { Sitzung.erkennungKaputt = true; txt.textContent = "Die Spracherkennung ist auf diesem Gerät gerade nicht verfügbar. Hören und Vergleichen reicht völlig."; }
+      else txt.textContent = "Ich habe nichts verstanden. Versuch es noch einmal, etwas lauter und näher am Mikrofon.";
+    }
   });
+  $("#nochmal").onclick = () => { schrittSprechen(s, kopf); };
+  $("#weiter").onclick = () => Sitzung.weiter();
 }
 
 /* --- Teil fertig, Mischrunde, Abschluss --- */
@@ -886,7 +943,7 @@ function onboarding(){
       <button class="wahl" id="null">Ich fange bei null an</button><button class="wahl" id="check">Ich kann schon etwas – kurz prüfen (10 Wörter)</button>`,
     () => `<h2>Ton und Mikrofon</h2><p>So klingt die Stimme auf deinem Gerät:</p><button class="knopf zwei" data-sprich="Hola, me llamo Vokal. ¿Cómo estás?">▶ Probe hören</button>
       <p class="klein leise">Stimme: ${esc(stimme()?.name || "noch keine gefunden")} ${stimme() ? "("+esc(stimme().lang)+")" : ""}. Du kannst sie später in den Einstellungen wechseln.</p>
-      <p>Beim Sprechen nimmst du dich auf und vergleichst dich mit dem Original. Die Aufnahme bleibt auf deinem Gerät.</p>
+      <p>Beim Sprechen nimmst du dich auf und hörst dich direkt nach dem Original. Dazu gibt es konkrete Hinweise, worauf du achten kannst. Bewerten musst du dich nicht. Die Aufnahme bleibt auf deinem Gerät.</p>
       <button class="knopf zwei" id="mik">Mikrofon testen</button><p id="mik-msg" class="klein"></p><button class="knopf" id="ok">Weiter</button>`,
     () => `<h2>Los geht's</h2><p>Du lernst gleich deine ersten drei Wörter. Neue Funktionen erklärt Vokal kurz, wenn sie zum ersten Mal auftauchen.</p><button class="knopf" id="los">Erste Wörter lernen</button>`
   ];

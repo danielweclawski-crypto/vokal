@@ -178,3 +178,13 @@ Daniels Vorgabe: Vokal lehrt nur Standardspanisch. Dialekte gibt es nur, wenn er
 - **Erstes Paket: Dominikanisch** mit 29 Ausdrücken in 4 Lektionen und einer Hör-Lektion. Weitere Pakete (z. B. Mexikanisch) kommen bei Bedarf dazu.
 - **Einschalten** in den Einstellungen: Die Paket-Lektionen werden dann verteilt eingestreut (nach 3 Basislektionen eine, danach nach jeder zweiten Basislektion). **Ausschalten** pausiert die Paket-Karten, der Fortschritt bleibt erhalten.
 - Abschnitt 6 und 7 oben (Dominikanisch verstehen, dominikanische Ausdrücke in den Kapiteln) gelten damit nur noch für das eingeschaltete Paket.
+
+## 15. Sprechen ohne Selbstbewertung (geändert 2026-12-04)
+
+Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen Anfänger zu viel verlangt. Abschnitt 6 gilt deshalb in diesem Punkt nicht mehr:
+
+- **Keine Note beim Sprechen.** Es gibt nur noch »Nochmal üben« und »Weiter«.
+- **Ablauf:** Satz hören (normal oder langsam), aufnehmen, danach automatisch erst das Original und direkt danach die eigene Aufnahme hören.
+- **Konkrete Hörhinweise statt Bewertung:** Zu jedem Satz erzeugt die App bis zu drei Hinweise, worauf man achten kann (gerolltes r, j wie »ch«, stummes h, ll/y, ñ, z/c als s, v wie b, qu als k, Betonung, Satzmelodie bei Fragen).
+- **Optionaler Test »Versteht mich das iPhone?«:** Wo die Spracherkennung verfügbar ist, schreibt sie auf, was sie verstanden hat, und nennt nicht erkannte Wörter. Ausdrücklich keine Bewertung, weil Spracherkennung oft irrt. Ist sie nicht verfügbar, verschwindet der Knopf.
+- **Ohne Mikrofon:** langsam hören und mitsprechen, ebenfalls ohne Note.
