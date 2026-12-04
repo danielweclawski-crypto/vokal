@@ -429,14 +429,17 @@ function leiste(sichtbar){
   l.innerHTML = TABS.map(([id,name,icon]) => `<button data-tab="${id}" class="${ansicht===id?"an":""}" aria-label="${name}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span>${name}</button>`).join("");
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { ansicht = b.dataset.tab; unterAnsicht = null; zeige(); } });
+let ansichtHalten = false;
+/* Gleiche Seite neu zeichnen, ohne nach oben zu springen (z. B. nach einer Einstellung) */
+function aktualisieren(){ const y = window.scrollY; ansichtHalten = true; try { zeige(); } finally { ansichtHalten = false; } window.scrollTo(0, y); }
 function zeige(){
-  window.scrollTo(0,0);
+  if (!ansichtHalten) window.scrollTo(0,0);
   if (!S.einstellungen.onboarding) return onboarding();
   if (Sitzung.aktiv) { leiste(false); return Sitzung.zeigen(); }
   leiste(true);
   ({ heute:seiteHeute, bibliothek:seiteBibliothek, fortschritt:seiteFortschritt, einstellungen:seiteEinstellungen })[ansicht]();
 }
-const app = (html) => { const a = $("#app"); a.classList.remove("einblenden"); a.innerHTML = html; void a.offsetWidth; a.classList.add("einblenden"); };
+const app = (html) => { const a = $("#app"); a.classList.remove("einblenden"); a.innerHTML = html; if (ansichtHalten) return; void a.offsetWidth; a.classList.add("einblenden"); };
 const istStandalone = () => window.navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 
 /* ---------- Planung eines Tages ---------- */
@@ -1214,11 +1217,11 @@ function seiteEinstellungen(){
       <p id="sich-msg" class="klein"></p></div>
     <div class="karte"><h3>Neu anfangen</h3><p class="klein leise">Löscht allen Fortschritt auf diesem Gerät.</p><button class="knopf zwei" id="reset">Alles zurücksetzen</button></div>
     <p class="klein leise" style="text-align:center">Vokal · Version vom ${esc(APP_VERSION)}<br>Kurs ${esc(K().meta.name)} · Inhalte ${K().meta.version}</p>`);
-  document.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { e.minuten = +b.dataset.min; speichern(); zeige(); });
-  document.querySelectorAll("[data-dialekt]").forEach(b => b.onclick = () => { const id = b.dataset.dialekt, l = e.dialekte = e.dialekte || []; const i = l.indexOf(id); if (i >= 0) l.splice(i,1); else l.push(id); speichern(); zeige(); });
-  document.querySelectorAll("[data-ein]").forEach(b => b.onclick = () => { e.eingabe = b.dataset.ein; speichern(); zeige(); });
-  $("#stimme")?.addEventListener("change", ev => { e.stimme = ev.target.value; speichern(); zeige(); });
-  const reiseSetzen = wert => { if ((wert || "") === (e.reisedatum || "")) return; e.reisedatum = wert || ""; speichern(); zeige(); };
+  document.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { e.minuten = +b.dataset.min; speichern(); aktualisieren(); });
+  document.querySelectorAll("[data-dialekt]").forEach(b => b.onclick = () => { const id = b.dataset.dialekt, l = e.dialekte = e.dialekte || []; const i = l.indexOf(id); if (i >= 0) l.splice(i,1); else l.push(id); speichern(); aktualisieren(); });
+  document.querySelectorAll("[data-ein]").forEach(b => b.onclick = () => { e.eingabe = b.dataset.ein; speichern(); aktualisieren(); });
+  $("#stimme")?.addEventListener("change", ev => { e.stimme = ev.target.value; speichern(); aktualisieren(); });
+  const reiseSetzen = wert => { if ((wert || "") === (e.reisedatum || "")) return; e.reisedatum = wert || ""; speichern(); aktualisieren(); };
   $("#reise").addEventListener("change", ev => reiseSetzen(ev.target.value));
   $("#reise").addEventListener("blur", ev => reiseSetzen(ev.target.value));   // iOS „Zurücksetzen“ meldet sich teils nur so
   $("#reise-weg")?.addEventListener("click", () => reiseSetzen(""));
