@@ -183,6 +183,7 @@ details.info{margin-bottom:10px}
 .g-zeile{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.g-de{flex-basis:100%}
 .liste-knopf.gesperrt{opacity:.5;cursor:default}
 .wr-block{padding:10px 0 4px;border-top:1px solid var(--li);margin-top:8px}.wr-block .oben{margin:0 0 4px}
+.merk{margin-top:10px}.merk-kasten{border-left:3px solid var(--warm);text-align:left}.merk-feld{min-height:3.2em;font-size:1rem;resize:vertical}
 .eigen-marke{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.02em;color:var(--warm);background:var(--warm2);border-radius:999px;padding:2px 8px;vertical-align:1px}
 .eigen-neu summary{list-style:none;margin-top:10px}.eigen-neu summary::-webkit-details-marker{display:none}.eigen-neu[open] summary{margin-bottom:12px}
 .eigen-weg{width:auto;padding:0 6px;font-size:.8rem}
@@ -815,12 +816,39 @@ function nachBewertung(s, g){
 function wortZusatz(w){
   return `${w.genus ? `<span class="leise klein">${{m:"männlich",f:"weiblich","m/f":"männlich / weiblich"}[w.genus]}</span> ` : ""}${w.dialekt ? `<span class="dom">${esc(w.dialekt.toUpperCase())}</span>` : ""}`;
 }
+/* ---------- Eigene Merkhilfe ----------
+   Pro Wort (beide Richtungen) ein kurzer eigener Text, z. B. eine Eselsbrücke. Lokal in ks.merkhilfen, damit in der Sicherung.
+   Sichtbar auf der Rückseite; beim Abrufen vorn nur auf Wunsch, damit sie die Antwort nicht verrät. */
+function merkhilfe(wid){ return (KS().merkhilfen || {})[wid] || ""; }
+function merkhilfeSetzen(wid, text){
+  const ks = KS(); ks.merkhilfen = ks.merkhilfen || {}; text = String(text || "").trim().slice(0, 300);
+  if (text) ks.merkhilfen[wid] = text; else delete ks.merkhilfen[wid];
+  speichern();
+}
+function merkhilfeHtml(wid, offen){
+  const t = merkhilfe(wid);
+  if (offen) return `<div class="merk" data-merk="${esc(wid)}"><label class="klein leise" for="merk-text">Deine Merkhilfe (nur für dich, nicht geprüft)</label>
+    <textarea id="merk-text" class="eingabe merk-feld" rows="2" maxlength="300" placeholder="z. B. eine Eselsbrücke oder ein Bild im Kopf">${esc(t)}</textarea>
+    <div class="reihe"><button type="button" class="knopf zwei" data-merk-ok>Speichern</button><button type="button" class="knopf zwei text" data-merk-ab>Abbrechen</button></div></div>`;
+  if (t) return `<div class="merk" data-merk="${esc(wid)}"><div class="kasten merk-kasten"><span class="oben">Deine Merkhilfe</span><br>${esc(t)}</div>
+    <button type="button" class="knopf text klein" data-merk-bearb>Merkhilfe ändern</button></div>`;
+  return `<div class="merk" data-merk="${esc(wid)}"><button type="button" class="knopf text klein" data-merk-bearb>+ Eigene Merkhilfe</button></div>`;
+}
+document.addEventListener("click", e => {
+  const box = e.target.closest("[data-merk]"); if (!box) return;
+  const wid = box.dataset.merk;
+  if (e.target.closest("[data-merk-bearb]")) { box.outerHTML = merkhilfeHtml(wid, true); const f = $("#merk-text"); f?.focus(); }
+  else if (e.target.closest("[data-merk-ok]")) { merkhilfeSetzen(wid, box.querySelector("textarea").value); box.outerHTML = merkhilfeHtml(wid); }
+  else if (e.target.closest("[data-merk-ab]")) box.outerHTML = merkhilfeHtml(wid);
+  else if (e.target.closest("[data-merk-zeigen]")) box.outerHTML = `<div class="kasten merk-kasten"><span class="oben">Deine Merkhilfe</span><br>${esc(merkhilfe(wid))}</div>`;
+});
+function merkVorn(w){ return merkhilfe(w.id) ? `<div data-merk="${esc(w.id)}"><button type="button" class="knopf text klein" data-merk-zeigen>Meine Merkhilfe zeigen</button></div>` : ""; }
 function wortRueckseite(w){
-  if (w.eigen) return `<p class="es">${esc(w.es)}</p><p>${esc(w.de)}</p><p><span class="eigen-marke">eigener Satz · nicht geprüft</span></p>${lautKnoepfe(w.es)}`;
+  if (w.eigen) return `<p class="es">${esc(w.es)}</p><p>${esc(w.de)}</p><p><span class="eigen-marke">eigener Satz · nicht geprüft</span></p>${lautKnoepfe(w.es)}${merkhilfeHtml(w.id)}`;
   return `<p class="es">${esc(w.es)}</p><p>${esc(w.de)}</p><p>${wortZusatz(w)}</p>${lautKnoepfe(w.es)}
     <div class="kasten"><span class="es-m">${esc(w.beispiel.es)}</span><br><span class="leise">${esc(w.beispiel.de)}</span><br>${lautKnoepfe(w.beispiel.es)}</div>
     ${w.standard ? `<p class="klein">Standardspanisch: <b>${esc(w.standard)}</b></p>` : ""}
-    ${w.notiz ? `<p class="klein leise">${esc(w.notiz)}</p>` : ""}`;
+    ${w.notiz ? `<p class="klein leise">${esc(w.notiz)}</p>` : ""}${merkhilfeHtml(w.id)}`;
 }
 function schrittKarte(s, kopf){
   const k = kartenInhalt(s.id); if (!k) return Sitzung.weiter();
@@ -831,7 +859,7 @@ function schrittKarte(s, kopf){
     $("#ok").onclick = () => { s.problemGezeigt = true; Sitzung.zeigen(); }; sprich(w.es); return;
   }
   if (k.richtung === "e" || S.einstellungen.eingabe === "aufdecken" && k.richtung === "a") {
-    const vorn = k.richtung === "e" ? `<p class="oben">Was bedeutet</p><p class="es">${esc(w.es)}</p>${lautKnoepfe(w.es)}` : `<p class="oben">Auf Spanisch</p><p class="es">${esc(w.de)}</p><p class="leise klein">Wie heißt das auf Spanisch?</p>`;
+    const vorn = k.richtung === "e" ? `<p class="oben">Was bedeutet</p><p class="es">${esc(w.es)}</p>${lautKnoepfe(w.es)}` : `<p class="oben">Auf Spanisch</p><p class="es">${esc(w.de)}</p><p class="leise klein">Wie heißt das auf Spanisch?</p>${merkVorn(w)}`;
     app(kopf + hinweis(k.richtung === "e" ? "erkennen" : "abrufen") + `<div class="karte wort-vorn">${vorn}</div><button class="knopf" id="auf">Aufdecken</button>`);
     if (k.richtung === "e") sprich(w.es);
     $("#auf").onclick = () => {
@@ -842,7 +870,7 @@ function schrittKarte(s, kopf){
     return;
   }
   // Abrufen mit Tippen
-  app(kopf + hinweis("abrufen") + `<div class="karte"><p class="es-m">${esc(w.de)}</p>${w.genus ? `<p class="leise klein">mit Artikel</p>` : ""}</div>
+  app(kopf + hinweis("abrufen") + `<div class="karte"><p class="es-m">${esc(w.de)}</p>${w.genus ? `<p class="leise klein">mit Artikel</p>` : ""}${merkVorn(w)}</div>
     <input class="eingabe" id="ein" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="es" placeholder="Auf Spanisch …">
     ${tasten()}<button class="knopf" id="pruef">Prüfen</button><button class="knopf text" id="weiss-nicht">Weiß ich nicht</button>`);
   tastenAn("#ein"); $("#ein").focus();
@@ -1376,7 +1404,7 @@ function wortBlatt(form, g){
   const o = document.createElement("div"); o.className = "blatt"; o.setAttribute("role", "dialog");
   o.innerHTML = `<div class="blatt-innen"><p class="oben">Wörterbuch</p><p class="es" style="margin:.2em 0">${esc(t ? t.es : form)}</p>
     <p style="font-size:1.15rem">${t ? esc(t.de) : "Dieses Wort steht noch nicht im Wörterbuch."}</p>
-    ${t?.wort ? `<p class="klein leise">Aus deinem Kurswortschatz.${t.wort.beispiel ? ` Beispiel: <span class="es-k">${esc(t.wort.beispiel.es)}</span>` : ""}</p>` : ""}
+    ${t?.wort ? `<p class="klein leise">Aus deinem Kurswortschatz.${t.wort.beispiel ? ` Beispiel: <span class="es-k">${esc(t.wort.beispiel.es)}</span>` : ""}</p>${merkhilfe(t.wort.id) ? `<div class="kasten merk-kasten klein"><span class="oben">Deine Merkhilfe</span><br>${esc(merkhilfe(t.wort.id))}</div>` : ""}` : ""}
     <div style="display:flex;gap:8px;margin:10px 0 16px">${lautKnopf(form)}${lautKnopf(form, true)}</div><button class="knopf" data-zu>Zurück zur Geschichte</button></div>`;
   o.addEventListener("click", e => { if (e.target === o || e.target.closest("[data-zu]")) o.remove(); });
   document.body.appendChild(o);
@@ -1436,6 +1464,7 @@ function eigenenSatzAnlegen(es, de, lernen){
 function eigenenSatzLoeschen(id){
   const ks = KS(); ks.eigeneSaetze = (ks.eigeneSaetze || []).filter(e => e.id !== id);
   for (const k of Object.keys(ks.karten)) if (k.startsWith(`e:${id}:`)) delete ks.karten[k];
+  if (ks.merkhilfen) delete ks.merkhilfen["e-" + id];
   speichern();
 }
 function eigeneSaetzeHtml(){
@@ -1870,7 +1899,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (c900ff31)";
+const APP_VERSION = "04.12.2026 (c9a6019d)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});

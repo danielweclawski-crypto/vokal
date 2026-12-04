@@ -244,3 +244,8 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Spickzettel › „Meine Sätze“: eigener spanischer Satz plus deutsche Bedeutung, optional „Als Karte lernen“ (erst Erkennen, das Abrufen kommt wie üblich nach zwei guten Antworten dazu).
 - Eigene Sätze sind nicht vom Kurs geprüft und tragen sichtbar die Marke „eigener Satz · nicht geprüft“. Löschen mit zwei Tipps entfernt Satz und Karten.
 - Gespeichert lokal im Kursstand, daher in der Sicherung enthalten.
+
+## 28. Eigene Merkhilfe pro Karte (2026-12-04)
+- Auf der Rückseite jeder Wortkarte (auch eigener Sätze): „+ Eigene Merkhilfe“, bis 300 Zeichen, z. B. eine Eselsbrücke. Gilt für beide Richtungen eines Wortes.
+- Beim Abrufen erscheint sie vorn nur auf Wunsch („Meine Merkhilfe zeigen“), damit sie die Antwort nicht vorwegnimmt. Im Wörterbuch der Geschichten wird sie mit angezeigt.
+- Leeren und Speichern entfernt sie. Lokal im Kursstand (ks.merkhilfen), daher in der Sicherung.
