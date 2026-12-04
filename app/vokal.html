@@ -155,6 +155,7 @@ p{margin:0 0 .8em}
 .gross .es{font-size:2.6rem}
 .wahlreihe{display:flex;gap:8px;flex-wrap:wrap}.wahlreihe .wahl{flex:1;min-width:120px;text-align:center;margin:4px 0;box-shadow:none;background:var(--fl2)}
 .wahlreihe .wahl.an{background:var(--ak2)}
+.aufnahme:disabled{opacity:.45;cursor:default}
 .aufnahme{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;border:0;background:var(--fehl);color:#fff;margin:14px auto 8px;cursor:pointer;
   box-shadow:0 0 0 8px var(--fehl-bg),0 10px 24px -8px var(--fehl);transition:transform .12s}
 .aufnahme:active{transform:scale(.95)}
@@ -417,26 +418,34 @@ const Aufnahme = {
   strom:null, rec:null, teile:[], url:null,
   moeglich(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); },
   typ(){ for (const t of ["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/aac"]) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t; return ""; },
+  laeuft:false,
+  /* iOS teilt das Mikrofon zwischen Aufnahme und Spracherkennung. Darum: nie beides gleichzeitig,
+     vor der Aufnahme die Erkennung ganz ausklingen lassen, und in Teilstücken aufnehmen (timeslice),
+     damit auch bei einem holprigen Stopp Daten ankommen. */
   async start(){
+    if (Erkennung.auslauf) { await Erkennung.auslauf; await new Promise(r => setTimeout(r, 300)); }
     this.strom = await navigator.mediaDevices.getUserMedia({ audio:true });
     const typ = this.typ(); this.rec = new MediaRecorder(this.strom, typ ? { mimeType:typ } : undefined);
     this.teile = []; this.rec.ondataavailable = e => { if (e.data && e.data.size) this.teile.push(e.data); };
-    this.rec.start();
+    try { this.rec.start(500); } catch(_) { this.rec.start(); }
+    this.laeuft = true;
   },
   stopp(){
     return new Promise((ok, fehl) => {
       if (!this.rec) return fehl(new Error("keine Aufnahme"));
       const zeit = setTimeout(() => fehl(new Error("Zeitüberschreitung")), 4000);
+      this.laeuft = false;
       this.rec.onstop = () => {
         clearTimeout(zeit); this.freigeben();
         if (!this.teile.length) return fehl(new Error("leer"));
         if (this.url) URL.revokeObjectURL(this.url);
         this.url = URL.createObjectURL(new Blob(this.teile, { type:this.rec.mimeType || "audio/mp4" })); ok(this.url);
       };
-      this.rec.stop();
+      try { if (this.rec.state === "recording") this.rec.requestData(); } catch(_){}
+      try { this.rec.stop(); } catch(e){ clearTimeout(zeit); this.freigeben(); fehl(e); }
     });
   },
-  freigeben(){ if (this.strom) this.strom.getTracks().forEach(t => t.stop()); this.strom = null; },
+  freigeben(){ this.laeuft = false; if (this.strom) this.strom.getTracks().forEach(t => t.stop()); this.strom = null; },
   abspielen(){ return new Promise(ok => { if (!this.url) return ok(); const a = new Audio(this.url); a.onended = ok; a.onerror = ok; a.play().catch(ok); }); }
 };
 
@@ -956,31 +965,51 @@ function schrittSprechen(s, kopf){
   if (ohneAufnahme) mitsprechen("");
   else {
     $("#sp").innerHTML = `<button class="aufnahme" id="rec" aria-label="Aufnahme starten">${ICON.mikro}</button><p class="leise klein" style="text-align:center" id="rec-txt">Tippen, Satz sprechen, nochmal tippen. Danach hörst du erst das Original, dann dich.</p>`;
-    let laeuft = false;
+    let laeuft = false, fehlversuche = 0;
+    const erkKnopf = () => $("#erk");
+    const nachFehler = (e) => {
+      fehlversuche++;
+      if (e && (e.name === "NotAllowedError" || e.name === "SecurityError")) {
+        Sitzung.aufnahmeKaputt = true;
+        return mitsprechen("Vokal darf das Mikrofon gerade nicht benutzen. Du kannst es in den iPhone-Einstellungen erlauben. Bis dahin sprichst du einfach laut mit.");
+      }
+      if (fehlversuche >= 2) {
+        $("#rec-txt").innerHTML = `Die Aufnahme bleibt gerade leer. Das liegt an iOS, nicht an dir. Du kannst es noch einmal versuchen oder einfach laut mitsprechen.<br><button class="knopf zwei" id="mit-statt">Stattdessen laut mitsprechen</button>`;
+        $("#mit-statt").onclick = () => { Sitzung.aufnahmeKaputt = true; mitsprechen(""); };
+      } else $("#rec-txt").textContent = "Die Aufnahme ist diesmal leer geblieben. Tippe einfach noch einmal auf das Mikrofon.";
+    };
     $("#rec").onclick = async () => {
       const knopf = $("#rec");
+      if (Erkennung.laeuft) return;   // nie gleichzeitig mit der Erkennung
       if (!laeuft) {
-        try { Erkennung.stoppen(); window.speechSynthesis?.cancel(); await Aufnahme.start(); laeuft = true; knopf.classList.add("laeuft"); knopf.innerHTML = ICON.stopp; knopf.setAttribute("aria-label","Aufnahme stoppen"); $("#rec-txt").textContent = "Nimmt auf …"; }
-        catch(e){ Sitzung.aufnahmeKaputt = true; mitsprechen("Das Mikrofon ist gerade nicht verfügbar. Wir machen es ohne Aufnahme."); }
+        knopf.disabled = true; if (erkKnopf()) erkKnopf().disabled = true;
+        try {
+          window.speechSynthesis?.cancel(); await Aufnahme.start(); laeuft = true;
+          knopf.classList.add("laeuft"); knopf.innerHTML = ICON.stopp; knopf.setAttribute("aria-label","Aufnahme stoppen"); $("#rec-txt").textContent = "Nimmt auf …";
+        } catch(e){ nachFehler(e); if (erkKnopf()) erkKnopf().disabled = false; }
+        if ($("#rec")) $("#rec").disabled = false;
         return;
       }
       laeuft = false; knopf.classList.remove("laeuft"); knopf.innerHTML = ICON.mikro; knopf.setAttribute("aria-label","Aufnahme starten");
       try {
-        await Aufnahme.stopp();
+        await Aufnahme.stopp(); fehlversuche = 0;
         $("#rec-txt").innerHTML = `<button class="knopf zwei" id="vgl">Nochmal vergleichen: Original, dann du</button><span class="klein leise">Achte auf die Punkte oben. Klingt etwas anders, nimm dich einfach noch einmal auf.</span>`;
         const vergleichen = async () => { await sprich(s.text); await new Promise(r => setTimeout(r, 300)); await Aufnahme.abspielen(); };
         $("#vgl").onclick = vergleichen; vergleichen();
-      } catch(e){ Sitzung.aufnahmeKaputt = true; mitsprechen("Die Aufnahme hat nicht geklappt. Das passiert in iOS manchmal. Wir machen ohne Aufnahme weiter."); }
+      } catch(e){ nachFehler(e); }
+      if (erkKnopf()) erkKnopf().disabled = false;
     };
   }
   $("#erk")?.addEventListener("click", async () => {
     const knopf = $("#erk"), txt = $("#erk-txt");
     if (Erkennung.laeuft) { Erkennung.stoppen(); knopf.disabled = true; knopf.textContent = "Werte aus …"; return; }
+    if (Aufnahme.laeuft) { txt.textContent = "Beende zuerst die Aufnahme. Beides gleichzeitig geht auf dem iPhone nicht."; return; }
     const marke = {}; Erkennung.laeuft = marke;
-    window.speechSynthesis?.cancel(); Aufnahme.freigeben();   // Mikrofon für die Erkennung frei machen
+    window.speechSynthesis?.cancel();
+    if ($("#rec")) $("#rec").disabled = true;   // Mikrofon gehört jetzt der Erkennung
     knopf.textContent = "Fertig gesprochen"; knopf.classList.remove("zwei");
     txt.textContent = "Ich höre zu … sprich jetzt den Satz. Tippe danach auf „Fertig gesprochen“.";
-    const zuruecksetzen = () => { if (Erkennung.laeuft === marke) Erkennung.laeuft = false; knopf.disabled = false; knopf.classList.add("zwei"); knopf.textContent = "Nochmal testen"; };
+    const zuruecksetzen = () => { if (Erkennung.laeuft === marke) Erkennung.laeuft = false; knopf.disabled = false; if ($("#rec")) $("#rec").disabled = false; knopf.classList.add("zwei"); knopf.textContent = "Nochmal testen"; };
     try {
       const alt = await Erkennung.hoeren(z => { txt.innerHTML = `Ich höre: <b>${esc(z)}</b>`; });
       const r = erkennungAuswerten(s.text, alt);
@@ -997,8 +1026,8 @@ function schrittSprechen(s, kopf){
       else txt.textContent = "Ich habe nichts verstanden. Versuch es noch einmal, etwas lauter und näher am Mikrofon.";
     }
   });
-  $("#nochmal").onclick = () => { Erkennung.verlassen(); schrittSprechen(s, kopf); };
-  $("#weiter").onclick = () => Sitzung.weiter();
+  $("#nochmal").onclick = () => { Erkennung.verlassen(); Aufnahme.freigeben(); schrittSprechen(s, kopf); };
+  $("#weiter").onclick = () => { Erkennung.verlassen(); Aufnahme.freigeben(); Sitzung.weiter(); };
 }
 
 /* ---------- Hörverstehen ---------- */
