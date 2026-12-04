@@ -1,0 +1,2252 @@
+{
+ "meta": {
+  "id": "es",
+  "name": "Spanisch",
+  "sprache": "es",
+  "stimmen": [
+   "es-MX",
+   "es-US",
+   "es-419",
+   "es-ES"
+  ],
+  "sonderzeichen": [
+   "á",
+   "é",
+   "í",
+   "ó",
+   "ú",
+   "ñ",
+   "ü",
+   "¿",
+   "¡"
+  ],
+  "version": 1
+ },
+ "kapitel": [
+  {
+   "id": "k01",
+   "titel": "Hallo und Vorstellen",
+   "beschreibung": "Begrüßen, sich vorstellen, sagen, woher man kommt.",
+   "kultur": "Dominikaner begrüßen sich herzlich und nehmen sich Zeit dafür. Man grüßt beim Betreten eines Ladens, eines Busses oder eines Wartezimmers alle Anwesenden mit »Buenos días« oder »Buenas«. Wer ohne Gruß direkt zur Sache kommt, wirkt unhöflich.",
+   "lektionen": [
+    {
+     "id": "k01l1",
+     "titel": "Begrüßen",
+     "grammatik": "g01",
+     "woerter": [
+      "w001",
+      "w002",
+      "w003",
+      "w004",
+      "w005",
+      "w006",
+      "w007",
+      "w008",
+      "w009",
+      "w010",
+      "w011"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Rosa",
+       "es": "¡Buenos días!",
+       "de": "Guten Morgen!"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Buenos días. ¿Cómo está usted?",
+       "de": "Guten Morgen. Wie geht es Ihnen?"
+      },
+      {
+       "sprecher": "Rosa",
+       "es": "Bien, gracias. ¿Y usted?",
+       "de": "Gut, danke. Und Ihnen?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Muy bien, gracias.",
+       "de": "Sehr gut, danke."
+      },
+      {
+       "sprecher": "Rosa",
+       "es": "¡Hasta luego!",
+       "de": "Bis später!"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Adiós, hasta luego.",
+       "de": "Tschüss, bis später."
+      }
+     ],
+     "sprechen": [
+      "Buenos días.",
+      "¿Cómo está usted?",
+      "Bien, gracias. ¿Y usted?",
+      "Hasta luego."
+     ]
+    },
+    {
+     "id": "k01l2",
+     "titel": "Sich vorstellen",
+     "grammatik": "g02",
+     "woerter": [
+      "w012",
+      "w013",
+      "w014",
+      "w015",
+      "w016",
+      "w017",
+      "w018",
+      "w023",
+      "w024",
+      "w025",
+      "w031"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Luis",
+       "es": "Hola, me llamo Luis. ¿Cómo te llamas?",
+       "de": "Hallo, ich heiße Luis. Wie heißt du?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Me llamo Daniel. Mucho gusto.",
+       "de": "Ich heiße Daniel. Freut mich."
+      },
+      {
+       "sprecher": "Luis",
+       "es": "Mucho gusto, Daniel. Ella es mi amiga Carmen.",
+       "de": "Freut mich, Daniel. Das ist meine Freundin Carmen."
+      },
+      {
+       "sprecher": "Carmen",
+       "es": "¡Hola, Daniel!",
+       "de": "Hallo, Daniel!"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Hola, Carmen. Mucho gusto.",
+       "de": "Hallo, Carmen. Freut mich."
+      }
+     ],
+     "sprechen": [
+      "Me llamo Daniel.",
+      "¿Cómo te llamas?",
+      "Mucho gusto."
+     ]
+    },
+    {
+     "id": "k01l3",
+     "titel": "Woher kommst du?",
+     "grammatik": "g03",
+     "woerter": [
+      "w019",
+      "w020",
+      "w021",
+      "w022",
+      "w026",
+      "w027",
+      "w028",
+      "w029",
+      "w030",
+      "w032"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Carmen",
+       "es": "¿De dónde eres, Daniel?",
+       "de": "Woher kommst du, Daniel?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Soy de Alemania. Soy alemán.",
+       "de": "Ich komme aus Deutschland. Ich bin Deutscher."
+      },
+      {
+       "sprecher": "Carmen",
+       "es": "¡Qué bien! ¿Y hablas español?",
+       "de": "Wie schön! Und sprichst du Spanisch?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Sí, un poco. Perdón, más despacio, por favor.",
+       "de": "Ja, ein bisschen. Entschuldigung, langsamer bitte."
+      },
+      {
+       "sprecher": "Carmen",
+       "es": "¡Claro! No hay problema.",
+       "de": "Klar! Kein Problem."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Gracias.",
+       "de": "Danke."
+      },
+      {
+       "sprecher": "Carmen",
+       "es": "De nada.",
+       "de": "Gern geschehen."
+      }
+     ],
+     "sprechen": [
+      "Soy de Alemania.",
+      "¿De dónde eres?",
+      "Más despacio, por favor."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "titel": "Ankommen",
+   "beschreibung": "Flughafen, Taxi, Hotel: die ersten Stunden im Land.",
+   "kultur": "Taxis am Flughafen haben meist feste Preise, die an einer Tafel aushängen. Frag trotzdem vor dem Einsteigen: »¿Cuánto cuesta al hotel?« Viele Preise im Tourismus werden in US-Dollar genannt, im Alltag zahlt man in Pesos (RD$). Klimaanlage heißt umgangssprachlich oft einfach »el aire«.",
+   "lektionen": [
+    {
+     "id": "k02l1",
+     "titel": "Am Flughafen",
+     "grammatik": "g04",
+     "woerter": [
+      "w033",
+      "w034",
+      "w035",
+      "w041",
+      "w042",
+      "w043",
+      "w044",
+      "w047",
+      "w048"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Beamter",
+       "es": "Buenas tardes. Su pasaporte, por favor.",
+       "de": "Guten Tag. Ihren Pass, bitte."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Aquí está.",
+       "de": "Hier ist er."
+      },
+      {
+       "sprecher": "Beamter",
+       "es": "¿Usted está de vacaciones?",
+       "de": "Sind Sie im Urlaub?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Sí, estoy de vacaciones.",
+       "de": "Ja, ich bin im Urlaub."
+      },
+      {
+       "sprecher": "Beamter",
+       "es": "Bienvenido a la República Dominicana.",
+       "de": "Willkommen in der Dominikanischen Republik."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Gracias. Perdón, ¿dónde está la salida?",
+       "de": "Danke. Entschuldigung, wo ist der Ausgang?"
+      },
+      {
+       "sprecher": "Beamter",
+       "es": "Está a la derecha.",
+       "de": "Rechts."
+      }
+     ],
+     "sprechen": [
+      "Aquí está mi pasaporte.",
+      "¿Dónde está la salida?",
+      "Estoy de vacaciones."
+     ]
+    },
+    {
+     "id": "k02l2",
+     "titel": "Mit dem Taxi zum Hotel",
+     "grammatik": "g07",
+     "woerter": [
+      "w036",
+      "w051",
+      "w052",
+      "w053",
+      "w054",
+      "w055",
+      "w056",
+      "w058",
+      "w060",
+      "w061"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Daniel",
+       "es": "Buenas. Necesito un taxi al hotel Playa Bonita.",
+       "de": "Hallo. Ich brauche ein Taxi zum Hotel Playa Bonita."
+      },
+      {
+       "sprecher": "Taxista",
+       "es": "Claro. Está un poco lejos.",
+       "de": "Klar. Das ist ein bisschen weit."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¿Cuánto cuesta?",
+       "de": "Wie viel kostet es?"
+      },
+      {
+       "sprecher": "Taxista",
+       "es": "Cuarenta dólares.",
+       "de": "Vierzig Dollar."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¿Y en pesos?",
+       "de": "Und in Pesos?"
+      },
+      {
+       "sprecher": "Taxista",
+       "es": "Dos mil cuatrocientos pesos.",
+       "de": "Zweitausendvierhundert Pesos."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Está bien. Vamos.",
+       "de": "In Ordnung. Fahren wir."
+      }
+     ],
+     "sprechen": [
+      "Necesito un taxi.",
+      "¿Cuánto cuesta?",
+      "¿Y en pesos?"
+     ]
+    },
+    {
+     "id": "k02l3",
+     "titel": "Im Hotel einchecken",
+     "grammatik": "g05",
+     "woerter": [
+      "w037",
+      "w038",
+      "w039",
+      "w040",
+      "w045",
+      "w046",
+      "w049",
+      "w050",
+      "w057",
+      "w059",
+      "w062",
+      "w063",
+      "w064"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Recepción",
+       "es": "Buenas noches. Bienvenido.",
+       "de": "Guten Abend. Willkommen."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Buenas noches. Tengo una reserva a nombre de Daniel.",
+       "de": "Guten Abend. Ich habe eine Reservierung auf den Namen Daniel."
+      },
+      {
+       "sprecher": "Recepción",
+       "es": "Sí, aquí está. La habitación doce. Aquí tiene la llave.",
+       "de": "Ja, hier ist sie. Zimmer zwölf. Hier ist Ihr Schlüssel."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Gracias. ¿Hay aire acondicionado en la habitación?",
+       "de": "Danke. Gibt es eine Klimaanlage im Zimmer?"
+      },
+      {
+       "sprecher": "Recepción",
+       "es": "Sí, claro. Y hay wifi.",
+       "de": "Ja, natürlich. Und es gibt WLAN."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¿A qué hora es el desayuno?",
+       "de": "Um wie viel Uhr ist das Frühstück?"
+      },
+      {
+       "sprecher": "Recepción",
+       "es": "De siete a diez.",
+       "de": "Von sieben bis zehn."
+      }
+     ],
+     "sprechen": [
+      "Tengo una reserva.",
+      "¿Hay aire acondicionado?",
+      "¿A qué hora es el desayuno?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "titel": "Unterwegs",
+   "beschreibung": "Nach dem Weg fragen, Bus, Sammeltaxi und Motorradtaxi.",
+   "kultur": "Die »guagua« ist das günstigste Verkehrsmittel. Größere Busunternehmen fahren mit festem Fahrplan zwischen den Städten, kleine Guaguas halten auf Zuruf. Beim Motoconcho und beim Taxi ohne Taxameter wird der Preis vor der Fahrt vereinbart. Wegbeschreibungen werden gern in »cuadras« (Häuserblocks) und mit Orientierungspunkten gegeben: »al lado del colmado« – neben dem Laden.",
+   "lektionen": [
+    {
+     "id": "k03l1",
+     "titel": "Nach dem Weg fragen",
+     "grammatik": "g09",
+     "woerter": [
+      "w068",
+      "w069",
+      "w070",
+      "w071",
+      "w072",
+      "w073",
+      "w074",
+      "w075"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Daniel",
+       "es": "Perdón, señora. ¿Cómo llego al centro?",
+       "de": "Entschuldigung. Wie komme ich ins Zentrum?"
+      },
+      {
+       "sprecher": "Señora",
+       "es": "Siga derecho tres cuadras y después a la izquierda.",
+       "de": "Gehen Sie drei Blocks geradeaus und dann links."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¿Está lejos?",
+       "de": "Ist es weit?"
+      },
+      {
+       "sprecher": "Señora",
+       "es": "No, está cerca. Cinco minutos.",
+       "de": "Nein, es ist nah. Fünf Minuten."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Muchas gracias.",
+       "de": "Vielen Dank."
+      },
+      {
+       "sprecher": "Señora",
+       "es": "A la orden.",
+       "de": "Gern geschehen."
+      }
+     ],
+     "sprechen": [
+      "¿Cómo llego al centro?",
+      "¿Está lejos?",
+      "Muchas gracias."
+     ],
+     "notiz": "»A la orden« (zu Diensten) hört man in der Dominikanischen Republik oft statt »de nada«."
+    },
+    {
+     "id": "k03l2",
+     "titel": "Mit der Guagua",
+     "grammatik": "g08",
+     "woerter": [
+      "w065",
+      "w076",
+      "w077",
+      "w078",
+      "w079",
+      "w080",
+      "w086",
+      "w087",
+      "w089",
+      "w092"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Daniel",
+       "es": "Buenas. Busco la guagua para Samaná.",
+       "de": "Hallo. Ich suche den Bus nach Samaná."
+      },
+      {
+       "sprecher": "Señor",
+       "es": "La parada está ahí. La guagua sale a las diez.",
+       "de": "Die Haltestelle ist dort. Der Bus fährt um zehn."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¿Cuándo llega a Samaná?",
+       "de": "Wann kommt er in Samaná an?"
+      },
+      {
+       "sprecher": "Señor",
+       "es": "Más o menos a la una.",
+       "de": "Ungefähr um eins."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Gracias. ¿Y dónde compro el boleto?",
+       "de": "Danke. Und wo kaufe ich die Fahrkarte?"
+      },
+      {
+       "sprecher": "Señor",
+       "es": "En la guagua, con el cobrador.",
+       "de": "Im Bus, beim Kassierer."
+      }
+     ],
+     "sprechen": [
+      "Busco la guagua para Samaná.",
+      "¿Cuándo llega?",
+      "Hablo un poco de español."
+     ]
+    },
+    {
+     "id": "k03l3",
+     "titel": "Motoconcho und Concho",
+     "grammatik": "g10",
+     "woerter": [
+      "w066",
+      "w067",
+      "w081",
+      "w082",
+      "w083",
+      "w084",
+      "w085",
+      "w088",
+      "w090",
+      "w091"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Daniel",
+       "es": "¡Motoconcho! ¿Cuánto es a la playa?",
+       "de": "Motorradtaxi! Wie viel kostet es zum Strand?"
+      },
+      {
+       "sprecher": "Motoconchista",
+       "es": "Cien pesos.",
+       "de": "Hundert Pesos."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Perdón, no entiendo. ¿Puede repetir más despacio?",
+       "de": "Entschuldigung, ich verstehe nicht. Können Sie das langsamer wiederholen?"
+      },
+      {
+       "sprecher": "Motoconchista",
+       "es": "Cien… pesos.",
+       "de": "Hundert… Pesos."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Está bien. Vamos.",
+       "de": "In Ordnung. Los geht's."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Aquí. ¿Puede parar aquí, por favor?",
+       "de": "Hier. Können Sie bitte hier anhalten?"
+      }
+     ],
+     "sprechen": [
+      "¿Cuánto es a la playa?",
+      "No entiendo.",
+      "¿Puede repetir, por favor?",
+      "¿Puede parar aquí?"
+     ]
+    }
+   ]
+  }
+ ],
+ "woerter": [
+  {
+   "id": "w001",
+   "es": "hola",
+   "de": "hallo",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Hola, ¿cómo estás?",
+    "de": "Hallo, wie geht's dir?"
+   },
+   "notiz": "Das h wird nie gesprochen: »ola«."
+  },
+  {
+   "id": "w002",
+   "es": "buenos días",
+   "de": "guten Morgen / guten Tag",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Buenos días, señora.",
+    "de": "Guten Morgen, gnädige Frau."
+   },
+   "notiz": "Bis etwa 12 Uhr mittags."
+  },
+  {
+   "id": "w003",
+   "es": "buenas tardes",
+   "de": "guten Tag / guten Nachmittag",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Buenas tardes, ¿cómo está usted?",
+    "de": "Guten Tag, wie geht es Ihnen?"
+   },
+   "notiz": "Von mittags bis zum Einbruch der Dunkelheit."
+  },
+  {
+   "id": "w004",
+   "es": "buenas noches",
+   "de": "guten Abend / gute Nacht",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Buenas noches, hasta mañana.",
+    "de": "Gute Nacht, bis morgen."
+   },
+   "notiz": "Gilt als Begrüßung und als Abschied."
+  },
+  {
+   "id": "w005",
+   "es": "¿Cómo estás?",
+   "de": "Wie geht es dir?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Hola, Ana. ¿Cómo estás?",
+    "de": "Hallo, Ana. Wie geht es dir?"
+   }
+  },
+  {
+   "id": "w006",
+   "es": "bien",
+   "de": "gut",
+   "wortart": "adverb",
+   "beispiel": {
+    "es": "Estoy bien, gracias.",
+    "de": "Mir geht es gut, danke."
+   }
+  },
+  {
+   "id": "w007",
+   "es": "gracias",
+   "de": "danke",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Muchas gracias por todo.",
+    "de": "Vielen Dank für alles."
+   }
+  },
+  {
+   "id": "w008",
+   "es": "¿Y tú?",
+   "de": "Und du?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Estoy bien. ¿Y tú?",
+    "de": "Mir geht's gut. Und dir?"
+   }
+  },
+  {
+   "id": "w009",
+   "es": "adiós",
+   "de": "tschüss / auf Wiedersehen",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Adiós, ¡que te vaya bien!",
+    "de": "Tschüss, mach's gut!"
+   }
+  },
+  {
+   "id": "w010",
+   "es": "hasta luego",
+   "de": "bis später",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Hasta luego, nos vemos.",
+    "de": "Bis später, wir sehen uns."
+   }
+  },
+  {
+   "id": "w011",
+   "es": "¿Qué lo que?",
+   "de": "Was geht? / Wie läuft's?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¡Hey, mi pana! ¿Qué lo que?",
+    "de": "Hey, mein Freund! Was geht?"
+   },
+   "notiz": "Sehr locker, nur unter Freunden. In Nachrichten oft »klk« geschrieben. Antwort z. B.: »Tranquilo.«",
+   "dominikanisch": true
+  },
+  {
+   "id": "w012",
+   "es": "me llamo",
+   "de": "ich heiße",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Me llamo Daniel.",
+    "de": "Ich heiße Daniel."
+   }
+  },
+  {
+   "id": "w013",
+   "es": "¿Cómo te llamas?",
+   "de": "Wie heißt du?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Hola, ¿cómo te llamas?",
+    "de": "Hallo, wie heißt du?"
+   }
+  },
+  {
+   "id": "w014",
+   "es": "mucho gusto",
+   "de": "freut mich",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Me llamo Carmen. – Mucho gusto.",
+    "de": "Ich heiße Carmen. – Freut mich."
+   }
+  },
+  {
+   "id": "w015",
+   "es": "yo",
+   "de": "ich",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "Yo soy Daniel.",
+    "de": "Ich bin Daniel."
+   },
+   "notiz": "Wird meist weggelassen, weil die Verbform schon zeigt, wer gemeint ist."
+  },
+  {
+   "id": "w016",
+   "es": "tú",
+   "de": "du",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "¿Tú eres de aquí?",
+    "de": "Bist du von hier?"
+   },
+   "notiz": "Mit Akzent: tú = du. Ohne Akzent: tu = dein."
+  },
+  {
+   "id": "w017",
+   "es": "usted",
+   "de": "Sie (eine Person)",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "¿Usted es el señor Pérez?",
+    "de": "Sind Sie Herr Pérez?"
+   },
+   "notiz": "Verb steht in der 3. Person, wie bei »er/sie«."
+  },
+  {
+   "id": "w018",
+   "es": "ser",
+   "de": "sein (Wesen, Herkunft, Beruf)",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Soy alemán.",
+    "de": "Ich bin Deutscher."
+   },
+   "notiz": "Unregelmäßig: soy, eres, es, somos, son."
+  },
+  {
+   "id": "w019",
+   "es": "de",
+   "de": "aus / von",
+   "wortart": "praeposition",
+   "beispiel": {
+    "es": "Soy de Alemania.",
+    "de": "Ich komme aus Deutschland."
+   }
+  },
+  {
+   "id": "w020",
+   "es": "¿De dónde eres?",
+   "de": "Woher kommst du?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¿De dónde eres? – Soy de Berlín.",
+    "de": "Woher kommst du? – Aus Berlin."
+   }
+  },
+  {
+   "id": "w021",
+   "es": "Alemania",
+   "de": "Deutschland",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Vivo en Alemania.",
+    "de": "Ich wohne in Deutschland."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w022",
+   "es": "alemán / alemana",
+   "de": "Deutscher / Deutsche",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "Mi amiga es alemana.",
+    "de": "Meine Freundin ist Deutsche."
+   },
+   "notiz": "Nationalitäten werden kleingeschrieben."
+  },
+  {
+   "id": "w023",
+   "es": "el señor",
+   "de": "der Herr",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El señor García es muy amable.",
+    "de": "Herr García ist sehr freundlich."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w024",
+   "es": "la señora",
+   "de": "die Frau / gnädige Frau",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Buenos días, señora.",
+    "de": "Guten Tag (zu einer Frau)."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w025",
+   "es": "el amigo / la amiga",
+   "de": "der Freund / die Freundin",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Ella es mi amiga.",
+    "de": "Sie ist meine Freundin."
+   },
+   "genus": "m/f",
+   "notiz": "Gemeint ist Freundschaft, nicht Partnerschaft."
+  },
+  {
+   "id": "w026",
+   "es": "sí",
+   "de": "ja",
+   "wortart": "adverb",
+   "beispiel": {
+    "es": "Sí, soy de Alemania.",
+    "de": "Ja, ich komme aus Deutschland."
+   },
+   "notiz": "Mit Akzent: sí = ja. Ohne: si = wenn/ob."
+  },
+  {
+   "id": "w027",
+   "es": "no",
+   "de": "nein / nicht",
+   "wortart": "adverb",
+   "beispiel": {
+    "es": "No, no soy de aquí.",
+    "de": "Nein, ich bin nicht von hier."
+   },
+   "notiz": "Verneinung steht direkt vor dem Verb."
+  },
+  {
+   "id": "w028",
+   "es": "por favor",
+   "de": "bitte",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Un café, por favor.",
+    "de": "Einen Kaffee, bitte."
+   }
+  },
+  {
+   "id": "w029",
+   "es": "de nada",
+   "de": "gern geschehen",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Gracias. – De nada.",
+    "de": "Danke. – Gern geschehen."
+   }
+  },
+  {
+   "id": "w030",
+   "es": "perdón",
+   "de": "Entschuldigung",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Perdón, ¿habla usted inglés?",
+    "de": "Entschuldigung, sprechen Sie Englisch?"
+   }
+  },
+  {
+   "id": "w031",
+   "es": "mi pana",
+   "de": "mein Kumpel",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Él es mi pana.",
+    "de": "Er ist mein Kumpel."
+   },
+   "notiz": "Locker, sehr häufig in der Dominikanischen Republik.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w032",
+   "es": "aquí",
+   "de": "hier",
+   "wortart": "adverb",
+   "beispiel": {
+    "es": "¿Eres de aquí?",
+    "de": "Bist du von hier?"
+   }
+  },
+  {
+   "id": "w033",
+   "es": "el aeropuerto",
+   "de": "der Flughafen",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El aeropuerto está lejos.",
+    "de": "Der Flughafen ist weit weg."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w034",
+   "es": "el pasaporte",
+   "de": "der Reisepass",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Aquí está mi pasaporte.",
+    "de": "Hier ist mein Reisepass."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w035",
+   "es": "la maleta",
+   "de": "der Koffer",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Dónde está mi maleta?",
+    "de": "Wo ist mein Koffer?"
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w036",
+   "es": "el taxi",
+   "de": "das Taxi",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Necesito un taxi.",
+    "de": "Ich brauche ein Taxi."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w037",
+   "es": "el hotel",
+   "de": "das Hotel",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El hotel está cerca de la playa.",
+    "de": "Das Hotel ist in der Nähe des Strandes."
+   },
+   "genus": "m",
+   "notiz": "Das h ist stumm: »otél«."
+  },
+  {
+   "id": "w038",
+   "es": "la habitación",
+   "de": "das Zimmer",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "La habitación es grande.",
+    "de": "Das Zimmer ist groß."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w039",
+   "es": "la reserva",
+   "de": "die Reservierung",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Tengo una reserva a nombre de Daniel.",
+    "de": "Ich habe eine Reservierung auf den Namen Daniel."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w040",
+   "es": "la llave",
+   "de": "der Schlüssel",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Aquí tiene la llave.",
+    "de": "Hier haben Sie den Schlüssel."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w041",
+   "es": "estar",
+   "de": "sein (Ort, Zustand)",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Estoy en el hotel.",
+    "de": "Ich bin im Hotel."
+   },
+   "notiz": "Unregelmäßig: estoy, estás, está, estamos, están."
+  },
+  {
+   "id": "w042",
+   "es": "¿Dónde está…?",
+   "de": "Wo ist …?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¿Dónde está la salida?",
+    "de": "Wo ist der Ausgang?"
+   }
+  },
+  {
+   "id": "w043",
+   "es": "la salida",
+   "de": "der Ausgang / die Abfahrt",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "La salida está a la derecha.",
+    "de": "Der Ausgang ist rechts."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w044",
+   "es": "el baño",
+   "de": "die Toilette / das Bad",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Perdón, ¿dónde está el baño?",
+    "de": "Entschuldigung, wo ist die Toilette?"
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w045",
+   "es": "hay",
+   "de": "es gibt / gibt es",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "¿Hay wifi en el hotel?",
+    "de": "Gibt es WLAN im Hotel?"
+   },
+   "notiz": "Unveränderlich, gilt für Einzahl und Mehrzahl."
+  },
+  {
+   "id": "w046",
+   "es": "el agua",
+   "de": "das Wasser",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Hay agua fría?",
+    "de": "Gibt es kaltes Wasser?"
+   },
+   "genus": "f",
+   "notiz": "Weiblich, steht aber mit »el«, weil es mit betontem a beginnt: el agua fría."
+  },
+  {
+   "id": "w047",
+   "es": "cansado / cansada",
+   "de": "müde",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "Estoy muy cansado del viaje.",
+    "de": "Ich bin sehr müde von der Reise."
+   }
+  },
+  {
+   "id": "w048",
+   "es": "muy",
+   "de": "sehr",
+   "wortart": "adverb",
+   "beispiel": {
+    "es": "El viaje es muy largo.",
+    "de": "Die Reise ist sehr lang."
+   }
+  },
+  {
+   "id": "w049",
+   "es": "grande",
+   "de": "groß",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "La maleta es grande.",
+    "de": "Der Koffer ist groß."
+   }
+  },
+  {
+   "id": "w050",
+   "es": "pequeño / pequeña",
+   "de": "klein",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "La habitación es pequeña.",
+    "de": "Das Zimmer ist klein."
+   }
+  },
+  {
+   "id": "w051",
+   "es": "uno, dos, tres",
+   "de": "eins, zwei, drei",
+   "wortart": "zahl",
+   "beispiel": {
+    "es": "Tengo dos maletas.",
+    "de": "Ich habe zwei Koffer."
+   },
+   "notiz": "uno wird vor männlichen Nomen zu un: un taxi."
+  },
+  {
+   "id": "w052",
+   "es": "cuatro, cinco, seis",
+   "de": "vier, fünf, sechs",
+   "wortart": "zahl",
+   "beispiel": {
+    "es": "Son cinco personas.",
+    "de": "Es sind fünf Personen."
+   }
+  },
+  {
+   "id": "w053",
+   "es": "siete, ocho, nueve, diez",
+   "de": "sieben, acht, neun, zehn",
+   "wortart": "zahl",
+   "beispiel": {
+    "es": "La habitación ocho, por favor.",
+    "de": "Zimmer acht, bitte."
+   }
+  },
+  {
+   "id": "w054",
+   "es": "¿Cuánto cuesta?",
+   "de": "Wie viel kostet das?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¿Cuánto cuesta el taxi al hotel?",
+    "de": "Wie viel kostet das Taxi zum Hotel?"
+   }
+  },
+  {
+   "id": "w055",
+   "es": "el peso",
+   "de": "der Peso",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Son quinientos pesos.",
+    "de": "Das macht fünfhundert Pesos."
+   },
+   "genus": "m",
+   "notiz": "Währung: dominikanischer Peso, geschrieben RD$."
+  },
+  {
+   "id": "w056",
+   "es": "el dólar",
+   "de": "der Dollar",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Aceptan dólares?",
+    "de": "Nehmen Sie Dollar?"
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w057",
+   "es": "tengo",
+   "de": "ich habe",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Tengo una reserva.",
+    "de": "Ich habe eine Reservierung."
+   },
+   "notiz": "Form von tener (haben)."
+  },
+  {
+   "id": "w058",
+   "es": "necesito",
+   "de": "ich brauche",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Necesito ayuda, por favor.",
+    "de": "Ich brauche bitte Hilfe."
+   }
+  },
+  {
+   "id": "w059",
+   "es": "la playa",
+   "de": "der Strand",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "La playa está muy cerca.",
+    "de": "Der Strand ist ganz in der Nähe."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w060",
+   "es": "cerca",
+   "de": "nah / in der Nähe",
+   "wortart": "adverb",
+   "beispiel": {
+    "es": "¿Está cerca el hotel?",
+    "de": "Ist das Hotel in der Nähe?"
+   },
+   "notiz": "cerca de = in der Nähe von"
+  },
+  {
+   "id": "w061",
+   "es": "lejos",
+   "de": "weit weg",
+   "wortart": "adverb",
+   "beispiel": {
+    "es": "No, está lejos.",
+    "de": "Nein, es ist weit weg."
+   }
+  },
+  {
+   "id": "w062",
+   "es": "el aire acondicionado",
+   "de": "die Klimaanlage",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El aire acondicionado no funciona.",
+    "de": "Die Klimaanlage funktioniert nicht."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w063",
+   "es": "¿A qué hora…?",
+   "de": "Um wie viel Uhr …?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¿A qué hora es el desayuno?",
+    "de": "Um wie viel Uhr ist das Frühstück?"
+   }
+  },
+  {
+   "id": "w064",
+   "es": "el desayuno",
+   "de": "das Frühstück",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El desayuno es a las siete.",
+    "de": "Das Frühstück ist um sieben."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w065",
+   "es": "la guagua",
+   "de": "der Bus",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "La guagua para Santo Domingo sale a las ocho.",
+    "de": "Der Bus nach Santo Domingo fährt um acht."
+   },
+   "genus": "f",
+   "notiz": "So sagt man in der Karibik. In Spanien: el autobús.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w066",
+   "es": "el motoconcho",
+   "de": "das Motorradtaxi",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Tomamos un motoconcho al pueblo.",
+    "de": "Wir nehmen ein Motorradtaxi ins Dorf."
+   },
+   "genus": "m",
+   "notiz": "Preis immer vor der Fahrt ausmachen.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w067",
+   "es": "el concho",
+   "de": "das Sammeltaxi",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El concho pasa por la calle principal.",
+    "de": "Das Sammeltaxi fährt über die Hauptstraße."
+   },
+   "genus": "m",
+   "notiz": "Auto mit fester Route, das unterwegs Leute ein- und aussteigen lässt.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w068",
+   "es": "la calle",
+   "de": "die Straße",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Cómo se llama esta calle?",
+    "de": "Wie heißt diese Straße?"
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w069",
+   "es": "a la derecha",
+   "de": "rechts",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "El banco está a la derecha.",
+    "de": "Die Bank ist rechts."
+   }
+  },
+  {
+   "id": "w070",
+   "es": "a la izquierda",
+   "de": "links",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Gire a la izquierda.",
+    "de": "Biegen Sie links ab."
+   }
+  },
+  {
+   "id": "w071",
+   "es": "derecho / recto",
+   "de": "geradeaus",
+   "wortart": "adverb",
+   "beispiel": {
+    "es": "Siga derecho dos cuadras.",
+    "de": "Gehen Sie zwei Blocks geradeaus."
+   },
+   "notiz": "In Lateinamerika meist »derecho«, in Spanien »recto«."
+  },
+  {
+   "id": "w072",
+   "es": "la cuadra",
+   "de": "der Häuserblock",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Está a tres cuadras de aquí.",
+    "de": "Es ist drei Blocks von hier."
+   },
+   "genus": "f",
+   "notiz": "Typische Entfernungsangabe in Lateinamerika."
+  },
+  {
+   "id": "w073",
+   "es": "ir",
+   "de": "gehen / fahren",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Voy al centro.",
+    "de": "Ich gehe/fahre ins Zentrum."
+   },
+   "notiz": "Unregelmäßig: voy, vas, va, vamos, van."
+  },
+  {
+   "id": "w074",
+   "es": "¿Cómo llego a…?",
+   "de": "Wie komme ich zu …?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¿Cómo llego a la playa?",
+    "de": "Wie komme ich zum Strand?"
+   }
+  },
+  {
+   "id": "w075",
+   "es": "el centro",
+   "de": "das Zentrum",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El hotel está en el centro.",
+    "de": "Das Hotel ist im Zentrum."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w076",
+   "es": "la parada",
+   "de": "die Haltestelle",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Dónde está la parada de la guagua?",
+    "de": "Wo ist die Bushaltestelle?"
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w077",
+   "es": "el billete / el boleto",
+   "de": "die Fahrkarte",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Un boleto para Samaná, por favor.",
+    "de": "Eine Fahrkarte nach Samaná, bitte."
+   },
+   "genus": "m",
+   "notiz": "In Lateinamerika eher boleto, in Spanien billete."
+  },
+  {
+   "id": "w078",
+   "es": "tomar",
+   "de": "nehmen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Tomo la guagua todos los días.",
+    "de": "Ich nehme jeden Tag den Bus."
+   },
+   "notiz": "Regelmäßig auf -ar."
+  },
+  {
+   "id": "w079",
+   "es": "hablar",
+   "de": "sprechen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Hablo un poco de español.",
+    "de": "Ich spreche ein bisschen Spanisch."
+   },
+   "notiz": "Regelmäßig auf -ar: hablo, hablas, habla, hablamos, hablan."
+  },
+  {
+   "id": "w080",
+   "es": "un poco",
+   "de": "ein bisschen",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Hablo un poco de español.",
+    "de": "Ich spreche ein bisschen Spanisch."
+   }
+  },
+  {
+   "id": "w081",
+   "es": "un chin",
+   "de": "ein kleines bisschen",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Dame un chin de agua.",
+    "de": "Gib mir ein kleines bisschen Wasser."
+   },
+   "notiz": "Typisch dominikanisch. Standard: un poquito.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w082",
+   "es": "despacio",
+   "de": "langsam",
+   "wortart": "adverb",
+   "beispiel": {
+    "es": "Más despacio, por favor.",
+    "de": "Langsamer, bitte."
+   }
+  },
+  {
+   "id": "w083",
+   "es": "No entiendo.",
+   "de": "Ich verstehe nicht.",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Perdón, no entiendo.",
+    "de": "Entschuldigung, ich verstehe nicht."
+   }
+  },
+  {
+   "id": "w084",
+   "es": "¿Puede repetir?",
+   "de": "Können Sie das wiederholen?",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "¿Puede repetir, por favor?",
+    "de": "Können Sie das bitte wiederholen?"
+   }
+  },
+  {
+   "id": "w085",
+   "es": "parar",
+   "de": "anhalten",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "¿Puede parar aquí, por favor?",
+    "de": "Können Sie bitte hier anhalten?"
+   },
+   "notiz": "Regelmäßig auf -ar."
+  },
+  {
+   "id": "w086",
+   "es": "llegar",
+   "de": "ankommen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "¿A qué hora llegamos?",
+    "de": "Um wie viel Uhr kommen wir an?"
+   },
+   "notiz": "Regelmäßig auf -ar."
+  },
+  {
+   "id": "w087",
+   "es": "buscar",
+   "de": "suchen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Busco la parada.",
+    "de": "Ich suche die Haltestelle."
+   },
+   "notiz": "Regelmäßig auf -ar."
+  },
+  {
+   "id": "w088",
+   "es": "¿Dónde?",
+   "de": "Wo?",
+   "wortart": "fragewort",
+   "beispiel": {
+    "es": "¿Dónde vives?",
+    "de": "Wo wohnst du?"
+   }
+  },
+  {
+   "id": "w089",
+   "es": "¿Cuándo?",
+   "de": "Wann?",
+   "wortart": "fragewort",
+   "beispiel": {
+    "es": "¿Cuándo sale la guagua?",
+    "de": "Wann fährt der Bus ab?"
+   }
+  },
+  {
+   "id": "w090",
+   "es": "¿Qué?",
+   "de": "Was?",
+   "wortart": "fragewort",
+   "beispiel": {
+    "es": "¿Qué buscas?",
+    "de": "Was suchst du?"
+   }
+  },
+  {
+   "id": "w091",
+   "es": "¿Cuánto?",
+   "de": "Wie viel?",
+   "wortart": "fragewort",
+   "beispiel": {
+    "es": "¿Cuánto es?",
+    "de": "Wie viel macht das?"
+   }
+  },
+  {
+   "id": "w092",
+   "es": "el pueblo",
+   "de": "das Dorf / der Ort",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El pueblo es muy bonito.",
+    "de": "Das Dorf ist sehr schön."
+   },
+   "genus": "m"
+  }
+ ],
+ "grammatik": [
+  {
+   "id": "g01",
+   "titel": "Du oder Sie: tú und usted",
+   "kurz": "Wen duzt man, wen siezt man?",
+   "erklaerung": "Wie im Deutschen gibt es eine vertraute Form (**tú**) und eine höfliche (**usted**).\n\nBei **usted** steht das Verb in der 3. Person, also so wie bei »er« oder »sie«: *usted es* (Sie sind), genau wie *él es* (er ist).\n\nIn der Dominikanischen Republik wird **usted** häufiger benutzt als in Spanien: gegenüber älteren Menschen, im Hotel, beim Taxifahrer, im Laden. Unter Gleichaltrigen und Freunden sagt man **tú**. Im Zweifel: **usted** – das ist nie unhöflich.\n\nDie Personalpronomen (*yo, tú, él* …) lässt man meistens weg, weil die Verbform schon zeigt, wer gemeint ist. *Soy Daniel* reicht, *Yo soy Daniel* betont das »ich«.",
+   "beispiele": [
+    {
+     "es": "¿Cómo estás?",
+     "de": "Wie geht es dir?"
+    },
+    {
+     "es": "¿Cómo está usted?",
+     "de": "Wie geht es Ihnen?"
+    },
+    {
+     "es": "Soy de Alemania.",
+     "de": "Ich komme aus Deutschland."
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "auswahl",
+     "frage": "Du sprichst eine ältere Dame im Hotel an. Was passt?",
+     "optionen": [
+      "¿Cómo estás?",
+      "¿Cómo está usted?"
+     ],
+     "richtig": 1,
+     "hinweis": "Ältere Menschen und Personal spricht man mit usted an."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Du triffst einen Gleichaltrigen am Strand. Was passt?",
+     "optionen": [
+      "¿Cómo te llamas?",
+      "¿Cómo se llama usted?"
+     ],
+     "richtig": 0,
+     "hinweis": "Unter Gleichaltrigen in lockerer Situation: tú."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Usted ___ de aquí?",
+     "loesung": [
+      "es"
+     ],
+     "hinweis": "Bei usted steht das Verb wie bei er/sie: es.",
+     "de": "Sind Sie von hier?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Tú ___ de aquí?",
+     "loesung": [
+      "eres"
+     ],
+     "hinweis": "Zu tú gehört eres.",
+     "de": "Bist du von hier?"
+    }
+   ],
+   "typische_fehler": [
+    "*¿Usted eres…?* – falsch. Zu usted gehört die 3. Person: *¿Usted es…?*",
+    "Immer *yo* vor das Verb zu setzen klingt hölzern. Nur zur Betonung verwenden."
+   ]
+  },
+  {
+   "id": "g02",
+   "titel": "ser – wer und was man ist",
+   "kurz": "Herkunft, Name, Beruf, Nationalität.",
+   "erklaerung": "**ser** heißt »sein« – aber nur für das, was jemand oder etwas *ist*: Name, Herkunft, Nationalität, Beruf, Eigenschaft.\n\n| | |\n|---|---|\n| yo **soy** | ich bin |\n| tú **eres** | du bist |\n| él / ella / usted **es** | er / sie / Sie ist/sind |\n| nosotros **somos** | wir sind |\n| ellos / ustedes **son** | sie / Sie (Mehrzahl) sind |\n\nHerkunft: **ser de** + Ort. *Soy de Alemania.* (wörtlich: Ich bin aus Deutschland.)\n\nFür Ort und Zustand gibt es ein zweites »sein«: **estar**. Das kommt in Kapitel 2.",
+   "beispiele": [
+    {
+     "es": "Soy Daniel.",
+     "de": "Ich bin Daniel."
+    },
+    {
+     "es": "Soy de Alemania.",
+     "de": "Ich komme aus Deutschland."
+    },
+    {
+     "es": "Ella es dominicana.",
+     "de": "Sie ist Dominikanerin."
+    },
+    {
+     "es": "Somos amigos.",
+     "de": "Wir sind Freunde."
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "Yo ___ de Alemania.",
+     "loesung": [
+      "soy"
+     ],
+     "hinweis": "ich → soy",
+     "de": "Ich komme aus Deutschland."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿De dónde ___ tú?",
+     "loesung": [
+      "eres"
+     ],
+     "hinweis": "du → eres",
+     "de": "Woher kommst du?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "Carmen ___ dominicana.",
+     "loesung": [
+      "es"
+     ],
+     "hinweis": "eine Person (sie) → es",
+     "de": "Carmen ist Dominikanerin."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Nosotros ___ amigos.",
+     "loesung": [
+      "somos"
+     ],
+     "hinweis": "wir → somos",
+     "de": "Wir sind Freunde."
+    },
+    {
+     "typ": "uebersetzen",
+     "de": "Ich bin Deutscher.",
+     "loesung": [
+      "Soy alemán.",
+      "Yo soy alemán."
+     ],
+     "hinweis": "Nationalität → ser. Kleingeschrieben: alemán."
+    },
+    {
+     "typ": "bauen",
+     "de": "Woher kommen Sie?",
+     "loesung": [
+      "¿De",
+      "dónde",
+      "es",
+      "usted?"
+     ],
+     "hinweis": "Die Präposition de steht am Satzanfang, vor dónde."
+    }
+   ],
+   "typische_fehler": [
+    "*¿Dónde eres?* heißt »Wo bist du (deinem Wesen nach)?« – Herkunft fragt man mit **¿De dónde eres?**"
+   ]
+  },
+  {
+   "id": "g03",
+   "titel": "Artikel und Geschlecht",
+   "kurz": "el, la, un, una – und woran man das Geschlecht erkennt.",
+   "erklaerung": "Jedes Nomen ist **männlich** oder **weiblich** (ein Neutrum wie »das« gibt es nicht).\n\n| | bestimmt | unbestimmt |\n|---|---|---|\n| männlich | **el** taxi | **un** taxi |\n| weiblich | **la** playa | **una** playa |\n\nFaustregeln:\n- Endung **-o** → meist männlich: *el pueblo*\n- Endung **-a** → meist weiblich: *la maleta*\n- Endung **-ción** → weiblich: *la habitación*\n\nDas Geschlecht im Deutschen hilft nicht: *der Strand* = **la** playa, *die Straße* = **la** calle, *das Zimmer* = **la** habitación. Darum lernst du jedes Nomen mit Artikel.\n\nAusnahmen merkst du dir einzeln, z. B. *el día* (der Tag) oder *la mano* (die Hand).",
+   "beispiele": [
+    {
+     "es": "el aeropuerto",
+     "de": "der Flughafen"
+    },
+    {
+     "es": "la maleta",
+     "de": "der Koffer"
+    },
+    {
+     "es": "un taxi",
+     "de": "ein Taxi"
+    },
+    {
+     "es": "una habitación",
+     "de": "ein Zimmer"
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "___ maleta es grande.",
+     "loesung": [
+      "La"
+     ],
+     "hinweis": "maleta endet auf -a → weiblich → la.",
+     "de": "Der Koffer ist groß."
+    },
+    {
+     "typ": "luecke",
+     "satz": "___ aeropuerto está lejos.",
+     "loesung": [
+      "El"
+     ],
+     "hinweis": "aeropuerto endet auf -o → männlich → el.",
+     "de": "Der Flughafen ist weit weg."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Tengo ___ reserva.",
+     "loesung": [
+      "una"
+     ],
+     "hinweis": "reserva ist weiblich → una.",
+     "de": "Ich habe eine Reservierung."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Necesito ___ taxi.",
+     "loesung": [
+      "un"
+     ],
+     "hinweis": "taxi ist männlich → un.",
+     "de": "Ich brauche ein Taxi."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Welcher Artikel gehört zu »habitación«?",
+     "optionen": [
+      "el",
+      "la"
+     ],
+     "richtig": 1,
+     "hinweis": "Wörter auf -ción sind weiblich."
+    }
+   ],
+   "typische_fehler": [
+    "Das deutsche Geschlecht übertragen: *el playa* statt **la playa**."
+   ]
+  },
+  {
+   "id": "g04",
+   "titel": "estar – wo und wie es einem geht",
+   "kurz": "Ort und Zustand.",
+   "erklaerung": "**estar** ist das zweite »sein«. Man benutzt es für:\n- **Ort**: wo etwas oder jemand ist – *Estoy en el hotel.*\n- **Zustand**: wie es jemandem gerade geht – *Estoy cansado.*\n\n| | |\n|---|---|\n| yo **estoy** | ich bin |\n| tú **estás** | du bist |\n| él / ella / usted **está** | er / sie / Sie ist/sind |\n| nosotros **estamos** | wir sind |\n| ellos / ustedes **están** | sie / Sie sind |\n\nEselsbrücke: **estar** wie »**St**andort« und »Zu**st**and«.\n\nVergleich: *Soy alemán* (Herkunft, ser) – *Estoy en Alemania* (Ort, estar).",
+   "beispiele": [
+    {
+     "es": "Estoy en el aeropuerto.",
+     "de": "Ich bin am Flughafen."
+    },
+    {
+     "es": "¿Cómo estás?",
+     "de": "Wie geht's dir?"
+    },
+    {
+     "es": "El hotel está cerca.",
+     "de": "Das Hotel ist in der Nähe."
+    },
+    {
+     "es": "Estamos cansados.",
+     "de": "Wir sind müde."
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "Yo ___ en el hotel.",
+     "loesung": [
+      "estoy"
+     ],
+     "hinweis": "Ort → estar, ich → estoy.",
+     "de": "Ich bin im Hotel."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Dónde ___ el baño?",
+     "loesung": [
+      "está"
+     ],
+     "hinweis": "Ort → estar, das Bad (es) → está.",
+     "de": "Wo ist die Toilette?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "Nosotros ___ muy cansados.",
+     "loesung": [
+      "estamos"
+     ],
+     "hinweis": "Zustand → estar, wir → estamos.",
+     "de": "Wir sind sehr müde."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Ich bin müde.",
+     "optionen": [
+      "Soy cansado.",
+      "Estoy cansado."
+     ],
+     "richtig": 1,
+     "hinweis": "Müdigkeit ist ein Zustand → estar."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Ich bin Deutscher.",
+     "optionen": [
+      "Soy alemán.",
+      "Estoy alemán."
+     ],
+     "richtig": 0,
+     "hinweis": "Nationalität gehört zum Wesen → ser."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Das Hotel ist am Strand.",
+     "optionen": [
+      "El hotel es en la playa.",
+      "El hotel está en la playa."
+     ],
+     "richtig": 1,
+     "hinweis": "Ort → estar."
+    }
+   ],
+   "typische_fehler": [
+    "*Soy en el hotel* – für Orte immer **estar**."
+   ]
+  },
+  {
+   "id": "g05",
+   "titel": "hay – es gibt",
+   "kurz": "Fragen, ob es etwas gibt.",
+   "erklaerung": "**hay** heißt »es gibt« und ändert sich nie – egal ob eins oder viele.\n\n- *Hay un problema.* – Es gibt ein Problem.\n- *Hay dos maletas.* – Es gibt zwei Koffer.\n- *¿Hay wifi?* – Gibt es WLAN?\n\nUnterschied zu **estar**: Mit **hay** fragst du, *ob* es etwas gibt. Mit **estar** fragst du, *wo* ein bestimmtes Ding ist.\n- *¿Hay un baño aquí?* – Gibt es hier eine Toilette?\n- *¿Dónde está el baño?* – Wo ist die Toilette?\n\nNach **hay** steht kein *el/la*, sondern *un/una* oder gar kein Artikel.",
+   "beispiele": [
+    {
+     "es": "¿Hay agua?",
+     "de": "Gibt es Wasser?"
+    },
+    {
+     "es": "Hay una parada cerca.",
+     "de": "In der Nähe gibt es eine Haltestelle."
+    },
+    {
+     "es": "No hay problema.",
+     "de": "Kein Problem."
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "¿___ wifi en la habitación?",
+     "loesung": [
+      "Hay"
+     ],
+     "hinweis": "Ob es etwas gibt → hay.",
+     "de": "Gibt es WLAN im Zimmer?"
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Gibt es hier eine Toilette?",
+     "optionen": [
+      "¿Hay un baño aquí?",
+      "¿Está un baño aquí?"
+     ],
+     "richtig": 0,
+     "hinweis": "Frage, ob es etwas gibt → hay."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Wo ist die Toilette?",
+     "optionen": [
+      "¿Dónde hay el baño?",
+      "¿Dónde está el baño?"
+     ],
+     "richtig": 1,
+     "hinweis": "Wo ein bestimmtes Ding ist → estar."
+    },
+    {
+     "typ": "uebersetzen",
+     "de": "Es gibt kein Wasser.",
+     "loesung": [
+      "No hay agua."
+     ],
+     "hinweis": "Verneinung: no vor hay."
+    }
+   ],
+   "typische_fehler": [
+    "*Hay el hotel* – nach hay kein bestimmter Artikel."
+   ]
+  },
+  {
+   "id": "g06",
+   "titel": "Mehrzahl",
+   "kurz": "Wie aus einem Koffer zwei werden.",
+   "erklaerung": "- Endet das Wort auf **Vokal** → **-s**: *maleta → maletas*\n- Endet es auf **Konsonant** → **-es**: *hotel → hoteles*, *habitación → habitaciones* (Akzent fällt weg)\n\nDie Artikel werden mit angepasst: **el → los**, **la → las**, **un → unos**, **una → unas**.\n\nAdjektive passen sich ebenfalls an: *las maletas grandes*, *los hoteles pequeños*.",
+   "beispiele": [
+    {
+     "es": "las maletas",
+     "de": "die Koffer"
+    },
+    {
+     "es": "los hoteles",
+     "de": "die Hotels"
+    },
+    {
+     "es": "dos habitaciones",
+     "de": "zwei Zimmer"
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "Tengo dos ___.",
+     "loesung": [
+      "maletas"
+     ],
+     "hinweis": "Vokal am Ende → -s.",
+     "de": "Ich habe zwei Koffer."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Hay muchos ___ en la playa.",
+     "loesung": [
+      "hoteles"
+     ],
+     "hinweis": "Konsonant am Ende → -es.",
+     "de": "Es gibt viele Hotels am Strand."
+    },
+    {
+     "typ": "luecke",
+     "satz": "___ llaves están aquí.",
+     "loesung": [
+      "Las"
+     ],
+     "hinweis": "la → las.",
+     "de": "Die Schlüssel sind hier."
+    },
+    {
+     "typ": "uebersetzen",
+     "de": "die großen Zimmer",
+     "loesung": [
+      "las habitaciones grandes"
+     ],
+     "hinweis": "Artikel, Nomen und Adjektiv in die Mehrzahl."
+    }
+   ]
+  },
+  {
+   "id": "g07",
+   "titel": "Zahlen 1 bis 20",
+   "kurz": "Zählen, Zimmernummern, Preise.",
+   "erklaerung": "1 uno · 2 dos · 3 tres · 4 cuatro · 5 cinco · 6 seis · 7 siete · 8 ocho · 9 nueve · 10 diez\n\n11 once · 12 doce · 13 trece · 14 catorce · 15 quince · 16 dieciséis · 17 diecisiete · 18 dieciocho · 19 diecinueve · 20 veinte\n\n**uno** wird vor männlichen Nomen zu **un**, vor weiblichen zu **una**: *un taxi*, *una noche*.",
+   "beispiele": [
+    {
+     "es": "Tengo dos maletas.",
+     "de": "Ich habe zwei Koffer."
+    },
+    {
+     "es": "La habitación doce.",
+     "de": "Zimmer zwölf."
+    },
+    {
+     "es": "Una noche, por favor.",
+     "de": "Eine Nacht, bitte."
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "Habitación número ___ (8).",
+     "loesung": [
+      "ocho"
+     ],
+     "hinweis": "8 = ocho"
+    },
+    {
+     "typ": "luecke",
+     "satz": "Son ___ (15) minutos.",
+     "loesung": [
+      "quince"
+     ],
+     "hinweis": "15 = quince",
+     "de": "Es sind fünfzehn Minuten."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Necesito ___ (1) taxi.",
+     "loesung": [
+      "un"
+     ],
+     "hinweis": "uno vor männlichem Nomen → un."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Welche Zahl ist »doce«?",
+     "optionen": [
+      "2",
+      "12",
+      "20"
+     ],
+     "richtig": 1,
+     "hinweis": "doce = 12, dos = 2, veinte = 20."
+    }
+   ]
+  },
+  {
+   "id": "g08",
+   "titel": "Verben auf -ar im Präsens",
+   "kurz": "Das Grundmuster der meisten Verben.",
+   "erklaerung": "Die meisten spanischen Verben enden auf **-ar** und folgen einem festen Muster. Man nimmt **-ar** weg und hängt die Endung an:\n\n| hablar (sprechen) | |\n|---|---|\n| habl**o** | ich spreche |\n| habl**as** | du sprichst |\n| habl**a** | er / sie / Sie spricht/sprechen |\n| habl**amos** | wir sprechen |\n| habl**an** | sie / Sie sprechen |\n\nGenauso: *tomar, buscar, llegar, parar, necesitar, llamar* …\n\nDie Endung verrät die Person, deshalb fällt *yo, tú* usw. meist weg: *Hablo español* = Ich spreche Spanisch.\n\nHinweis: In Lateinamerika (auch in der Dominikanischen Republik) gibt es keine eigene »ihr«-Form im Alltag. Für »ihr« sagt man **ustedes** mit der *-an*-Form.",
+   "beispiele": [
+    {
+     "es": "Hablo un poco de español.",
+     "de": "Ich spreche ein bisschen Spanisch."
+    },
+    {
+     "es": "¿Tomas la guagua?",
+     "de": "Nimmst du den Bus?"
+    },
+    {
+     "es": "Llegamos a las ocho.",
+     "de": "Wir kommen um acht an."
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "Yo ___ (hablar) un poco de español.",
+     "loesung": [
+      "hablo"
+     ],
+     "hinweis": "ich → -o",
+     "de": "Ich spreche ein bisschen Spanisch."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Tú ___ (buscar) la parada?",
+     "loesung": [
+      "buscas"
+     ],
+     "hinweis": "du → -as",
+     "de": "Suchst du die Haltestelle?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "La guagua ___ (llegar) a las nueve.",
+     "loesung": [
+      "llega"
+     ],
+     "hinweis": "er/sie/es → -a",
+     "de": "Der Bus kommt um neun an."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Nosotros ___ (tomar) un taxi.",
+     "loesung": [
+      "tomamos"
+     ],
+     "hinweis": "wir → -amos",
+     "de": "Wir nehmen ein Taxi."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Ustedes ___ (hablar) inglés?",
+     "loesung": [
+      "hablan"
+     ],
+     "hinweis": "ustedes → -an",
+     "de": "Sprecht ihr / Sprechen Sie Englisch?"
+    },
+    {
+     "typ": "bauen",
+     "de": "Ich suche den Strand.",
+     "loesung": [
+      "Busco",
+      "la",
+      "playa."
+     ],
+     "hinweis": "yo fällt weg, die Endung -o zeigt »ich«."
+    }
+   ]
+  },
+  {
+   "id": "g09",
+   "titel": "ir – gehen und fahren",
+   "kurz": "Wohin man geht: ir a.",
+   "erklaerung": "**ir** ist unregelmäßig und sehr wichtig:\n\n| | |\n|---|---|\n| **voy** | ich gehe/fahre |\n| **vas** | du gehst |\n| **va** | er / sie / Sie geht |\n| **vamos** | wir gehen |\n| **van** | sie / Sie gehen |\n\nDas Ziel kommt mit **a**: *Voy a Santo Domingo.*\n\n**a + el** verschmilzt zu **al**: *Voy al hotel* (nicht *a el hotel*). Bei *la* passiert nichts: *Voy a la playa.*\n\nSpanisch unterscheidet nicht zwischen »gehen« und »fahren« – beides ist **ir**.",
+   "beispiele": [
+    {
+     "es": "Voy a la playa.",
+     "de": "Ich gehe an den Strand."
+    },
+    {
+     "es": "¿Vas al centro?",
+     "de": "Fährst du ins Zentrum?"
+    },
+    {
+     "es": "¡Vamos!",
+     "de": "Los geht's!"
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "Yo ___ al aeropuerto.",
+     "loesung": [
+      "voy"
+     ],
+     "hinweis": "ich → voy",
+     "de": "Ich fahre zum Flughafen."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Adónde ___ tú?",
+     "loesung": [
+      "vas"
+     ],
+     "hinweis": "du → vas",
+     "de": "Wohin gehst du?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "Vamos ___ centro.",
+     "loesung": [
+      "al"
+     ],
+     "hinweis": "a + el → al",
+     "de": "Wir gehen ins Zentrum."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Voy ___ la playa.",
+     "loesung": [
+      "a"
+     ],
+     "hinweis": "a + la bleibt a la.",
+     "de": "Ich gehe an den Strand."
+    },
+    {
+     "typ": "uebersetzen",
+     "de": "Wir fahren nach Samaná.",
+     "loesung": [
+      "Vamos a Samaná."
+     ],
+     "hinweis": "wir → vamos, Ziel mit a."
+    }
+   ],
+   "typische_fehler": [
+    "*Voy a el hotel* – es muss **al** heißen."
+   ]
+  },
+  {
+   "id": "g10",
+   "titel": "Fragen stellen",
+   "kurz": "Fragewörter und die umgedrehten Zeichen.",
+   "erklaerung": "Spanische Fragen beginnen mit **¿** und enden mit **?** – so siehst du beim Vorlesen sofort, dass eine Frage kommt.\n\nFragewörter tragen immer einen Akzent:\n- **¿Qué?** – Was?\n- **¿Dónde?** – Wo? / **¿Adónde?** – Wohin? / **¿De dónde?** – Woher?\n- **¿Cuándo?** – Wann?\n- **¿Cuánto?** – Wie viel?\n- **¿Cómo?** – Wie?\n- **¿Quién?** – Wer?\n\nJa/Nein-Fragen bilden sich oft nur durch die **Satzmelodie**: *Hablas español.* (Aussage) – *¿Hablas español?* (Frage, Stimme geht am Ende hoch).",
+   "beispiele": [
+    {
+     "es": "¿Dónde está la parada?",
+     "de": "Wo ist die Haltestelle?"
+    },
+    {
+     "es": "¿Cuándo sale la guagua?",
+     "de": "Wann fährt der Bus?"
+    },
+    {
+     "es": "¿Hablas inglés?",
+     "de": "Sprichst du Englisch?"
+    }
+   ],
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "¿___ cuesta el boleto?",
+     "loesung": [
+      "Cuánto"
+     ],
+     "hinweis": "Preis → wie viel → cuánto.",
+     "de": "Wie viel kostet die Fahrkarte?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿___ está el hotel?",
+     "loesung": [
+      "Dónde"
+     ],
+     "hinweis": "Ort → wo → dónde.",
+     "de": "Wo ist das Hotel?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿___ llega la guagua?",
+     "loesung": [
+      "Cuándo"
+     ],
+     "hinweis": "Zeit → wann → cuándo.",
+     "de": "Wann kommt der Bus?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿___ es usted? – Soy de Alemania.",
+     "loesung": [
+      "De dónde"
+     ],
+     "hinweis": "Herkunft → woher → de dónde.",
+     "de": "Woher kommen Sie?"
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Wohin fährst du?",
+     "optionen": [
+      "¿Dónde vas?",
+      "¿Adónde vas?"
+     ],
+     "richtig": 1,
+     "hinweis": "Richtung → adónde."
+    }
+   ]
+  }
+ ]
+}
