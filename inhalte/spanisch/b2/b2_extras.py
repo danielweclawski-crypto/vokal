@@ -1,0 +1,153 @@
+# B2: Aussprache und Hören, Spickzettel, Mischrunden, Wortbrücken, Stolperfallen.
+from niveau_hilfen import L, A
+
+AUSSPRACHE = [
+    {"titel": "Betonung im Subjuntivo der Vergangenheit",
+     "text": "Im imperfecto de subjuntivo liegt die Betonung immer auf der Silbe vor -ra: ha-BLA-ra, tu-VIE-ra, fue-ra. Bei nosotros rutscht sie nicht weg, darum der Akzent: ha-BLÁ-ra-mos, tu-VIÉ-ra-mos. Achtung: hablará (Futur, betont am Ende) und hablara (Subjuntivo) unterscheiden sich nur durch die Betonung.",
+     "beispiele": ["hablara – hablará", "tuviera – tuviéramos", "Si fuera rico …", "Quería que vinieras."]},
+    {"titel": "Satzmelodie bei Bedingungen",
+     "text": "In langen si-Sätzen steigt die Stimme am Ende des si-Teils leicht an und fällt erst am Satzende. So hört der Zuhörer: Da kommt noch etwas. Eine kurze Pause zwischen beiden Teilen macht den Satz verständlicher.",
+     "beispiele": ["Si tuviera tiempo, / iría contigo.", "Si lo hubiera sabido, / no habría venido.", "Aunque llueva, / salimos."]},
+    {"titel": "Ironie und Tonfall",
+     "text": "Viele Ausdrücke bekommen ihren Sinn erst durch den Tonfall. »¡Qué bien!« kann echte Freude oder Ironie sein. »¡Ni que fuera millonario!« wird mit hoher, gedehnter Stimme gesprochen. Achte beim Hören auf Dehnung und Lautstärke: Übertriebene Betonung deutet oft auf Ironie hin.",
+     "beispiele": ["¡Qué bien! (echt / ironisch)", "¡Ni que fuera millonario!", "¡Claro, claro!"]},
+    {"titel": "Hören: schnelles Sprechen und Zusammenziehungen",
+     "text": "In schneller Rede verschmelzen gleiche Vokale und kurze Wörter: »para allá« klingt wie »pa'llá«, »¿qué es eso?« wie »¿qués eso?«, »está aquí« wie »estáquí«. Lass dich davon nicht verunsichern: Konzentriere dich auf betonte Silben, sie bleiben deutlich.",
+     "beispiele": ["Voy pa'llá. (para allá)", "¿Qués eso? (qué es eso)", "Lo que pasa es que …"]},
+    {"titel": "Hören: Nachrichtenstil",
+     "text": "Nachrichtensprache benutzt Passiv, Konditional für Unbestätigtes und lange Nominalgruppen: »El presunto autor habría huido«. Die Sprecher betonen Zahlen und Namen stark. Tipp: Hör zuerst auf Wer, Was, Wo, dann auf Einzelheiten.",
+     "beispiele": ["Según fuentes oficiales …", "El sospechoso habría huido en moto.", "Fueron detenidas dos personas."]},
+    {"titel": "Formell sprechen am Telefon",
+     "text": "Bei Behörden und Firmen spricht man ruhiger, vollständiger und mit usted. Statt »Quiero …« sagt man »Quisiera …« oder »Le llamo para …«. Namen buchstabiert man mit Ländernamen oder Vornamen: »D de Dinamarca, A de Argentina«.",
+     "beispiele": ["Le llamo para consultar sobre …", "Quisiera hablar con el encargado.", "Weber: W de Washington, E de España …"]},
+]
+
+SPICKZETTEL = [
+    {"situation": "Verhandeln", "saetze": [
+        ["¿Hay margen para negociar?", "Gibt es Verhandlungsspielraum?"],
+        ["Le hago una contraoferta.", "Ich mache Ihnen ein Gegenangebot."],
+        ["Acepto, con tal de que …", "Ich nehme an, vorausgesetzt, dass …"],
+        ["Esa cláusula no me convence.", "Diese Klausel überzeugt mich nicht."],
+        ["Lo voy a pensar y le respondo mañana.", "Ich denke darüber nach und antworte Ihnen morgen."],
+        ["¿Me lo puede enviar por escrito?", "Können Sie mir das schriftlich schicken?"]]},
+    {"situation": "Gepäck verloren", "saetze": [
+        ["Mi maleta no ha llegado.", "Mein Koffer ist nicht angekommen."],
+        ["Aquí tiene el talón de equipaje.", "Hier ist der Gepäckabschnitt."],
+        ["Es una maleta negra, mediana, con una cinta roja.", "Es ist ein schwarzer, mittelgroßer Koffer mit rotem Band."],
+        ["¿Me la pueden enviar al hotel?", "Können Sie ihn mir ins Hotel schicken?"],
+        ["¿Me da un número de referencia?", "Geben Sie mir eine Vorgangsnummer?"],
+        ["Necesito comprar ropa. ¿Me lo reembolsan?", "Ich muss Kleidung kaufen. Wird mir das erstattet?"]]},
+    {"situation": "Diskutieren", "saetze": [
+        ["Quisiera matizar lo que dijiste.", "Ich möchte das, was du gesagt hast, etwas präzisieren."],
+        ["No es que no esté de acuerdo, sino que …", "Nicht dass ich nicht einverstanden bin, sondern …"],
+        ["Hasta cierto punto tienes razón.", "Bis zu einem gewissen Punkt hast du recht."],
+        ["Eso no tiene nada que ver.", "Das hat nichts damit zu tun."],
+        ["Vamos a ver los dos lados.", "Schauen wir uns beide Seiten an."],
+        ["En eso estamos de acuerdo.", "Darin sind wir uns einig."]]},
+    {"situation": "Entschuldigen und versöhnen", "saetze": [
+        ["Lo siento mucho, fue sin querer.", "Es tut mir sehr leid, das war keine Absicht."],
+        ["Siento no haberte avisado.", "Es tut mir leid, dass ich dir nicht Bescheid gesagt habe."],
+        ["Creo que fue un malentendido.", "Ich glaube, das war ein Missverständnis."],
+        ["No te guardo rencor.", "Ich bin dir nicht böse."],
+        ["¿Hacemos las paces?", "Vertragen wir uns wieder?"],
+        ["Tienes razón, me equivoqué.", "Du hast recht, ich habe mich geirrt."]]},
+    {"situation": "Formelle E-Mail", "saetze": [
+        ["Estimado señor / Estimada señora …:", "Sehr geehrter Herr / Sehr geehrte Frau …,"],
+        ["Me dirijo a usted para …", "Ich wende mich an Sie, um …"],
+        ["Le agradecería que …", "Ich wäre Ihnen dankbar, wenn …"],
+        ["Le adjunto …", "Anbei sende ich Ihnen …"],
+        ["Quedo a la espera de su respuesta.", "Ich freue mich auf Ihre Antwort."],
+        ["Atentamente, …", "Mit freundlichen Grüßen, …"]]},
+]
+
+MISCHRUNDEN = [
+    {"titel": "Welcher Subjuntivo?", "nach": ["g01", "g02", "g03"],
+     "erkennen": "Hauptsatz Präsens, Futur, Imperativ → Subjuntivo Präsens (venga) oder Perfekt (haya venido). Hauptsatz Vergangenheit oder Konditional → imperfecto de subjuntivo (viniera).",
+     "uebungen": [
+        L("Quiero que ___ (tú, venir).", "vengas", "Präsens → Subj. Präsens.", de="Ich möchte, dass du kommst."),
+        L("Quería que ___ (tú, venir).", "vinieras", "Vergangenheit → imperfecto.", de="Ich wollte, dass du kommst."),
+        L("Me alegra que ___ (tú, venir) ayer.", ["vinieras", "hayas venido"], "Gefühl jetzt über gestern: beides üblich.", de="Es freut mich, dass du gestern gekommen bist."),
+        L("Me alegra que ___ (tú, venir) hoy.", "hayas venido", "gerade geschehen → Perfekt.", de="Es freut mich, dass du heute gekommen bist."),
+        L("Me gustaría que me ___ (tú, llamar).", "llamaras", "Konditional → imperfecto.", de="Ich hätte gern, dass du mich anrufst."),
+        L("Dile que me ___ (él, esperar).", "espere", "Imperativ → Präsens.", de="Sag ihm, er soll auf mich warten."),
+     ]},
+    {"titel": "Reale oder irreale Bedingung?", "nach": ["g04", "g05"],
+     "erkennen": "Gut möglich → si + Präsens, Futur/Präsens. Unwahrscheinlich jetzt → si + imperfecto de subjuntivo, Konditional. Vorbei → si + hubiera + Partizip, habría + Partizip.",
+     "uebungen": [
+        L("Si ___ (yo, tener) tiempo mañana, te ayudo.", "tengo", "gut möglich → Präsens.", de="Wenn ich morgen Zeit habe, helfe ich dir."),
+        L("Si ___ (yo, tener) más tiempo, aprendería a bucear.", "tuviera", "unwahrscheinlich → imperfecto de subjuntivo.", de="Wenn ich mehr Zeit hätte, würde ich tauchen lernen."),
+        L("Si ___ (yo, tener) tiempo ayer, habría ido.", "hubiera tenido", "vorbei → hubiera + Partizip.", de="Wenn ich gestern Zeit gehabt hätte, wäre ich gegangen."),
+        L("Si llueve, nos ___ (quedar) en casa.", "quedamos", "real → Präsens.", de="Wenn es regnet, bleiben wir zu Hause."),
+        L("Si fuera tú, no lo ___ (hacer).", "haría", "irreal → Konditional.", de="Wenn ich du wäre, würde ich es nicht tun."),
+        A("Was ist richtig?", ["Si habría sabido, …", "Si hubiera sabido, …"], 1, "Nach si nie Konditional."),
+     ]},
+    {"titel": "Indikativ oder Subjuntivo nach Bindewörtern?", "nach": ["g10", "g11", "g13"],
+     "erkennen": "Immer Subjuntivo: a menos que, con tal de que, en caso de que, sin que, para que. Immer Indikativ: porque, como, ya que, puesto que. Beides je nach Sinn: aunque (obwohl / auch wenn), siempre que (jedes Mal / sofern), cuando (Gewohnheit / Zukunft).",
+     "uebungen": [
+        L("No fui porque ___ (estar) enfermo.", "estaba", "Grund → Indikativ.", de="Ich ging nicht, weil ich krank war."),
+        L("Iré, a menos que ___ (estar) enfermo.", "esté", "a menos que → Subjuntivo.", de="Ich komme, es sei denn, ich bin krank."),
+        L("Aunque ___ (estar) cansado, voy. (bin es)", "estoy", "Tatsache → Indikativ.", de="Obwohl ich müde bin, gehe ich."),
+        L("Aunque mañana ___ (estar) cansado, iré.", "esté", "vielleicht → Subjuntivo.", de="Auch wenn ich morgen müde bin, gehe ich."),
+        L("Ya que ___ (tú, estar) aquí, ayúdame.", "estás", "ya que → Indikativ.", de="Da du schon hier bist, hilf mir."),
+        L("Siempre que ___ (yo, venir) aquí, llueve.", "vengo", "jedes Mal → Indikativ.", de="Jedes Mal, wenn ich hierherkomme, regnet es."),
+     ]},
+    {"titel": "Information oder Aufforderung?", "nach": ["g19", "g20"],
+     "erkennen": "Wird eine Information weitergegeben → Indikativ (dijo que estaba). Wird eine Aufforderung weitergegeben → Subjuntivo (dijo que estuviera).",
+     "uebungen": [
+        L("Me dijo que ___ (él, llegar) tarde. (Information)", "llegaría", "Futur → Konditional.", de="Er sagte, er würde spät kommen."),
+        L("Me dijo que no ___ (yo, llegar) tarde. (Aufforderung)", "llegara", "Aufforderung → Subjuntivo.", de="Er sagte, ich solle nicht zu spät kommen."),
+        L("Nos escribió que ___ (estar) todo bien.", "estaba", "Information.", de="Er schrieb uns, dass alles in Ordnung sei."),
+        L("Nos escribió que lo ___ (nosotros, llamar).", "llamáramos", "Aufforderung.", de="Er schrieb uns, wir sollten ihn anrufen."),
+        A("»Sie sagte, sie habe keine Zeit.«", ["Dijo que no tenía tiempo.", "Dijo que no tuviera tiempo."], 0, "Information → Indikativ."),
+     ]},
+    {"titel": "Unabsichtlich oder mit Absicht?", "nach": ["g16", "g18"],
+     "erkennen": "Absicht oder Verantwortung → normales Verb (rompí, olvidé). Ist es einem passiert → se + me/te/le + Verb (se me rompió, se me olvidó).",
+     "uebungen": [
+        A("Du hast im Ärger mit Absicht einen Teller zerbrochen.", ["Rompí el plato.", "Se me rompió el plato."], 0, "Absicht → rompí."),
+        A("Der Teller ist dir aus der Hand gerutscht.", ["Rompí el plato.", "Se me rompió el plato."], 1, "Versehen → se me rompió."),
+        L("Se me ___ (olvidar) las llaves.", "olvidaron", "Verb nach der Sache.", de="Ich habe die Schlüssel vergessen."),
+        L("¿Te acuerdas ___ mí?", "de", "acordarse de.", de="Erinnerst du dich an mich?"),
+        L("Se ___ cayó el helado. (ihr)", "le", "ihr → le.", de="Ihr ist das Eis heruntergefallen."),
+     ]},
+]
+
+BRUECKEN = [
+    {"nach": "g07", "muster": "-ieren / -iert → -ado / -ido",
+     "erklaerung": "Viele Partizipien kannst du aus dem Deutschen ableiten: aus -iert wird -ado. Im Passiv passen sie sich an: la ciudad fue fundada.",
+     "beispiele": [["organisiert", "organizado"], ["informiert", "informado"], ["kontrolliert", "controlado"], ["publiziert", "publicado"], ["restauriert", "restaurado"]]},
+    {"nach": "g14", "muster": "-ent → -ente, -enz → -encia",
+     "erklaerung": "Wortfamilien bleiben erhalten: aus einem Adjektiv auf -ente wird oft ein Nomen auf -encia.",
+     "beispiele": [["evident – Evidenz", "evidente – la evidencia"], ["konsequent – Konsequenz", "consecuente – la consecuencia"], ["frequent – Frequenz", "frecuente – la frecuencia"], ["präsent – Präsenz", "presente – la presencia"]]},
+    {"nach": "g22", "muster": "-ismus → -ismo, -ist → -ista",
+     "erklaerung": "Zu einem Wort auf -ismo gibt es oft eine Person auf -ista, die für Mann und Frau gleich ist: el / la periodista.",
+     "beispiele": [["Journalismus – Journalist", "el periodismo – el / la periodista"], ["Tourismus – Tourist", "el turismo – el / la turista"], ["Optimismus – Optimist", "el optimismo – el / la optimista"], ["Egoismus – Egoist", "el egoísmo – el / la egoísta"]]},
+    {"nach": "g29", "muster": "un- → in- / im- / des-",
+     "erklaerung": "Die deutsche Vorsilbe un- entspricht oft in-, vor p und b im-, bei Verben und Partizipien des-.",
+     "beispiele": [["unmöglich", "imposible"], ["unabhängig", "independiente"], ["unbekannt", "desconocido"], ["unglücklich", "infeliz / desgraciado"], ["unsicher", "inseguro"]]},
+    {"nach": "g25", "muster": "-tion → -ción, -sion → -sión",
+     "erklaerung": "Auf B2 kommen viele abstrakte Nomen. Sie folgen fast immer dem bekannten Muster und sind weiblich.",
+     "beispiele": [["Kolonisation", "la colonización"], ["Konstitution / Verfassung", "la constitución"], ["Revolution", "la revolución"], ["Expansion", "la expansión"], ["Tradition", "la tradición"]]},
+]
+
+STOLPERFALLEN = [
+    {"titel": "Falsche Freunde (B2)", "eintraege": [
+        ["el éxito", "heißt Erfolg, nicht »Ausgang« (Ausgang = la salida)"],
+        ["la decepción", "heißt Enttäuschung, nicht »Täuschung« (Täuschung = el engaño)"],
+        ["la educación", "heißt oft Erziehung oder gutes Benehmen (mala educación = schlechtes Benehmen), nicht nur Bildung"],
+        ["simpático", "heißt nett, freundlich, nicht »sympathisch« im Sinne von »mag ich«"],
+        ["la carrera", "heißt Studium, Laufbahn oder Rennen, nicht »Karriere« allein"],
+        ["el argumento", "heißt Argument, aber auch Handlung (eines Films)"],
+        ["el suceso", "heißt Ereignis oder Vorfall, nicht »Erfolg« (= el éxito)"],
+        ["discutir", "heißt diskutieren, aber oft auch streiten"],
+    ]},
+    {"titel": "Typische Fehler (B2)", "eintraege": [
+        ["Si tendría tiempo …", "Nach si nie Konditional: Si tuviera tiempo …"],
+        ["Si habría sabido …", "Nach si: Si hubiera sabido …"],
+        ["como si es", "Nach como si immer imperfecto de subjuntivo: como si fuera."],
+        ["Quería que vengas.", "Zeitenfolge: Quería que vinieras."],
+        ["Busco a alguien que habla inglés.", "Gesucht, unbekannt → Subjuntivo: que hable."],
+        ["Se me olvidé.", "Das Verb passt zur Sache: Se me olvidó (el libro)."],
+        ["Estimado señor Pérez,", "Nach der Anrede im Spanischen ein Doppelpunkt: Estimado señor Pérez:"],
+        ["Hubo un accidente, muriendo …", "Gerundio nicht für spätere Folgen: … y murieron …"],
+    ]},
+]
