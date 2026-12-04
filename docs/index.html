@@ -7,90 +7,157 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Vokal">
-<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1d1f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Vokal</title>
 <style>
 :root{
-  --bg:#f6f3ee; --fl:#fffdf9; --fl2:#efeae2; --tx:#25231f; --tx2:#6b665d; --li:#ddd6ca;
-  --ak:#2f6f6a; --ak-tx:#ffffff; --ak2:#e3efed; --gut:#2f6f4a; --gut-bg:#e5f0e8; --fast:#8a6514; --fast-bg:#f6edd9;
-  --fehl:#9a3b2e; --fehl-bg:#f6e4e0; --dom:#a3561f;
-  --r:14px; --schrift:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
-  --serif:"New York","Iowan Old Style",Georgia,serif;
+  --bg:#f4f0e8; --bg2:#ebe5da; --fl:#fffdf9; --fl2:#f1ece3; --tx:#1f1d1a; --tx2:#6e675c; --tx3:#9a9286; --li:#e4dccf;
+  --ak:#2b6b66; --ak-dunkel:#1f524e; --ak-tx:#ffffff; --ak2:#e1eeeb; --ak3:#c9e0dc;
+  --warm:#b8643a; --warm2:#f6e6da;
+  --gut:#2e6a48; --gut-bg:#e3efe6; --fast:#8a6514; --fast-bg:#f6ecd6;
+  --fehl:#9a3b2e; --fehl-bg:#f6e3df; --dom:#a3561f;
+  --schatten:0 1px 2px rgba(60,45,25,.05),0 6px 20px -8px rgba(60,45,25,.14);
+  --schatten-gross:0 2px 4px rgba(60,45,25,.05),0 18px 40px -16px rgba(43,107,102,.35);
+  --r:20px; --r-klein:14px;
+  --schrift:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;
+  --leiste-bg:rgba(255,253,249,.82);
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#1b1d1f; --fl:#24272a; --fl2:#2d3134; --tx:#ece8e1; --tx2:#a39d93; --li:#3a3e42;
-  --ak:#7fbdb6; --ak-tx:#10201f; --ak2:#22393a; --gut:#8fcca4; --gut-bg:#1f3428; --fast:#e0bd6c; --fast-bg:#3a3020;
-  --fehl:#ec9a8c; --fehl-bg:#3d2522; --dom:#e39a62;
+  --bg:#121416; --bg2:#191c1e; --fl:#1d2023; --fl2:#272b2e; --tx:#eee9e1; --tx2:#a7a095; --tx3:#7a746b; --li:#30353a;
+  --ak:#86c4bc; --ak-dunkel:#a4d6cf; --ak-tx:#0e1f1d; --ak2:#1d3332; --ak3:#28484594;
+  --warm:#e39a6c; --warm2:#3a2a20;
+  --gut:#93cfa8; --gut-bg:#1c3125; --fast:#e2c070; --fast-bg:#352c1b;
+  --fehl:#ee9d8f; --fehl-bg:#3a2321; --dom:#e39a62;
+  --schatten:0 1px 2px rgba(0,0,0,.3),0 8px 24px -10px rgba(0,0,0,.5);
+  --schatten-gross:0 2px 4px rgba(0,0,0,.3),0 18px 40px -16px rgba(0,0,0,.6);
+  --leiste-bg:rgba(29,32,35,.8);
 }}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--schrift);font-size:17px;line-height:1.5}
-body{padding:env(safe-area-inset-top) 0 0;min-height:100vh;min-height:100dvh}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--schrift);font-size:17px;line-height:1.55}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);min-height:100vh;min-height:100dvh;
+  background:radial-gradient(120% 60% at 50% -10%,var(--bg2),var(--bg) 60%) fixed;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
-#app{max-width:640px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0 0 .5em}
-h1{font-size:1.7rem} h2{font-size:1.3rem} h3{font-size:1.08rem}
+button{touch-action:manipulation}
+#app{max-width:620px;margin:0 auto;padding:20px 20px calc(110px + env(safe-area-inset-bottom))}
+.einblenden{animation:ein .32s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:2.1rem;letter-spacing:-.02em} h2{font-size:1.45rem} h3{font-size:1.12rem}
 p{margin:0 0 .8em}
 .leise{color:var(--tx2)} .klein{font-size:.88rem}
-.karte{background:var(--fl);border:1px solid var(--li);border-radius:var(--r);padding:18px;margin:0 0 14px}
-.knopf{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;background:var(--ak);color:var(--ak-tx);font-weight:600;cursor:pointer;margin:8px 0;text-align:center}
-.knopf.zwei{background:var(--fl2);color:var(--tx)}
-.knopf.text{background:none;color:var(--ak);padding:10px}
+.oben{font-size:.74rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--warm);margin:0 0 .5em}
+.karte{background:var(--fl);border-radius:var(--r);padding:20px;margin:0 0 16px;box-shadow:var(--schatten)}
+.karte .karte{box-shadow:none;background:var(--fl2)}
+.knopf{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;padding:14px 18px;
+  background:var(--ak);color:var(--ak-tx);font-weight:600;font-size:1.02rem;cursor:pointer;margin:10px 0;text-align:center;
+  box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 6px 16px -8px var(--ak);transition:transform .12s ease,filter .12s ease}
+.knopf:active{transform:scale(.98);filter:brightness(.95)}
+.knopf.zwei{background:var(--fl2);color:var(--tx);box-shadow:none}
+.karte .knopf.zwei{background:var(--fl2)}
+.knopf.text{background:none;color:var(--ak);padding:10px;min-height:44px;box-shadow:none}
 .knopf:disabled{opacity:.45}
-.reihe{display:flex;gap:8px;flex-wrap:wrap} .reihe>.knopf{flex:1;min-width:0}
-.wahl{display:block;width:100%;text-align:left;border:1px solid var(--li);background:var(--fl);border-radius:12px;padding:13px 15px;margin:8px 0;cursor:pointer}
+.reihe{display:flex;gap:10px;flex-wrap:wrap} .reihe>.knopf{flex:1;min-width:0}
+.wahl{display:block;width:100%;text-align:left;border:1.5px solid transparent;background:var(--fl);border-radius:var(--r-klein);padding:15px 17px;margin:10px 0;cursor:pointer;
+  box-shadow:var(--schatten);transition:border-color .15s,background .15s,transform .12s}
+.wahl:active{transform:scale(.99)}
 .wahl.an{border-color:var(--ak);background:var(--ak2)}
 .wahl.richtig{border-color:var(--gut);background:var(--gut-bg)} .wahl.falsch{border-color:var(--fehl);background:var(--fehl-bg)}
-.es{font-family:var(--serif);font-size:1.55rem;line-height:1.3}
-.es-m{font-family:var(--serif);font-size:1.15rem}
-.dom{color:var(--dom);font-size:.8rem;font-weight:600;letter-spacing:.02em}
-.laut{border:1px solid var(--li);background:var(--fl2);border-radius:999px;padding:6px 12px;font-size:.9rem;cursor:pointer;margin:2px 4px 2px 0}
-.eingabe{width:100%;font-size:1.2rem;padding:12px 14px;border-radius:12px;border:1px solid var(--li);background:var(--fl);outline:none}
-.eingabe:focus{border-color:var(--ak)}
-.tasten{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.tasten button{min-width:40px;padding:8px 10px;border-radius:10px;border:1px solid var(--li);background:var(--fl2);font-size:1.05rem}
-.rueck{border-radius:12px;padding:12px 14px;margin:10px 0}
-.rueck.gut{background:var(--gut-bg);color:var(--gut)} .rueck.fast{background:var(--fast-bg);color:var(--fast)} .rueck.fehl{background:var(--fehl-bg);color:var(--fehl)}
+.es{font-family:var(--serif);font-size:2rem;line-height:1.25;letter-spacing:-.01em;margin-bottom:.35em}
+.es-m{font-family:var(--serif);font-size:1.2rem;line-height:1.4}
+.dom{color:var(--dom);font-size:.74rem;font-weight:650;letter-spacing:.06em}
+.laut{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--ak2);color:var(--ak-dunkel);border-radius:999px;padding:8px 14px 8px 11px;min-height:38px;
+  font-size:.88rem;font-weight:600;cursor:pointer;margin:4px 6px 4px 0;transition:background .15s,transform .12s}
+.laut:active{transform:scale(.96)}
+.laut svg{width:17px;height:17px;flex:none}
+.laut.spielt{background:var(--ak);color:var(--ak-tx)}
+.laut.nur-icon{padding:8px;width:38px;justify-content:center}
+.eingabe{width:100%;font-size:1.25rem;padding:14px 16px;border-radius:var(--r-klein);border:1.5px solid var(--li);background:var(--fl);outline:none;transition:border-color .15s,box-shadow .15s}
+.eingabe:focus{border-color:var(--ak);box-shadow:0 0 0 4px var(--ak2)}
+.tasten{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tasten button{min-width:44px;min-height:44px;padding:8px 10px;border-radius:12px;border:0;background:var(--fl);box-shadow:var(--schatten);font-size:1.1rem;font-family:var(--serif)}
+.rueck{border-radius:var(--r-klein);padding:14px 16px;margin:12px 0;line-height:1.5}
+.rueck.gut{background:var(--gut-bg);box-shadow:inset 3px 0 0 var(--gut)} .rueck.fast{background:var(--fast-bg);box-shadow:inset 3px 0 0 var(--fast)} .rueck.fehl{background:var(--fehl-bg);box-shadow:inset 3px 0 0 var(--fehl)}
 .rueck b{color:var(--tx)}
-.bewerten{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
-.bewerten button{border:1px solid var(--li);background:var(--fl);border-radius:12px;padding:12px 4px;font-size:.86rem;cursor:pointer}
-.bewerten button.vorschlag{border-color:var(--ak);background:var(--ak2);font-weight:600}
-.hinweis{background:var(--ak2);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:.95rem}
-.hinweis .knopf{margin:8px 0 0;padding:9px;width:auto;display:inline-block}
+.bewerten{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.bewerten button{position:relative;border:1.5px solid transparent;background:var(--fl);box-shadow:var(--schatten);border-radius:var(--r-klein);padding:16px 4px 12px;min-height:64px;font-size:.84rem;font-weight:550;cursor:pointer;line-height:1.25}
+.bewerten button::before{content:"";display:block;width:8px;height:8px;border-radius:50%;margin:0 auto 7px;background:var(--tx3)}
+.bewerten button[data-g="1"]::before{background:var(--fehl)} .bewerten button[data-g="2"]::before{background:var(--fast)}
+.bewerten button[data-g="3"]::before{background:var(--gut)} .bewerten button[data-g="4"]::before{background:var(--ak)}
+.bewerten button.vorschlag{border-color:var(--ak);background:var(--ak2)}
+.bewerten button:active{transform:scale(.97)}
+.hinweis{position:relative;background:var(--fl);border-radius:var(--r-klein);padding:14px 16px 12px 50px;margin:0 0 16px;font-size:.94rem;line-height:1.5;color:var(--tx2);
+  box-shadow:inset 3px 0 0 var(--warm),var(--schatten)}
+.hinweis::before{content:"i";position:absolute;left:16px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--warm2);color:var(--warm);
+  font:italic 700 .82rem/22px var(--serif);text-align:center}
+.hinweis .knopf{margin:8px 0 0 -10px;padding:6px 10px;min-height:36px;width:auto;display:inline-flex;background:none;color:var(--ak);box-shadow:none;font-size:.92rem}
 .leiste[hidden]{display:none}
-.leiste{position:fixed;left:0;right:0;bottom:0;background:var(--fl);border-top:1px solid var(--li);display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:5}
-.leiste button{background:none;border:0;padding:6px 10px;font-size:.78rem;color:var(--tx2);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:70px}
-.leiste button.an{color:var(--ak);font-weight:600}
-.leiste svg{width:24px;height:24px}
-.kopf{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
-.fortschritt-balken{height:6px;background:var(--fl2);border-radius:3px;overflow:hidden;flex:1}
-.fortschritt-balken i{display:block;height:100%;background:var(--ak);transition:width .3s}
-.zeile{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--li)}
+.leiste{position:fixed;left:0;right:0;bottom:0;background:var(--leiste-bg);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);
+  border-top:.5px solid var(--li);display:flex;justify-content:space-around;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.leiste button{background:none;border:0;padding:6px 4px 4px;font-size:.7rem;font-weight:550;color:var(--tx3);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:1;min-height:50px}
+.leiste button span{display:grid;place-items:center;width:56px;height:30px;border-radius:999px;transition:background .2s}
+.leiste button.an{color:var(--ak)}
+.leiste button.an span{background:var(--ak2)}
+.leiste svg{width:23px;height:23px}
+.kopf{display:flex;align-items:center;gap:14px;margin:-4px 0 18px}
+.schliessen{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--fl);box-shadow:var(--schatten);color:var(--tx2);cursor:pointer}
+.schliessen svg{width:18px;height:18px}
+.fortschritt-balken{height:8px;background:var(--li);border-radius:999px;overflow:hidden;flex:1}
+.fortschritt-balken i{display:block;height:100%;background:linear-gradient(90deg,var(--ak),var(--ak-dunkel));border-radius:999px;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.zeile{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--li)}
 .zeile:last-child{border-bottom:0}
-.liste-knopf{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--li);padding:13px 0;text-align:left;cursor:pointer}
+.liste-knopf{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--li);padding:15px 0;min-height:52px;text-align:left;cursor:pointer}
+.liste-knopf::after{content:"›";color:var(--tx3);font-size:1.4rem;line-height:1;margin-left:4px}
 .liste-knopf:last-child{border-bottom:0}
-.dialog-zeile{padding:8px 0;border-bottom:1px solid var(--li)} .dialog-zeile:last-child{border-bottom:0}
-.sprecher{font-size:.8rem;color:var(--tx2);font-weight:600}
-.md table{border-collapse:collapse;margin:8px 0 12px;width:100%;font-size:.95rem}
-.md td,.md th{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left}
+.dialog-zeile{padding:12px 0;border-bottom:1px solid var(--li)} .dialog-zeile:last-child{border-bottom:0}
+.sprecher{font-size:.72rem;color:var(--warm);font-weight:650;letter-spacing:.07em;text-transform:uppercase}
+.md table{border-collapse:collapse;margin:10px 0 14px;width:100%;font-size:.95rem}
+.md td,.md th{border-bottom:1px solid var(--li);padding:8px 8px;text-align:left}
+.md th{font-size:.8rem;color:var(--tx2);font-weight:600}
 .md ul{padding-left:1.2em;margin:0 0 .8em}
-.kasten{border-left:3px solid var(--ak);padding:8px 12px;background:var(--fl2);border-radius:0 10px 10px 0;margin:12px 0}
-.zahl{font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1}
+.md li{margin:.25em 0}
+.kasten{padding:14px 16px;background:var(--fl2);border-radius:var(--r-klein);margin:14px 0}
+.karte .kasten{background:var(--bg)}
+.zahl{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1;color:var(--ak);margin-bottom:4px}
 .raster{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.raster .karte{margin:0;padding:14px;text-align:center}
-.balken{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--fl2);margin:10px 0}
+.raster .karte{margin:0;padding:16px 8px;text-align:center}
+.balken{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--fl2);margin:12px 0}
 .balken i:nth-child(1){background:var(--ak)} .balken i:nth-child(2){background:var(--fast)}
-.baustein{display:inline-block;border:1px solid var(--li);background:var(--fl);border-radius:10px;padding:8px 12px;margin:4px;cursor:pointer;font-size:1.05rem}
-.bau-ziel{min-height:56px;border:1px dashed var(--li);border-radius:12px;padding:6px;margin:10px 0}
+.baustein{display:inline-block;border:0;background:var(--fl);box-shadow:var(--schatten);border-radius:12px;padding:10px 14px;margin:4px;cursor:pointer;font-size:1.08rem;font-family:var(--serif)}
+.bau-ziel{min-height:60px;border:1.5px dashed var(--li);border-radius:var(--r-klein);padding:6px;margin:12px 0}
 .gross{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;justify-content:center;padding:24px;text-align:center}
-.gross .es{font-size:2.4rem}
-.wahlreihe{display:flex;gap:8px;flex-wrap:wrap}.wahlreihe .wahl{flex:1;min-width:120px;text-align:center}
-.aufnahme{width:72px;height:72px;border-radius:50%;border:0;background:var(--fehl);color:#fff;font-weight:600;margin:10px auto;display:block}
-.aufnahme.laeuft{animation:puls 1.2s infinite}
-@keyframes puls{50%{opacity:.6}}
-@media (prefers-reduced-motion:reduce){.aufnahme.laeuft{animation:none}}
+.gross .es{font-size:2.6rem}
+.wahlreihe{display:flex;gap:8px;flex-wrap:wrap}.wahlreihe .wahl{flex:1;min-width:120px;text-align:center;margin:4px 0;box-shadow:none;background:var(--fl2)}
+.wahlreihe .wahl.an{background:var(--ak2)}
+.aufnahme{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;border:0;background:var(--fehl);color:#fff;margin:14px auto 8px;cursor:pointer;
+  box-shadow:0 0 0 8px var(--fehl-bg),0 10px 24px -8px var(--fehl);transition:transform .12s}
+.aufnahme:active{transform:scale(.95)}
+.aufnahme svg{width:32px;height:32px}
+.aufnahme.laeuft{animation:puls 1.4s ease-in-out infinite}
+@keyframes puls{50%{box-shadow:0 0 0 16px var(--fehl-bg),0 10px 24px -8px var(--fehl)}}
+/* Heute */
+.datum{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);margin:6px 0 2px}
+.gruss{margin-bottom:.15em}
+.gruss-de{color:var(--tx2);margin:0 0 22px}
+.heute-karte{padding:24px 22px 22px;background:linear-gradient(160deg,var(--fl) 0%,var(--fl) 55%,var(--ak2) 140%);box-shadow:var(--schatten-gross)}
+.heute-karte h2{font-size:1.6rem;margin-bottom:.3em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--fl2);color:var(--tx2);border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:550}
+.chip.ak{background:var(--ak2);color:var(--ak-dunkel)}
+.heute-karte .knopf{margin-top:18px}
+.ruhig{display:flex;align-items:center;gap:12px;padding:16px 18px}
+.ruhig .zahl{font-size:1.8rem;margin:0}
+/* Willkommen */
+.marke{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:linear-gradient(150deg,#3a8580,#1f524e);color:#f6f1e8;
+  font:600 2.2rem/1 var(--serif);box-shadow:var(--schatten-gross);margin:9vh 0 22px}
+.wort-vorn{text-align:center;padding:36px 20px 26px}
+.wort-vorn .es{font-size:2.6rem}
+.wort-vorn .laut{margin:4px 3px}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -238,8 +305,22 @@ async function sprich(text, langsam = false){
     await new Promise(r => setTimeout(r, 450));
   }
 }
-const lautKnoepfe = (text) => `<button class="laut" data-sprich="${esc(text)}">▶ Hören</button><button class="laut" data-sprich="${esc(text)}" data-langsam="1">Langsam</button>`;
-document.addEventListener("click", e => { const b = e.target.closest("[data-sprich]"); if (b) { e.preventDefault(); sprich(b.dataset.sprich, !!b.dataset.langsam); } });
+const ICON = {
+  laut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  langsam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M10 2h4"/></svg>',
+  zu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  mikro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  stopp:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>'
+};
+const lautKnopf = (text, langsam = false, nurIcon = false) => `<button class="laut${nurIcon ? " nur-icon" : ""}" data-sprich="${esc(text)}"${langsam ? ' data-langsam="1"' : ""} aria-label="${langsam ? "Langsam hören" : "Hören"}">${langsam ? ICON.langsam : ICON.laut}${nurIcon ? "" : (langsam ? "Langsam" : "Hören")}</button>`;
+const lautKnoepfe = (text) => lautKnopf(text) + lautKnopf(text, true);
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-sprich]"); if (!b) return;
+  e.preventDefault();
+  document.querySelectorAll(".laut.spielt").forEach(x => x.classList.remove("spielt"));
+  b.classList.add("spielt");
+  Promise.resolve(sprich(b.dataset.sprich, !!b.dataset.langsam)).finally(() => b.classList.remove("spielt"));
+});
 
 /* ---------- Aufnahme (mit Ausweichlösung) ---------- */
 const Aufnahme = {
@@ -326,7 +407,7 @@ const TABS = [
 ];
 function leiste(sichtbar){
   const l = $("#leiste"); l.hidden = !sichtbar; if (!sichtbar) return;
-  l.innerHTML = TABS.map(([id,name,icon]) => `<button data-tab="${id}" class="${ansicht===id?"an":""}" aria-label="${name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>${name}</button>`).join("");
+  l.innerHTML = TABS.map(([id,name,icon]) => `<button data-tab="${id}" class="${ansicht===id?"an":""}" aria-label="${name}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span>${name}</button>`).join("");
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { ansicht = b.dataset.tab; unterAnsicht = null; zeige(); } });
 function zeige(){
@@ -336,7 +417,7 @@ function zeige(){
   leiste(true);
   ({ heute:seiteHeute, bibliothek:seiteBibliothek, fortschritt:seiteFortschritt, einstellungen:seiteEinstellungen })[ansicht]();
 }
-const app = (html) => { $("#app").innerHTML = html; };
+const app = (html) => { const a = $("#app"); a.classList.remove("einblenden"); a.innerHTML = html; void a.offsetWidth; a.classList.add("einblenden"); };
 const istStandalone = () => window.navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 
 /* ---------- Planung eines Tages ---------- */
@@ -383,27 +464,31 @@ function planHeute(){
 function seiteHeute(){
   const p = planHeute(), ix = index(), ks = KS();
   const l = p.lid ? ix.l[p.lid] : null, kap = p.lid ? ix.lk[p.lid] : null;
-  let text;
-  const teilName = { dialog:"Dialog", grammatik:"Grammatik", woerter:"neue Wörter", sprechen:"Sprechen" };
-  if (!p.wdh.length && !p.teile.length) text = "Für heute ist alles erledigt. Morgen geht es weiter.";
-  else {
-    const stuecke = [];
-    if (p.wdh.length) stuecke.push(`${p.wdh.length} Wiederholung${p.wdh.length===1?"":"en"}`);
-    if (p.teile.length) stuecke.push(`aus der Lektion „${l.titel}“: ${p.teile.map(t=>teilName[t]).join(", ")}`);
-    text = `Heute: ${stuecke.join(" und ")}. Etwa ${p.minuten} Minuten.`;
-  }
+  const teilName = { dialog:"Dialog", grammatik:"Grammatik", woerter:"Neue Wörter", sprechen:"Sprechen" };
+  const leer = !p.wdh.length && !p.teile.length;
   const sicher = Object.entries(ks.karten).filter(([id,c]) => id.endsWith(":e") && !c.neu && c.s > 21).length;
-  let html = `<h1>Heute</h1>`;
+  const std = new Date().getHours();
+  const [gruss, grussDe] = std < 12 ? ["Buenos días","Guten Morgen"] : std < 19 ? ["Buenas tardes","Guten Tag"] : ["Buenas noches","Guten Abend"];
+  const datum = new Date().toLocaleDateString("de-DE", { weekday:"long", day:"numeric", month:"long" });
+  let html = `<p class="datum">${esc(datum)}</p><h1 class="gruss">${gruss}</h1><p class="gruss-de">${grussDe}. Schön, dass du da bist.</p>`;
   if (!istStandalone() && !S.installHinweis) html += `<div class="hinweis">Tipp: Füge Vokal über „Teilen“ → „Zum Home-Bildschirm“ hinzu. Dann startet es wie eine App und funktioniert offline. Achtung: Safari und die Home-Bildschirm-App speichern getrennt. Lerne am besten nur in der App.<br><button class="knopf zwei" id="install-ok">Verstanden</button></div>`;
   if (speicherFehler) html += `<div class="rueck fehl">Der Speicher ist voll. Bitte sichere deinen Fortschritt in den Einstellungen.</div>`;
   if (exportFaellig()) html += `<div class="hinweis">Deine letzte Sicherung ist eine Weile her. Du kannst sie in den Einstellungen in einer Minute erstellen.<br><button class="knopf zwei" data-tab="einstellungen">Zu den Einstellungen</button></div>`;
-  html += `<div class="karte"><p class="es-m">${esc(text)}</p>`;
-  if (p.rest > 0) html += `<p class="leise klein">${p.rest} weitere Karten sind fällig. Sie werden auf die nächsten Tage verteilt, damit es nicht zu viel wird.</p>`;
-  if (kap && p.teile.length) html += `<p class="leise klein">Kapitel: ${esc(kap.titel)}</p>`;
-  if (p.wdh.length || p.teile.length) html += `<button class="knopf" id="start">Beginnen</button>`;
-  else if (p.lid) html += `<button class="knopf zwei" id="extra">Trotzdem etwas Neues lernen</button>`;
+  html += `<div class="karte heute-karte">`;
+  if (leer) {
+    html += `<p class="oben">Heute</p><h2>Für heute ist alles erledigt</h2><p class="leise">Morgen geht es weiter. Was du gelernt hast, setzt sich jetzt.</p>`;
+    if (p.lid) html += `<button class="knopf zwei" id="extra">Trotzdem etwas Neues lernen</button>`;
+  } else {
+    html += `<p class="oben">${p.teile.length && kap ? esc(kap.titel) : "Heute"}</p><h2>${p.teile.length ? esc(l.titel) : "Wiederholen"}</h2>`;
+    html += `<div class="chips"><span class="chip ak">etwa ${p.minuten} Min.</span>`;
+    if (p.wdh.length) html += `<span class="chip">${p.wdh.length} Wiederholung${p.wdh.length===1?"":"en"}</span>`;
+    p.teile.forEach(x => html += `<span class="chip">${teilName[x]}</span>`);
+    html += `</div>`;
+    if (p.rest > 0) html += `<p class="leise klein" style="margin-top:10px">${p.rest} weitere Karten sind fällig. Sie werden auf die nächsten Tage verteilt, damit es nicht zu viel wird.</p>`;
+    html += `<button class="knopf" id="start">Beginnen</button>`;
+  }
   html += `</div>`;
-  html += `<p class="leise klein">${sicher} Wörter sitzen sicher im Langzeitgedächtnis.</p>`;
+  html += `<div class="karte ruhig"><div class="zahl">${sicher}</div><div class="leise klein">${sicher === 1 ? "Wort sitzt" : "Wörter sitzen"} sicher im Langzeitgedächtnis.</div></div>`;
   app(html);
   $("#install-ok")?.addEventListener("click", () => { S.installHinweis = true; speichern(); zeige(); });
   $("#start")?.addEventListener("click", () => Sitzung.start(baueSitzung(p)));
@@ -450,7 +535,7 @@ const Sitzung = {
   zeigen(){
     const s = this.schritte[this.pos]; if (!s) return this.ende();
     const anteil = Math.round(this.pos / Math.max(1, this.schritte.length - 1) * 100);
-    const kopf = `<div class="kopf"><button class="knopf text" id="abbrechen" style="width:auto;margin:0;padding:6px 0">Beenden</button><div class="fortschritt-balken"><i style="width:${anteil}%"></i></div></div>`;
+    const kopf = `<div class="kopf"><button class="schliessen" id="abbrechen" aria-label="Sitzung beenden">${ICON.zu}</button><div class="fortschritt-balken"><i style="width:${anteil}%"></i></div></div>`;
     const f = { karte:schrittKarte, dialog:schrittDialog, denkfrage:schrittDenkfrage, erklaerung:schrittErklaerung, uebung:schrittUebung,
                 einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss }[s.typ];
     f(s, kopf);
@@ -495,8 +580,8 @@ function schrittKarte(s, kopf){
     $("#ok").onclick = () => { s.problemGezeigt = true; Sitzung.zeigen(); }; sprich(w.es); return;
   }
   if (k.richtung === "e" || S.einstellungen.eingabe === "aufdecken" && k.richtung === "a") {
-    const vorn = k.richtung === "e" ? `<p class="es">${esc(w.es)}</p>${lautKnoepfe(w.es)}` : `<p class="es-m">${esc(w.de)}</p><p class="leise klein">Wie heißt das auf Spanisch?</p>`;
-    app(kopf + hinweis(k.richtung === "e" ? "erkennen" : "abrufen") + `<div class="karte">${vorn}</div><button class="knopf" id="auf">Aufdecken</button>`);
+    const vorn = k.richtung === "e" ? `<p class="oben">Was bedeutet</p><p class="es">${esc(w.es)}</p>${lautKnoepfe(w.es)}` : `<p class="oben">Auf Spanisch</p><p class="es">${esc(w.de)}</p><p class="leise klein">Wie heißt das auf Spanisch?</p>`;
+    app(kopf + hinweis(k.richtung === "e" ? "erkennen" : "abrufen") + `<div class="karte wort-vorn">${vorn}</div><button class="knopf" id="auf">Aufdecken</button>`);
     if (k.richtung === "e") sprich(w.es);
     $("#auf").onclick = () => {
       app(kopf + `<div class="karte">${wortRueckseite(w)}</div><p class="leise klein">Wie gut wusstest du es?</p>` + bewertenLeiste(0) + hinweis("bewerten"));
@@ -534,7 +619,7 @@ function tastenAn(sel){
 /* --- Einführung eines neuen Wortes --- */
 function schrittEinfuehrung(s, kopf){
   const w = index().w[s.wid];
-  app(kopf + `<p class="leise klein">Neues Wort</p><div class="karte">${wortRueckseite(w)}</div><button class="knopf" id="ok">Weiter</button>`);
+  app(kopf + `<p class="oben">Neues Wort</p><div class="karte">${wortRueckseite(w)}</div><button class="knopf" id="ok">Weiter</button>`);
   sprich(w.es);
   $("#ok").onclick = () => { const ks = KS(); const t = ks.tage[heute()] = ks.tage[heute()] || { neu:0, wdh:0 }; t.neu++; Sitzung.stat.neu++; speichern(); Sitzung.weiter(); };
 }
@@ -542,9 +627,9 @@ function schrittEinfuehrung(s, kopf){
 /* --- Dialog --- */
 function schrittDialog(s, kopf){
   const l = index().l[s.lid], kap = index().lk[s.lid];
-  app(kopf + hinweis("dialog") + `<p class="leise klein">${esc(kap.titel)}</p><h2>${esc(l.titel)}</h2>
+  app(kopf + hinweis("dialog") + `<p class="oben">${esc(kap.titel)}</p><h2>${esc(l.titel)}</h2>
     <div class="karte">${l.dialog.map((z,i) => `<div class="dialog-zeile"><div class="sprecher">${esc(z.sprecher)}</div><div class="es-m">${esc(z.es)}</div>
-      <div class="leise klein uebers" hidden>${esc(z.de)}</div><button class="laut" data-sprich="${esc(z.es)}">▶</button><button class="laut" data-sprich="${esc(z.es)}" data-langsam="1">Langsam</button></div>`).join("")}</div>
+      <div class="leise klein uebers" hidden>${esc(z.de)}</div>${lautKnopf(z.es, false, true)}${lautKnopf(z.es, true)}</div>`).join("")}</div>
     <div class="reihe"><button class="knopf zwei" id="alle">Alles abspielen</button><button class="knopf zwei" id="de">Übersetzung zeigen</button></div>
     ${l.notiz ? `<div class="kasten klein">${esc(l.notiz)}</div>` : ""}
     ${kap.kultur ? `<div class="kasten klein">${esc(kap.kultur)}</div>` : ""}
@@ -557,7 +642,7 @@ function schrittDialog(s, kopf){
 /* --- Grammatik --- */
 function schrittDenkfrage(s, kopf){
   const g = index().g[s.gid], d = g.denkfrage;
-  app(kopf + hinweis("denkfrage") + `<p class="leise klein">Was meinst du?</p><div class="karte"><p class="es-m">${esc(d.frage)}</p>
+  app(kopf + hinweis("denkfrage") + `<p class="oben">Was meinst du?</p><div class="karte"><p class="es-m">${esc(d.frage)}</p>
     ${d.optionen.map((o,i) => `<button class="wahl" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="aus"></div>`);
   document.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
     document.querySelectorAll("[data-i]").forEach(x => { x.disabled = true; if (+x.dataset.i === d.richtig) x.classList.add("richtig"); });
@@ -569,7 +654,7 @@ function schrittDenkfrage(s, kopf){
 function grammatikHtml(g){
   const br = (K().bruecken||[]).filter(b => b.nach === g.id);
   return `<h2>${esc(g.titel)}</h2><p class="leise">${esc(g.kurz)}</p><div class="karte md">${md(g.erklaerung)}</div>
-    <div class="karte">${g.beispiele.map(b => `<div class="dialog-zeile"><div class="es-m">${esc(b.es)}</div><div class="leise klein">${esc(b.de)}</div><button class="laut" data-sprich="${esc(b.es)}">▶</button></div>`).join("")}</div>
+    <div class="karte">${g.beispiele.map(b => `<div class="dialog-zeile"><div class="es-m">${esc(b.es)}</div><div class="leise klein">${esc(b.de)}</div>${lautKnopf(b.es, false, true)}</div>`).join("")}</div>
     ${br.map(b => `<div class="kasten"><b>Das kannst du schon: ${esc(b.muster)}</b><p class="klein">${esc(b.erklaerung)}</p>${b.beispiele.map(([de,es]) => `<div class="klein">${esc(de)} → <span class="es-m">${esc(es)}</span></div>`).join("")}</div>`).join("")}
     ${g.typische_fehler ? `<div class="kasten"><b>Typische Fehler</b><div class="md klein">${g.typische_fehler.map(f => md(f)).join("")}</div></div>` : ""}`;
 }
@@ -594,7 +679,7 @@ function schrittUebung(s, kopf){
   const g = s.g || index().g[s.gid], u = s.u || g.uebungen[s.i];
   const id = s.id || `g:${g.id}:${s.i}`;
   const titel = s.karte ? (id.startsWith("m:") ? `Mischrunde: ${g.titel}` : `Grammatik: ${g.titel}`) : `Übung zu: ${g.titel}`;
-  let html = kopf + (s.neu ? hinweis("uebung") : "") + `<p class="leise klein">${esc(titel)}</p><div class="karte">${uebungFrageHtml(u)}</div>`;
+  let html = kopf + (s.neu ? hinweis("uebung") : "") + `<p class="oben">${esc(titel)}</p><div class="karte">${uebungFrageHtml(u)}</div>`;
   if (u.typ === "auswahl") html += u.optionen.map((o,i) => `<button class="wahl" data-i="${i}">${esc(o)}</button>`).join("");
   else if (u.typ === "bauen") html += `<div class="bau-ziel" id="ziel"></div><div id="vorrat">${mischen(u.loesung.map((t,i)=>[t,i])).map(([t,i]) => `<button class="baustein" data-b="${i}">${esc(t)}</button>`).join("")}</div><button class="knopf" id="pruef">Prüfen</button>`;
   else html += `<input class="eingabe" id="ein" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="es" placeholder="Antwort …">${tasten()}<button class="knopf" id="pruef">Prüfen</button><button class="knopf text" id="weiss-nicht">Weiß ich nicht</button>`;
@@ -605,7 +690,7 @@ function schrittUebung(s, kopf){
     const satz = loesungText(u);
     $("#aus").innerHTML = `<div class="rueck ${stufe}">${{gut:"Richtig.",fast:"Fast richtig.",fehl:"Noch nicht."}[stufe]}
       ${stufe!=="gut" && antwort ? `<br>Deine Antwort: <b>${esc(antwort)}</b>` : ""}<br>Lösung: <b>${esc(satz)}</b><br>${esc(u.hinweis)}</div>
-      <button class="laut" data-sprich="${esc(satz)}">▶ Hören</button><button class="knopf" id="ok">Weiter</button>`;
+      ${lautKnopf(satz)}<button class="knopf" id="ok">Weiter</button>`;
     sprich(satz);
     $("#ok").onclick = () => {
       const gNote = { gut:3, fast:2, fehl:1 }[stufe];
@@ -685,7 +770,7 @@ function schrittSprechen(s, kopf){
   const ohneAufnahme = !Aufnahme.moeglich() || Sitzung.aufnahmeKaputt;
   const hinweise = hoerhinweise(s.text);
   app(kopf + hinweis("sprechen") + (ohneAufnahme ? hinweis("mitsprechen") : hinweis("mikrofon")) +
-    `<p class="leise klein">Sprechen</p><div class="karte"><p class="es">${esc(s.text)}</p>${lautKnoepfe(s.text)}</div>
+    `<div class="karte wort-vorn"><p class="oben">Sprechen</p><p class="es" style="font-size:1.9rem">${esc(s.text)}</p>${lautKnoepfe(s.text)}</div>
      <div class="kasten"><b>Worauf du achten kannst</b>${hinweise.map(x => `<p class="klein" style="margin:.4em 0 0">${x}</p>`).join("")}</div>
      <div id="sp"></div>
      ${Erkennung.verfuegbar() && !Sitzung.erkennungKaputt ? `<div id="erk-box"><button class="knopf zwei" id="erk">Versteht mich das iPhone? (Test)</button><p class="klein leise" id="erk-txt">Optional: Sprich den Satz, das iPhone schreibt auf, was es verstanden hat. Das ist keine Bewertung, Spracherkennung irrt sich oft.</p></div>` : ""}
@@ -697,16 +782,16 @@ function schrittSprechen(s, kopf){
   };
   if (ohneAufnahme) mitsprechen("");
   else {
-    $("#sp").innerHTML = `<button class="aufnahme" id="rec" aria-label="Aufnahme">Aufn.</button><p class="leise klein" style="text-align:center" id="rec-txt">Tippen, Satz sprechen, nochmal tippen. Danach hörst du erst das Original, dann dich.</p>`;
+    $("#sp").innerHTML = `<button class="aufnahme" id="rec" aria-label="Aufnahme starten">${ICON.mikro}</button><p class="leise klein" style="text-align:center" id="rec-txt">Tippen, Satz sprechen, nochmal tippen. Danach hörst du erst das Original, dann dich.</p>`;
     let laeuft = false;
     $("#rec").onclick = async () => {
       const knopf = $("#rec");
       if (!laeuft) {
-        try { window.speechSynthesis?.cancel(); await Aufnahme.start(); laeuft = true; knopf.classList.add("laeuft"); knopf.textContent = "Stopp"; $("#rec-txt").textContent = "Nimmt auf …"; }
+        try { window.speechSynthesis?.cancel(); await Aufnahme.start(); laeuft = true; knopf.classList.add("laeuft"); knopf.innerHTML = ICON.stopp; knopf.setAttribute("aria-label","Aufnahme stoppen"); $("#rec-txt").textContent = "Nimmt auf …"; }
         catch(e){ Sitzung.aufnahmeKaputt = true; mitsprechen("Das Mikrofon ist gerade nicht verfügbar. Wir machen es ohne Aufnahme."); }
         return;
       }
-      laeuft = false; knopf.classList.remove("laeuft"); knopf.textContent = "Aufn.";
+      laeuft = false; knopf.classList.remove("laeuft"); knopf.innerHTML = ICON.mikro; knopf.setAttribute("aria-label","Aufnahme starten");
       try {
         await Aufnahme.stopp();
         $("#rec-txt").innerHTML = `<button class="knopf zwei" id="vgl">Nochmal vergleichen: Original, dann du</button><span class="klein leise">Achte auf die Punkte oben. Klingt etwas anders, nimm dich einfach noch einmal auf.</span>`;
@@ -796,7 +881,7 @@ function seiteBibliothek(){
   }
   if (art === "lek") {
     const l = ix.l[id], g = l.grammatik ? ix.g[l.grammatik] : null;
-    app(zurueck + `<h1>${esc(l.titel)}</h1><div class="karte">${l.dialog.map(z => `<div class="dialog-zeile"><div class="sprecher">${esc(z.sprecher)}</div><div class="es-m">${esc(z.es)}</div><div class="leise klein">${esc(z.de)}</div><button class="laut" data-sprich="${esc(z.es)}">▶</button></div>`).join("")}</div>
+    app(zurueck + `<h1>${esc(l.titel)}</h1><div class="karte">${l.dialog.map(z => `<div class="dialog-zeile"><div class="sprecher">${esc(z.sprecher)}</div><div class="es-m">${esc(z.es)}</div><div class="leise klein">${esc(z.de)}</div>${lautKnopf(z.es, false, true)}</div>`).join("")}</div>
       <h3>Wörter</h3><div class="karte">${l.woerter.map(w => wortZeile(ix.w[w])).join("")}</div>
       ${g ? `<button class="knopf zwei" data-u="gr:${g.id}">Grammatik: ${esc(g.titel)}</button>` : ""}
       ${ks.lektionen[id]?.fertig ? "" : `<button class="knopf" id="lernen">Diese Lektion jetzt lernen</button>`}`);
@@ -824,11 +909,11 @@ function seiteBibliothek(){
   }
   if (art === "spick") {
     app(zurueck + `<h1>Reise-Spickzettel</h1><p class="leise klein">Tippe auf einen Satz, um ihn groß zu zeigen.</p>${k.spickzettel.map(sz => `<div class="karte"><h3>${esc(sz.situation)}</h3>${sz.saetze.map(([es,de]) =>
-      `<div class="zeile"><button class="wahl" style="margin:0;border:0;padding:4px 0;background:none" data-gross="${esc(es)}" data-de="${esc(de)}"><span class="es-m">${esc(es)}</span><br><span class="leise klein">${esc(de)}</span></button><button class="laut" data-sprich="${esc(es)}">▶</button></div>`).join("")}</div>`).join("")}`);
+      `<div class="zeile"><button class="wahl" style="margin:0;border:0;padding:4px 0;background:none" data-gross="${esc(es)}" data-de="${esc(de)}"><span class="es-m">${esc(es)}</span><br><span class="leise klein">${esc(de)}</span></button>${lautKnopf(es, false, true)}</div>`).join("")}</div>`).join("")}`);
     binden();
     document.querySelectorAll("[data-gross]").forEach(b => b.onclick = () => {
       const o = document.createElement("div"); o.className = "gross";
-      o.innerHTML = `<p class="es">${esc(b.dataset.gross)}</p><p class="leise">${esc(b.dataset.de)}</p><button class="knopf zwei" data-sprich="${esc(b.dataset.gross)}">▶ Vorlesen</button><button class="knopf text">Schließen</button>`;
+      o.innerHTML = `<p class="es">${esc(b.dataset.gross)}</p><p class="leise">${esc(b.dataset.de)}</p><button class="knopf zwei" data-sprich="${esc(b.dataset.gross)}">${ICON.laut.replace("<svg ","<svg width=\"20\" height=\"20\" ")}Vorlesen</button><button class="knopf text">Schließen</button>`;
       o.querySelector(".text").onclick = () => o.remove(); document.body.appendChild(o);
     });
     return;
@@ -847,7 +932,7 @@ function wortZeile(w){
   const c = KS().karten[`w:${w.id}:e`];
   const status = !c || c.neu ? "" : c.s > 21 ? "sicher" : "in Arbeit";
   return `<div class="zeile"><span><span class="es-m">${esc(w.es)}</span> ${w.dialekt ? `<span class="dom">${esc(w.dialekt)}</span>` : ""}<br><span class="leise klein">${esc(w.de)}</span></span>
-    <span style="text-align:right"><span class="leise klein">${status}</span><br><button class="laut" data-sprich="${esc(w.es)}">▶</button></span></div>`;
+    <span style="text-align:right"><span class="leise klein">${status}</span><br>${lautKnopf(w.es, false, true)}</span></div>`;
 }
 
 /* ---------- Fortschritt ---------- */
@@ -932,7 +1017,7 @@ function onboarding(){
   const weiter = () => { obSchritt++; onboarding(); };
   const spar = `<button class="knopf text" id="skip">Überspringen</button>`;
   const seiten = [
-    () => `<h1 style="margin-top:12vh">Vokal</h1><p class="es-m">Ruhig und gründlich eine Sprache lernen.</p>
+    () => `<div class="marke">V</div><h1>Vokal</h1><p class="es-m">Ruhig und gründlich eine Sprache lernen.</p>
       <p>Vokal erklärt dir jede Regel auf Deutsch, fragt dich mit Karteikarten ab und plant, wann du was wiederholst. Es gibt keine Punkte, keine Serien und keinen Druck. Pausen sind in Ordnung.</p>
       <p class="leise">Erster Kurs: lateinamerikanisches Standardspanisch, mit Reisesituationen aus der Dominikanischen Republik.</p><button class="knopf" id="ok">Einrichten</button>`,
     () => `<h2>Wie viel Zeit möchtest du pro Tag lernen?</h2><p class="leise">Danach richtet sich, wie viel Neues kommt. Du kannst das jederzeit ändern.</p>
@@ -941,7 +1026,7 @@ function onboarding(){
       <label class="klein leise" for="reise">Reisedatum, falls bekannt</label><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"><button class="knopf" id="ok">Weiter</button>${spar}`,
     () => `<h2>Kannst du schon etwas Spanisch?</h2>
       <button class="wahl" id="null">Ich fange bei null an</button><button class="wahl" id="check">Ich kann schon etwas – kurz prüfen (10 Wörter)</button>`,
-    () => `<h2>Ton und Mikrofon</h2><p>So klingt die Stimme auf deinem Gerät:</p><button class="knopf zwei" data-sprich="Hola, me llamo Vokal. ¿Cómo estás?">▶ Probe hören</button>
+    () => `<h2>Ton und Mikrofon</h2><p>So klingt die Stimme auf deinem Gerät:</p><button class="knopf zwei" data-sprich="Hola, me llamo Vokal. ¿Cómo estás?">${ICON.laut.replace("<svg ","<svg width=\"20\" height=\"20\" ")}Probe hören</button>
       <p class="klein leise">Stimme: ${esc(stimme()?.name || "noch keine gefunden")} ${stimme() ? "("+esc(stimme().lang)+")" : ""}. Du kannst sie später in den Einstellungen wechseln.</p>
       <p>Beim Sprechen nimmst du dich auf und hörst dich direkt nach dem Original. Dazu gibt es konkrete Hinweise, worauf du achten kannst. Bewerten musst du dich nicht. Die Aufnahme bleibt auf deinem Gerät.</p>
       <button class="knopf zwei" id="mik">Mikrofon testen</button><p id="mik-msg" class="klein"></p><button class="knopf" id="ok">Weiter</button>`,
@@ -973,7 +1058,7 @@ function einstufung(fertig){
   const frage = () => {
     if (i >= probe.length) return fertig();
     const w = probe[i];
-    app(`<p class="leise klein">Einstufung ${i+1} von ${probe.length}</p><div class="karte"><p class="es">${esc(w.es)}</p></div><p>Weißt du, was das heißt?</p>
+    app(`<p class="oben">Einstufung ${i+1} von ${probe.length}</p><div class="karte"><p class="es">${esc(w.es)}</p></div><p>Weißt du, was das heißt?</p>
       <button class="knopf zwei" id="auf">Auflösen</button><div id="aus"></div>`);
     $("#auf").onclick = () => { $("#aus").innerHTML = `<p class="es-m">${esc(w.de)}</p><div class="reihe"><button class="knopf zwei" id="n">Wusste ich nicht</button><button class="knopf" id="j">Wusste ich</button></div>`;
       $("#n").onclick = () => { i++; frage(); };
@@ -989,7 +1074,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (078229a8)";
+const APP_VERSION = "04.12.2026 (1d034e35)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});

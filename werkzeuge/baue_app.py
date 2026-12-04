@@ -35,21 +35,28 @@ self.addEventListener("fetch", e => {{
 
 (ziel / "manifest.webmanifest").write_text(json.dumps({
     "name": "Vokal", "short_name": "Vokal", "lang": "de", "start_url": "./", "scope": "./",
-    "display": "standalone", "background_color": "#f6f3ee", "theme_color": "#f6f3ee",
+    "display": "standalone", "background_color": "#f4f0e8", "theme_color": "#f4f0e8",
     "icons": [{"src": "icon-180.png", "sizes": "180x180", "type": "image/png"},
               {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]
 }, ensure_ascii=False, indent=1), encoding="utf-8")
 
 def icon(groesse):
-    b = Image.new("RGB", (groesse, groesse), "#2f6f6a")
+    # ruhiger Verlauf von hellem zu dunklem Petrol, Serifen-V, kleiner warmer Punkt
+    oben, unten = (58, 133, 128), (24, 74, 70)
+    b = Image.new("RGB", (groesse, groesse))
+    px = b.load()
+    for y in range(groesse):
+        for x in range(groesse):
+            f = (x + y) / (2 * (groesse - 1))
+            px[x, y] = tuple(int(o + (u - o) * f) for o, u in zip(oben, unten))
     d = ImageDraw.Draw(b)
     schrift = None
-    for kandidat in ("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"):
-        if pathlib.Path(kandidat).exists(): schrift = ImageFont.truetype(kandidat, int(groesse * 0.58)); break
+    for kandidat in ("/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"):
+        if pathlib.Path(kandidat).exists(): schrift = ImageFont.truetype(kandidat, int(groesse * 0.62)); break
     schrift = schrift or ImageFont.load_default()
-    d.text((groesse / 2, groesse * 0.47), "V", fill="#f6f3ee", font=schrift, anchor="mm")
-    r = groesse * 0.05
-    d.ellipse((groesse * 0.70 - r, groesse * 0.78 - r, groesse * 0.70 + r, groesse * 0.78 + r), fill="#e0bd6c")
+    d.text((groesse / 2, groesse * 0.50), "V", fill="#f6f1e8", font=schrift, anchor="mm")
+    r = groesse * 0.045
+    d.ellipse((groesse * 0.74 - r, groesse * 0.74 - r, groesse * 0.74 + r, groesse * 0.74 + r), fill="#e39a6c")
     return b
 icon(180).save(ziel / "icon-180.png"); icon(512).save(ziel / "icon-512.png")
 (ziel / ".nojekyll").write_text("")
