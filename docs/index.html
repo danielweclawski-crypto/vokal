@@ -141,6 +141,30 @@ p{margin:0 0 .8em}
 .md li{margin:.25em 0}
 .kasten{padding:14px 16px;background:var(--fl2);border-radius:var(--r-klein);margin:14px 0}
 .karte .kasten{background:var(--bg)}
+details.info summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+details.info summary::-webkit-details-marker{display:none}
+details.info summary h3{margin:0}
+details.info .i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--fl2);color:var(--tx2);font:600 .8rem/24px var(--serif);text-align:center;font-style:italic}
+details.info[open] .i{background:var(--ak2);color:var(--ak)}
+details.info p{margin:8px 0 2px}
+details.info{margin-bottom:10px}
+.fs-gross{display:flex;align-items:baseline;gap:10px;margin-top:4px}.fs-gross .zahl{font-size:3rem;margin:0}
+.fs-legende{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--tx2)}
+.fs-legende i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.fs-legende .p1{background:var(--ak)}.fs-legende .p2{background:var(--fast)}.fs-legende .p3{background:var(--li)}
+.fs-kurs{margin-top:12px}.zeile0{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:6px}
+.schmal{height:6px;border-radius:999px;background:var(--fl2);overflow:hidden}.schmal i{display:block;height:100%;background:var(--ak);border-radius:999px}
+.woche{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px;align-items:end}
+.woche .tag{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 6px;border-radius:14px}
+.woche .tag.nah{background:var(--ak2)}
+.woche .n{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ak);min-height:1.3em}
+.woche .saeule{height:84px;width:14px;display:flex;align-items:flex-end;justify-content:center}
+.woche .saeule i{display:block;width:100%;min-height:10px;background:var(--ak);border-radius:5px}
+.woche .tag:not(.nah) .saeule i{background:color-mix(in srgb,var(--ak) 70%,var(--fl))}
+.woche .saeule b{display:block;width:5px;height:5px;border-radius:50%;background:var(--li)}
+.woche .wt{font-size:.72rem;font-weight:600;color:var(--tx)}.woche .tag.leer .wt{color:var(--tx3)}
+.woche .dt{font-size:.68rem;color:var(--tx3);min-height:1em}
+.woche .tag.nah .wt,.woche .tag.nah .dt{color:var(--ak);font-weight:600}
 .zahl{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1;color:var(--ak);margin-bottom:4px}
 .raster{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .raster .karte{margin:0;padding:16px 8px;text-align:center}
@@ -1225,30 +1249,40 @@ function seiteFortschritt(){
   const k = E(), ks = KS(), jetzt = Date.now();
   let sicher = 0, arbeit = 0;
   k.woerter.forEach(w => { const c = ks.karten[`w:${w.id}:e`]; if (c && !c.neu) { if (c.s > 21) sicher++; else arbeit++; } });
-  const neu = k.woerter.length - sicher - arbeit;
+  const ges = k.woerter.length, neu = ges - sicher - arbeit;
   const gram = k.grammatik.filter(g => ks.grammatik[g.id]?.fertig).length;
   const lek = Object.values(ks.lektionen).filter(l => l.fertig).length, lekGes = index().reihe.length;
   const tage = [...Array(7)].map((_,i) => { const bis = new Date(); bis.setHours(23,59,59,999); const ende = bis.getTime() + i*TAG; const anf = i === 0 ? 0 : ende - TAG;
     return Object.values(ks.karten).filter(c => !c.neu && c.due > anf && c.due <= ende).length; });
-  const wt = ["So","Mo","Di","Mi","Do","Fr","Sa"]; const maxT = Math.max(1, ...tage);
   const probleme = k.woerter.filter(w => (ks.karten[`w:${w.id}:e`]?.lapses||0) >= 6 || (ks.karten[`w:${w.id}:a`]?.lapses||0) >= 6);
   const niveau = sicher < 30 ? "Du legst gerade die Grundlagen." : sicher < 150 ? "Du bist auf dem Weg durch A1." : sicher < 250 ? "Dein Wortschatz nähert sich dem Ende von A1." : "Dein Wortschatz liegt etwa auf A1-Niveau, A2 rückt näher.";
+  const pz = (a, b) => Math.round(a / Math.max(1, b) * 100);
+  const info = (titel, text) => `<details class="info"><summary><h3>${titel}</h3><span class="i" aria-label="Erklärung">i</span></summary><p class="klein leise">${text}</p></details>`;
+  const kurz = n => n === 1 ? "1 Karte" : `${n} Karten`;
   app(`<h1>Fortschritt</h1>
-    <div class="karte"><h3>Wortschatz</h3><div class="raster"><div class="karte"><div class="zahl">${sicher}</div><div class="klein leise">sicher</div></div>
-      <div class="karte"><div class="zahl">${arbeit}</div><div class="klein leise">in Arbeit</div></div><div class="karte"><div class="zahl">${neu}</div><div class="klein leise">noch neu</div></div></div>
-      <div class="balken"><i style="width:${sicher/k.woerter.length*100}%"></i><i style="width:${arbeit/k.woerter.length*100}%"></i></div>
-      <p class="klein leise">„Sicher“ heißt: Das Wort sitzt voraussichtlich länger als drei Wochen. ${esc(niveau)}</p></div>
-    <div class="karte"><div class="zeile"><span>Lektionen</span><span>${lek} von ${lekGes}</span></div><div class="zeile"><span>Grammatikthemen</span><span>${gram} von ${k.grammatik.length}</span></div></div>
-    <div class="karte"><h3>Wiederholungen in den nächsten 7 Tagen</h3>
-      <p class="klein leise">Jede Karte, die du gelernt hast, kommt nach einer Weile zurück, damit du sie nicht vergisst. So viele Karten werden an diesen Tagen wieder fällig. Du musst dir dafür nichts merken, die App plant sie automatisch in deine Tageseinheit ein.</p>
-      ${tage.some(n => n > 0) ? tage.map((n,i) => { const d = new Date(jetzt + i*TAG);
-        const name = i === 0 ? "Heute" : i === 1 ? "Morgen" : `${wt[d.getDay()]}, ${d.getDate()}.${d.getMonth()+1}.`;
-        return `<div style="display:grid;grid-template-columns:5.6em 1fr 4.6em;align-items:center;gap:10px;padding:6px 0"><span class="klein">${name}</span>
-          <span style="height:10px;border-radius:999px;background:var(--fl2);overflow:hidden"><i style="display:block;height:100%;width:${Math.round(n/maxT*100)}%;background:var(--ak);border-radius:999px"></i></span>
-          <span class="klein" style="text-align:right">${n === 0 ? "keine" : n === 1 ? "1 Karte" : n + " Karten"}</span></div>`; }).join("")
-        : `<p class="klein" style="margin:0">In den nächsten 7 Tagen ist noch nichts fällig. Sobald du Wörter gelernt hast, siehst du hier, wann sie wiederkommen.</p>`}
-      ${tage[0] ? `<p class="klein leise" style="margin:10px 0 0">„Heute“ enthält auch Karten, die schon früher fällig waren.</p>` : ""}</div>
+    <div class="karte fs-wort">
+      ${info("Wortschatz", "„Sicher“ heißt: Das Wort sitzt voraussichtlich länger als drei Wochen. „In Arbeit“ sind Wörter, die du schon gelernt hast und die noch wiederkommen.")}
+      <div class="fs-gross"><span class="zahl">${sicher}</span><span class="leise">von ${ges} Wörtern sitzen sicher</span></div>
+      <div class="balken"><i style="width:${sicher/ges*100}%"></i><i style="width:${arbeit/ges*100}%"></i></div>
+      <div class="fs-legende"><span><i class="p1"></i>${sicher} sicher</span><span><i class="p2"></i>${arbeit} in Arbeit</span><span><i class="p3"></i>${neu} noch neu</span></div>
+      <p class="klein leise" style="margin:12px 0 0">${esc(niveau)}</p></div>
+    <div class="karte"><h3>Kurs</h3>
+      <div class="fs-kurs"><div class="zeile0"><span>Lektionen</span><span class="leise">${lek} von ${lekGes}</span></div><div class="schmal"><i style="width:${pz(lek,lekGes)}%"></i></div></div>
+      <div class="fs-kurs"><div class="zeile0"><span>Grammatikthemen</span><span class="leise">${gram} von ${k.grammatik.length}</span></div><div class="schmal"><i style="width:${pz(gram,k.grammatik.length)}%"></i></div></div></div>
+    <div class="karte">
+      ${info("Wiederholungen", "Jede gelernte Karte kommt nach einer Weile zurück, damit du sie nicht vergisst. Vokal plant sie automatisch in deine Tageseinheit ein, du musst dir nichts merken. „Heute“ enthält auch Karten, die schon früher fällig waren.")}
+      <p class="klein leise" style="margin:0 0 4px">So viele Karten kommen in den nächsten Tagen zurück.</p>
+      ${tage.some(n => n > 0) ? wocheAnzeige(tage, jetzt, kurz) : `<p class="klein" style="margin:8px 0 0">Noch nichts geplant. Sobald du Wörter gelernt hast, siehst du hier, wann sie wiederkommen.</p>`}</div>
     ${probleme.length ? `<div class="karte"><h3>Problemwörter</h3><p class="klein leise">Diese Wörter wurden oft vergessen. Sie kommen mit Erklärung wieder.</p>${probleme.map(wortZeile).join("")}</div>` : ""}`);
+}
+/* Wochenleiste: sieben schmale Spalten, Heute und Morgen hervorgehoben, leere Tage nur als Punkt */
+function wocheAnzeige(tage, jetzt, kurz){
+  const wt = ["So","Mo","Di","Mi","Do","Fr","Sa"], maxT = Math.max(1, ...tage);
+  return `<div class="woche">${tage.map((n,i) => { const d = new Date(jetzt + i*TAG);
+    const name = i === 0 ? "Heute" : i === 1 ? "Morgen" : `${wt[d.getDay()]}, ${d.getDate()}.`;
+    return `<div class="tag ${i < 2 ? "nah" : ""} ${n ? "" : "leer"}" aria-label="${name}: ${n ? kurz(n) : "keine Karten"}">
+      <span class="n">${n || ""}</span><span class="saeule">${n ? `<i style="height:${Math.max(12, Math.round(n/maxT*100))}%"></i>` : `<b></b>`}</span>
+      <span class="wt">${wt[d.getDay()]}</span><span class="dt">${i === 0 ? "heute" : i === 1 ? "morgen" : d.getDate() + "."}</span></div>`; }).join("")}</div>`;
 }
 
 /* ---------- Einstellungen und Sicherung ---------- */
@@ -1376,7 +1410,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (4ae1f855)";
+const APP_VERSION = "04.12.2026 (8d30ac7d)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
