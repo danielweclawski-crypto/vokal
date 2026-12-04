@@ -184,6 +184,7 @@ details.info{margin-bottom:10px}
 .liste-knopf.gesperrt{opacity:.5;cursor:default}
 .wr-block{padding:10px 0 4px;border-top:1px solid var(--li);margin-top:8px}.wr-block .oben{margin:0 0 4px}
 .merk{margin-top:10px}.merk-kasten{border-left:3px solid var(--warm);text-align:left}.merk-feld{min-height:3.2em;font-size:1rem;resize:vertical}
+.bib-suche{margin:0 0 14px}
 .eigen-marke{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.02em;color:var(--warm);background:var(--warm2);border-radius:999px;padding:2px 8px;vertical-align:1px}
 .eigen-neu summary{list-style:none;margin-top:10px}.eigen-neu summary::-webkit-details-marker{display:none}.eigen-neu[open] summary{margin-bottom:12px}
 .eigen-weg{width:auto;padding:0 6px;font-size:.8rem}
@@ -537,7 +538,7 @@ function leiste(sichtbar){
   const l = $("#leiste"); l.hidden = !sichtbar; if (!sichtbar) return;
   l.innerHTML = TABS.map(([id,name,icon]) => `<button data-tab="${id}" class="${ansicht===id?"an":""}" aria-label="${name}"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span>${name}</button>`).join("");
 }
-document.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { ansicht = b.dataset.tab; unterAnsicht = null; zeige(); } });
+document.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { ansicht = b.dataset.tab; unterAnsicht = null; bibSuche = ""; zeige(); } });
 let ansichtHalten = false;
 /* Gleiche Seite neu zeichnen, ohne nach oben zu springen (z. B. nach einer Einstellung) */
 function aktualisieren(){ const y = window.scrollY; ansichtHalten = true; try { zeige(); } finally { ansichtHalten = false; } window.scrollTo(0, y); }
@@ -1588,7 +1589,53 @@ function schrittAbschluss(s, kopf){
 }
 
 /* ---------- Bibliothek ---------- */
-let bibNiveau = null;
+let bibNiveau = null, bibSuche = "";
+/* Suche über alles, was in der Bibliothek steht: Wörter (auch Beispielsätze und eigene Merkhilfen), Grammatik,
+   Lektionen und ihre Dialoge, Spickzettel, eigene Sätze, Geschichten, Stolperfallen. Ohne Akzente und Satzzeichen,
+   damit „como“ auch „¿Cómo?“ findet. Gruppiert, je Gruppe höchstens 8 Treffer. */
+const suchForm = t => ohneAkzent(norm(t || ""));
+function bibSucheErgebnis(eingabe){
+  const q = suchForm(eingabe); if (q.length < 2) return null;
+  const k = E(), ix = index(), ks = KS(), passt = (...t) => t.some(x => suchForm(x).includes(q)), gruppen = [];
+  const gr = (titel, eintraege) => { if (eintraege.length) gruppen.push({ titel, eintraege }); };
+  const woerter = k.woerter.filter(w => passt(w.es, w.de, w.beispiel?.es, w.beispiel?.de, merkhilfe(w.id)));
+  const rang = w => suchForm(w.es) === q || suchForm(w.de) === q ? 0 : passt(w.es, w.de) ? 1 : 2; // genau, im Wort, nur im Beispiel/Merkhilfe
+  woerter.sort((a, b) => rang(a) - rang(b));
+  gr("Wörter", woerter.map(w => ({ html: wortZeile(w) })));
+  gr("Meine Sätze", (ks.eigeneSaetze || []).filter(e => passt(e.es, e.de)).map(e => ({ u:"spick", es:e.es, de:e.de })));
+  gr("Grammatik", k.grammatik.filter(g => passt(g.titel, g.kurz)).map(g => ({ u:"gr:" + g.id, es:g.titel, de:g.kurz, deutsch:true })));
+  const lek = [];
+  for (const kap of k.kapitel) for (const l of kap.lektionen) {
+    const z = l.dialog.find(z => passt(z.es, z.de));
+    if (passt(l.titel) || z) lek.push({ u:"lek:" + l.id, es: z ? z.es : l.titel, de: z ? `${z.de} · ${l.titel}` : `${kap.niveau || "A1"} · ${kap.titel}`, deutsch: !z });
+  }
+  gr("Lektionen und Dialoge", lek);
+  const spick = []; for (const sz of k.spickzettel) for (const [es, de] of sz.saetze) if (passt(es, de)) spick.push({ u:"spick", es, de: `${de} · ${sz.situation}` });
+  gr("Reise-Spickzettel", spick);
+  const gesch = []; for (const g of (K().geschichten || [])) { const z = g.saetze.find(z => passt(z.es, z.de));
+    if (passt(g.titel) || z) gesch.push(geschichteFrei(g) ? { u:"gesch:" + g.id, es: z ? z.es : g.titel, de: z ? `${z.de} · ${g.titel}` : "Geschichte", deutsch:!z } : { es:g.titel, de:"Wird nach ihrer Lektion frei.", gesperrt:true, deutsch:true }); }
+  gr("Geschichten", gesch);
+  const stolper = []; for (const sf of k.stolperfallen) for (const [a, b] of sf.eintraege) if (passt(a, b)) stolper.push({ u:"stolper", es:a, de:`${b} · ${sf.titel}` });
+  gr("Stolperfallen", stolper);
+  return gruppen;
+}
+function bibSucheHtml(eingabe){
+  const g = bibSucheErgebnis(eingabe); if (!g) return "";
+  if (!g.length) return `<div class="karte"><p class="leise" style="margin:0">Nichts gefunden. Versuch es mit einem kürzeren Wortteil oder auf Deutsch.</p></div>`;
+  return g.map(({ titel, eintraege }) => `<h3>${esc(titel)} <span class="leise klein">${eintraege.length}</span></h3><div class="karte">${eintraege.slice(0, 8).map(e => e.html ||
+    `<button class="liste-knopf" ${e.u ? `data-u="${esc(e.u)}"` : "disabled"}><span><span class="${e.deutsch ? "" : "es-m"}">${esc(e.es)}</span><br><span class="leise klein">${esc(e.de)}</span></span>${e.gesperrt ? "" : `<span class="leise">›</span>`}</button>`).join("")}
+    ${eintraege.length > 8 ? `<p class="leise klein" style="margin:.6em 0 0">Und ${eintraege.length - 8} weitere. Genauer suchen grenzt ein.</p>` : ""}</div>`).join("");
+}
+function bibSucheBinden(){
+  const f = $("#bib-suche"); if (!f) return;
+  const zeigen = () => {
+    bibSuche = f.value; const html = bibSucheHtml(bibSuche);
+    $("#bib-treffer").innerHTML = html; $("#bib-inhalt").hidden = !!html;
+    $("#bib-treffer").querySelectorAll("[data-u]").forEach(b => b.onclick = () => { unterAnsicht = b.dataset.u; zeige(); });
+  };
+  f.addEventListener("input", zeigen); f.addEventListener("keydown", e => { if (e.key === "Enter") f.blur(); });
+  if (bibSuche) zeigen();
+}
 function seiteBibliothek(){
   const u = unterAnsicht, ix = index(), k = E(), ks = KS();
   const zurueck = `<button class="knopf text" id="zurueck" style="width:auto;padding:6px 0">‹ Bibliothek</button>`;
@@ -1598,6 +1645,8 @@ function seiteBibliothek(){
     const zeigeKap = k.kapitel.filter(kap => (kap.niveau || "A1") === bibNiveau);
     const vorher = NIVEAUS.slice(0, NIVEAUS.findIndex(x => x[0] === bibNiveau)).map(x => x[0]).filter(n => ix.niveaus.includes(n) && !niveauStand(n).durch);
     app(`<h1>Bibliothek</h1>
+      <input class="eingabe bib-suche" id="bib-suche" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Suchen: Wort, Satz, Thema …" value="${esc(bibSuche)}">
+      <div id="bib-treffer"></div><div id="bib-inhalt">
       <div class="niv-chips">${NIVEAUS.map(([n]) => { const da = ix.niveaus.includes(n), st = da ? niveauStand(n) : null;
         return `<button class="niv-chip ${n === bibNiveau ? "an" : ""} ${n === nv ? "aktuell" : ""}" data-bib-niv="${n}" ${da ? "" : "disabled"}><b>${n}</b><span>${da ? (st.durch ? "fertig" : n === nv ? "aktuell" : `${st.fertig}/${st.gesamt}`) : "bald"}</span></button>`; }).join("")}</div>
       <div class="karte"><p class="oben">Niveau ${bibNiveau} · ${esc(niveauInfo(bibNiveau)[1])}</p><p class="klein leise" style="margin:.2em 0 0">${esc(niveauInfo(bibNiveau)[2])}.</p>
@@ -1615,8 +1664,8 @@ function seiteBibliothek(){
         <button class="liste-knopf" data-u="spick">Reise-Spickzettel <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="stolper">Stolperfallen <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="hilfe">Hilfe und Hinweise <span class="leise">›</span></button>
-      </div><div id="hoer-info"></div>`);
-    binden();
+      </div><div id="hoer-info"></div></div>`);
+    binden(); bibSucheBinden();
     document.querySelectorAll("[data-bib-niv]").forEach(b => b.onclick = () => { bibNiveau = b.dataset.bibNiv; aktualisieren(); });
     $("#niv-lernen")?.addEventListener("click", ev => { niveauWechseln(ev.currentTarget.dataset.niv); aktualisieren(); });
     $("#hoertraining").onclick = () => { const h = hoerSchritte(10); if (h.length) Sitzung.start([...h, { typ:"abschluss" }], "bibliothek");

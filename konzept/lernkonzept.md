@@ -249,3 +249,8 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Auf der Rückseite jeder Wortkarte (auch eigener Sätze): „+ Eigene Merkhilfe“, bis 300 Zeichen, z. B. eine Eselsbrücke. Gilt für beide Richtungen eines Wortes.
 - Beim Abrufen erscheint sie vorn nur auf Wunsch („Meine Merkhilfe zeigen“), damit sie die Antwort nicht vorwegnimmt. Im Wörterbuch der Geschichten wird sie mit angezeigt.
 - Leeren und Speichern entfernt sie. Lokal im Kursstand (ks.merkhilfen), daher in der Sicherung.
+
+## 29. Suche in der Bibliothek (2026-12-04)
+- Suchfeld oben in der Bibliothek, ab zwei Zeichen. Sucht ohne Akzente und Satzzeichen („como“ findet „¿Cómo?“), auf Spanisch und Deutsch.
+- Durchsucht Wörter (inkl. Beispielsätze und eigener Merkhilfen), eigene Sätze, Grammatik, Lektionstitel und Dialoge, Spickzettel, Geschichten (noch gesperrte nur mit Hinweis) und Stolperfallen. Gruppiert, je Gruppe bis 8 Treffer; genaue Worttreffer zuerst.
+- Ein Treffer öffnet die passende Seite; „‹ Bibliothek“ führt zurück zur Suche. Beim Tab-Wechsel wird sie geleert.
