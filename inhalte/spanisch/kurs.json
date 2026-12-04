@@ -387,7 +387,7 @@
    "id": "k03",
    "titel": "Unterwegs",
    "beschreibung": "Nach dem Weg fragen, Bus, Sammeltaxi und Motorradtaxi.",
-   "kultur": "Die »guagua« ist das günstigste Verkehrsmittel. Größere Busunternehmen fahren mit festem Fahrplan zwischen den Städten, kleine Guaguas halten auf Zuruf. Beim Motoconcho und beim Taxi ohne Taxameter wird der Preis vor der Fahrt vereinbart. Wegbeschreibungen werden gern in »cuadras« (Häuserblocks) und mit Orientierungspunkten gegeben: »al lado del colmado« – neben dem Laden.",
+   "kultur": "Busse sind das günstigste Verkehrsmittel. Größere Busunternehmen fahren mit festem Fahrplan zwischen den Städten, kleine Busse halten auf Zuruf. Beim Motorradtaxi und beim Taxi ohne Taxameter wird der Preis vor der Fahrt vereinbart. Wegbeschreibungen werden gern in »cuadras« (Häuserblocks) und mit Orientierungspunkten gegeben: »al lado de la tienda« – neben dem Laden.",
    "lektionen": [
     {
      "id": "k03l1",
@@ -431,7 +431,7 @@
       },
       {
        "sprecher": "Señora",
-       "es": "A la orden.",
+       "es": "De nada.",
        "de": "Gern geschehen."
       }
      ],
@@ -439,12 +439,11 @@
       "¿Cómo llego al centro?",
       "¿Está lejos?",
       "Muchas gracias."
-     ],
-     "notiz": "»A la orden« (zu Diensten) hört man in der Dominikanischen Republik oft statt »de nada«."
+     ]
     },
     {
      "id": "k03l2",
-     "titel": "Mit der Guagua",
+     "titel": "Mit dem Bus",
      "grammatik": "g08",
      "woerter": [
       "w065",
@@ -461,12 +460,12 @@
      "dialog": [
       {
        "sprecher": "Daniel",
-       "es": "Buenas. Busco la guagua para Samaná.",
+       "es": "Buenas. Busco el autobús para Samaná.",
        "de": "Hallo. Ich suche den Bus nach Samaná."
       },
       {
        "sprecher": "Señor",
-       "es": "La parada está ahí. La guagua sale a las diez.",
+       "es": "La parada está ahí. El autobús sale a las diez.",
        "de": "Die Haltestelle ist dort. Der Bus fährt um zehn."
       },
       {
@@ -486,19 +485,19 @@
       },
       {
        "sprecher": "Señor",
-       "es": "En la guagua, con el cobrador.",
+       "es": "En el autobús, con el cobrador.",
        "de": "Im Bus, beim Kassierer."
       }
      ],
      "sprechen": [
-      "Busco la guagua para Samaná.",
+      "Busco el autobús para Samaná.",
       "¿Cuándo llega?",
       "Hablo un poco de español."
      ]
     },
     {
      "id": "k03l3",
-     "titel": "Motoconcho und Concho",
+     "titel": "Mototaxi und Sammeltaxi",
      "grammatik": "g10",
      "woerter": [
       "w066",
@@ -515,11 +514,11 @@
      "dialog": [
       {
        "sprecher": "Daniel",
-       "es": "¡Motoconcho! ¿Cuánto es a la playa?",
-       "de": "Motorradtaxi! Wie viel kostet es zum Strand?"
+       "es": "Perdón, ¿cuánto es a la playa?",
+       "de": "Entschuldigung, wie viel kostet es zum Strand?"
       },
       {
-       "sprecher": "Motoconchista",
+       "sprecher": "Conductor",
        "es": "Cien pesos.",
        "de": "Hundert Pesos."
       },
@@ -529,7 +528,7 @@
        "de": "Entschuldigung, ich verstehe nicht. Können Sie das langsamer wiederholen?"
       },
       {
-       "sprecher": "Motoconchista",
+       "sprecher": "Conductor",
        "es": "Cien… pesos.",
        "de": "Hundert… Pesos."
       },
@@ -557,7 +556,7 @@
    "id": "k04",
    "titel": "Essen und Trinken",
    "beschreibung": "Bestellen, dominikanisch essen, bezahlen.",
-   "kultur": "Mittags ist die Hauptmahlzeit, oft »la bandera dominicana«: Reis, Bohnen, Fleisch und Salat. In vielen Restaurants sind 18 % Steuer und 10 % Service schon auf der Rechnung (»ley« oder »servicio«). Ein kleines Extra-Trinkgeld für gute Bedienung ist trotzdem üblich. Leitungswasser trinkt man nicht, man bestellt »agua de botella«.",
+   "kultur": "Mittags ist die Hauptmahlzeit, oft Reis, Bohnen, Fleisch und Salat. In vielen Restaurants sind 18 % Steuer und 10 % Service schon auf der Rechnung (»ley« oder »servicio«). Ein kleines Extra-Trinkgeld für gute Bedienung ist trotzdem üblich. Leitungswasser trinkt man nicht, man bestellt »agua de botella«.",
    "lektionen": [
     {
      "id": "k04l1",
@@ -603,14 +602,14 @@
       },
       {
        "sprecher": "Daniel",
-       "es": "Un jugo de chinola y un agua sin gas.",
+       "es": "Un jugo de maracuyá y un agua sin gas.",
        "de": "Einen Maracujasaft und ein stilles Wasser."
       }
      ],
      "sprechen": [
       "¿Tiene el menú?",
       "Quisiera el pollo, por favor.",
-      "Un jugo de chinola."
+      "Un jugo de maracuyá."
      ]
     },
     {
@@ -642,8 +641,8 @@
       },
       {
        "sprecher": "Carmen",
-       "es": "¿Y el mangú?",
-       "de": "Und Mangú?"
+       "es": "¿Y el plato del día?",
+       "de": "Und das Tagesgericht?"
       },
       {
        "sprecher": "Daniel",
@@ -652,12 +651,12 @@
       },
       {
        "sprecher": "Carmen",
-       "es": "¿Y la bandera dominicana?",
-       "de": "Und die Bandera?"
+       "es": "¿Y el arroz con frijoles?",
+       "de": "Und Reis mit Bohnen?"
       },
       {
        "sprecher": "Daniel",
-       "es": "Arroz, habichuelas y pollo. ¡Me encanta!",
+       "es": "Arroz, frijoles y pollo. ¡Me encanta!",
        "de": "Reis, Bohnen und Hähnchen. Ich liebe es!"
       }
      ],
@@ -710,7 +709,7 @@
       },
       {
        "sprecher": "Camarero",
-       "es": "¡A la orden! Los esperamos.",
+       "es": "¡Con gusto! Los esperamos.",
        "de": "Gern! Wir erwarten Sie."
       }
      ],
@@ -725,12 +724,12 @@
   {
    "id": "k05",
    "titel": "Einkaufen und Geld",
-   "beschreibung": "Im Colmado und auf dem Markt, Preise und Geld.",
-   "kultur": "Der »colmado« an der Ecke hat fast alles: Wasser, Brot, Eier, Rum, Handyguthaben. Viele liefern sogar nach Hause (»delivery«). Auf Märkten und bei Straßenhändlern kann man freundlich handeln, im Supermarkt und Colmado nicht. Geldautomaten findet man am sichersten in Banken und Einkaufszentren. Große Scheine (2000 Pesos) sind im Colmado oft schwer zu wechseln.",
+   "beschreibung": "Im Laden und auf dem Markt, Preise und Geld.",
+   "kultur": "Die kleinen Läden an der Ecke haben fast alles: Wasser, Brot, Eier, Rum, Handyguthaben. Viele liefern sogar nach Hause. Auf Märkten und bei Straßenhändlern kann man freundlich handeln, im Supermarkt nicht. Geldautomaten findet man am sichersten in Banken und Einkaufszentren. Große Scheine (2000 Pesos) sind in kleinen Läden oft schwer zu wechseln.",
    "lektionen": [
     {
      "id": "k05l1",
-     "titel": "Im Colmado",
+     "titel": "Im Laden",
      "grammatik": "g06",
      "woerter": [
       "w122",
@@ -751,7 +750,7 @@
        "de": "Hallo. Zwei Flaschen Wasser, bitte."
       },
       {
-       "sprecher": "Colmadero",
+       "sprecher": "Vendedor",
        "es": "Aquí tiene. ¿Algo más?",
        "de": "Bitte. Sonst noch etwas?"
       },
@@ -761,7 +760,7 @@
        "de": "Nein, danke. Kann ich mit Karte zahlen?"
       },
       {
-       "sprecher": "Colmadero",
+       "sprecher": "Vendedor",
        "es": "No, solo efectivo.",
        "de": "Nein, nur bar."
       },
@@ -771,8 +770,8 @@
        "de": "Ich habe einen Tausender. Haben Sie Wechselgeld?"
       },
       {
-       "sprecher": "Colmadero",
-       "es": "Sí, no hay problema. ¿Una funda?",
+       "sprecher": "Vendedor",
+       "es": "Sí, no hay problema. ¿Una bolsa?",
        "de": "Ja, kein Problem. Eine Tüte?"
       },
       {
@@ -836,7 +835,7 @@
       },
       {
        "sprecher": "Daniel",
-       "es": "¡Dale!",
+       "es": "¡De acuerdo!",
        "de": "Abgemacht!"
       }
      ],
@@ -903,7 +902,7 @@
    "id": "k06",
    "titel": "Zeit und Verabredungen",
    "beschreibung": "Uhrzeit, Tage, Pläne machen, sich verabreden.",
-   "kultur": "Pünktlichkeit wird in der Dominikanischen Republik entspannter gesehen. »Ahorita« kann »gleich« oder »irgendwann« heißen. Bei Festen ist es normal, eine halbe Stunde später zu kommen. Busse mit Fahrplan und Ausflüge fahren aber meist pünktlich ab. Merengue und Bachata sind überall: Niemand erwartet, dass du gut tanzt, aber Mitmachen wird geschätzt.",
+   "kultur": "Pünktlichkeit wird in der Dominikanischen Republik entspannter gesehen. Bei Festen ist es normal, eine halbe Stunde später zu kommen. Busse mit Fahrplan und Ausflüge fahren aber meist pünktlich ab. Merengue und Bachata sind überall: Niemand erwartet, dass du gut tanzt, aber Mitmachen wird geschätzt.",
    "lektionen": [
     {
      "id": "k06l1",
@@ -933,7 +932,7 @@
       },
       {
        "sprecher": "Daniel",
-       "es": "¿A qué hora sale la guagua para Las Terrenas?",
+       "es": "¿A qué hora sale el autobús para Las Terrenas?",
        "de": "Um wie viel Uhr fährt der Bus nach Las Terrenas?"
       },
       {
@@ -994,8 +993,8 @@
       },
       {
        "sprecher": "Carmen",
-       "es": "Ahorita te digo.",
-       "de": "Sag ich dir gleich."
+       "es": "Más tarde te digo.",
+       "de": "Sag ich dir später."
       }
      ],
      "sprechen": [
@@ -1041,19 +1040,19 @@
       },
       {
        "sprecher": "Luis",
-       "es": "¡No importa! ¿Quedamos a las ocho y media en el colmado?",
-       "de": "Egal! Treffen wir uns um halb neun am Colmado?"
+       "es": "¡No importa! ¿Quedamos a las ocho y media en la tienda?",
+       "de": "Egal! Treffen wir uns um halb neun am Laden?"
       },
       {
        "sprecher": "Daniel",
-       "es": "¡Dale! Nos vemos.",
+       "es": "¡De acuerdo! Nos vemos.",
        "de": "Abgemacht! Wir sehen uns."
       }
      ],
      "sprechen": [
       "¿Puedes venir?",
       "¿Quedamos a las ocho?",
-      "¡Dale! Nos vemos."
+      "¡De acuerdo! Nos vemos."
      ]
     }
    ]
@@ -1062,7 +1061,7 @@
    "id": "k07",
    "titel": "Smalltalk",
    "beschreibung": "Familie, Arbeit, Menschen beschreiben, Wetter.",
-   "kultur": "Dominikaner sind neugierig und offen. Fragen nach Familie, Kindern und Beziehung sind normal und freundlich gemeint. Ein Gespräch über Baseball (»la pelota«) öffnet viele Türen: Es ist Nationalsport, noch vor Fußball. Ein Witz über das eigene Spanisch wird immer gut aufgenommen.",
+   "kultur": "Dominikaner sind neugierig und offen. Fragen nach Familie, Kindern und Beziehung sind normal und freundlich gemeint. Ein Gespräch über Baseball (»el béisbol«) öffnet viele Türen: Es ist Nationalsport, noch vor Fußball. Ein Witz über das eigene Spanisch wird immer gut aufgenommen.",
    "lektionen": [
     {
      "id": "k07l1",
@@ -1151,7 +1150,7 @@
       },
       {
        "sprecher": "Daniel",
-       "es": "¡Qué chévere! ¿Te gusta tu trabajo?",
+       "es": "¡Qué genial! ¿Te gusta tu trabajo?",
        "de": "Wie cool! Gefällt dir deine Arbeit?"
       },
       {
@@ -1163,7 +1162,7 @@
      "sprechen": [
       "¿A qué te dedicas?",
       "Trabajo en una oficina.",
-      "¡Qué chévere!"
+      "¡Qué genial!"
      ]
     },
     {
@@ -1325,17 +1324,17 @@
      "dialog": [
       {
        "sprecher": "Luis",
-       "es": "¿Qué estás haciendo? ¡Vamos al colmado, hay música!",
-       "de": "Was machst du gerade? Komm zum Colmado, da ist Musik!"
+       "es": "¿Qué estás haciendo? ¡Vamos a la plaza, hay música!",
+       "de": "Was machst du gerade? Komm zum Platz, da ist Musik!"
       },
       {
        "sprecher": "Daniel",
-       "es": "Estoy comiendo. Ahorita voy.",
-       "de": "Ich esse gerade. Ich komme gleich."
+       "es": "Estoy comiendo. Voy en diez minutos.",
+       "de": "Ich esse gerade. Ich komme in zehn Minuten."
       },
       {
        "sprecher": "Luis",
-       "es": "¡Dale! Están poniendo bachata.",
+       "es": "¡De acuerdo! Están poniendo bachata.",
        "de": "Okay! Sie spielen gerade Bachata."
       },
       {
@@ -1345,8 +1344,8 @@
       },
       {
        "sprecher": "Luis",
-       "es": "¡Salud! ¿Qué te parece? ¿Jevi, verdad?",
-       "de": "Prost! Was meinst du? Cool, oder?"
+       "es": "¡Salud! ¿Qué te parece? Divertido, ¿verdad?",
+       "de": "Prost! Was meinst du? Macht Spaß, oder?"
       }
      ],
      "sprechen": [
@@ -1509,7 +1508,7 @@
       },
       {
        "sprecher": "Recepción",
-       "es": "Lo siento. La luz vuelve en cinco minutos. Y la ducha… ahorita la arreglamos.",
+       "es": "Lo siento. La luz vuelve en cinco minutos. Y la ducha… la arreglamos ahora mismo.",
        "de": "Tut mir leid. Der Strom kommt in fünf Minuten wieder. Und die Dusche … die reparieren wir gleich."
       },
       {
@@ -1589,23 +1588,23 @@
      "dialog": [
       {
        "sprecher": "Luis",
-       "es": "Esa vaina está jevi.",
-       "de": "Das Ding ist cool."
+       "es": "Hablas muy rápido… perdón, hablo muy rápido.",
+       "de": "Du sprichst sehr schnell … Entschuldigung, ich spreche sehr schnell."
       },
       {
        "sprecher": "Daniel",
-       "es": "Perdón, ¿qué significa «vaina»?",
-       "de": "Entschuldigung, was bedeutet »vaina«?"
+       "es": "No pasa nada. ¿Qué significa «rápido»?",
+       "de": "Macht nichts. Was bedeutet »rápido«?"
       },
       {
        "sprecher": "Luis",
-       "es": "Es como «cosa». Lo decimos mucho aquí.",
-       "de": "Das ist wie »Sache«. Das sagen wir hier oft."
+       "es": "Es lo contrario de «despacio».",
+       "de": "Das Gegenteil von »despacio«."
       },
       {
        "sprecher": "Daniel",
        "es": "¿Me lo puede escribir? Así lo aprendo.",
-       "de": "Kannst du es mir aufschreiben? Dann lerne ich es."
+       "de": "Können Sie es mir aufschreiben? Dann lerne ich es."
       },
       {
        "sprecher": "Luis",
@@ -1624,62 +1623,6 @@
       "Lo siento.",
       "Poco a poco."
      ]
-    },
-    {
-     "id": "k10l4",
-     "titel": "Dominikanisch im Alltag",
-     "grammatik": null,
-     "woerter": [
-      "w253",
-      "w254",
-      "w255",
-      "w256",
-      "w257",
-      "w258",
-      "w259",
-      "w260",
-      "w261",
-      "w262",
-      "w263"
-     ],
-     "dialog": [
-      {
-       "sprecher": "Luis",
-       "es": "¡Klk, Daniel! ¿Cómo tú 'tá?",
-       "de": "Hey Daniel! Wie geht's dir?"
-      },
-      {
-       "sprecher": "Daniel",
-       "es": "Tranquilo. Pero se fue la luz en el hotel.",
-       "de": "Entspannt. Aber im Hotel ist der Strom weg."
-      },
-      {
-       "sprecher": "Luis",
-       "es": "¡Qué vaina! Ven, vamo' pa'l colmado.",
-       "de": "So ein Mist! Komm, wir gehen zum Colmado."
-      },
-      {
-       "sprecher": "Daniel",
-       "es": "Dale. ¿Tienen jugo de lechoza?",
-       "de": "Okay. Haben die Papayasaft?"
-      },
-      {
-       "sprecher": "Luis",
-       "es": "Seguro. Y guineos también. To' 'ta bien, mi pana.",
-       "de": "Klar. Und Bananen auch. Alles gut, Kumpel."
-      },
-      {
-       "sprecher": "Daniel",
-       "es": "¡Nítido!",
-       "de": "Bestens!"
-      }
-     ],
-     "sprechen": [
-      "¡Qué vaina!",
-      "¡Nítido!",
-      "Tato."
-     ],
-     "notiz": "Diese Wörter musst du nicht aktiv benutzen. Wenn du sie verstehst, verstehst du den Alltag. Benutzt du sie doch, freuen sich die meisten."
     }
    ]
   }
@@ -1791,15 +1734,14 @@
   },
   {
    "id": "w011",
-   "es": "¿Qué lo que?",
-   "de": "Was geht? / Wie läuft's?",
+   "es": "¿Cómo está usted?",
+   "de": "Wie geht es Ihnen?",
    "wortart": "wendung",
    "beispiel": {
-    "es": "¡Hey, mi pana! ¿Qué lo que?",
-    "de": "Hey, mein Freund! Was geht?"
+    "es": "Buenos días, señor. ¿Cómo está usted?",
+    "de": "Guten Morgen. Wie geht es Ihnen?"
    },
-   "notiz": "Sehr locker, nur unter Freunden. In Nachrichten oft »klk« geschrieben. Antwort z. B.: »Tranquilo.«",
-   "dominikanisch": true
+   "notiz": "Höfliche Form, siehe Grammatik tú und usted."
   },
   {
    "id": "w012",
@@ -2005,15 +1947,14 @@
   },
   {
    "id": "w031",
-   "es": "mi pana",
-   "de": "mein Kumpel",
-   "wortart": "wendung",
+   "es": "el compañero / la compañera",
+   "de": "der Kollege / die Kollegin, der Begleiter",
+   "wortart": "nomen",
    "beispiel": {
-    "es": "Él es mi pana.",
-    "de": "Er ist mein Kumpel."
+    "es": "Él es mi compañero de viaje.",
+    "de": "Er ist mein Reisebegleiter."
    },
-   "notiz": "Locker, sehr häufig in der Dominikanischen Republik.",
-   "dominikanisch": true
+   "genus": "m/f"
   },
   {
    "id": "w032",
@@ -2371,42 +2312,39 @@
   },
   {
    "id": "w065",
-   "es": "la guagua",
+   "es": "el autobús",
    "de": "der Bus",
    "wortart": "nomen",
    "beispiel": {
-    "es": "La guagua para Santo Domingo sale a las ocho.",
+    "es": "El autobús para Santo Domingo sale a las ocho.",
     "de": "Der Bus nach Santo Domingo fährt um acht."
    },
-   "genus": "f",
-   "notiz": "So sagt man in der Karibik. In Spanien: el autobús.",
-   "dominikanisch": true
+   "genus": "m",
+   "notiz": "Überall verständlich. Regional gibt es eigene Wörter, siehe Zusatzpakete."
   },
   {
    "id": "w066",
-   "es": "el motoconcho",
+   "es": "el mototaxi",
    "de": "das Motorradtaxi",
    "wortart": "nomen",
    "beispiel": {
-    "es": "Tomamos un motoconcho al pueblo.",
+    "es": "Tomamos un mototaxi al pueblo.",
     "de": "Wir nehmen ein Motorradtaxi ins Dorf."
    },
    "genus": "m",
-   "notiz": "Preis immer vor der Fahrt ausmachen.",
-   "dominikanisch": true
+   "notiz": "Preis immer vor der Fahrt ausmachen."
   },
   {
    "id": "w067",
-   "es": "el concho",
+   "es": "el taxi colectivo",
    "de": "das Sammeltaxi",
    "wortart": "nomen",
    "beispiel": {
-    "es": "El concho pasa por la calle principal.",
+    "es": "El taxi colectivo pasa por la calle principal.",
     "de": "Das Sammeltaxi fährt über die Hauptstraße."
    },
    "genus": "m",
-   "notiz": "Auto mit fester Route, das unterwegs Leute ein- und aussteigen lässt.",
-   "dominikanisch": true
+   "notiz": "Auto mit fester Route, das unterwegs Leute ein- und aussteigen lässt."
   },
   {
    "id": "w068",
@@ -2500,7 +2438,7 @@
    "de": "die Haltestelle",
    "wortart": "nomen",
    "beispiel": {
-    "es": "¿Dónde está la parada de la guagua?",
+    "es": "¿Dónde está la parada del autobús?",
     "de": "Wo ist die Bushaltestelle?"
    },
    "genus": "f"
@@ -2523,7 +2461,7 @@
    "de": "nehmen",
    "wortart": "verb",
    "beispiel": {
-    "es": "Tomo la guagua todos los días.",
+    "es": "Tomo el autobús todos los días.",
     "de": "Ich nehme jeden Tag den Bus."
    },
    "notiz": "Regelmäßig auf -ar."
@@ -2551,15 +2489,13 @@
   },
   {
    "id": "w081",
-   "es": "un chin",
+   "es": "un poquito",
    "de": "ein kleines bisschen",
    "wortart": "wendung",
    "beispiel": {
-    "es": "Dame un chin de agua.",
-    "de": "Gib mir ein kleines bisschen Wasser."
-   },
-   "notiz": "Typisch dominikanisch. Standard: un poquito.",
-   "dominikanisch": true
+    "es": "Un poquito de agua, por favor.",
+    "de": "Ein kleines bisschen Wasser, bitte."
+   }
   },
   {
    "id": "w082",
@@ -2640,7 +2576,7 @@
    "de": "Wann?",
    "wortart": "fragewort",
    "beispiel": {
-    "es": "¿Cuándo sale la guagua?",
+    "es": "¿Cuándo sale el autobús?",
     "de": "Wann fährt der Bus ab?"
    }
   },
@@ -2678,15 +2614,14 @@
   {
    "id": "w093",
    "es": "el comedor",
-   "de": "das einfache Restaurant",
+   "de": "das einfache Restaurant / der Speisesaal",
    "wortart": "nomen",
    "beispiel": {
     "es": "Comemos en un comedor cerca de la playa.",
     "de": "Wir essen in einem einfachen Lokal am Strand."
    },
    "genus": "m",
-   "notiz": "Kleines, günstiges Lokal mit Tagesgerichten. Wörtlich: Speisesaal.",
-   "dominikanisch": true
+   "notiz": "In Lateinamerika oft ein kleines, günstiges Lokal mit Tagesgerichten."
   },
   {
    "id": "w094",
@@ -2717,7 +2652,7 @@
    "de": "ich möchte / ich will",
    "wortart": "verb",
    "beispiel": {
-    "es": "Quiero un jugo de chinola.",
+    "es": "Quiero un jugo de maracuyá.",
     "de": "Ich möchte einen Maracujasaft."
    },
    "notiz": "Form von querer. Höflicher: quisiera."
@@ -2758,16 +2693,14 @@
   },
   {
    "id": "w100",
-   "es": "la chinola",
+   "es": "el maracuyá",
    "de": "die Maracuja",
    "wortart": "nomen",
    "beispiel": {
-    "es": "El jugo de chinola es mi favorito.",
+    "es": "El jugo de maracuyá es mi favorito.",
     "de": "Maracujasaft ist mein Lieblingssaft."
    },
-   "genus": "f",
-   "notiz": "Dominikanisches Wort. Sonst: el maracuyá.",
-   "dominikanisch": true
+   "genus": "m"
   },
   {
    "id": "w101",
@@ -2798,22 +2731,22 @@
    "de": "der Reis",
    "wortart": "nomen",
    "beispiel": {
-    "es": "Arroz con habichuelas, por favor.",
+    "es": "Arroz con frijoles, por favor.",
     "de": "Reis mit Bohnen, bitte."
    },
    "genus": "m"
   },
   {
    "id": "w104",
-   "es": "las habichuelas",
+   "es": "los frijoles",
    "de": "die Bohnen",
    "wortart": "nomen",
    "beispiel": {
-    "es": "Las habichuelas están muy buenas.",
+    "es": "Los frijoles están muy buenos.",
     "de": "Die Bohnen sind sehr gut."
    },
-   "genus": "f",
-   "notiz": "In der DR so. Anderswo: los frijoles."
+   "genus": "m",
+   "notiz": "In Spanien: las judías oder las alubias."
   },
   {
    "id": "w105",
@@ -2841,16 +2774,14 @@
   },
   {
    "id": "w107",
-   "es": "la bandera dominicana",
-   "de": "das dominikanische Nationalgericht",
+   "es": "el plato del día",
+   "de": "das Tagesgericht",
    "wortart": "nomen",
    "beispiel": {
-    "es": "Hoy comemos la bandera dominicana.",
-    "de": "Heute essen wir das Nationalgericht."
+    "es": "¿Cuál es el plato del día?",
+    "de": "Was ist das Tagesgericht?"
    },
-   "genus": "f",
-   "notiz": "Reis, Bohnen, Fleisch und Salat. Wörtlich: die dominikanische Flagge.",
-   "dominikanisch": true
+   "genus": "m"
   },
   {
    "id": "w108",
@@ -2862,20 +2793,19 @@
     "de": "Ich mag frittierte Kochbananen."
    },
    "genus": "m",
-   "notiz": "Gebraten als »tostones«, zerstampft als »mangú«."
+   "notiz": "Gebraten und flachgedrückt heißen sie »tostones«."
   },
   {
    "id": "w109",
-   "es": "el mangú",
-   "de": "das Kochbananenpüree",
+   "es": "el huevo",
+   "de": "das Ei",
    "wortart": "nomen",
    "beispiel": {
-    "es": "En el desayuno como mangú.",
-    "de": "Zum Frühstück esse ich Mangú."
+    "es": "En el desayuno como huevos.",
+    "de": "Zum Frühstück esse ich Eier."
    },
    "genus": "m",
-   "notiz": "Typisches dominikanisches Frühstück mit Zwiebeln, Salami, Käse und Ei.",
-   "dominikanisch": true
+   "notiz": "Das h ist stumm: »uébo«."
   },
   {
    "id": "w110",
@@ -3008,16 +2938,14 @@
   },
   {
    "id": "w122",
-   "es": "el colmado",
-   "de": "der kleine Laden an der Ecke",
+   "es": "la tienda",
+   "de": "der Laden",
    "wortart": "nomen",
    "beispiel": {
-    "es": "Voy al colmado a comprar agua.",
+    "es": "Voy a la tienda a comprar agua.",
     "de": "Ich gehe zum Laden, Wasser kaufen."
    },
-   "genus": "m",
-   "notiz": "Tante-Emma-Laden und Treffpunkt in einem. Oft mit Musik und Plastikstühlen davor.",
-   "dominikanisch": true
+   "genus": "f"
   },
   {
    "id": "w123",
@@ -3169,21 +3097,18 @@
     "es": "¿Me da una bolsa?",
     "de": "Geben Sie mir eine Tüte?"
    },
-   "genus": "f",
-   "notiz": "Umgangssprachlich in der DR oft: la funda."
+   "genus": "f"
   },
   {
    "id": "w137",
-   "es": "la funda",
-   "de": "die Tüte",
+   "es": "la botella",
+   "de": "die Flasche",
    "wortart": "nomen",
    "beispiel": {
-    "es": "Póngalo en una funda, por favor.",
-    "de": "Packen Sie es bitte in eine Tüte."
+    "es": "Dos botellas de agua, por favor.",
+    "de": "Zwei Flaschen Wasser, bitte."
    },
-   "genus": "f",
-   "notiz": "Dominikanisch. Standard: la bolsa.",
-   "dominikanisch": true
+   "genus": "f"
   },
   {
    "id": "w138",
@@ -3382,15 +3307,13 @@
   },
   {
    "id": "w157",
-   "es": "ahorita",
-   "de": "gleich / irgendwann bald",
-   "wortart": "adverb",
+   "es": "más tarde",
+   "de": "später",
+   "wortart": "wendung",
    "beispiel": {
-    "es": "Ahorita vengo.",
-    "de": "Ich komme gleich."
-   },
-   "notiz": "Dehnbar: kann in fünf Minuten oder in zwei Stunden heißen.",
-   "dominikanisch": true
+    "es": "Te llamo más tarde.",
+    "de": "Ich rufe dich später an."
+   }
   },
   {
    "id": "w158",
@@ -3502,15 +3425,13 @@
   },
   {
    "id": "w168",
-   "es": "¡Dale!",
-   "de": "Okay! / Los! / Abgemacht!",
+   "es": "¡De acuerdo!",
+   "de": "Einverstanden! / Abgemacht!",
    "wortart": "wendung",
    "beispiel": {
-    "es": "Nos vemos a las ocho. – ¡Dale!",
+    "es": "Nos vemos a las ocho. – ¡De acuerdo!",
     "de": "Wir sehen uns um acht. – Abgemacht!"
-   },
-   "notiz": "Sehr häufig in der Karibik als Zustimmung.",
-   "dominikanisch": true
+   }
   },
   {
    "id": "w169",
@@ -3735,22 +3656,19 @@
    "de": "ruhig / entspannt",
    "wortart": "adjektiv",
    "beispiel": {
-    "es": "¿Qué lo que? – Tranquilo.",
-    "de": "Was geht? – Alles entspannt."
-   },
-   "notiz": "In der DR auch die Standardantwort auf »¿Qué lo que?«."
+    "es": "El pueblo es muy tranquilo.",
+    "de": "Der Ort ist sehr ruhig."
+   }
   },
   {
    "id": "w190",
-   "es": "chévere",
-   "de": "toll / cool",
+   "es": "genial",
+   "de": "toll / super",
    "wortart": "adjektiv",
    "beispiel": {
-    "es": "¡La fiesta está chévere!",
+    "es": "¡La fiesta está genial!",
     "de": "Die Party ist super!"
-   },
-   "notiz": "Karibisch, sehr häufig.",
-   "dominikanisch": true
+   }
   },
   {
    "id": "w191",
@@ -4002,28 +3920,24 @@
   },
   {
    "id": "w214",
-   "es": "la vaina",
+   "es": "la cosa",
    "de": "das Ding / die Sache",
    "wortart": "nomen",
    "beispiel": {
-    "es": "¿Qué es esa vaina?",
+    "es": "¿Qué es esa cosa?",
     "de": "Was ist das für ein Ding?"
    },
-   "genus": "f",
-   "notiz": "Dominikanisches Allzweckwort, sehr umgangssprachlich.",
-   "dominikanisch": true
+   "genus": "f"
   },
   {
    "id": "w215",
-   "es": "jevi",
-   "de": "cool / klasse",
+   "es": "divertido / divertida",
+   "de": "lustig / unterhaltsam",
    "wortart": "adjektiv",
    "beispiel": {
-    "es": "¡Qué jevi tu sombrero!",
-    "de": "Cooler Hut!"
-   },
-   "notiz": "Von engl. »heavy«. Sehr umgangssprachlich.",
-   "dominikanisch": true
+    "es": "La fiesta es muy divertida.",
+    "de": "Die Party macht viel Spaß."
+   }
   },
   {
    "id": "w216",
@@ -4362,8 +4276,8 @@
    "de": "Was bedeutet …?",
    "wortart": "wendung",
    "beispiel": {
-    "es": "¿Qué significa «vaina»?",
-    "de": "Was bedeutet »vaina«?"
+    "es": "¿Qué significa «despacio»?",
+    "de": "Was bedeutet »despacio«?"
    }
   },
   {
@@ -4426,141 +4340,6 @@
     "de": "Können Sie es mir aufschreiben?"
    },
    "notiz": "Regelmäßig auf -ir."
-  },
-  {
-   "id": "w253",
-   "es": "la yipeta",
-   "de": "der Geländewagen / SUV",
-   "wortart": "nomen",
-   "beispiel": {
-    "es": "Tiene una yipeta nueva.",
-    "de": "Er hat einen neuen Geländewagen."
-   },
-   "genus": "f",
-   "notiz": "Von »Jeep«.",
-   "dominikanisch": true
-  },
-  {
-   "id": "w254",
-   "es": "el zafacón",
-   "de": "der Mülleimer",
-   "wortart": "nomen",
-   "beispiel": {
-    "es": "Bótalo en el zafacón.",
-    "de": "Wirf es in den Mülleimer."
-   },
-   "genus": "m",
-   "notiz": "Standard: la papelera / el basurero.",
-   "dominikanisch": true
-  },
-  {
-   "id": "w255",
-   "es": "el guineo",
-   "de": "die Banane",
-   "wortart": "nomen",
-   "beispiel": {
-    "es": "Un guineo maduro, por favor.",
-    "de": "Eine reife Banane, bitte."
-   },
-   "genus": "m",
-   "notiz": "Die süße Banane. el plátano ist in der DR die Kochbanane.",
-   "dominikanisch": true
-  },
-  {
-   "id": "w256",
-   "es": "la lechoza",
-   "de": "die Papaya",
-   "wortart": "nomen",
-   "beispiel": {
-    "es": "El jugo de lechoza es muy rico.",
-    "de": "Papayasaft ist sehr lecker."
-   },
-   "genus": "f",
-   "notiz": "Standard: la papaya.",
-   "dominikanisch": true
-  },
-  {
-   "id": "w257",
-   "es": "¡Qué vaina!",
-   "de": "So ein Mist! / Na so was!",
-   "wortart": "wendung",
-   "beispiel": {
-    "es": "Se fue la luz otra vez. ¡Qué vaina!",
-    "de": "Schon wieder kein Strom. So ein Mist!"
-   },
-   "dominikanisch": true
-  },
-  {
-   "id": "w258",
-   "es": "nítido",
-   "de": "super / bestens",
-   "wortart": "adjektiv",
-   "beispiel": {
-    "es": "¿Cómo está todo? – ¡Nítido!",
-    "de": "Wie läuft alles? – Bestens!"
-   },
-   "dominikanisch": true
-  },
-  {
-   "id": "w259",
-   "es": "tato",
-   "de": "alles klar / in Ordnung",
-   "wortart": "wendung",
-   "beispiel": {
-    "es": "Nos vemos a las ocho. – Tato.",
-    "de": "Wir sehen uns um acht. – Alles klar."
-   },
-   "notiz": "Zusammengezogen aus »todo está«.",
-   "dominikanisch": true
-  },
-  {
-   "id": "w260",
-   "es": "los cuartos",
-   "de": "das Geld",
-   "wortart": "nomen",
-   "beispiel": {
-    "es": "No tengo cuartos.",
-    "de": "Ich habe kein Geld."
-   },
-   "genus": "m",
-   "notiz": "Umgangssprachlich. Standard: el dinero.",
-   "dominikanisch": true
-  },
-  {
-   "id": "w261",
-   "es": "el tíguere",
-   "de": "das Schlitzohr / der Lebenskünstler",
-   "wortart": "nomen",
-   "beispiel": {
-    "es": "Ese tipo es un tíguere.",
-    "de": "Der Typ ist ein Schlitzohr."
-   },
-   "genus": "m",
-   "notiz": "Jemand, der sich clever durchschlägt. Kann bewundernd oder warnend gemeint sein.",
-   "dominikanisch": true
-  },
-  {
-   "id": "w262",
-   "es": "guapo / guapa (DR)",
-   "de": "wütend, schlecht gelaunt",
-   "wortart": "adjektiv",
-   "beispiel": {
-    "es": "No le hables, está guapo.",
-    "de": "Sprich ihn nicht an, er ist sauer."
-   },
-   "notiz": "Achtung: In Spanien heißt guapo »hübsch«. In der DR meist »wütend«.",
-   "dominikanisch": true
-  },
-  {
-   "id": "w263",
-   "es": "chulo / chula",
-   "de": "schön / niedlich",
-   "wortart": "adjektiv",
-   "beispiel": {
-    "es": "¡Qué chulo tu sombrero!",
-    "de": "Wie schön dein Hut ist!"
-   },
-   "dominikanisch": true
   }
  ],
  "grammatik": [
@@ -5111,7 +4890,7 @@
      "de": "Ich spreche ein bisschen Spanisch."
     },
     {
-     "es": "¿Tomas la guagua?",
+     "es": "¿Tomas el autobús?",
      "de": "Nimmst du den Bus?"
     },
     {
@@ -5140,7 +4919,7 @@
     },
     {
      "typ": "luecke",
-     "satz": "La guagua ___ (llegar) a las nueve.",
+     "satz": "El autobús ___ (llegar) a las nueve.",
      "loesung": [
       "llega"
      ],
@@ -5265,7 +5044,7 @@
      "de": "Wo ist die Haltestelle?"
     },
     {
-     "es": "¿Cuándo sale la guagua?",
+     "es": "¿Cuándo sale el autobús?",
      "de": "Wann fährt der Bus?"
     },
     {
@@ -5294,7 +5073,7 @@
     },
     {
      "typ": "luecke",
-     "satz": "¿___ llega la guagua?",
+     "satz": "¿___ llega el autobús?",
      "loesung": [
       "Cuándo"
      ],
@@ -5504,12 +5283,12 @@
    "uebungen": [
     {
      "typ": "luecke",
-     "satz": "Yo ___ (comer) mangú en el desayuno.",
+     "satz": "Yo ___ (comer) huevos en el desayuno.",
      "loesung": [
       "como"
      ],
      "hinweis": "ich → -o",
-     "de": "Ich esse Mangú zum Frühstück."
+     "de": "Ich esse Eier zum Frühstück."
     },
     {
      "typ": "luecke",
@@ -5701,7 +5480,7 @@
      "de": "Es ist halb neun."
     },
     {
-     "es": "La guagua sale a las tres.",
+     "es": "El autobús sale a las tres.",
      "de": "Der Bus fährt um drei."
     },
     {
@@ -6565,13 +6344,13 @@
   {
    "id": "a04",
    "titel": "j und g",
-   "text": "j klingt wie das deutsche »ch« in »Bach«, in der Karibik oft weicher, fast wie ein h: jugo. g vor e und i klingt genauso: gente. Sonst ist g wie im Deutschen: gato, guagua.",
+   "text": "j klingt wie das deutsche »ch« in »Bach«: jugo. g vor e und i klingt genauso: gente. Sonst ist g wie im Deutschen: gato, agua.",
    "beispiele": [
     "jugo",
     "ajo",
     "gente",
     "gracias",
-    "guagua"
+    "agua"
    ]
   },
   {
@@ -6602,12 +6381,12 @@
   {
    "id": "a07",
    "titel": "b und v",
-   "text": "b und v klingen gleich. Am Wortanfang wie ein deutsches b. Zwischen Vokalen weicher, die Lippen berühren sich kaum: bueno, vamos, la vaina, habichuelas.",
+   "text": "b und v klingen gleich. Am Wortanfang wie ein deutsches b. Zwischen Vokalen weicher, die Lippen berühren sich kaum: bueno, vamos, el vaso, la uva.",
    "beispiele": [
     "bueno",
     "vamos",
-    "vaina",
-    "habichuelas",
+    "vaso",
+    "uva",
     "cerveza"
    ]
   },
@@ -6620,55 +6399,6 @@
     "año",
     "señora",
     "baño"
-   ]
-  },
-  {
-   "id": "a09",
-   "titel": "Dominikanisch verstehen",
-   "text": "Im dominikanischen Alltag wird schnell gesprochen und viel verschluckt. Das s am Silben- oder Wortende fällt oft weg: »¿Cómo tú 'tá?« statt »¿Cómo tú estás?«. »para« wird zu »pa'«. Das d zwischen Vokalen verschwindet: »cansao« statt »cansado«. Im Norden (Cibao) klingt r oder l am Silbenende manchmal wie i: »poique« statt »porque«. Du musst das nicht nachmachen, aber erkennen.",
-   "beispiele": [
-    "¿Cómo tú estás?",
-    "Vamos para la playa.",
-    "Estoy cansado.",
-    "porque"
-   ],
-   "dominikanisch": [
-    [
-     "¿Cómo tú 'tá?",
-     "¿Cómo tú estás?"
-    ],
-    [
-     "Vamo' pa' la playa.",
-     "Vamos para la playa."
-    ],
-    [
-     "Toy cansao.",
-     "Estoy cansado."
-    ],
-    [
-     "¿Qué lo que?",
-     "¿Qué es lo que hay?"
-    ],
-    [
-     "Toy cansao.",
-     "Estoy cansado."
-    ],
-    [
-     "El pescao 'tá rico.",
-     "El pescado está rico."
-    ],
-    [
-     "¿Qué tú quieres?",
-     "¿Qué quieres?"
-    ],
-    [
-     "To' 'ta bien.",
-     "Todo está bien."
-    ],
-    [
-     "Yo no voy no.",
-     "No voy."
-    ]
    ]
   }
  ],
@@ -6722,7 +6452,7 @@
      "Können Sie bitte hier halten?"
     ],
     [
-     "¿A qué hora sale la guagua?",
+     "¿A qué hora sale el autobús?",
      "Wann fährt der Bus?"
     ]
    ]
@@ -7229,10 +6959,6 @@
     [
      "el compromiso",
      "heißt Verpflichtung oder Verlobung, nicht »Kompromiss«"
-    ],
-    [
-     "guapo (DR)",
-     "heißt in der Dominikanischen Republik meist wütend, nicht »hübsch«"
     ]
    ]
   },
@@ -7288,6 +7014,602 @@
      "cero / cerro",
      "null / Hügel"
     ]
+   ]
+  }
+ ],
+ "dialekte": [
+  {
+   "id": "do",
+   "name": "Dominikanisch",
+   "land": "Dominikanische Republik",
+   "beschreibung": "Ausdrücke, die man in der Dominikanischen Republik ständig hört, und wie man dort spricht. Ergänzt das Standardspanisch, ersetzt es nicht.",
+   "woerter": [
+    {
+     "id": "do-w01",
+     "es": "¿Qué lo que?",
+     "de": "Was geht? / Wie läuft's?",
+     "wortart": "wendung",
+     "beispiel": {
+      "es": "¡Hey! ¿Qué lo que?",
+      "de": "Hey! Was geht?"
+     },
+     "notiz": "Sehr locker, nur unter Freunden. In Nachrichten oft »klk«. Antwort z. B.: »Tranquilo.«",
+     "standard": "¿Qué tal?"
+    },
+    {
+     "id": "do-w02",
+     "es": "mi pana",
+     "de": "mein Kumpel",
+     "wortart": "wendung",
+     "beispiel": {
+      "es": "Él es mi pana.",
+      "de": "Er ist mein Kumpel."
+     },
+     "standard": "mi amigo"
+    },
+    {
+     "id": "do-w03",
+     "es": "¡Dale!",
+     "de": "Okay! / Los! / Abgemacht!",
+     "wortart": "wendung",
+     "beispiel": {
+      "es": "Nos vemos a las ocho. – ¡Dale!",
+      "de": "Wir sehen uns um acht. – Abgemacht!"
+     },
+     "standard": "¡De acuerdo!"
+    },
+    {
+     "id": "do-w04",
+     "es": "ahorita",
+     "de": "gleich / irgendwann bald",
+     "wortart": "adverb",
+     "beispiel": {
+      "es": "Ahorita vengo.",
+      "de": "Ich komme gleich."
+     },
+     "notiz": "Dehnbar: kann in fünf Minuten oder in zwei Stunden heißen.",
+     "standard": "ahora mismo / más tarde"
+    },
+    {
+     "id": "do-w05",
+     "es": "a la orden",
+     "de": "gern geschehen / zu Diensten",
+     "wortart": "wendung",
+     "beispiel": {
+      "es": "Gracias. – A la orden.",
+      "de": "Danke. – Gern geschehen."
+     },
+     "standard": "de nada"
+    },
+    {
+     "id": "do-w06",
+     "es": "chévere",
+     "de": "toll / cool",
+     "wortart": "adjektiv",
+     "beispiel": {
+      "es": "¡La fiesta está chévere!",
+      "de": "Die Party ist super!"
+     },
+     "standard": "genial"
+    },
+    {
+     "id": "do-w07",
+     "es": "nítido",
+     "de": "super / bestens",
+     "wortart": "adjektiv",
+     "beispiel": {
+      "es": "¿Cómo está todo? – ¡Nítido!",
+      "de": "Wie läuft alles? – Bestens!"
+     },
+     "standard": "perfecto"
+    },
+    {
+     "id": "do-w08",
+     "es": "tato",
+     "de": "alles klar / in Ordnung",
+     "wortart": "wendung",
+     "beispiel": {
+      "es": "Nos vemos a las ocho. – Tato.",
+      "de": "Wir sehen uns um acht. – Alles klar."
+     },
+     "notiz": "Zusammengezogen aus »todo está«.",
+     "standard": "todo bien"
+    },
+    {
+     "id": "do-w09",
+     "es": "la guagua",
+     "de": "der Bus",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "La guagua para Samaná sale a las diez.",
+      "de": "Der Bus nach Samaná fährt um zehn."
+     },
+     "genus": "f",
+     "standard": "el autobús"
+    },
+    {
+     "id": "do-w10",
+     "es": "el motoconcho",
+     "de": "das Motorradtaxi",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "Tomamos un motoconcho al pueblo.",
+      "de": "Wir nehmen ein Motorradtaxi ins Dorf."
+     },
+     "genus": "m",
+     "standard": "el mototaxi"
+    },
+    {
+     "id": "do-w11",
+     "es": "el concho",
+     "de": "das Sammeltaxi",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "El concho pasa por la calle principal.",
+      "de": "Das Sammeltaxi fährt über die Hauptstraße."
+     },
+     "genus": "m",
+     "standard": "el taxi colectivo"
+    },
+    {
+     "id": "do-w12",
+     "es": "la yipeta",
+     "de": "der Geländewagen / SUV",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "Tiene una yipeta nueva.",
+      "de": "Er hat einen neuen Geländewagen."
+     },
+     "genus": "f",
+     "notiz": "Von »Jeep«.",
+     "standard": "el todoterreno"
+    },
+    {
+     "id": "do-w13",
+     "es": "el colmado",
+     "de": "der kleine Laden an der Ecke",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "Voy al colmado a comprar agua.",
+      "de": "Ich gehe zum Laden, Wasser kaufen."
+     },
+     "genus": "m",
+     "notiz": "Laden und Treffpunkt in einem, oft mit Musik und Plastikstühlen davor.",
+     "standard": "la tienda"
+    },
+    {
+     "id": "do-w14",
+     "es": "la funda",
+     "de": "die Tüte",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "¿Me da una funda?",
+      "de": "Geben Sie mir eine Tüte?"
+     },
+     "genus": "f",
+     "standard": "la bolsa"
+    },
+    {
+     "id": "do-w15",
+     "es": "un chin",
+     "de": "ein kleines bisschen",
+     "wortart": "wendung",
+     "beispiel": {
+      "es": "Dame un chin de agua.",
+      "de": "Gib mir ein kleines bisschen Wasser."
+     },
+     "standard": "un poquito"
+    },
+    {
+     "id": "do-w16",
+     "es": "los cuartos",
+     "de": "das Geld",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "No tengo cuartos.",
+      "de": "Ich habe kein Geld."
+     },
+     "genus": "m",
+     "standard": "el dinero"
+    },
+    {
+     "id": "do-w17",
+     "es": "la chinola",
+     "de": "die Maracuja",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "Un jugo de chinola, por favor.",
+      "de": "Einen Maracujasaft, bitte."
+     },
+     "genus": "f",
+     "standard": "el maracuyá"
+    },
+    {
+     "id": "do-w18",
+     "es": "las habichuelas",
+     "de": "die Bohnen",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "Arroz con habichuelas, por favor.",
+      "de": "Reis mit Bohnen, bitte."
+     },
+     "genus": "f",
+     "standard": "los frijoles"
+    },
+    {
+     "id": "do-w19",
+     "es": "la bandera dominicana",
+     "de": "das dominikanische Nationalgericht",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "Hoy comemos la bandera dominicana.",
+      "de": "Heute essen wir das Nationalgericht."
+     },
+     "genus": "f",
+     "notiz": "Reis, Bohnen, Fleisch und Salat. Wörtlich: die dominikanische Flagge.",
+     "standard": "arroz, frijoles y carne"
+    },
+    {
+     "id": "do-w20",
+     "es": "el mangú",
+     "de": "das Kochbananenpüree",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "En el desayuno como mangú.",
+      "de": "Zum Frühstück esse ich Mangú."
+     },
+     "genus": "m",
+     "notiz": "Typisches Frühstück mit Zwiebeln, Salami, Käse und Ei.",
+     "standard": "puré de plátano"
+    },
+    {
+     "id": "do-w21",
+     "es": "el guineo",
+     "de": "die Banane",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "Un guineo maduro, por favor.",
+      "de": "Eine reife Banane, bitte."
+     },
+     "genus": "m",
+     "notiz": "Die süße Banane. el plátano ist in der DR die Kochbanane.",
+     "standard": "el plátano / la banana"
+    },
+    {
+     "id": "do-w22",
+     "es": "la lechoza",
+     "de": "die Papaya",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "El jugo de lechoza es muy rico.",
+      "de": "Papayasaft ist sehr lecker."
+     },
+     "genus": "f",
+     "standard": "la papaya"
+    },
+    {
+     "id": "do-w23",
+     "es": "la vaina",
+     "de": "das Ding / die Sache",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "¿Qué es esa vaina?",
+      "de": "Was ist das für ein Ding?"
+     },
+     "genus": "f",
+     "notiz": "Allzweckwort, sehr umgangssprachlich.",
+     "standard": "la cosa"
+    },
+    {
+     "id": "do-w24",
+     "es": "¡Qué vaina!",
+     "de": "So ein Mist! / Na so was!",
+     "wortart": "wendung",
+     "beispiel": {
+      "es": "Se fue la luz otra vez. ¡Qué vaina!",
+      "de": "Schon wieder kein Strom. So ein Mist!"
+     },
+     "standard": "¡Qué mala suerte!"
+    },
+    {
+     "id": "do-w25",
+     "es": "jevi",
+     "de": "cool / klasse",
+     "wortart": "adjektiv",
+     "beispiel": {
+      "es": "¡Qué jevi tu sombrero!",
+      "de": "Cooler Hut!"
+     },
+     "notiz": "Von engl. »heavy«.",
+     "standard": "genial"
+    },
+    {
+     "id": "do-w26",
+     "es": "el tíguere",
+     "de": "das Schlitzohr / der Lebenskünstler",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "Ese tipo es un tíguere.",
+      "de": "Der Typ ist ein Schlitzohr."
+     },
+     "genus": "m",
+     "notiz": "Kann bewundernd oder warnend gemeint sein.",
+     "standard": "el pícaro"
+    },
+    {
+     "id": "do-w27",
+     "es": "guapo / guapa",
+     "de": "wütend, schlecht gelaunt",
+     "wortart": "adjektiv",
+     "beispiel": {
+      "es": "No le hables, está guapo.",
+      "de": "Sprich ihn nicht an, er ist sauer."
+     },
+     "notiz": "Achtung: Im Standardspanisch heißt guapo »hübsch«.",
+     "standard": "enojado"
+    },
+    {
+     "id": "do-w28",
+     "es": "chulo / chula",
+     "de": "schön / niedlich",
+     "wortart": "adjektiv",
+     "beispiel": {
+      "es": "¡Qué chulo tu sombrero!",
+      "de": "Wie schön dein Hut ist!"
+     },
+     "standard": "bonito"
+    },
+    {
+     "id": "do-w29",
+     "es": "el zafacón",
+     "de": "der Mülleimer",
+     "wortart": "nomen",
+     "beispiel": {
+      "es": "Bótalo en el zafacón.",
+      "de": "Wirf es in den Mülleimer."
+     },
+     "genus": "m",
+     "standard": "la papelera / el basurero"
+    }
+   ],
+   "lektionen": [
+    {
+     "id": "do-l1",
+     "titel": "Begrüßen und Zustimmen",
+     "grammatik": null,
+     "woerter": [
+      "do-w01",
+      "do-w02",
+      "do-w03",
+      "do-w04",
+      "do-w05",
+      "do-w06",
+      "do-w07",
+      "do-w08"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Luis",
+       "es": "¡Klk, Daniel! ¿Qué lo que?",
+       "de": "Hey Daniel! Was geht?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Tranquilo, mi pana. ¿Y tú?",
+       "de": "Entspannt, Kumpel. Und du?"
+      },
+      {
+       "sprecher": "Luis",
+       "es": "Nítido. ¿Vamos a la playa ahorita?",
+       "de": "Bestens. Gehen wir gleich an den Strand?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¡Dale! ¡Qué chévere!",
+       "de": "Okay! Wie cool!"
+      },
+      {
+       "sprecher": "Luis",
+       "es": "Tato. Nos vemos.",
+       "de": "Alles klar. Bis gleich."
+      }
+     ],
+     "sprechen": [
+      "¿Qué lo que?",
+      "¡Dale!",
+      "Tato."
+     ]
+    },
+    {
+     "id": "do-l2",
+     "titel": "Unterwegs auf Dominikanisch",
+     "grammatik": null,
+     "woerter": [
+      "do-w09",
+      "do-w10",
+      "do-w11",
+      "do-w12"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Daniel",
+       "es": "Buenas. ¿Dónde para la guagua para Samaná?",
+       "de": "Hallo. Wo hält der Bus nach Samaná?"
+      },
+      {
+       "sprecher": "Señor",
+       "es": "Ahí en la esquina. O coge un concho hasta el centro.",
+       "de": "Da an der Ecke. Oder nimm ein Sammeltaxi bis ins Zentrum."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¿Y un motoconcho a la playa?",
+       "de": "Und ein Motorradtaxi zum Strand?"
+      },
+      {
+       "sprecher": "Señor",
+       "es": "Cien pesos. Pero acuerda el precio antes.",
+       "de": "Hundert Pesos. Aber mach den Preis vorher aus."
+      }
+     ],
+     "sprechen": [
+      "¿Dónde para la guagua?",
+      "Un motoconcho a la playa, por favor."
+     ]
+    },
+    {
+     "id": "do-l3",
+     "titel": "Im Colmado und beim Essen",
+     "grammatik": null,
+     "woerter": [
+      "do-w13",
+      "do-w14",
+      "do-w15",
+      "do-w16",
+      "do-w17",
+      "do-w18",
+      "do-w19",
+      "do-w20",
+      "do-w21",
+      "do-w22"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Daniel",
+       "es": "Buenas. Dos guineos y un jugo de chinola.",
+       "de": "Hallo. Zwei Bananen und einen Maracujasaft."
+      },
+      {
+       "sprecher": "Colmadero",
+       "es": "Aquí tiene. ¿Una funda?",
+       "de": "Bitte. Eine Tüte?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Sí, gracias. ¿Y dónde como una buena bandera?",
+       "de": "Ja, danke. Und wo esse ich eine gute Bandera?"
+      },
+      {
+       "sprecher": "Colmadero",
+       "es": "En el comedor de doña Ana. Arroz, habichuelas y pollo. Y mañana, mangú.",
+       "de": "Im Lokal von Doña Ana. Reis, Bohnen und Hähnchen. Und morgen früh Mangú."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¡Nítido! ¿Cuánto es?",
+       "de": "Bestens! Was macht das?"
+      }
+     ],
+     "sprechen": [
+      "Un jugo de chinola.",
+      "¿Una funda?",
+      "Arroz con habichuelas."
+     ]
+    },
+    {
+     "id": "do-l4",
+     "titel": "Umgangssprache verstehen",
+     "grammatik": null,
+     "woerter": [
+      "do-w23",
+      "do-w24",
+      "do-w25",
+      "do-w26",
+      "do-w27",
+      "do-w28",
+      "do-w29"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Luis",
+       "es": "¿Y esa vaina?",
+       "de": "Und was ist das für ein Ding?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Un sombrero nuevo.",
+       "de": "Ein neuer Hut."
+      },
+      {
+       "sprecher": "Luis",
+       "es": "¡Qué jevi! Muy chulo.",
+       "de": "Wie cool! Sehr schön."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Pero el vendedor estaba guapo…",
+       "de": "Aber der Verkäufer war sauer …"
+      },
+      {
+       "sprecher": "Luis",
+       "es": "Ja, ese es un tíguere. ¡Qué vaina!",
+       "de": "Ha, der ist ein Schlitzohr. So ein Ding!"
+      }
+     ],
+     "sprechen": [
+      "¡Qué vaina!",
+      "¡Qué jevi!"
+     ],
+     "notiz": "Diese Wörter musst du nicht aktiv benutzen. Wenn du sie verstehst, verstehst du den Alltag."
+    }
+   ],
+   "aussprache": [
+    {
+     "id": "do-a1",
+     "titel": "Dominikanisch verstehen",
+     "text": "Im dominikanischen Alltag wird schnell gesprochen und viel verschluckt. Das s am Silben- oder Wortende fällt oft weg. »para« wird zu »pa'«. Aus -ado wird -ao. Im Norden (Cibao) klingt r oder l am Silbenende manchmal wie i: »poique« statt »porque«. Fragen behalten oft das Pronomen vor dem Verb: »¿Qué tú quieres?«. Du musst das nicht nachmachen, aber erkennen.",
+     "beispiele": [
+      "¿Cómo tú estás?",
+      "Vamos para la playa.",
+      "Estoy cansado.",
+      "porque"
+     ],
+     "hoeren": [
+      [
+       "¿Cómo tú 'tá?",
+       "¿Cómo estás?"
+      ],
+      [
+       "Vamo' pa' la playa.",
+       "Vamos para la playa."
+      ],
+      [
+       "Toy cansao.",
+       "Estoy cansado."
+      ],
+      [
+       "El pescao 'tá rico.",
+       "El pescado está rico."
+      ],
+      [
+       "¿Qué tú quieres?",
+       "¿Qué quieres?"
+      ],
+      [
+       "To' 'ta bien.",
+       "Todo está bien."
+      ],
+      [
+       "Yo no voy no.",
+       "No voy."
+      ]
+     ]
+    }
+   ],
+   "stolperfallen": [
+    {
+     "titel": "Dominikanisch: andere Bedeutung",
+     "eintraege": [
+      [
+       "guapo",
+       "in der DR meist wütend, im Standard hübsch"
+      ],
+      [
+       "el plátano",
+       "in der DR die Kochbanane, die süße Banane heißt guineo"
+      ]
+     ]
+    }
    ]
   }
  ]

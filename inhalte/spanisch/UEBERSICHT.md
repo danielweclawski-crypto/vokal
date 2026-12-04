@@ -1,8 +1,8 @@
 # Kursübersicht: Spanisch
 
-10 Kapitel · 30 Lektionen · 263 Wörter und Wendungen · 28 Grammatikthemen · 130 Grammatikübungen · 9 Aussprache-Lektionen
+10 Kapitel · 29 Lektionen · 252 Wörter und Wendungen · 28 Grammatikthemen · 130 Grammatikübungen · 8 Aussprache-Lektionen
 
-Mit ◆ markierte Wörter sind typisch dominikanisch.
+Der Kurs lehrt lateinamerikanisches Standardspanisch. Dialekte sind optionale Zusatzpakete (unten).
 
 ## Hallo und Vorstellen
 
@@ -12,11 +12,11 @@ Begrüßen, sich vorstellen, sagen, woher man kommt.
 
 ### Begrüßen · Grammatik: Du oder Sie: tú und usted
 
-*hola* (hallo), *buenos días* (guten Morgen / guten Tag), *buenas tardes* (guten Tag / guten Nachmittag), *buenas noches* (guten Abend / gute Nacht), *¿Cómo estás?* (Wie geht es dir?), *bien* (gut), *gracias* (danke), *¿Y tú?* (Und du?), *adiós* (tschüss / auf Wiedersehen), *hasta luego* (bis später), ◆ *¿Qué lo que?* (Was geht? / Wie läuft's?)
+*hola* (hallo), *buenos días* (guten Morgen / guten Tag), *buenas tardes* (guten Tag / guten Nachmittag), *buenas noches* (guten Abend / gute Nacht), *¿Cómo estás?* (Wie geht es dir?), *bien* (gut), *gracias* (danke), *¿Y tú?* (Und du?), *adiós* (tschüss / auf Wiedersehen), *hasta luego* (bis später), *¿Cómo está usted?* (Wie geht es Ihnen?)
 
 ### Sich vorstellen · Grammatik: ser – wer und was man ist
 
-*me llamo* (ich heiße), *¿Cómo te llamas?* (Wie heißt du?), *mucho gusto* (freut mich), *yo* (ich), *tú* (du), *usted* (Sie (eine Person)), *ser* (sein (Wesen, Herkunft, Beruf)), *el señor* (der Herr), *la señora* (die Frau / gnädige Frau), *el amigo / la amiga* (der Freund / die Freundin), ◆ *mi pana* (mein Kumpel)
+*me llamo* (ich heiße), *¿Cómo te llamas?* (Wie heißt du?), *mucho gusto* (freut mich), *yo* (ich), *tú* (du), *usted* (Sie (eine Person)), *ser* (sein (Wesen, Herkunft, Beruf)), *el señor* (der Herr), *la señora* (die Frau / gnädige Frau), *el amigo / la amiga* (der Freund / die Freundin), *el compañero / la compañera* (der Kollege / die Kollegin, der Begleiter)
 
 ### Woher kommst du? · Grammatik: Artikel und Geschlecht
 
@@ -44,33 +44,33 @@ Flughafen, Taxi, Hotel: die ersten Stunden im Land.
 
 Nach dem Weg fragen, Bus, Sammeltaxi und Motorradtaxi.
 
-> Die »guagua« ist das günstigste Verkehrsmittel. Größere Busunternehmen fahren mit festem Fahrplan zwischen den Städten, kleine Guaguas halten auf Zuruf. Beim Motoconcho und beim Taxi ohne Taxameter wird der Preis vor der Fahrt vereinbart. Wegbeschreibungen werden gern in »cuadras« (Häuserblocks) und mit Orientierungspunkten gegeben: »al lado del colmado« – neben dem Laden.
+> Busse sind das günstigste Verkehrsmittel. Größere Busunternehmen fahren mit festem Fahrplan zwischen den Städten, kleine Busse halten auf Zuruf. Beim Motorradtaxi und beim Taxi ohne Taxameter wird der Preis vor der Fahrt vereinbart. Wegbeschreibungen werden gern in »cuadras« (Häuserblocks) und mit Orientierungspunkten gegeben: »al lado de la tienda« – neben dem Laden.
 
 ### Nach dem Weg fragen · Grammatik: ir – gehen und fahren
 
 *la calle* (die Straße), *a la derecha* (rechts), *a la izquierda* (links), *derecho / recto* (geradeaus), *la cuadra* (der Häuserblock), *ir* (gehen / fahren), *¿Cómo llego a…?* (Wie komme ich zu …?), *el centro* (das Zentrum)
 
-### Mit der Guagua · Grammatik: Verben auf -ar im Präsens
+### Mit dem Bus · Grammatik: Verben auf -ar im Präsens
 
-◆ *la guagua* (der Bus), *la parada* (die Haltestelle), *el billete / el boleto* (die Fahrkarte), *tomar* (nehmen), *hablar* (sprechen), *un poco* (ein bisschen), *llegar* (ankommen), *buscar* (suchen), *¿Cuándo?* (Wann?), *el pueblo* (das Dorf / der Ort)
+*el autobús* (der Bus), *la parada* (die Haltestelle), *el billete / el boleto* (die Fahrkarte), *tomar* (nehmen), *hablar* (sprechen), *un poco* (ein bisschen), *llegar* (ankommen), *buscar* (suchen), *¿Cuándo?* (Wann?), *el pueblo* (das Dorf / der Ort)
 
-### Motoconcho und Concho · Grammatik: Fragen stellen
+### Mototaxi und Sammeltaxi · Grammatik: Fragen stellen
 
-◆ *el motoconcho* (das Motorradtaxi), ◆ *el concho* (das Sammeltaxi), ◆ *un chin* (ein kleines bisschen), *despacio* (langsam), *No entiendo.* (Ich verstehe nicht.), *¿Puede repetir?* (Können Sie das wiederholen?), *parar* (anhalten), *¿Dónde?* (Wo?), *¿Qué?* (Was?), *¿Cuánto?* (Wie viel?)
+*el mototaxi* (das Motorradtaxi), *el taxi colectivo* (das Sammeltaxi), *un poquito* (ein kleines bisschen), *despacio* (langsam), *No entiendo.* (Ich verstehe nicht.), *¿Puede repetir?* (Können Sie das wiederholen?), *parar* (anhalten), *¿Dónde?* (Wo?), *¿Qué?* (Was?), *¿Cuánto?* (Wie viel?)
 
 ## Essen und Trinken
 
 Bestellen, dominikanisch essen, bezahlen.
 
-> Mittags ist die Hauptmahlzeit, oft »la bandera dominicana«: Reis, Bohnen, Fleisch und Salat. In vielen Restaurants sind 18 % Steuer und 10 % Service schon auf der Rechnung (»ley« oder »servicio«). Ein kleines Extra-Trinkgeld für gute Bedienung ist trotzdem üblich. Leitungswasser trinkt man nicht, man bestellt »agua de botella«.
+> Mittags ist die Hauptmahlzeit, oft Reis, Bohnen, Fleisch und Salat. In vielen Restaurants sind 18 % Steuer und 10 % Service schon auf der Rechnung (»ley« oder »servicio«). Ein kleines Extra-Trinkgeld für gute Bedienung ist trotzdem üblich. Leitungswasser trinkt man nicht, man bestellt »agua de botella«.
 
 ### Im Comedor bestellen · Grammatik: querer und tener
 
-◆ *el comedor* (das einfache Restaurant), *la comida* (das Essen), *el menú* (die Speisekarte), *quiero* (ich möchte / ich will), *quisiera* (ich hätte gern), *el agua sin gas* (das stille Wasser), *el jugo* (der Saft), ◆ *la chinola* (die Maracuja), *la cerveza* (das Bier), *el café* (der Kaffee)
+*el comedor* (das einfache Restaurant / der Speisesaal), *la comida* (das Essen), *el menú* (die Speisekarte), *quiero* (ich möchte / ich will), *quisiera* (ich hätte gern), *el agua sin gas* (das stille Wasser), *el jugo* (der Saft), *el maracuyá* (die Maracuja), *la cerveza* (das Bier), *el café* (der Kaffee)
 
 ### Was schmeckt dir? · Grammatik: gustar – was man mag
 
-*el arroz* (der Reis), *las habichuelas* (die Bohnen), *el pollo* (das Hähnchen), *el pescado* (der Fisch (als Essen)), ◆ *la bandera dominicana* (das dominikanische Nationalgericht), *el plátano* (die Kochbanane), ◆ *el mangú* (das Kochbananenpüree), *me gusta* (ich mag / mir gefällt), *rico / rica* (lecker), *picante* (scharf)
+*el arroz* (der Reis), *los frijoles* (die Bohnen), *el pollo* (das Hähnchen), *el pescado* (der Fisch (als Essen)), *el plato del día* (das Tagesgericht), *el plátano* (die Kochbanane), *el huevo* (das Ei), *me gusta* (ich mag / mir gefällt), *rico / rica* (lecker), *picante* (scharf)
 
 ### Die Rechnung, bitte · Grammatik: Verben auf -er und -ir
 
@@ -78,13 +78,13 @@ Bestellen, dominikanisch essen, bezahlen.
 
 ## Einkaufen und Geld
 
-Im Colmado und auf dem Markt, Preise und Geld.
+Im Laden und auf dem Markt, Preise und Geld.
 
-> Der »colmado« an der Ecke hat fast alles: Wasser, Brot, Eier, Rum, Handyguthaben. Viele liefern sogar nach Hause (»delivery«). Auf Märkten und bei Straßenhändlern kann man freundlich handeln, im Supermarkt und Colmado nicht. Geldautomaten findet man am sichersten in Banken und Einkaufszentren. Große Scheine (2000 Pesos) sind im Colmado oft schwer zu wechseln.
+> Die kleinen Läden an der Ecke haben fast alles: Wasser, Brot, Eier, Rum, Handyguthaben. Viele liefern sogar nach Hause. Auf Märkten und bei Straßenhändlern kann man freundlich handeln, im Supermarkt nicht. Geldautomaten findet man am sichersten in Banken und Einkaufszentren. Große Scheine (2000 Pesos) sind in kleinen Läden oft schwer zu wechseln.
 
-### Im Colmado · Grammatik: Mehrzahl
+### Im Laden · Grammatik: Mehrzahl
 
-◆ *el colmado* (der kleine Laden an der Ecke), *comprar* (kaufen), *pagar* (bezahlen), *la tarjeta* (die Karte (Bank-)), *el efectivo* (das Bargeld), *el cajero* (der Geldautomat), *la bolsa* (die Tüte), ◆ *la funda* (die Tüte), *el billete* (der Geldschein), *el cambio* (das Wechselgeld)
+*la tienda* (der Laden), *comprar* (kaufen), *pagar* (bezahlen), *la tarjeta* (die Karte (Bank-)), *el efectivo* (das Bargeld), *el cajero* (der Geldautomat), *la bolsa* (die Tüte), *la botella* (die Flasche), *el billete* (der Geldschein), *el cambio* (das Wechselgeld)
 
 ### Preise verstehen · Grammatik: Zahlen bis 1000
 
@@ -98,7 +98,7 @@ Im Colmado und auf dem Markt, Preise und Geld.
 
 Uhrzeit, Tage, Pläne machen, sich verabreden.
 
-> Pünktlichkeit wird in der Dominikanischen Republik entspannter gesehen. »Ahorita« kann »gleich« oder »irgendwann« heißen. Bei Festen ist es normal, eine halbe Stunde später zu kommen. Busse mit Fahrplan und Ausflüge fahren aber meist pünktlich ab. Merengue und Bachata sind überall: Niemand erwartet, dass du gut tanzt, aber Mitmachen wird geschätzt.
+> Pünktlichkeit wird in der Dominikanischen Republik entspannter gesehen. Bei Festen ist es normal, eine halbe Stunde später zu kommen. Busse mit Fahrplan und Ausflüge fahren aber meist pünktlich ab. Merengue und Bachata sind überall: Niemand erwartet, dass du gut tanzt, aber Mitmachen wird geschätzt.
 
 ### Wie spät ist es? · Grammatik: Uhrzeit und Wochentage
 
@@ -106,17 +106,17 @@ Uhrzeit, Tage, Pläne machen, sich verabreden.
 
 ### Pläne für morgen · Grammatik: ir a + Infinitiv: die nahe Zukunft
 
-*hoy* (heute), *mañana* (morgen), *ahora* (jetzt), ◆ *ahorita* (gleich / irgendwann bald), *el fin de semana* (das Wochenende), *la semana* (die Woche), *la noche* (die Nacht / der Abend)
+*hoy* (heute), *mañana* (morgen), *ahora* (jetzt), *más tarde* (später), *el fin de semana* (das Wochenende), *la semana* (die Woche), *la noche* (die Nacht / der Abend)
 
 ### Sich verabreden · Grammatik: poder – können
 
-*poder* (können), *¿Quedamos…?* (Treffen wir uns …?), *venir* (kommen), *la fiesta* (die Party / das Fest), *bailar* (tanzen), *¡Claro!* (Klar! / Natürlich!), ◆ *¡Dale!* (Okay! / Los! / Abgemacht!), *nos vemos* (wir sehen uns)
+*poder* (können), *¿Quedamos…?* (Treffen wir uns …?), *venir* (kommen), *la fiesta* (die Party / das Fest), *bailar* (tanzen), *¡Claro!* (Klar! / Natürlich!), *¡De acuerdo!* (Einverstanden! / Abgemacht!), *nos vemos* (wir sehen uns)
 
 ## Smalltalk
 
 Familie, Arbeit, Menschen beschreiben, Wetter.
 
-> Dominikaner sind neugierig und offen. Fragen nach Familie, Kindern und Beziehung sind normal und freundlich gemeint. Ein Gespräch über Baseball (»la pelota«) öffnet viele Türen: Es ist Nationalsport, noch vor Fußball. Ein Witz über das eigene Spanisch wird immer gut aufgenommen.
+> Dominikaner sind neugierig und offen. Fragen nach Familie, Kindern und Beziehung sind normal und freundlich gemeint. Ein Gespräch über Baseball (»el béisbol«) öffnet viele Türen: Es ist Nationalsport, noch vor Fußball. Ein Witz über das eigene Spanisch wird immer gut aufgenommen.
 
 ### Familie · Grammatik: mi, tu, su – Besitz
 
@@ -124,7 +124,7 @@ Familie, Arbeit, Menschen beschreiben, Wetter.
 
 ### Arbeit und Menschen · Grammatik: Adjektive anpassen
 
-*trabajar* (arbeiten), *el trabajo* (die Arbeit), *¿A qué te dedicas?* (Was machst du beruflich?), *simpático / simpática* (nett / sympathisch), *bonito / bonita* (schön / hübsch), *nuevo / nueva* (neu), *viejo / vieja* (alt), *tranquilo / tranquila* (ruhig / entspannt), ◆ *chévere* (toll / cool)
+*trabajar* (arbeiten), *el trabajo* (die Arbeit), *¿A qué te dedicas?* (Was machst du beruflich?), *simpático / simpática* (nett / sympathisch), *bonito / bonita* (schön / hübsch), *nuevo / nueva* (neu), *viejo / vieja* (alt), *tranquilo / tranquila* (ruhig / entspannt), *genial* (toll / super)
 
 ### Über das Wetter reden · Grammatik: Wetter mit hacer
 
@@ -146,7 +146,7 @@ Am Strand, Ausflüge, Musik und Ausgehen.
 
 ### Abends ausgehen · Grammatik: estar + -ando/-iendo: gerade dabei sein
 
-*la música* (die Musik), *el merengue* (der Merengue), *la bachata* (die Bachata), *estoy + -ando* (ich bin gerade am …), *el ron* (der Rum), *¡Salud!* (Prost! / Gesundheit!), ◆ *la vaina* (das Ding / die Sache), ◆ *jevi* (cool / klasse)
+*la música* (die Musik), *el merengue* (der Merengue), *la bachata* (die Bachata), *estoy + -ando* (ich bin gerade am …), *el ron* (der Rum), *¡Salud!* (Prost! / Gesundheit!), *la cosa* (das Ding / die Sache), *divertido / divertida* (lustig / unterhaltsam)
 
 ## Gesundheit und Notfall
 
@@ -180,10 +180,6 @@ Etwas funktioniert nicht, etwas ist weg, Missverständnisse.
 
 *¿Qué significa…?* (Was bedeutet …?), *¿Cómo se dice…?* (Wie sagt man …?), *equivocarse* (sich irren), *lo siento* (es tut mir leid), *No pasa nada.* (Macht nichts.), *otra vez* (noch einmal), *escribir* (schreiben)
 
-### Dominikanisch im Alltag
-
-◆ *la yipeta* (der Geländewagen / SUV), ◆ *el zafacón* (der Mülleimer), ◆ *el guineo* (die Banane), ◆ *la lechoza* (die Papaya), ◆ *¡Qué vaina!* (So ein Mist! / Na so was!), ◆ *nítido* (super / bestens), ◆ *tato* (alles klar / in Ordnung), ◆ *los cuartos* (das Geld), ◆ *el tíguere* (das Schlitzohr / der Lebenskünstler), ◆ *guapo / guapa (DR)* (wütend, schlecht gelaunt), ◆ *chulo / chula* (schön / niedlich)
-
 ## Aussprache
 
 - **Die fünf Vokale**
@@ -194,7 +190,26 @@ Etwas funktioniert nicht, etwas ist weg, Missverständnisse.
 - **c, z und s**
 - **b und v**
 - **ñ**
-- **Dominikanisch verstehen**
+
+## Zusatzpaket: Dominikanisch (optional)
+
+Ausdrücke, die man in der Dominikanischen Republik ständig hört, und wie man dort spricht. Ergänzt das Standardspanisch, ersetzt es nicht.
+
+### Begrüßen und Zustimmen
+
+*¿Qué lo que?* (Was geht? / Wie läuft's?; Standard: ¿Qué tal?), *mi pana* (mein Kumpel; Standard: mi amigo), *¡Dale!* (Okay! / Los! / Abgemacht!; Standard: ¡De acuerdo!), *ahorita* (gleich / irgendwann bald; Standard: ahora mismo / más tarde), *a la orden* (gern geschehen / zu Diensten; Standard: de nada), *chévere* (toll / cool; Standard: genial), *nítido* (super / bestens; Standard: perfecto), *tato* (alles klar / in Ordnung; Standard: todo bien)
+
+### Unterwegs auf Dominikanisch
+
+*la guagua* (der Bus; Standard: el autobús), *el motoconcho* (das Motorradtaxi; Standard: el mototaxi), *el concho* (das Sammeltaxi; Standard: el taxi colectivo), *la yipeta* (der Geländewagen / SUV; Standard: el todoterreno)
+
+### Im Colmado und beim Essen
+
+*el colmado* (der kleine Laden an der Ecke; Standard: la tienda), *la funda* (die Tüte; Standard: la bolsa), *un chin* (ein kleines bisschen; Standard: un poquito), *los cuartos* (das Geld; Standard: el dinero), *la chinola* (die Maracuja; Standard: el maracuyá), *las habichuelas* (die Bohnen; Standard: los frijoles), *la bandera dominicana* (das dominikanische Nationalgericht; Standard: arroz, frijoles y carne), *el mangú* (das Kochbananenpüree; Standard: puré de plátano), *el guineo* (die Banane; Standard: el plátano / la banana), *la lechoza* (die Papaya; Standard: la papaya)
+
+### Umgangssprache verstehen
+
+*la vaina* (das Ding / die Sache; Standard: la cosa), *¡Qué vaina!* (So ein Mist! / Na so was!; Standard: ¡Qué mala suerte!), *jevi* (cool / klasse; Standard: genial), *el tíguere* (das Schlitzohr / der Lebenskünstler; Standard: el pícaro), *guapo / guapa* (wütend, schlecht gelaunt; Standard: enojado), *chulo / chula* (schön / niedlich; Standard: bonito), *el zafacón* (der Mülleimer; Standard: la papelera / el basurero)
 
 ## Reise-Spickzettel
 

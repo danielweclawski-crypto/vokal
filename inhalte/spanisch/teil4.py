@@ -1,42 +1,9 @@
 # Ergänzungen aus der Recherche (konzept/recherche-ideen.md):
-# Dominikanisch im Alltag, Denkfragen vor Grammatik, Mischrunden, Wortbrücken, Stolperfallen.
+# Denkfragen vor Grammatik, Mischrunden, Wortbrücken, Stolperfallen.
 import importlib.util, pathlib
 _spec = importlib.util.spec_from_file_location("teil1", pathlib.Path(__file__).with_name("teil1.py"))
 _t1 = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_t1)
 W, G, L, A, U, B, D = _t1.W, _t1.G, _t1.L, _t1.A, _t1.U, _t1.B, _t1.D
-
-WOERTER = [
-    W("w253", "la yipeta", "der Geländewagen / SUV", "nomen", "Tiene una yipeta nueva.", "Er hat einen neuen Geländewagen.", genus="f", notiz="Von »Jeep«.", dom=True),
-    W("w254", "el zafacón", "der Mülleimer", "nomen", "Bótalo en el zafacón.", "Wirf es in den Mülleimer.", genus="m", notiz="Standard: la papelera / el basurero.", dom=True),
-    W("w255", "el guineo", "die Banane", "nomen", "Un guineo maduro, por favor.", "Eine reife Banane, bitte.", genus="m",
-      notiz="Die süße Banane. el plátano ist in der DR die Kochbanane.", dom=True),
-    W("w256", "la lechoza", "die Papaya", "nomen", "El jugo de lechoza es muy rico.", "Papayasaft ist sehr lecker.", genus="f", notiz="Standard: la papaya.", dom=True),
-    W("w257", "¡Qué vaina!", "So ein Mist! / Na so was!", "wendung", "Se fue la luz otra vez. ¡Qué vaina!", "Schon wieder kein Strom. So ein Mist!", dom=True),
-    W("w258", "nítido", "super / bestens", "adjektiv", "¿Cómo está todo? – ¡Nítido!", "Wie läuft alles? – Bestens!", dom=True),
-    W("w259", "tato", "alles klar / in Ordnung", "wendung", "Nos vemos a las ocho. – Tato.", "Wir sehen uns um acht. – Alles klar.",
-      notiz="Zusammengezogen aus »todo está«.", dom=True),
-    W("w260", "los cuartos", "das Geld", "nomen", "No tengo cuartos.", "Ich habe kein Geld.", genus="m", notiz="Umgangssprachlich. Standard: el dinero.", dom=True),
-    W("w261", "el tíguere", "das Schlitzohr / der Lebenskünstler", "nomen", "Ese tipo es un tíguere.", "Der Typ ist ein Schlitzohr.", genus="m",
-      notiz="Jemand, der sich clever durchschlägt. Kann bewundernd oder warnend gemeint sein.", dom=True),
-    W("w262", "guapo / guapa (DR)", "wütend, schlecht gelaunt", "adjektiv", "No le hables, está guapo.", "Sprich ihn nicht an, er ist sauer.",
-      notiz="Achtung: In Spanien heißt guapo »hübsch«. In der DR meist »wütend«.", dom=True),
-    W("w263", "chulo / chula", "schön / niedlich", "adjektiv", "¡Qué chulo tu sombrero!", "Wie schön dein Hut ist!", dom=True),
-]
-
-KAPITEL_ERGAENZUNG = {
-    "k10": [
-        {"id": "k10l4", "titel": "Dominikanisch im Alltag", "grammatik": None,
-         "woerter": ["w253", "w254", "w255", "w256", "w257", "w258", "w259", "w260", "w261", "w262", "w263"],
-         "dialog": D(("Luis", "¡Klk, Daniel! ¿Cómo tú 'tá?", "Hey Daniel! Wie geht's dir?"),
-                     ("Daniel", "Tranquilo. Pero se fue la luz en el hotel.", "Entspannt. Aber im Hotel ist der Strom weg."),
-                     ("Luis", "¡Qué vaina! Ven, vamo' pa'l colmado.", "So ein Mist! Komm, wir gehen zum Colmado."),
-                     ("Daniel", "Dale. ¿Tienen jugo de lechoza?", "Okay. Haben die Papayasaft?"),
-                     ("Luis", "Seguro. Y guineos también. To' 'ta bien, mi pana.", "Klar. Und Bananen auch. Alles gut, Kumpel."),
-                     ("Daniel", "¡Nítido!", "Bestens!")),
-         "sprechen": ["¡Qué vaina!", "¡Nítido!", "Tato."],
-         "notiz": "Diese Wörter musst du nicht aktiv benutzen. Wenn du sie verstehst, verstehst du den Alltag. Benutzt du sie doch, freuen sich die meisten."},
-    ]
-}
 
 # B3: eine Denkfrage vor der Erklärung. Wird nicht bewertet.
 DENKFRAGEN = {
@@ -118,7 +85,6 @@ STOLPERFALLEN = [
         ["la carta", "heißt Brief oder Speisekarte, nicht »Karte« allgemein (Ticket = el boleto, Bankkarte = la tarjeta)"],
         ["el camino", "heißt Weg, nicht »Kamin« (Kamin = la chimenea)"],
         ["el compromiso", "heißt Verpflichtung oder Verlobung, nicht »Kompromiss«"],
-        ["guapo (DR)", "heißt in der Dominikanischen Republik meist wütend, nicht »hübsch«"],
     ]},
     {"titel": "Typische Fehler", "eintraege": [
         ["Soy cansado", "→ Estoy cansado. Zustand braucht estar."],
@@ -132,12 +98,4 @@ STOLPERFALLEN = [
     {"titel": "Hören: pero oder perro?", "eintraege": [
         ["pero / perro", "aber / Hund"], ["caro / carro", "teuer / Auto"], ["para / parra", "für / Weinrebe"], ["cero / cerro", "null / Hügel"],
     ]},
-]
-
-DOMINIKANISCH_HOEREN = [
-    ["Toy cansao.", "Estoy cansado.", "-ado wird zu -ao"],
-    ["El pescao 'tá rico.", "El pescado está rico.", "-ado → -ao, est- fällt weg"],
-    ["¿Qué tú quieres?", "¿Qué quieres?", "Pronomen bleibt in der Frage vor dem Verb"],
-    ["To' 'ta bien.", "Todo está bien.", "Zusammengezogen"],
-    ["Yo no voy no.", "No voy.", "Doppelte Verneinung am Satzende, nur verstehen"],
 ]

@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Vokal">
+<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1d1f" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Vokal</title>
+<style>
+:root{
+  --bg:#f6f3ee; --fl:#fffdf9; --fl2:#efeae2; --tx:#25231f; --tx2:#6b665d; --li:#ddd6ca;
+  --ak:#2f6f6a; --ak-tx:#ffffff; --ak2:#e3efed; --gut:#2f6f4a; --gut-bg:#e5f0e8; --fast:#8a6514; --fast-bg:#f6edd9;
+  --fehl:#9a3b2e; --fehl-bg:#f6e4e0; --dom:#a3561f;
+  --r:14px; --schrift:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  --serif:"New York","Iowan Old Style",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1b1d1f; --fl:#24272a; --fl2:#2d3134; --tx:#ece8e1; --tx2:#a39d93; --li:#3a3e42;
+  --ak:#7fbdb6; --ak-tx:#10201f; --ak2:#22393a; --gut:#8fcca4; --gut-bg:#1f3428; --fast:#e0bd6c; --fast-bg:#3a3020;
+  --fehl:#ec9a8c; --fehl-bg:#3d2522; --dom:#e39a62;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--schrift);font-size:17px;line-height:1.5}
+body{padding:env(safe-area-inset-top) 0 0;min-height:100vh;min-height:100dvh}
+button,input,select{font:inherit;color:inherit}
+#app{max-width:640px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:0 0 .5em}
+h1{font-size:1.7rem} h2{font-size:1.3rem} h3{font-size:1.08rem}
+p{margin:0 0 .8em}
+.leise{color:var(--tx2)} .klein{font-size:.88rem}
+.karte{background:var(--fl);border:1px solid var(--li);border-radius:var(--r);padding:18px;margin:0 0 14px}
+.knopf{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;background:var(--ak);color:var(--ak-tx);font-weight:600;cursor:pointer;margin:8px 0;text-align:center}
+.knopf.zwei{background:var(--fl2);color:var(--tx)}
+.knopf.text{background:none;color:var(--ak);padding:10px}
+.knopf:disabled{opacity:.45}
+.reihe{display:flex;gap:8px;flex-wrap:wrap} .reihe>.knopf{flex:1;min-width:0}
+.wahl{display:block;width:100%;text-align:left;border:1px solid var(--li);background:var(--fl);border-radius:12px;padding:13px 15px;margin:8px 0;cursor:pointer}
+.wahl.an{border-color:var(--ak);background:var(--ak2)}
+.wahl.richtig{border-color:var(--gut);background:var(--gut-bg)} .wahl.falsch{border-color:var(--fehl);background:var(--fehl-bg)}
+.es{font-family:var(--serif);font-size:1.55rem;line-height:1.3}
+.es-m{font-family:var(--serif);font-size:1.15rem}
+.dom{color:var(--dom);font-size:.8rem;font-weight:600;letter-spacing:.02em}
+.laut{border:1px solid var(--li);background:var(--fl2);border-radius:999px;padding:6px 12px;font-size:.9rem;cursor:pointer;margin:2px 4px 2px 0}
+.eingabe{width:100%;font-size:1.2rem;padding:12px 14px;border-radius:12px;border:1px solid var(--li);background:var(--fl);outline:none}
+.eingabe:focus{border-color:var(--ak)}
+.tasten{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tasten button{min-width:40px;padding:8px 10px;border-radius:10px;border:1px solid var(--li);background:var(--fl2);font-size:1.05rem}
+.rueck{border-radius:12px;padding:12px 14px;margin:10px 0}
+.rueck.gut{background:var(--gut-bg);color:var(--gut)} .rueck.fast{background:var(--fast-bg);color:var(--fast)} .rueck.fehl{background:var(--fehl-bg);color:var(--fehl)}
+.rueck b{color:var(--tx)}
+.bewerten{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.bewerten button{border:1px solid var(--li);background:var(--fl);border-radius:12px;padding:12px 4px;font-size:.86rem;cursor:pointer}
+.bewerten button.vorschlag{border-color:var(--ak);background:var(--ak2);font-weight:600}
+.hinweis{background:var(--ak2);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:.95rem}
+.hinweis .knopf{margin:8px 0 0;padding:9px;width:auto;display:inline-block}
+.leiste[hidden]{display:none}
+.leiste{position:fixed;left:0;right:0;bottom:0;background:var(--fl);border-top:1px solid var(--li);display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:5}
+.leiste button{background:none;border:0;padding:6px 10px;font-size:.78rem;color:var(--tx2);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:70px}
+.leiste button.an{color:var(--ak);font-weight:600}
+.leiste svg{width:24px;height:24px}
+.kopf{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.fortschritt-balken{height:6px;background:var(--fl2);border-radius:3px;overflow:hidden;flex:1}
+.fortschritt-balken i{display:block;height:100%;background:var(--ak);transition:width .3s}
+.zeile{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--li)}
+.zeile:last-child{border-bottom:0}
+.liste-knopf{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--li);padding:13px 0;text-align:left;cursor:pointer}
+.liste-knopf:last-child{border-bottom:0}
+.dialog-zeile{padding:8px 0;border-bottom:1px solid var(--li)} .dialog-zeile:last-child{border-bottom:0}
+.sprecher{font-size:.8rem;color:var(--tx2);font-weight:600}
+.md table{border-collapse:collapse;margin:8px 0 12px;width:100%;font-size:.95rem}
+.md td,.md th{border-bottom:1px solid var(--li);padding:6px 8px;text-align:left}
+.md ul{padding-left:1.2em;margin:0 0 .8em}
+.kasten{border-left:3px solid var(--ak);padding:8px 12px;background:var(--fl2);border-radius:0 10px 10px 0;margin:12px 0}
+.zahl{font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1}
+.raster{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.raster .karte{margin:0;padding:14px;text-align:center}
+.balken{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--fl2);margin:10px 0}
+.balken i:nth-child(1){background:var(--ak)} .balken i:nth-child(2){background:var(--fast)}
+.baustein{display:inline-block;border:1px solid var(--li);background:var(--fl);border-radius:10px;padding:8px 12px;margin:4px;cursor:pointer;font-size:1.05rem}
+.bau-ziel{min-height:56px;border:1px dashed var(--li);border-radius:12px;padding:6px;margin:10px 0}
+.gross{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;justify-content:center;padding:24px;text-align:center}
+.gross .es{font-size:2.4rem}
+.wahlreihe{display:flex;gap:8px;flex-wrap:wrap}.wahlreihe .wahl{flex:1;min-width:120px;text-align:center}
+.aufnahme{width:72px;height:72px;border-radius:50%;border:0;background:var(--fehl);color:#fff;font-weight:600;margin:10px auto;display:block}
+.aufnahme.laeuft{animation:puls 1.2s infinite}
+@keyframes puls{50%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.aufnahme.laeuft{animation:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="leiste" id="leiste" hidden></nav>
+<script>
+"use strict";
+const KURSE = { es: /*KURSDATEN*/null };
+
+/* ---------- Hilfen ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TAG = 864e5;
+const heute = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const mischen = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+function md(t){
+  const zeilen = esc(t).split("\n"); let o = "", tab = null, liste = false;
+  const inl = s => s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
+  const schliessen = () => { if (tab) { o += "<table>"+tab.join("")+"</table>"; tab = null; } if (liste) { o += "</ul>"; liste = false; } };
+  for (const z of zeilen) {
+    if (z.startsWith("|")) { if (/^\|[-| ]+\|$/.test(z)) continue; tab = tab || []; tab.push("<tr>"+z.split("|").slice(1,-1).map(c=>"<td>"+inl(c.trim())+"</td>").join("")+"</tr>"); continue; }
+    if (z.startsWith("- ")) { if (tab) { o += "<table>"+tab.join("")+"</table>"; tab = null; } if (!liste) { o += "<ul>"; liste = true; } o += "<li>"+inl(z.slice(2))+"</li>"; continue; }
+    schliessen(); if (z.trim()) o += "<p>"+inl(z)+"</p>";
+  }
+  schliessen(); return o;
+}
+
+/* ---------- Speicher ---------- */
+const SPEICHER_SCHLUESSEL = "vokal:v1";
+let S;
+function standardZustand(){
+  return { version:1, kurs:"es", einstellungen:{ minuten:10, ziel:"beides", reisedatum:"", eingabe:"tippen", stimme:"", onboarding:false, dialekte:[] },
+           hinweise:{}, letzterExport:0, speicherGeschuetzt:null, installHinweis:false, kurse:{} };
+}
+function laden(){
+  try { const roh = localStorage.getItem(SPEICHER_SCHLUESSEL); S = roh ? JSON.parse(roh) : standardZustand(); }
+  catch(e){ S = standardZustand(); }
+  S = Object.assign(standardZustand(), S);
+  S.einstellungen = Object.assign(standardZustand().einstellungen, S.einstellungen);
+}
+let speicherFehler = false;
+function speichern(){
+  try { localStorage.setItem(SPEICHER_SCHLUESSEL, JSON.stringify(S)); speicherFehler = false; }
+  catch(e){ speicherFehler = true; }
+}
+function K(){ return KURSE[S.kurs]; }
+function KS(){
+  if (!S.kurse[S.kurs]) S.kurse[S.kurs] = { karten:{}, lektionen:{}, grammatik:{}, mischrunden:{}, eingefuehrt:{}, tage:{} };
+  return S.kurse[S.kurs];
+}
+let EK = null;
+function E(){
+  const aktiv = (S.einstellungen.dialekte || []).filter(id => (K().dialekte||[]).some(d => d.id === id));
+  const schluessel = S.kurs + ":" + aktiv.join(",");
+  if (EK && EK.schluessel === schluessel) return EK.kurs;
+  const k = K(), pakete = (k.dialekte||[]).filter(d => aktiv.includes(d.id));
+  const kurs = { ...k,
+    kapitel: [...k.kapitel, ...pakete.map(d => ({ id:"d-"+d.id, titel:"Zusatz: "+d.name, beschreibung:d.beschreibung, kultur:"", dialekt:d.id, lektionen:d.lektionen }))],
+    woerter: [...k.woerter, ...pakete.flatMap(d => d.woerter.map(w => ({ ...w, dialekt:d.name })))],
+    aussprache: [...k.aussprache, ...pakete.flatMap(d => d.aussprache || [])],
+    stolperfallen: [...k.stolperfallen, ...pakete.flatMap(d => d.stolperfallen || [])] };
+  EK = { schluessel, kurs }; return kurs;
+}
+let IDX = null;
+function index(){
+  const schluessel = S.kurs + ":" + (S.einstellungen.dialekte||[]).join(",");
+  if (IDX && IDX.kurs === schluessel) return IDX;
+  const k = E(); const w = {}, g = {}, l = {}, lk = {}, reihe = [];
+  k.woerter.forEach(x => w[x.id] = x); k.grammatik.forEach(x => g[x.id] = x);
+  k.kapitel.forEach(kap => kap.lektionen.forEach(x => { l[x.id] = x; lk[x.id] = kap; reihe.push(x.id); }));
+  const m = {}; (k.mischrunden||[]).forEach(x => m[x.id] = x);
+  return IDX = { kurs:schluessel, w, g, l, lk, reihe, m };
+}
+
+/* ---------- FSRS-5 (Standardparameter) ---------- */
+const FW = [0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+const DECAY = -0.5, FACTOR = 19/81, ZIEL = 0.9;
+const klemme = (x,a,b) => Math.min(b, Math.max(a, x));
+const d0 = g => klemme(FW[4] - Math.exp(FW[5]*(g-1)) + 1, 1, 10);
+const abrufbar = (t,s) => Math.pow(1 + FACTOR*t/s, DECAY);
+const abstandTage = s => s/FACTOR*(Math.pow(ZIEL, 1/DECAY) - 1);
+function bewerte(id, g, jetzt = Date.now()){
+  const ks = KS(); let c = ks.karten[id];
+  if (!c || c.neu) { c = { s:FW[g-1], d:d0(g), reps:1, lapses:g===1?1:0, last:jetzt }; }
+  else {
+    const t = Math.max(0, (jetzt - c.last)/TAG), r = c.s > 0 ? abrufbar(t, c.s) : 1;
+    if (t < 0.5) c.s = c.s * Math.exp(FW[17]*(g - 3 + FW[18]));
+    else if (g === 1) { c.s = Math.min(c.s, FW[11]*Math.pow(c.d,-FW[12])*(Math.pow(c.s+1,FW[13])-1)*Math.exp(FW[14]*(1-r))); }
+    else c.s = c.s*(Math.exp(FW[8])*(11-c.d)*Math.pow(c.s,-FW[9])*(Math.exp(FW[10]*(1-r))-1)*(g===2?FW[15]:1)*(g===4?FW[16]:1) + 1);
+    const nd = c.d - FW[6]*(g-3)*(10-c.d)/9;
+    c.d = klemme(FW[7]*d0(4) + (1-FW[7])*nd, 1, 10);
+    c.reps++; if (g === 1) c.lapses++; c.last = jetzt;
+  }
+  c.s = Math.max(0.1, c.s);
+  c.due = g === 1 ? jetzt + 10*60e3 : jetzt + Math.min(365, Math.max(1, Math.round(abstandTage(c.s))))*TAG;
+  if (g >= 3) c.gut = (c.gut||0) + 1;
+  ks.karten[id] = c;
+  const tag = ks.tage[heute()] = ks.tage[heute()] || { neu:0, wdh:0 };
+  tag.wdh++;
+  // Abrufen freischalten, sobald ein Wort zweimal sicher erkannt wurde
+  if (id.endsWith(":e") && (c.gut||0) >= 2) { const a = id.slice(0,-2)+":a"; if (!ks.karten[a]) ks.karten[a] = { neu:true, due: jetzt + TAG }; }
+  speichern(); return c;
+}
+const istNeu = c => !c || c.neu;
+
+/* ---------- Sprachausgabe ---------- */
+let stimmen = [];
+function stimmenLaden(){ if (!("speechSynthesis" in window)) return; stimmen = speechSynthesis.getVoices(); }
+if ("speechSynthesis" in window) { stimmenLaden(); speechSynthesis.onvoiceschanged = stimmenLaden; }
+function stimme(){
+  if (!stimmen.length) stimmenLaden();
+  const name = S.einstellungen.stimme;
+  if (name) { const v = stimmen.find(v => v.voiceURI === name); if (v) return v; }
+  for (const code of K().meta.stimmen) { const v = stimmen.find(v => v.lang.replace("_","-").toLowerCase() === code.toLowerCase()); if (v) return v; }
+  return stimmen.find(v => v.lang.toLowerCase().startsWith(K().meta.sprache)) || null;
+}
+function sprich(text, langsam = false){
+  if (!("speechSynthesis" in window)) return Promise.resolve();
+  return new Promise(ok => {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text).replace(/…/g, "").replace(/\s\/\s/g, ", "));
+    const v = stimme(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = K().meta.stimmen[0];
+    u.rate = langsam ? 0.6 : 0.88; u.onend = ok; u.onerror = ok; speechSynthesis.speak(u);
+    setTimeout(ok, 15000);
+  });
+}
+const lautKnoepfe = (text) => `<button class="laut" data-sprich="${esc(text)}">▶ Hören</button><button class="laut" data-sprich="${esc(text)}" data-langsam="1">Langsam</button>`;
+document.addEventListener("click", e => { const b = e.target.closest("[data-sprich]"); if (b) { e.preventDefault(); sprich(b.dataset.sprich, !!b.dataset.langsam); } });
+
+/* ---------- Aufnahme (mit Ausweichlösung) ---------- */
+const Aufnahme = {
+  strom:null, rec:null, teile:[], url:null,
+  moeglich(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); },
+  typ(){ for (const t of ["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/aac"]) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t; return ""; },
+  async start(){
+    this.strom = await navigator.mediaDevices.getUserMedia({ audio:true });
+    const typ = this.typ(); this.rec = new MediaRecorder(this.strom, typ ? { mimeType:typ } : undefined);
+    this.teile = []; this.rec.ondataavailable = e => { if (e.data && e.data.size) this.teile.push(e.data); };
+    this.rec.start();
+  },
+  stopp(){
+    return new Promise((ok, fehl) => {
+      if (!this.rec) return fehl(new Error("keine Aufnahme"));
+      const zeit = setTimeout(() => fehl(new Error("Zeitüberschreitung")), 4000);
+      this.rec.onstop = () => {
+        clearTimeout(zeit); this.freigeben();
+        if (!this.teile.length) return fehl(new Error("leer"));
+        if (this.url) URL.revokeObjectURL(this.url);
+        this.url = URL.createObjectURL(new Blob(this.teile, { type:this.rec.mimeType || "audio/mp4" })); ok(this.url);
+      };
+      this.rec.stop();
+    });
+  },
+  freigeben(){ if (this.strom) this.strom.getTracks().forEach(t => t.stop()); this.strom = null; },
+  abspielen(){ return new Promise(ok => { if (!this.url) return ok(); const a = new Audio(this.url); a.onended = ok; a.onerror = ok; a.play().catch(ok); }); }
+};
+
+/* ---------- Antworten prüfen ---------- */
+const ohneAkzent = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+const norm = s => String(s).toLowerCase().replace(/[¿?¡!.,;:…"«»()]/g, " ").replace(/\s+/g, " ").trim();
+function abstand(a, b){
+  const m = a.length, n = b.length, d = Array.from({length:m+1}, (_,i) => [i, ...Array(n).fill(0)]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[m][n];
+}
+function varianten(loesung){
+  const o = new Set();
+  for (const l of [].concat(loesung)) {
+    o.add(l);
+    if (l.includes(" / ")) l.split(" / ").forEach(x => o.add(x));
+    const ohneArt = l.replace(/^(el|la|los|las|un|una)\s+/i, ""); o.add(ohneArt);
+  }
+  return [...o].map(norm).filter(Boolean);
+}
+function pruefe(eingabe, loesung){
+  const e = norm(eingabe); if (!e) return { stufe:"fehl" };
+  const v = varianten(loesung);
+  if (v.includes(e)) return { stufe:"gut" };
+  if (v.some(x => ohneAkzent(x) === ohneAkzent(e))) return { stufe:"fast", grund:"Achte auf die Akzente und auf ñ." };
+  if (v.some(x => x.length > 4 && abstand(ohneAkzent(x), ohneAkzent(e)) <= 1)) return { stufe:"fast", grund:"Fast richtig, ein Buchstabe stimmt nicht." };
+  return { stufe:"fehl" };
+}
+
+/* ---------- Hinweise beim ersten Auftreten ---------- */
+const HINWEISE = {
+  erkennen:"Das ist eine Erkennen-Karte. Überleg dir die Bedeutung, dann deck auf und sag ehrlich, wie gut du es wusstest. Die App plant danach, wann die Karte wiederkommt.",
+  abrufen:"Jetzt in die andere Richtung: Du schreibst das spanische Wort selbst. Die Tasten über dem Feld helfen bei á, ñ und ¿. Die App schlägt eine Bewertung vor, du kannst sie ändern.",
+  bewerten:"Nicht gewusst: kommt heute noch einmal. Mühsam: kommt bald wieder. Gewusst: normaler Abstand. Leicht: längerer Abstand.",
+  dialog:"Hör dir den Dialog an und lies mit. Du musst noch nicht alles verstehen. Die neuen Wörter lernst du gleich.",
+  denkfrage:"Kurz raten, bevor die Erklärung kommt. Das wird nicht bewertet. Raten hilft dem Gedächtnis, auch wenn es falsch ist.",
+  sprechen:"Hör den Satz, nimm dich auf und vergleiche. Du entscheidest selbst, wie nah du dran bist.",
+  mitsprechen:"Die Aufnahme ist gerade nicht verfügbar. Dann sprich einfach laut mit, während oder direkt nachdem du den Satz hörst.",
+  mikrofon:"iOS fragt nach dem Mikrofon, manchmal auch nach jedem Neustart der App. Die Aufnahme bleibt nur auf deinem iPhone und wird nicht gespeichert.",
+  uebung:"Grammatik-Übungen kommen später in der Wiederholung zurück, damit die Regel sitzt.",
+  mischrunde:"Eine Mischrunde: Hier kommen Dinge gemischt, die man leicht verwechselt. So lernst du, sie auseinanderzuhalten.",
+  problem:"Dieses Wort hat sich schon öfter versteckt. Schau es dir in Ruhe noch einmal an, bevor die Abfrage kommt."
+};
+function hinweis(id){
+  if (S.hinweise[id] || !HINWEISE[id]) return "";
+  return `<div class="hinweis" data-hinweis="${id}">${esc(HINWEISE[id])}<br><button class="knopf zwei" data-hinweis-ok="${id}">Verstanden</button></div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-hinweis-ok]"); if (b) { S.hinweise[b.dataset.hinweisOk] = 1; speichern(); b.closest(".hinweis").remove(); } });
+
+/* ---------- Navigation (ohne Adresswechsel, wegen Mikrofon in iOS) ---------- */
+let ansicht = "heute", unterAnsicht = null;
+const TABS = [
+  ["heute","Heute",'<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],
+  ["bibliothek","Bibliothek",'<path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h12"/>'],
+  ["fortschritt","Fortschritt",'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
+  ["einstellungen","Einstellungen",'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1c.6.5 1.3.9 2 1.2L10 21h4l.5-2.6c.7-.3 1.4-.7 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>']
+];
+function leiste(sichtbar){
+  const l = $("#leiste"); l.hidden = !sichtbar; if (!sichtbar) return;
+  l.innerHTML = TABS.map(([id,name,icon]) => `<button data-tab="${id}" class="${ansicht===id?"an":""}" aria-label="${name}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>${name}</button>`).join("");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { ansicht = b.dataset.tab; unterAnsicht = null; zeige(); } });
+function zeige(){
+  window.scrollTo(0,0);
+  if (!S.einstellungen.onboarding) return onboarding();
+  if (Sitzung.aktiv) { leiste(false); return Sitzung.zeigen(); }
+  leiste(true);
+  ({ heute:seiteHeute, bibliothek:seiteBibliothek, fortschritt:seiteFortschritt, einstellungen:seiteEinstellungen })[ansicht]();
+}
+const app = (html) => { $("#app").innerHTML = html; };
+const istStandalone = () => window.navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+
+/* ---------- Planung eines Tages ---------- */
+const NEU_PRO_TAG = { 5:4, 10:7, 20:10, 30:14 };
+const TEILE = ["dialog","grammatik","woerter","sprechen"];
+function lektionsTeile(lid){ const l = index().l[lid]; return TEILE.filter(t => t !== "grammatik" || l.grammatik); }
+function naechsteLektion(){
+  const ks = KS();
+  const offen = lid => { const st = ks.lektionen[lid]; return !st || !st.fertig; };
+  const reihe = index().reihe, basisFertig = reihe.filter(l => !index().lk[l].dialekt && !offen(l)).length;
+  const zusatz = reihe.filter(l => index().lk[l].dialekt);
+  // Zusatzlektionen verteilt einstreuen: nach 3 Basislektionen eine, dann nach jeder zweiten weiteren
+  const zusatzFertig = zusatz.filter(l => !offen(l)).length;
+  if (basisFertig >= 3 && zusatzFertig < Math.floor((basisFertig - 1) / 2)) { const z = zusatz.find(offen); if (z) return z; }
+  const basis = reihe.find(l => !index().lk[l].dialekt && offen(l)); if (basis) return basis;
+  return reihe.find(offen) || null;
+}
+function aktivKarte(id){ const [art, a] = id.split(":"), ix = index(); return art === "w" ? !!ix.w[a] : art === "g" ? !!ix.g[a] : art === "m" ? !!ix.m[a] : false; }
+function faellig(jetzt = Date.now()){
+  const ks = KS(); return Object.entries(ks.karten).filter(([id,c]) => c.due <= jetzt && !c.neu && aktivKarte(id)).sort((a,b) => a[1].due - b[1].due).map(([id]) => id);
+}
+function freigeschalteteNeue(jetzt = Date.now()){
+  const ks = KS(); return Object.entries(ks.karten).filter(([id,c]) => c.neu && c.due <= jetzt && aktivKarte(id)).map(([id]) => id);
+}
+function planHeute(){
+  const ks = KS(), M = S.einstellungen.minuten, tag = ks.tage[heute()] || { neu:0, wdh:0 };
+  const lid = naechsteLektion();
+  const alleFaellig = faellig().concat(freigeschalteteNeue());
+  const kap = Math.round(M*60/12 * (lid ? 0.55 : 1));
+  const grenze = Math.max(8, kap - tag.wdh);
+  const wdh = alleFaellig.slice(0, grenze);
+  let teile = [];
+  if (lid) {
+    const st = ks.lektionen[lid] || { teile:{} }; const offen = lektionsTeile(lid).filter(t => !st.teile?.[t]);
+    const anzahl = M <= 5 ? 1 : M <= 10 ? 2 : 4;
+    teile = offen.slice(0, anzahl);
+  }
+  const neuFrei = Math.max(0, NEU_PRO_TAG[M] - tag.neu);
+  const minuten = Math.max(1, Math.round((wdh.length*12 + teile.length*180)/60));
+  return { lid, teile, wdh, rest: alleFaellig.length - wdh.length, neuFrei, minuten };
+}
+
+/* ---------- Seite: Heute ---------- */
+function seiteHeute(){
+  const p = planHeute(), ix = index(), ks = KS();
+  const l = p.lid ? ix.l[p.lid] : null, kap = p.lid ? ix.lk[p.lid] : null;
+  let text;
+  const teilName = { dialog:"Dialog", grammatik:"Grammatik", woerter:"neue Wörter", sprechen:"Sprechen" };
+  if (!p.wdh.length && !p.teile.length) text = "Für heute ist alles erledigt. Morgen geht es weiter.";
+  else {
+    const stuecke = [];
+    if (p.wdh.length) stuecke.push(`${p.wdh.length} Wiederholung${p.wdh.length===1?"":"en"}`);
+    if (p.teile.length) stuecke.push(`aus der Lektion „${l.titel}“: ${p.teile.map(t=>teilName[t]).join(", ")}`);
+    text = `Heute: ${stuecke.join(" und ")}. Etwa ${p.minuten} Minuten.`;
+  }
+  const sicher = Object.entries(ks.karten).filter(([id,c]) => id.endsWith(":e") && !c.neu && c.s > 21).length;
+  let html = `<h1>Heute</h1>`;
+  if (!istStandalone() && !S.installHinweis) html += `<div class="hinweis">Tipp: Füge Vokal über „Teilen“ → „Zum Home-Bildschirm“ hinzu. Dann startet es wie eine App und funktioniert offline. Achtung: Safari und die Home-Bildschirm-App speichern getrennt. Lerne am besten nur in der App.<br><button class="knopf zwei" id="install-ok">Verstanden</button></div>`;
+  if (speicherFehler) html += `<div class="rueck fehl">Der Speicher ist voll. Bitte sichere deinen Fortschritt in den Einstellungen.</div>`;
+  if (exportFaellig()) html += `<div class="hinweis">Deine letzte Sicherung ist eine Weile her. Du kannst sie in den Einstellungen in einer Minute erstellen.<br><button class="knopf zwei" data-tab="einstellungen">Zu den Einstellungen</button></div>`;
+  html += `<div class="karte"><p class="es-m">${esc(text)}</p>`;
+  if (p.rest > 0) html += `<p class="leise klein">${p.rest} weitere Karten sind fällig. Sie werden auf die nächsten Tage verteilt, damit es nicht zu viel wird.</p>`;
+  if (kap && p.teile.length) html += `<p class="leise klein">Kapitel: ${esc(kap.titel)}</p>`;
+  if (p.wdh.length || p.teile.length) html += `<button class="knopf" id="start">Beginnen</button>`;
+  else if (p.lid) html += `<button class="knopf zwei" id="extra">Trotzdem etwas Neues lernen</button>`;
+  html += `</div>`;
+  html += `<p class="leise klein">${sicher} Wörter sitzen sicher im Langzeitgedächtnis.</p>`;
+  app(html);
+  $("#install-ok")?.addEventListener("click", () => { S.installHinweis = true; speichern(); zeige(); });
+  $("#start")?.addEventListener("click", () => Sitzung.start(baueSitzung(p)));
+  $("#extra")?.addEventListener("click", () => { const q = planHeute(); const st = KS().lektionen[q.lid] || {teile:{}}; const t = lektionsTeile(q.lid).filter(x => !st.teile?.[x]).slice(0,2); Sitzung.start(baueSitzung({ ...q, wdh:[], teile:t, neuFrei: Math.max(q.neuFrei, 5) })); });
+}
+
+/* ---------- Sitzung ---------- */
+function kartenSchritt(id){ return { typ:"karte", id }; }
+function baueSitzung(p){
+  const schritte = [], ix = index();
+  p.wdh.forEach(id => schritte.push(kartenSchritt(id)));
+  if (p.lid) {
+    const l = ix.l[p.lid];
+    for (const t of p.teile) {
+      if (t === "dialog") schritte.push({ typ:"dialog", lid:p.lid });
+      if (t === "grammatik") {
+        const g = ix.g[l.grammatik];
+        if (g.denkfrage && !KS().grammatik[g.id]) schritte.push({ typ:"denkfrage", gid:g.id });
+        schritte.push({ typ:"erklaerung", gid:g.id });
+        g.uebungen.forEach((u,i) => schritte.push({ typ:"uebung", gid:g.id, i, neu:true }));
+        schritte.push({ typ:"teil-fertig", lid:p.lid, teil:"grammatik" });
+      }
+      if (t === "woerter") {
+        const ks = KS(); const offen = l.woerter.filter(w => !ks.eingefuehrt[w]);
+        const heuteNeu = offen.slice(0, Math.max(3, p.neuFrei));
+        heuteNeu.forEach(w => schritte.push({ typ:"einfuehrung", wid:w }));
+        mischen(heuteNeu).forEach(w => schritte.push({ typ:"karte", id:`w:${w}:e`, erstmals:true }));
+        if (heuteNeu.length === offen.length) schritte.push({ typ:"teil-fertig", lid:p.lid, teil:"woerter" });
+        continue;
+      }
+      if (t === "sprechen") { l.sprechen.forEach((s,i) => schritte.push({ typ:"sprechen", text:s, lid:p.lid, i })); }
+      if (t !== "grammatik") schritte.push({ typ:"teil-fertig", lid:p.lid, teil:t });
+    }
+  }
+  schritte.push({ typ:"abschluss" });
+  return schritte;
+}
+const Sitzung = {
+  aktiv:false, schritte:[], pos:0, stat:null,
+  start(schritte){ this.aktiv = true; this.schritte = schritte; this.pos = 0; this.stat = { neu:0, wdh:0, richtig:0, lektionen:[], grammatik:[] }; zeige(); },
+  ende(){ this.aktiv = false; window.speechSynthesis?.cancel(); Aufnahme.freigeben(); ansicht = "heute"; zeige(); },
+  weiter(){ this.pos++; zeige(); },
+  nochmal(schritt){ const ziel = Math.min(this.schritte.length - 1, this.pos + 4); this.schritte.splice(ziel, 0, { ...schritt, wieder:true }); },
+  zeigen(){
+    const s = this.schritte[this.pos]; if (!s) return this.ende();
+    const anteil = Math.round(this.pos / Math.max(1, this.schritte.length - 1) * 100);
+    const kopf = `<div class="kopf"><button class="knopf text" id="abbrechen" style="width:auto;margin:0;padding:6px 0">Beenden</button><div class="fortschritt-balken"><i style="width:${anteil}%"></i></div></div>`;
+    const f = { karte:schrittKarte, dialog:schrittDialog, denkfrage:schrittDenkfrage, erklaerung:schrittErklaerung, uebung:schrittUebung,
+                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss }[s.typ];
+    f(s, kopf);
+    $("#abbrechen")?.addEventListener("click", () => this.ende());
+  }
+};
+
+/* --- Karteikarte --- */
+const BEWERTUNG = [[1,"Nicht gewusst"],[2,"Mühsam"],[3,"Gewusst"],[4,"Leicht"]];
+function bewertenLeiste(vorschlag){
+  return `<div class="bewerten">${BEWERTUNG.map(([g,n]) => `<button data-g="${g}" class="${g===vorschlag?"vorschlag":""}">${n}</button>`).join("")}</div>`;
+}
+function kartenInhalt(id){
+  const [art, a, b] = id.split(":"); const ix = index();
+  if (art === "w") return { art:"wort", w: ix.w[a], richtung:b };
+  if (art === "g") return { art:"uebung", g: ix.g[a], u: ix.g[a].uebungen[+b] };
+  if (art === "m") return { art:"uebung", g: ix.m[a], u: ix.m[a].uebungen[+b], misch:true };
+  return null;
+}
+function nachBewertung(s, g){
+  const c = bewerte(s.id, g);
+  if (s.erstmals) { KS().eingefuehrt[s.id.split(":")[1]] = 1; }
+  Sitzung.stat.wdh++; if (g >= 3) Sitzung.stat.richtig++;
+  if (g === 1 && !s.wieder) Sitzung.nochmal({ typ:"karte", id:s.id });
+  speichern(); Sitzung.weiter();
+}
+function wortZusatz(w){
+  return `${w.genus ? `<span class="leise klein">${{m:"männlich",f:"weiblich","m/f":"männlich / weiblich"}[w.genus]}</span> ` : ""}${w.dialekt ? `<span class="dom">${esc(w.dialekt.toUpperCase())}</span>` : ""}`;
+}
+function wortRueckseite(w){
+  return `<p class="es">${esc(w.es)}</p><p>${esc(w.de)}</p><p>${wortZusatz(w)}</p>${lautKnoepfe(w.es)}
+    <div class="kasten"><span class="es-m">${esc(w.beispiel.es)}</span><br><span class="leise">${esc(w.beispiel.de)}</span><br>${lautKnoepfe(w.beispiel.es)}</div>
+    ${w.standard ? `<p class="klein">Standardspanisch: <b>${esc(w.standard)}</b></p>` : ""}
+    ${w.notiz ? `<p class="klein leise">${esc(w.notiz)}</p>` : ""}`;
+}
+function schrittKarte(s, kopf){
+  const k = kartenInhalt(s.id); if (!k) return Sitzung.weiter();
+  if (k.art === "uebung") return schrittUebung({ ...s, karte:true, g:k.g, u:k.u }, kopf);
+  const w = k.w, c = KS().karten[s.id];
+  if (c && c.lapses >= 6 && !s.problemGezeigt) {
+    app(kopf + hinweis("problem") + `<div class="karte"><p class="dom" style="color:var(--fehl)">PROBLEMWORT</p>${wortRueckseite(w)}</div><button class="knopf" id="ok">Jetzt abfragen</button>`);
+    $("#ok").onclick = () => { s.problemGezeigt = true; Sitzung.zeigen(); }; sprich(w.es); return;
+  }
+  if (k.richtung === "e" || S.einstellungen.eingabe === "aufdecken" && k.richtung === "a") {
+    const vorn = k.richtung === "e" ? `<p class="es">${esc(w.es)}</p>${lautKnoepfe(w.es)}` : `<p class="es-m">${esc(w.de)}</p><p class="leise klein">Wie heißt das auf Spanisch?</p>`;
+    app(kopf + hinweis(k.richtung === "e" ? "erkennen" : "abrufen") + `<div class="karte">${vorn}</div><button class="knopf" id="auf">Aufdecken</button>`);
+    if (k.richtung === "e") sprich(w.es);
+    $("#auf").onclick = () => {
+      app(kopf + `<div class="karte">${wortRueckseite(w)}</div><p class="leise klein">Wie gut wusstest du es?</p>` + bewertenLeiste(0) + hinweis("bewerten"));
+      if (k.richtung === "a") sprich(w.es);
+      document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => nachBewertung(s, +b.dataset.g));
+    };
+    return;
+  }
+  // Abrufen mit Tippen
+  app(kopf + hinweis("abrufen") + `<div class="karte"><p class="es-m">${esc(w.de)}</p>${w.genus ? `<p class="leise klein">mit Artikel</p>` : ""}</div>
+    <input class="eingabe" id="ein" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="es" placeholder="Auf Spanisch …">
+    ${tasten()}<button class="knopf" id="pruef">Prüfen</button><button class="knopf text" id="weiss-nicht">Weiß ich nicht</button>`);
+  tastenAn("#ein"); $("#ein").focus();
+  const pruefen = (wert) => {
+    const r = wert == null ? { stufe:"fehl" } : pruefe(wert, w.es);
+    const vorschlag = { gut:3, fast:2, fehl:1 }[r.stufe];
+    const kopfzeile = { gut:"Richtig.", fast:"Fast richtig.", fehl:"Noch nicht." }[r.stufe];
+    app(kopf + `<div class="rueck ${r.stufe}">${kopfzeile} ${esc(r.grund||"")}${wert && r.stufe!=="gut" ? `<br>Deine Antwort: <b>${esc(wert)}</b>` : ""}</div><div class="karte">${wortRueckseite(w)}</div>` + bewertenLeiste(vorschlag) + hinweis("bewerten"));
+    sprich(w.es);
+    document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => nachBewertung(s, +b.dataset.g));
+  };
+  const eingabe = $("#ein");
+  $("#pruef").onclick = () => pruefen(eingabe.value);
+  eingabe.addEventListener("keydown", e => { if (e.key === "Enter") pruefen(eingabe.value); });
+  $("#weiss-nicht").onclick = () => pruefen(null);
+}
+function tasten(){ return `<div class="tasten">${K().meta.sonderzeichen.map(z => `<button type="button" data-z="${z}">${z}</button>`).join("")}</div>`; }
+function tastenAn(sel){
+  document.querySelectorAll("[data-z]").forEach(b => b.addEventListener("pointerdown", e => {
+    e.preventDefault(); const f = $(sel); const a = f.selectionStart ?? f.value.length, z = f.selectionEnd ?? a;
+    f.value = f.value.slice(0,a) + b.dataset.z + f.value.slice(z); f.setSelectionRange(a+1, a+1); f.focus();
+  }));
+}
+
+/* --- Einführung eines neuen Wortes --- */
+function schrittEinfuehrung(s, kopf){
+  const w = index().w[s.wid];
+  app(kopf + `<p class="leise klein">Neues Wort</p><div class="karte">${wortRueckseite(w)}</div><button class="knopf" id="ok">Weiter</button>`);
+  sprich(w.es);
+  $("#ok").onclick = () => { const ks = KS(); const t = ks.tage[heute()] = ks.tage[heute()] || { neu:0, wdh:0 }; t.neu++; Sitzung.stat.neu++; speichern(); Sitzung.weiter(); };
+}
+
+/* --- Dialog --- */
+function schrittDialog(s, kopf){
+  const l = index().l[s.lid], kap = index().lk[s.lid];
+  app(kopf + hinweis("dialog") + `<p class="leise klein">${esc(kap.titel)}</p><h2>${esc(l.titel)}</h2>
+    <div class="karte">${l.dialog.map((z,i) => `<div class="dialog-zeile"><div class="sprecher">${esc(z.sprecher)}</div><div class="es-m">${esc(z.es)}</div>
+      <div class="leise klein uebers" hidden>${esc(z.de)}</div><button class="laut" data-sprich="${esc(z.es)}">▶</button><button class="laut" data-sprich="${esc(z.es)}" data-langsam="1">Langsam</button></div>`).join("")}</div>
+    <div class="reihe"><button class="knopf zwei" id="alle">Alles abspielen</button><button class="knopf zwei" id="de">Übersetzung zeigen</button></div>
+    ${l.notiz ? `<div class="kasten klein">${esc(l.notiz)}</div>` : ""}
+    ${kap.kultur ? `<div class="kasten klein">${esc(kap.kultur)}</div>` : ""}
+    <button class="knopf" id="ok">Weiter</button>`);
+  $("#de").onclick = () => document.querySelectorAll(".uebers").forEach(x => x.hidden = !x.hidden);
+  $("#alle").onclick = async () => { for (const z of l.dialog) { await sprich(z.es); await new Promise(r => setTimeout(r, 350)); } };
+  $("#ok").onclick = () => Sitzung.weiter();
+}
+
+/* --- Grammatik --- */
+function schrittDenkfrage(s, kopf){
+  const g = index().g[s.gid], d = g.denkfrage;
+  app(kopf + hinweis("denkfrage") + `<p class="leise klein">Was meinst du?</p><div class="karte"><p class="es-m">${esc(d.frage)}</p>
+    ${d.optionen.map((o,i) => `<button class="wahl" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="aus"></div>`);
+  document.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
+    document.querySelectorAll("[data-i]").forEach(x => { x.disabled = true; if (+x.dataset.i === d.richtig) x.classList.add("richtig"); });
+    if (+b.dataset.i !== d.richtig) b.classList.add("falsch");
+    $("#aus").innerHTML = `<p class="leise">${+b.dataset.i === d.richtig ? "Gut geraten." : "Gut, dass du geraten hast. Die Erklärung zeigt gleich, warum."}</p><button class="knopf" id="ok">Zur Erklärung</button>`;
+    $("#ok").onclick = () => Sitzung.weiter();
+  });
+}
+function grammatikHtml(g){
+  const br = (K().bruecken||[]).filter(b => b.nach === g.id);
+  return `<h2>${esc(g.titel)}</h2><p class="leise">${esc(g.kurz)}</p><div class="karte md">${md(g.erklaerung)}</div>
+    <div class="karte">${g.beispiele.map(b => `<div class="dialog-zeile"><div class="es-m">${esc(b.es)}</div><div class="leise klein">${esc(b.de)}</div><button class="laut" data-sprich="${esc(b.es)}">▶</button></div>`).join("")}</div>
+    ${br.map(b => `<div class="kasten"><b>Das kannst du schon: ${esc(b.muster)}</b><p class="klein">${esc(b.erklaerung)}</p>${b.beispiele.map(([de,es]) => `<div class="klein">${esc(de)} → <span class="es-m">${esc(es)}</span></div>`).join("")}</div>`).join("")}
+    ${g.typische_fehler ? `<div class="kasten"><b>Typische Fehler</b><div class="md klein">${g.typische_fehler.map(f => md(f)).join("")}</div></div>` : ""}`;
+}
+function schrittErklaerung(s, kopf){
+  const g = index().g[s.gid];
+  app(kopf + grammatikHtml(g) + `<button class="knopf" id="ok">Zu den Übungen</button>`);
+  $("#ok").onclick = () => { KS().grammatik[g.id] = { gesehen: Date.now() }; speichern(); Sitzung.weiter(); };
+}
+function uebungFrageHtml(u){
+  if (u.typ === "luecke") { const [a,b] = u.satz.split("___"); return `<p class="es-m">${esc(a)}<span style="border-bottom:2px solid var(--ak);padding:0 1.5em"> </span>${esc(b)}</p>${u.de?`<p class="leise klein">${esc(u.de)}</p>`:""}`; }
+  if (u.typ === "auswahl") return `<p class="es-m">${esc(u.frage)}</p>`;
+  if (u.typ === "uebersetzen") return `<p class="leise klein">Übersetze ins Spanische:</p><p class="es-m">${esc(u.de)}</p>`;
+  if (u.typ === "bauen") return `<p class="leise klein">Bilde den Satz:</p><p class="es-m">${esc(u.de)}</p>`;
+}
+function loesungText(u){
+  if (u.typ === "luecke") return u.satz.replace("___", u.loesung[0]);
+  if (u.typ === "auswahl") return u.optionen[u.richtig];
+  if (u.typ === "uebersetzen") return u.loesung[0];
+  if (u.typ === "bauen") return u.loesung.join(" ");
+}
+function schrittUebung(s, kopf){
+  const g = s.g || index().g[s.gid], u = s.u || g.uebungen[s.i];
+  const id = s.id || `g:${g.id}:${s.i}`;
+  const titel = s.karte ? (id.startsWith("m:") ? `Mischrunde: ${g.titel}` : `Grammatik: ${g.titel}`) : `Übung zu: ${g.titel}`;
+  let html = kopf + (s.neu ? hinweis("uebung") : "") + `<p class="leise klein">${esc(titel)}</p><div class="karte">${uebungFrageHtml(u)}</div>`;
+  if (u.typ === "auswahl") html += u.optionen.map((o,i) => `<button class="wahl" data-i="${i}">${esc(o)}</button>`).join("");
+  else if (u.typ === "bauen") html += `<div class="bau-ziel" id="ziel"></div><div id="vorrat">${mischen(u.loesung.map((t,i)=>[t,i])).map(([t,i]) => `<button class="baustein" data-b="${i}">${esc(t)}</button>`).join("")}</div><button class="knopf" id="pruef">Prüfen</button>`;
+  else html += `<input class="eingabe" id="ein" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="es" placeholder="Antwort …">${tasten()}<button class="knopf" id="pruef">Prüfen</button><button class="knopf text" id="weiss-nicht">Weiß ich nicht</button>`;
+  html += `<div id="aus"></div>`;
+  app(html);
+  const fertig = (stufe, antwort) => {
+    document.querySelectorAll("#pruef,#weiss-nicht").forEach(x => x.remove());
+    const satz = loesungText(u);
+    $("#aus").innerHTML = `<div class="rueck ${stufe}">${{gut:"Richtig.",fast:"Fast richtig.",fehl:"Noch nicht."}[stufe]}
+      ${stufe!=="gut" && antwort ? `<br>Deine Antwort: <b>${esc(antwort)}</b>` : ""}<br>Lösung: <b>${esc(satz)}</b><br>${esc(u.hinweis)}</div>
+      <button class="laut" data-sprich="${esc(satz)}">▶ Hören</button><button class="knopf" id="ok">Weiter</button>`;
+    sprich(satz);
+    $("#ok").onclick = () => {
+      const gNote = { gut:3, fast:2, fehl:1 }[stufe];
+      bewerte(id, gNote); Sitzung.stat.wdh++; if (gNote >= 3) Sitzung.stat.richtig++;
+      if (gNote === 1 && !s.wieder) Sitzung.nochmal({ typ:"karte", id });
+      Sitzung.weiter();
+    };
+  };
+  if (u.typ === "auswahl") {
+    document.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
+      document.querySelectorAll("[data-i]").forEach(x => { x.disabled = true; if (+x.dataset.i === u.richtig) x.classList.add("richtig"); });
+      const ok = +b.dataset.i === u.richtig; if (!ok) b.classList.add("falsch"); fertig(ok ? "gut" : "fehl", "");
+    });
+  } else if (u.typ === "bauen") {
+    const ziel = $("#ziel"), vorrat = $("#vorrat");
+    document.querySelectorAll("[data-b]").forEach(b => b.onclick = () => { (b.parentElement === vorrat ? ziel : vorrat).appendChild(b); });
+    $("#pruef").onclick = () => {
+      const antwort = [...ziel.children].map(b => b.textContent).join(" ");
+      fertig(norm(antwort) === norm(u.loesung.join(" ")) ? "gut" : "fehl", antwort);
+    };
+  } else {
+    tastenAn("#ein"); const ein = $("#ein"); ein.focus();
+    const loes = u.loesung;
+    $("#pruef").onclick = () => { const r = pruefe(ein.value, loes); fertig(r.stufe, ein.value); };
+    ein.addEventListener("keydown", e => { if (e.key === "Enter") $("#pruef")?.click(); });
+    $("#weiss-nicht").onclick = () => fertig("fehl", "");
+  }
+}
+
+/* --- Sprechen --- */
+function schrittSprechen(s, kopf){
+  const ohneAufnahme = !Aufnahme.moeglich() || Sitzung.aufnahmeKaputt;
+  app(kopf + hinweis("sprechen") + (ohneAufnahme ? hinweis("mitsprechen") : hinweis("mikrofon")) +
+    `<p class="leise klein">Sprechen</p><div class="karte"><p class="es">${esc(s.text)}</p>${lautKnoepfe(s.text)}</div>
+     <div id="sp"></div><div id="bew" hidden><p class="leise klein">Wie nah warst du dran?</p>
+     <div class="reihe"><button class="knopf zwei" data-s="1">Nochmal</button><button class="knopf zwei" data-s="2">Fast</button><button class="knopf zwei" data-s="3">Klingt gleich</button></div></div>`);
+  sprich(s.text);
+  const bew = () => { $("#bew").hidden = false; };
+  const mitsprechen = (grund) => {
+    $("#sp").innerHTML = `${grund ? `<p class="leise klein">${esc(grund)}</p>` : ""}<p>Hör den Satz und sprich laut mit. Dann noch einmal allein.</p><button class="knopf" id="mit">Hören und mitsprechen</button>`;
+    $("#mit").onclick = async () => { await sprich(s.text, true); await sprich(s.text); bew(); };
+  };
+  if (ohneAufnahme) mitsprechen("");
+  else {
+    $("#sp").innerHTML = `<button class="aufnahme" id="rec" aria-label="Aufnahme">Aufn.</button><p class="leise klein" style="text-align:center" id="rec-txt">Tippen, sprechen, nochmal tippen.</p>`;
+    let laeuft = false;
+    $("#rec").onclick = async () => {
+      const knopf = $("#rec");
+      if (!laeuft) {
+        try { window.speechSynthesis?.cancel(); await Aufnahme.start(); laeuft = true; knopf.classList.add("laeuft"); knopf.textContent = "Stopp"; $("#rec-txt").textContent = "Nimmt auf …"; }
+        catch(e){ Sitzung.aufnahmeKaputt = true; mitsprechen("Das Mikrofon ist gerade nicht verfügbar. Wir machen es ohne Aufnahme."); }
+        return;
+      }
+      laeuft = false; knopf.classList.remove("laeuft"); knopf.textContent = "Aufn.";
+      try {
+        await Aufnahme.stopp();
+        $("#rec-txt").innerHTML = `<button class="knopf zwei" id="vgl">Vergleichen: Original, dann du</button>`;
+        $("#vgl").onclick = async () => { await sprich(s.text); await new Promise(r => setTimeout(r, 300)); await Aufnahme.abspielen(); bew(); };
+        $("#vgl").click();
+      } catch(e){ Sitzung.aufnahmeKaputt = true; mitsprechen("Die Aufnahme hat nicht geklappt. Das passiert in iOS manchmal. Wir machen ohne Aufnahme weiter."); }
+    };
+  }
+  document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+    if (b.dataset.s === "1" && !s.wieder) Sitzung.nochmal({ ...s });
+    Sitzung.weiter();
+  });
+}
+
+/* --- Teil fertig, Mischrunde, Abschluss --- */
+function schrittTeilFertig(s){
+  const ks = KS(); const st = ks.lektionen[s.lid] = ks.lektionen[s.lid] || { teile:{} };
+  st.teile = st.teile || {}; st.teile[s.teil] = heute();
+  if (s.teil === "grammatik") { const gid = index().l[s.lid].grammatik; ks.grammatik[gid] = { ...(ks.grammatik[gid]||{}), fertig: heute() }; Sitzung.stat.grammatik.push(gid); }
+  if (lektionsTeile(s.lid).every(t => st.teile[t]) && !st.fertig) {
+    st.fertig = heute(); Sitzung.stat.lektionen.push(s.lid);
+    // neue Mischrunden einreihen
+    for (const m of (K().mischrunden||[])) {
+      if (ks.mischrunden[m.id]) continue;
+      if (m.nach.every(g => ks.grammatik[g]?.fertig)) {
+        ks.mischrunden[m.id] = heute();
+        const neu = [{ typ:"mischintro", mid:m.id }, ...mischen(m.uebungen.map((u,i) => ({ typ:"karte", id:`m:${m.id}:${i}` })))];
+        Sitzung.schritte.splice(Sitzung.pos+1, 0, ...neu);
+      }
+    }
+  }
+  speichern(); Sitzung.weiter();
+}
+function schrittMischIntro(s, kopf){
+  const m = index().m[s.mid];
+  app(kopf + hinweis("mischrunde") + `<h2>Mischrunde: ${esc(m.titel)}</h2><div class="kasten">${esc(m.erkennen)}</div><button class="knopf" id="ok">Los</button>`);
+  $("#ok").onclick = () => Sitzung.weiter();
+}
+function schrittAbschluss(s, kopf){
+  const st = Sitzung.stat, ix = index();
+  const morgen = Object.values(KS().karten).filter(c => !c.neu && c.due <= Date.now() + TAG).length;
+  const teile = [];
+  if (st.neu) teile.push(`Neu: ${st.neu} Wörter`);
+  if (st.wdh) teile.push(`${st.wdh} Abfragen, davon ${st.richtig} sicher gewusst`);
+  st.grammatik.forEach(g => teile.push(`Grammatik: ${ix.g[g].titel}`));
+  st.lektionen.forEach(l => teile.push(`Lektion abgeschlossen: ${ix.l[l].titel}`));
+  app(`<h1>Für heute</h1><div class="karte">${teile.length ? teile.map(t => `<div class="zeile">${esc(t)}</div>`).join("") : "<p>Danke fürs Üben.</p>"}</div>
+    <p class="leise">Bis morgen fällig: ${morgen} Karten.</p><button class="knopf" id="ok">Fertig</button>`);
+  $("#ok").onclick = () => Sitzung.ende();
+}
+
+/* ---------- Bibliothek ---------- */
+function seiteBibliothek(){
+  const u = unterAnsicht, ix = index(), k = E(), ks = KS();
+  const zurueck = `<button class="knopf text" id="zurueck" style="width:auto;padding:6px 0">‹ Bibliothek</button>`;
+  const binden = () => { $("#zurueck")?.addEventListener("click", () => { unterAnsicht = null; zeige(); }); document.querySelectorAll("[data-u]").forEach(b => b.onclick = () => { unterAnsicht = b.dataset.u; zeige(); }); };
+  if (!u) {
+    app(`<h1>Bibliothek</h1><div class="karte">${k.kapitel.map(kap => {
+        const fertig = kap.lektionen.filter(l => ks.lektionen[l.id]?.fertig).length;
+        return `<button class="liste-knopf" data-u="kap:${kap.id}"><span>${esc(kap.titel)}<br><span class="leise klein">${esc(kap.beschreibung)}</span></span><span class="leise klein">${fertig}/${kap.lektionen.length}</span></button>`; }).join("")}</div>
+      <div class="karte">
+        <button class="liste-knopf" data-u="woerter">Alle Wörter <span class="leise">›</span></button>
+        <button class="liste-knopf" data-u="grammatik">Grammatik <span class="leise">›</span></button>
+        <button class="liste-knopf" data-u="aussprache">Aussprache <span class="leise">›</span></button>
+        <button class="liste-knopf" data-u="spick">Reise-Spickzettel <span class="leise">›</span></button>
+        <button class="liste-knopf" data-u="stolper">Stolperfallen <span class="leise">›</span></button>
+        <button class="liste-knopf" data-u="hilfe">Hilfe und Hinweise <span class="leise">›</span></button>
+      </div>`);
+    return binden();
+  }
+  const [art, id] = u.split(":");
+  if (art === "kap") {
+    const kap = k.kapitel.find(x => x.id === id);
+    app(zurueck + `<h1>${esc(kap.titel)}</h1>${kap.kultur ? `<div class="kasten klein">${esc(kap.kultur)}</div>` : `<p class="leise">${esc(kap.beschreibung)}</p>`}<div class="karte">${kap.lektionen.map(l =>
+      `<button class="liste-knopf" data-u="lek:${l.id}"><span>${esc(l.titel)}</span><span class="leise klein">${ks.lektionen[l.id]?.fertig ? "erledigt" : ""}</span></button>`).join("")}</div>`);
+    return binden();
+  }
+  if (art === "lek") {
+    const l = ix.l[id], g = l.grammatik ? ix.g[l.grammatik] : null;
+    app(zurueck + `<h1>${esc(l.titel)}</h1><div class="karte">${l.dialog.map(z => `<div class="dialog-zeile"><div class="sprecher">${esc(z.sprecher)}</div><div class="es-m">${esc(z.es)}</div><div class="leise klein">${esc(z.de)}</div><button class="laut" data-sprich="${esc(z.es)}">▶</button></div>`).join("")}</div>
+      <h3>Wörter</h3><div class="karte">${l.woerter.map(w => wortZeile(ix.w[w])).join("")}</div>
+      ${g ? `<button class="knopf zwei" data-u="gr:${g.id}">Grammatik: ${esc(g.titel)}</button>` : ""}
+      ${ks.lektionen[id]?.fertig ? "" : `<button class="knopf" id="lernen">Diese Lektion jetzt lernen</button>`}`);
+    binden();
+    $("#lernen")?.addEventListener("click", () => { const st = ks.lektionen[id] || { teile:{} }; const t = lektionsTeile(id).filter(x => !st.teile?.[x]); Sitzung.start(baueSitzung({ lid:id, teile:t, wdh:[], neuFrei:20 })); });
+    return;
+  }
+  if (art === "woerter") {
+    app(zurueck + `<h1>Alle Wörter</h1><input class="eingabe" id="suche" placeholder="Suchen (Spanisch oder Deutsch)"><div class="karte" id="treffer"></div>`);
+    binden();
+    const zeigeTreffer = () => { const q = ohneAkzent($("#suche").value.toLowerCase()); const t = k.woerter.filter(w => !q || ohneAkzent((w.es+" "+w.de).toLowerCase()).includes(q)).slice(0, 80);
+      $("#treffer").innerHTML = t.map(wortZeile).join("") || `<p class="leise">Nichts gefunden.</p>`; };
+    $("#suche").oninput = zeigeTreffer; zeigeTreffer(); return;
+  }
+  if (art === "grammatik") {
+    app(zurueck + `<h1>Grammatik</h1><div class="karte">${k.grammatik.map(g => `<button class="liste-knopf" data-u="gr:${g.id}"><span>${esc(g.titel)}<br><span class="leise klein">${esc(g.kurz)}</span></span><span class="leise klein">${ks.grammatik[g.id]?.fertig ? "gelernt" : ""}</span></button>`).join("")}</div>`);
+    return binden();
+  }
+  if (art === "gr") { app(zurueck + grammatikHtml(ix.g[id])); return binden(); }
+  if (art === "aussprache") {
+    app(zurueck + `<h1>Aussprache</h1>${k.aussprache.map(a => `<div class="karte"><h3>${esc(a.titel)}</h3><p>${esc(a.text)}</p>
+      <div>${a.beispiele.map(b => `<button class="laut" data-sprich="${esc(b)}">${esc(b)}</button>`).join("")}</div>
+      ${a.hoeren ? `<div class="kasten"><b>So klingt es oft – so heißt es eigentlich</b>${a.hoeren.map(([d,s]) => `<div class="zeile"><span class="es-m">${esc(d)}</span><span class="leise klein">${esc(s)}</span></div>`).join("")}</div>` : ""}</div>`).join("")}`);
+    return binden();
+  }
+  if (art === "spick") {
+    app(zurueck + `<h1>Reise-Spickzettel</h1><p class="leise klein">Tippe auf einen Satz, um ihn groß zu zeigen.</p>${k.spickzettel.map(sz => `<div class="karte"><h3>${esc(sz.situation)}</h3>${sz.saetze.map(([es,de]) =>
+      `<div class="zeile"><button class="wahl" style="margin:0;border:0;padding:4px 0;background:none" data-gross="${esc(es)}" data-de="${esc(de)}"><span class="es-m">${esc(es)}</span><br><span class="leise klein">${esc(de)}</span></button><button class="laut" data-sprich="${esc(es)}">▶</button></div>`).join("")}</div>`).join("")}`);
+    binden();
+    document.querySelectorAll("[data-gross]").forEach(b => b.onclick = () => {
+      const o = document.createElement("div"); o.className = "gross";
+      o.innerHTML = `<p class="es">${esc(b.dataset.gross)}</p><p class="leise">${esc(b.dataset.de)}</p><button class="knopf zwei" data-sprich="${esc(b.dataset.gross)}">▶ Vorlesen</button><button class="knopf text">Schließen</button>`;
+      o.querySelector(".text").onclick = () => o.remove(); document.body.appendChild(o);
+    });
+    return;
+  }
+  if (art === "stolper") {
+    app(zurueck + `<h1>Stolperfallen</h1>${k.stolperfallen.map(sf => `<div class="karte"><h3>${esc(sf.titel)}</h3>${sf.eintraege.map(([a,b]) => `<div class="zeile"><span class="es-m">${esc(a)}</span><span class="klein" style="text-align:right">${esc(b)}</span></div>`).join("")}</div>`).join("")}`);
+    return binden();
+  }
+  if (art === "hilfe") {
+    app(zurueck + `<h1>Hilfe</h1><div class="karte">${Object.values(HINWEISE).map(h => `<p>${esc(h)}</p>`).join("")}</div>
+      <button class="knopf zwei" id="hreset">Hinweise wieder einblenden</button>`);
+    binden(); $("#hreset").onclick = () => { S.hinweise = {}; speichern(); $("#hreset").textContent = "Hinweise erscheinen wieder"; };
+  }
+}
+function wortZeile(w){
+  const c = KS().karten[`w:${w.id}:e`];
+  const status = !c || c.neu ? "" : c.s > 21 ? "sicher" : "in Arbeit";
+  return `<div class="zeile"><span><span class="es-m">${esc(w.es)}</span> ${w.dialekt ? `<span class="dom">${esc(w.dialekt)}</span>` : ""}<br><span class="leise klein">${esc(w.de)}</span></span>
+    <span style="text-align:right"><span class="leise klein">${status}</span><br><button class="laut" data-sprich="${esc(w.es)}">▶</button></span></div>`;
+}
+
+/* ---------- Fortschritt ---------- */
+function seiteFortschritt(){
+  const k = E(), ks = KS(), jetzt = Date.now();
+  let sicher = 0, arbeit = 0;
+  k.woerter.forEach(w => { const c = ks.karten[`w:${w.id}:e`]; if (c && !c.neu) { if (c.s > 21) sicher++; else arbeit++; } });
+  const neu = k.woerter.length - sicher - arbeit;
+  const gram = k.grammatik.filter(g => ks.grammatik[g.id]?.fertig).length;
+  const lek = Object.values(ks.lektionen).filter(l => l.fertig).length, lekGes = index().reihe.length;
+  const tage = [...Array(7)].map((_,i) => { const bis = new Date(); bis.setHours(23,59,59,999); const ende = bis.getTime() + i*TAG; const anf = i === 0 ? 0 : ende - TAG;
+    return Object.values(ks.karten).filter(c => !c.neu && c.due > anf && c.due <= ende).length; });
+  const wt = ["So","Mo","Di","Mi","Do","Fr","Sa"]; const maxT = Math.max(1, ...tage);
+  const probleme = k.woerter.filter(w => (ks.karten[`w:${w.id}:e`]?.lapses||0) >= 6 || (ks.karten[`w:${w.id}:a`]?.lapses||0) >= 6);
+  const niveau = sicher < 30 ? "Du legst gerade die Grundlagen." : sicher < 150 ? "Du bist auf dem Weg durch A1." : sicher < 250 ? "Dein Wortschatz nähert sich dem Ende von A1." : "Dein Wortschatz liegt etwa auf A1-Niveau, A2 rückt näher.";
+  app(`<h1>Fortschritt</h1>
+    <div class="karte"><h3>Wortschatz</h3><div class="raster"><div class="karte"><div class="zahl">${sicher}</div><div class="klein leise">sicher</div></div>
+      <div class="karte"><div class="zahl">${arbeit}</div><div class="klein leise">in Arbeit</div></div><div class="karte"><div class="zahl">${neu}</div><div class="klein leise">noch neu</div></div></div>
+      <div class="balken"><i style="width:${sicher/k.woerter.length*100}%"></i><i style="width:${arbeit/k.woerter.length*100}%"></i></div>
+      <p class="klein leise">„Sicher“ heißt: Das Wort sitzt voraussichtlich länger als drei Wochen. ${esc(niveau)}</p></div>
+    <div class="karte"><div class="zeile"><span>Lektionen</span><span>${lek} von ${lekGes}</span></div><div class="zeile"><span>Grammatikthemen</span><span>${gram} von ${k.grammatik.length}</span></div></div>
+    <div class="karte"><h3>Die nächsten 7 Tage</h3><div style="display:flex;align-items:flex-end;gap:8px;height:90px">${tage.map((n,i) => { const d = new Date(jetzt + i*TAG);
+      return `<div style="flex:1;text-align:center"><div class="klein">${n}</div><div style="height:${Math.round(n/maxT*60)}px;background:var(--ak2);border-radius:4px"></div><div class="klein leise">${i===0?"heute":wt[d.getDay()]}</div></div>`; }).join("")}</div>
+      <p class="klein leise">So viele Wiederholungen stehen an.</p></div>
+    ${probleme.length ? `<div class="karte"><h3>Problemwörter</h3><p class="klein leise">Diese Wörter wurden oft vergessen. Sie kommen mit Erklärung wieder.</p>${probleme.map(wortZeile).join("")}</div>` : ""}`);
+}
+
+/* ---------- Einstellungen und Sicherung ---------- */
+function exportFaellig(){ const zuletzt = S.letzterExport || 0; const lernt = Object.keys(KS().karten).length > 20;
+  return lernt && (S.speicherGeschuetzt !== true ? Date.now() - zuletzt > 30*TAG : Date.now() - zuletzt > 90*TAG); }
+async function sichern(){
+  const daten = JSON.stringify({ app:"vokal", datum:new Date().toISOString(), zustand:S });
+  const name = `vokal-sicherung-${heute()}.json`;
+  const datei = new File([daten], name, { type:"application/json" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files:[datei] })) { await navigator.share({ files:[datei], title:"Vokal-Sicherung" }); }
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(datei); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+    S.letzterExport = Date.now(); speichern(); return true;
+  } catch(e){ return false; }
+}
+function seiteEinstellungen(){
+  const e = S.einstellungen;
+  const st = stimmen.filter(v => v.lang.toLowerCase().startsWith("es"));
+  app(`<h1>Einstellungen</h1>
+    <div class="karte"><h3>Lernzeit pro Tag</h3><div class="wahlreihe">${[5,10,20,30].map(m => `<button class="wahl ${e.minuten===m?"an":""}" data-min="${m}">${m} Min.</button>`).join("")}</div>
+      <p class="klein leise">Bestimmt, wie viel Neues pro Tag kommt (${NEU_PRO_TAG[e.minuten]} neue Wörter).</p></div>
+    <div class="karte"><h3>Abfragen auf Spanisch</h3><div class="wahlreihe"><button class="wahl ${e.eingabe==="tippen"?"an":""}" data-ein="tippen">Eintippen</button><button class="wahl ${e.eingabe==="aufdecken"?"an":""}" data-ein="aufdecken">Nur aufdecken</button></div>
+      <p class="klein leise">Eintippen trainiert das Gedächtnis stärker. Aufdecken ist praktisch unterwegs.</p></div>
+    <div class="karte"><h3>Stimme</h3>${st.length ? `<select class="eingabe" id="stimme"><option value="">Automatisch (lateinamerikanisch bevorzugt)</option>${st.map(v => `<option value="${esc(v.voiceURI)}" ${e.stimme===v.voiceURI?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select>` : `<p class="leise">Keine spanische Stimme gefunden.</p>`}
+      <p class="klein leise">Gerade aktiv: ${esc(stimme()?.name || "keine")} ${stimme() ? "("+esc(stimme().lang)+")" : ""}</p><button class="knopf zwei" data-sprich="Hola, ¿cómo estás? Bienvenido a la República Dominicana.">Probe hören</button></div>
+    <div class="karte"><h3>Zusatzpakete</h3><p class="klein leise">Vokal lehrt lateinamerikanisches Standardspanisch. Regionale Ausdrücke kannst du hier dazunehmen. Sie kommen dann als eigene Lektionen nach und nach in deine Lerneinheiten.</p>
+      ${(K().dialekte||[]).map(d => { const an = (e.dialekte||[]).includes(d.id); return `<button class="wahl ${an?"an":""}" data-dialekt="${d.id}"><b>${esc(d.name)}</b> <span class="leise klein">· ${an ? "eingeschaltet" : "aus"}</span><br><span class="klein leise">${esc(d.beschreibung)}</span></button>`; }).join("") || `<p class="leise">Für diesen Kurs gibt es noch keine Zusatzpakete.</p>`}
+      <p class="klein leise">Weitere Pakete, zum Beispiel Mexikanisch, kommen bei Bedarf dazu. Ausschalten pausiert die Wörter, dein Fortschritt bleibt gespeichert.</p></div>
+    <div class="karte"><h3>Reise</h3><label class="klein leise" for="reise">Reisedatum (optional)</label><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"></div>
+    <div class="karte"><h3>Sicherung</h3>
+      <p class="klein">Speicher geschützt: <b>${S.speicherGeschuetzt === true ? "ja" : S.speicherGeschuetzt === false ? "nein" : "unbekannt"}</b>. ${S.speicherGeschuetzt === true ? "iOS löscht deine Daten nicht von selbst." : "iOS kann Website-Daten in seltenen Fällen löschen. Sichere ab und zu."}</p>
+      <p class="klein leise">Letzte Sicherung: ${S.letzterExport ? new Date(S.letzterExport).toLocaleDateString("de-DE") : "noch keine"}</p>
+      <button class="knopf" id="export">Fortschritt sichern</button>
+      <label class="knopf zwei" style="cursor:pointer">Sicherung laden<input type="file" id="import" accept="application/json,.json" hidden></label>
+      <p id="sich-msg" class="klein"></p></div>
+    <div class="karte"><h3>Neu anfangen</h3><p class="klein leise">Löscht allen Fortschritt auf diesem Gerät.</p><button class="knopf zwei" id="reset">Alles zurücksetzen</button></div>
+    <p class="klein leise" style="text-align:center">Vokal · Kurs ${esc(K().meta.name)} · Inhalte Version ${K().meta.version}</p>`);
+  document.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { e.minuten = +b.dataset.min; speichern(); zeige(); });
+  document.querySelectorAll("[data-dialekt]").forEach(b => b.onclick = () => { const id = b.dataset.dialekt, l = e.dialekte = e.dialekte || []; const i = l.indexOf(id); if (i >= 0) l.splice(i,1); else l.push(id); speichern(); zeige(); });
+  document.querySelectorAll("[data-ein]").forEach(b => b.onclick = () => { e.eingabe = b.dataset.ein; speichern(); zeige(); });
+  $("#stimme")?.addEventListener("change", ev => { e.stimme = ev.target.value; speichern(); zeige(); });
+  $("#reise").onchange = ev => { e.reisedatum = ev.target.value; speichern(); };
+  $("#export").onclick = async () => { $("#sich-msg").textContent = (await sichern()) ? "Gesichert. Bewahre die Datei z. B. in iCloud Drive auf." : "Sicherung abgebrochen."; };
+  $("#import").onchange = async ev => {
+    const f = ev.target.files[0]; if (!f) return;
+    try { const d = JSON.parse(await f.text()); if (d.app !== "vokal" || !d.zustand) throw 0; S = Object.assign(standardZustand(), d.zustand); IDX = null; speichern(); $("#sich-msg").textContent = "Sicherung geladen."; setTimeout(zeige, 800); }
+    catch(_){ $("#sich-msg").textContent = "Diese Datei ist keine Vokal-Sicherung."; }
+  };
+  let bestaetigt = false;
+  $("#reset").onclick = () => { if (!bestaetigt) { bestaetigt = true; $("#reset").textContent = "Wirklich alles löschen? Nochmal tippen."; return; } localStorage.removeItem(SPEICHER_SCHLUESSEL); laden(); IDX = null; zeige(); };
+}
+
+/* ---------- Onboarding ---------- */
+let obSchritt = 0;
+function onboarding(){
+  leiste(false); const e = S.einstellungen;
+  const weiter = () => { obSchritt++; onboarding(); };
+  const spar = `<button class="knopf text" id="skip">Überspringen</button>`;
+  const seiten = [
+    () => `<h1 style="margin-top:12vh">Vokal</h1><p class="es-m">Ruhig und gründlich eine Sprache lernen.</p>
+      <p>Vokal erklärt dir jede Regel auf Deutsch, fragt dich mit Karteikarten ab und plant, wann du was wiederholst. Es gibt keine Punkte, keine Serien und keinen Druck. Pausen sind in Ordnung.</p>
+      <p class="leise">Erster Kurs: lateinamerikanisches Standardspanisch, mit Reisesituationen aus der Dominikanischen Republik.</p><button class="knopf" id="ok">Einrichten</button>`,
+    () => `<h2>Wie viel Zeit möchtest du pro Tag lernen?</h2><p class="leise">Danach richtet sich, wie viel Neues kommt. Du kannst das jederzeit ändern.</p>
+      ${[5,10,20,30].map(m => `<button class="wahl ${e.minuten===m?"an":""}" data-min="${m}">${m} Minuten <span class="leise klein">· ${NEU_PRO_TAG[m]} neue Wörter</span></button>`).join("")}${spar}`,
+    () => `<h2>Wofür lernst du?</h2>${[["reise","Für eine Reise"],["alltag","Für den Alltag"],["beides","Beides"]].map(([v,t]) => `<button class="wahl ${e.ziel===v?"an":""}" data-ziel="${v}">${t}</button>`).join("")}
+      <label class="klein leise" for="reise">Reisedatum, falls bekannt</label><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"><button class="knopf" id="ok">Weiter</button>${spar}`,
+    () => `<h2>Kannst du schon etwas Spanisch?</h2>
+      <button class="wahl" id="null">Ich fange bei null an</button><button class="wahl" id="check">Ich kann schon etwas – kurz prüfen (10 Wörter)</button>`,
+    () => `<h2>Ton und Mikrofon</h2><p>So klingt die Stimme auf deinem Gerät:</p><button class="knopf zwei" data-sprich="Hola, me llamo Vokal. ¿Cómo estás?">▶ Probe hören</button>
+      <p class="klein leise">Stimme: ${esc(stimme()?.name || "noch keine gefunden")} ${stimme() ? "("+esc(stimme().lang)+")" : ""}. Du kannst sie später in den Einstellungen wechseln.</p>
+      <p>Beim Sprechen nimmst du dich auf und vergleichst dich mit dem Original. Die Aufnahme bleibt auf deinem Gerät.</p>
+      <button class="knopf zwei" id="mik">Mikrofon testen</button><p id="mik-msg" class="klein"></p><button class="knopf" id="ok">Weiter</button>`,
+    () => `<h2>Los geht's</h2><p>Du lernst gleich deine ersten drei Wörter. Neue Funktionen erklärt Vokal kurz, wenn sie zum ersten Mal auftauchen.</p><button class="knopf" id="los">Erste Wörter lernen</button>`
+  ];
+  app(seiten[obSchritt]());
+  $("#ok")?.addEventListener("click", weiter);
+  $("#skip")?.addEventListener("click", weiter);
+  document.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { e.minuten = +b.dataset.min; speichern(); weiter(); });
+  document.querySelectorAll("[data-ziel]").forEach(b => b.onclick = () => { e.ziel = b.dataset.ziel; speichern(); document.querySelectorAll("[data-ziel]").forEach(x => x.classList.toggle("an", x === b)); });
+  $("#reise")?.addEventListener("change", ev => { e.reisedatum = ev.target.value; speichern(); });
+  $("#null")?.addEventListener("click", weiter);
+  $("#check")?.addEventListener("click", () => einstufung(weiter));
+  $("#mik")?.addEventListener("click", async () => {
+    const m = $("#mik-msg");
+    if (!Aufnahme.moeglich()) { m.textContent = "Aufnahme wird hier nicht unterstützt. Du sprichst dann einfach laut mit."; return; }
+    try { await Aufnahme.start(); m.textContent = "Sag etwas …"; setTimeout(async () => { try { await Aufnahme.stopp(); m.textContent = "Das klang so:"; await Aufnahme.abspielen(); m.textContent = "Mikrofon funktioniert."; } catch(_){ m.textContent = "Die Aufnahme hat nicht geklappt. Dann sprichst du beim Üben einfach laut mit."; } }, 2500); }
+    catch(_){ m.textContent = "Kein Zugriff aufs Mikrofon. Du kannst es später erlauben oder einfach laut mitsprechen."; }
+  });
+  $("#los")?.addEventListener("click", () => {
+    e.onboarding = true; speicherSchuetzen(); speichern();
+    const erste = ["w001","w002","w007"];
+    const schritte = [{ typ:"dialog", lid:"k01l1" }, ...erste.map(w => ({ typ:"einfuehrung", wid:w })), ...erste.map(w => ({ typ:"karte", id:`w:${w}:e`, erstmals:true })), { typ:"teil-fertig", lid:"k01l1", teil:"dialog" }, { typ:"abschluss" }];
+    Sitzung.start(schritte);
+  });
+}
+function einstufung(fertig){
+  const probe = mischen(K().woerter.slice(0, 60)).slice(0, 10); let i = 0;
+  const frage = () => {
+    if (i >= probe.length) return fertig();
+    const w = probe[i];
+    app(`<p class="leise klein">Einstufung ${i+1} von ${probe.length}</p><div class="karte"><p class="es">${esc(w.es)}</p></div><p>Weißt du, was das heißt?</p>
+      <button class="knopf zwei" id="auf">Auflösen</button><div id="aus"></div>`);
+    $("#auf").onclick = () => { $("#aus").innerHTML = `<p class="es-m">${esc(w.de)}</p><div class="reihe"><button class="knopf zwei" id="n">Wusste ich nicht</button><button class="knopf" id="j">Wusste ich</button></div>`;
+      $("#n").onclick = () => { i++; frage(); };
+      $("#j").onclick = () => { bewerte(`w:${w.id}:e`, 4); KS().eingefuehrt[w.id] = 1; i++; frage(); }; };
+  };
+  frage();
+}
+async function speicherSchuetzen(){
+  try { if (navigator.storage && navigator.storage.persist) { S.speicherGeschuetzt = (await navigator.storage.persisted()) || (await navigator.storage.persist()); speichern(); } } catch(_){}
+}
+
+/* ---------- Start ---------- */
+laden();
+if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
+zeige();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

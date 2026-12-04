@@ -1,7 +1,7 @@
 # Vokal – Projektgrundlage
 
 Sprachlern-Web-App für Daniels iPhone, installiert über „Zum Home-Bildschirm“.
-Jede Sprache ist ein eigener Kurs. Erster Kurs: Spanisch (Start bei Null, Ziel Alltag/Reisen Dominikanische Republik).
+Jede Sprache ist ein eigener Kurs. Erster Kurs: lateinamerikanisches Standardspanisch (Start bei Null, Reisesituationen Dominikanische Republik).
 
 ## Feste Regeln
 - Antworten und App-Texte auf Deutsch, ruhig, erklärend, ernsthaft.
@@ -11,6 +11,7 @@ Jede Sprache ist ein eigener Kurs. Erster Kurs: Spanisch (Start bei Null, Ziel A
 
 ## Entscheidungen (Stand 2026-12-04)
 - Kein vorhandenes Material: alle Inhalte werden selbst erstellt.
+- NUR Standardspanisch (lateinamerikanisch neutral). Dialekte (Dominikanisch, später z. B. Mexikanisch) nur als optionale Zusatzpakete in inhalte/<sprache>/dialekt_*.py, standardmäßig aus. Keine Dialektwörter im Basiskurs.
 - Lernzeit, Ziel, Reisebezug usw. fragt die App beim ersten Start in einem ruhigen Onboarding ab
   (inkl. kurzer Einführung in Karteikarten und Sprechen). Alles später in den Einstellungen änderbar.
 - Sprechen: Selbstbewertung (Vorlesen, Aufnahme, Vergleich). Spracherkennung nur als optionaler Zusatz.
@@ -22,7 +23,9 @@ Jede Sprache ist ein eigener Kurs. Erster Kurs: Spanisch (Start bei Null, Ziel A
 ## Ordner
 - konzept/   Lernlogik (lernkonzept.md), Onboarding-Ideen
 - inhalte/<sprache>/   Kursinhalte als Daten (Vokabeln, Grammatik, Situationen)
-- app/   die HTML-Datei
+- app/vokal.html   Quelltext der App (Kursdaten werden beim Bau eingesetzt)
+- docs/   ausgelieferte App für GitHub Pages (python3 werkzeuge/baue_app.py)
+- werkzeuge/   pruefe_inhalte.py, uebersicht.py, baue_app.py
 
 ## Werkzeuge
 - Keine zusätzlichen Skills/Plugins nötig. Tests im Container mit Playwright (iPhone-Emulation).

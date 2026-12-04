@@ -2,6 +2,9 @@
 import json, sys
 p = sys.argv[1]
 k = json.load(open(p, encoding="utf-8"))
+for d in k.get("dialekte", []):
+    k["woerter"] = k["woerter"] + d["woerter"]
+    k["kapitel"] = k["kapitel"] + [{"id": d["id"], "lektionen": d["lektionen"]}]
 fehler = []
 wids = [w["id"] for w in k["woerter"]]
 gids = [g["id"] for g in k["grammatik"]]
@@ -35,6 +38,7 @@ for g in k["grammatik"]:
             fehler.append(f"{g['id']}: unbekannter Übungstyp {u['typ']}")
         if u["typ"] == "luecke" and u["satz"].count("___") != 1:
             fehler.append(f"{g['id']}: Lücke fehlt in '{u['satz']}'")
+print(f"Dialektpakete: {[d['name'] for d in k.get('dialekte', [])]}")
 print(f"{len(k['kapitel'])} Kapitel, {sum(len(x['lektionen']) for x in k['kapitel'])} Lektionen, "
       f"{len(wids)} Wörter, {len(gids)} Grammatikthemen, "
       f"{sum(len(g['uebungen']) for g in k['grammatik'])} Übungen")

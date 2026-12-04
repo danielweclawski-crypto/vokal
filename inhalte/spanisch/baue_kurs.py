@@ -22,7 +22,9 @@ for m in module:
         kap[kid]["lektionen"] += lektionen
     for gid, (frage, optionen, richtig) in getattr(m, "DENKFRAGEN", {}).items():
         gr[gid]["denkfrage"] = {"frage": frage, "optionen": optionen, "richtig": richtig}
-    if hasattr(m, "DOMINIKANISCH_HOEREN"):
-        a = next(x for x in kurs["aussprache"] if x["id"] == "a09")
-        a["dominikanisch"] += [[d, s] for d, s, _ in m.DOMINIKANISCH_HOEREN]
+kurs["dialekte"] = []
+for datei in sorted(hier.glob("dialekt_*.py")):
+    spec = importlib.util.spec_from_file_location(datei.stem, datei)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    kurs["dialekte"].append(m.DIALEKT)
 (hier / "kurs.json").write_text(json.dumps(kurs, ensure_ascii=False, indent=1), encoding="utf-8")

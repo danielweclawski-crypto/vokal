@@ -167,3 +167,14 @@ Grundlage: [recherche-ideen.md](recherche-ideen.md). Übernommen:
 - Lückensätze als dritte Kartenform, sobald etwa 300 Wörter sicher sitzen.
 - Kurze Hörgeschichten nur aus bekannten Wörtern.
 - Ziel-Erinnerungsquote einstellbar (85 bis 95 %), Lernzeit auch pro Woche statt pro Tag.
+
+## 14. Standardspanisch und Zusatzpakete (entschieden 2026-12-04)
+
+Daniels Vorgabe: Vokal lehrt nur Standardspanisch. Dialekte gibt es nur, wenn er sie selbst einschaltet.
+
+- **Grundlage ist lateinamerikanisches Standardspanisch** (Daniels Wahl): *ustedes* statt *vosotros*, s statt gelispeltem z, Wörter, die in ganz Lateinamerika verstanden werden (*el autobús*, *la tienda*, *el maracuyá*, *los frijoles*). Wo Spanien anders sagt, steht es als Notiz dabei.
+- **Die Reise-Kapitel bleiben**, aber komplett in Standardspanisch. Die Kulturnotizen zur Dominikanischen Republik sind Landeskunde auf Deutsch und enthalten keine Dialektwörter.
+- **Zusatzpakete** sind pro Kurs möglich (Datenfeld `dialekte`). Jedes Paket hat eigene Wörter (immer mit der Standardform daneben), eigene Lektionen, Aussprache-Hinweise und Stolperfallen. Standardmäßig ist jedes Paket aus.
+- **Erstes Paket: Dominikanisch** mit 29 Ausdrücken in 4 Lektionen und einer Hör-Lektion. Weitere Pakete (z. B. Mexikanisch) kommen bei Bedarf dazu.
+- **Einschalten** in den Einstellungen: Die Paket-Lektionen werden dann verteilt eingestreut (nach 3 Basislektionen eine, danach nach jeder zweiten Basislektion). **Ausschalten** pausiert die Paket-Karten, der Fortschritt bleibt erhalten.
+- Abschnitt 6 und 7 oben (Dominikanisch verstehen, dominikanische Ausdrücke in den Kapiteln) gelten damit nur noch für das eingeschaltete Paket.
