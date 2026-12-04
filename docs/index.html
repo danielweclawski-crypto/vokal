@@ -110,6 +110,7 @@ p{margin:0 0 .8em}
 .hinweis::before{content:"i";position:absolute;left:16px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--warm2);color:var(--warm);
   font:italic 700 .82rem/22px var(--serif);text-align:center}
 .hinweis .knopf{margin:8px 0 0 -10px;padding:6px 10px;min-height:36px;width:auto;display:inline-flex;background:none;color:var(--ak);box-shadow:none;font-size:.92rem}
+[hidden]{display:none!important}
 .leiste[hidden]{display:none}
 .leiste{position:fixed;left:0;right:0;bottom:0;background:var(--leiste-bg);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);
   border-top:.5px solid var(--li);display:flex;justify-content:space-around;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:5}
@@ -1208,7 +1209,7 @@ function seiteEinstellungen(){
     <div class="karte"><h3>Zusatzpakete</h3><p class="klein leise">Vokal lehrt lateinamerikanisches Standardspanisch. Regionale Ausdrücke kannst du hier dazunehmen. Sie kommen dann als eigene Lektionen nach und nach in deine Lerneinheiten.</p>
       ${(K().dialekte||[]).map(d => { const an = (e.dialekte||[]).includes(d.id); return `<button class="wahl ${an?"an":""}" data-dialekt="${d.id}"><b>${esc(d.name)}</b> <span class="leise klein">· ${an ? "eingeschaltet" : "aus"}</span><br><span class="klein leise">${esc(d.beschreibung)}</span></button>`; }).join("") || `<p class="leise">Für diesen Kurs gibt es noch keine Zusatzpakete.</p>`}
       <p class="klein leise">Weitere Pakete, zum Beispiel Mexikanisch, kommen bei Bedarf dazu. Ausschalten pausiert die Wörter, dein Fortschritt bleibt gespeichert.</p></div>
-    <div class="karte"><h3>Reise</h3><label class="klein leise" for="reise">Reisedatum (optional)</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div><p class="klein leise" style="margin:10px 0 0">${esc(reiseEinschaetzung()?.text || "Mit Datum zeigt dir die Startseite, wie weit du bis zur Abreise voraussichtlich kommst.")}</p>${e.reisedatum ? `<button class="knopf zwei" id="reise-weg">Reisedatum entfernen</button>` : ""}</div>
+    <div class="karte"><h3>Reise</h3><label class="klein leise" for="reise">Reisedatum (optional)</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div><p class="klein leise" id="reise-info" style="margin:10px 0 0"></p><button class="knopf zwei" id="reise-weg"${e.reisedatum ? "" : " hidden"}>Reisedatum entfernen</button></div>
     <div class="karte"><h3>Sicherung</h3>
       <p class="klein">Speicher geschützt: <b>${S.speicherGeschuetzt === true ? "ja" : S.speicherGeschuetzt === false ? "nein" : "unbekannt"}</b>. ${S.speicherGeschuetzt === true ? "iOS löscht deine Daten nicht von selbst." : "iOS kann Website-Daten in seltenen Fällen löschen. Sichere ab und zu."}</p>
       <p class="klein leise">Letzte Sicherung: ${S.letzterExport ? new Date(S.letzterExport).toLocaleDateString("de-DE") : "noch keine"}</p>
@@ -1221,10 +1222,15 @@ function seiteEinstellungen(){
   document.querySelectorAll("[data-dialekt]").forEach(b => b.onclick = () => { const id = b.dataset.dialekt, l = e.dialekte = e.dialekte || []; const i = l.indexOf(id); if (i >= 0) l.splice(i,1); else l.push(id); speichern(); aktualisieren(); });
   document.querySelectorAll("[data-ein]").forEach(b => b.onclick = () => { e.eingabe = b.dataset.ein; speichern(); aktualisieren(); });
   $("#stimme")?.addEventListener("change", ev => { e.stimme = ev.target.value; speichern(); aktualisieren(); });
-  const reiseSetzen = wert => { if ((wert || "") === (e.reisedatum || "")) return; e.reisedatum = wert || ""; speichern(); aktualisieren(); };
+  /* Das Datumsfeld wird nie neu gezeichnet: iOS setzt beim Öffnen des leeren Pickers sofort das heutige Datum,
+     ein Neuzeichnen würde den offenen Picker schließen. Darum nur Text und Knopf daneben anpassen. */
+  const reiseInfo = () => { $("#reise-info").textContent = reiseEinschaetzung()?.text || "Mit Datum zeigt dir die Startseite, wie weit du bis zur Abreise voraussichtlich kommst.";
+    $("#reise-weg").hidden = !e.reisedatum; $("#reise").toggleAttribute("data-leer", !e.reisedatum); };
+  const reiseSetzen = wert => { wert = wert || ""; if (wert !== (e.reisedatum || "")) { e.reisedatum = wert; speichern(); } reiseInfo(); };
+  reiseInfo();
   $("#reise").addEventListener("change", ev => reiseSetzen(ev.target.value));
   $("#reise").addEventListener("blur", ev => reiseSetzen(ev.target.value));   // iOS „Zurücksetzen“ meldet sich teils nur so
-  $("#reise-weg")?.addEventListener("click", () => reiseSetzen(""));
+  $("#reise-weg").addEventListener("click", () => { $("#reise").value = ""; reiseSetzen(""); });
   $("#export").onclick = async () => { $("#sich-msg").textContent = (await sichern()) ? "Gesichert. Bewahre die Datei z. B. in iCloud Drive auf." : "Sicherung abgebrochen."; };
   $("#import").onchange = async ev => {
     const f = ev.target.files[0]; if (!f) return;
@@ -1299,7 +1305,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (1326a633)";
+const APP_VERSION = "04.12.2026 (413e6b33)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
