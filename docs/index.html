@@ -665,16 +665,32 @@ function baueSitzung(p){
 }
 const Sitzung = {
   aktiv:false, schritte:[], pos:0, stat:null,
-  start(schritte, zurueck = "heute"){ this.zurueck = zurueck; this.aktiv = true; this.schritte = schritte; this.pos = 0; this.stat = { neu:0, wdh:0, richtig:0, lektionen:[], grammatik:[] }; zeige(); },
-  ende(){ this.aktiv = false; Erkennung.verlassen(); window.speechSynthesis?.cancel(); Aufnahme.freigeben(); ansicht = this.zurueck || "heute"; zeige(); },
-  weiter(){ Erkennung.verlassen(); this.pos++; zeige(); },
+  /* Lernzeit: Vokal misst die echte Zeit (pro Schritt höchstens 3 Minuten, falls das iPhone liegen bleibt).
+     Ist die eingestellte Zeit erreicht, kommt an der nächsten passenden Stelle EIN ruhiges Angebot aufzuhören. */
+  zeitBuchen(){
+    const jetzt = Date.now(), d = Math.min(jetzt - (this.t || jetzt), 3*60000); this.t = jetzt;
+    const ks = KS(), tag = ks.tage[heute()] = ks.tage[heute()] || { neu:0, wdh:0 };
+    tag.sek = (tag.sek || 0) + d/1000; speichern(); return tag;
+  },
+  start(schritte, zurueck = "heute"){ this.t = Date.now(); this.zurueck = zurueck; this.aktiv = true; this.schritte = schritte; this.pos = 0; this.stat = { neu:0, wdh:0, richtig:0, lektionen:[], grammatik:[] }; zeige(); },
+  ende(){ if (this.aktiv) this.zeitBuchen(); this.aktiv = false; Erkennung.verlassen(); window.speechSynthesis?.cancel(); Aufnahme.freigeben(); ansicht = this.zurueck || "heute"; zeige(); },
+  weiter(){
+    Erkennung.verlassen();
+    const tag = this.zeitBuchen(), jetzt = this.schritte[this.pos], naechster = this.schritte[this.pos + 1];
+    const passend = jetzt && (["teil-fertig","hoeren","mitspielen"].includes(jetzt.typ) || (jetzt.typ === "karte" && !jetzt.erstmals))
+      && naechster && naechster.typ !== "abschluss" && !(naechster.typ === "karte" && naechster.erstmals);
+    if (this.zurueck === "heute" && passend && !tag.zeitHinweis && tag.sek >= S.einstellungen.minuten * 60) {
+      tag.zeitHinweis = true; speichern(); this.schritte.splice(this.pos + 1, 0, { typ:"zeit" });
+    }
+    this.pos++; zeige();
+  },
   nochmal(schritt){ const ziel = Math.min(this.schritte.length - 1, this.pos + 4); this.schritte.splice(ziel, 0, { ...schritt, wieder:true }); },
   zeigen(){
     const s = this.schritte[this.pos]; if (!s) return this.ende();
     const anteil = Math.round(this.pos / Math.max(1, this.schritte.length - 1) * 100);
     const kopf = `<div class="kopf"><button class="schliessen" id="abbrechen" aria-label="Sitzung beenden">${ICON.zu}</button><div class="fortschritt-balken"><i style="width:${anteil}%"></i></div></div>`;
     const f = { karte:schrittKarte, dialog:schrittDialog, denkfrage:schrittDenkfrage, erklaerung:schrittErklaerung, uebung:schrittUebung,
-                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss, hoeren:schrittHoeren, mitspielen:schrittMitspielen }[s.typ];
+                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss, zeit:schrittZeit, hoeren:schrittHoeren, mitspielen:schrittMitspielen }[s.typ];
     f(s, kopf);
     $("#abbrechen")?.addEventListener("click", () => this.ende());
   }
@@ -1165,10 +1181,21 @@ function schrittMischIntro(s, kopf){
   app(kopf + hinweis("mischrunde") + `<h2>Mischrunde: ${esc(m.titel)}</h2><div class="kasten">${esc(m.erkennen)}</div><button class="knopf" id="ok">Los</button>`);
   $("#ok").onclick = () => Sitzung.weiter();
 }
+function schrittZeit(s, kopf){
+  const M = S.einstellungen.minuten;
+  app(kopf + `<div class="karte"><p class="oben">Lernzeit</p><h2>Deine ${M} Minuten für heute sind geschafft</h2>
+    <p>Du kannst hier gut aufhören. Alles, was du bisher gemacht hast, ist gespeichert. Was noch offen ist, kommt beim nächsten Mal dran.</p>
+    <p class="leise">Wenn du gerade Lust hast, mach einfach weiter. Das ist genauso in Ordnung.</p></div>
+    <div class="reihe"><button class="knopf zwei" id="aufhoeren">Für heute aufhören</button><button class="knopf" id="weiter">Weitermachen</button></div>`);
+  $("#weiter").onclick = () => { Sitzung.pos++; zeige(); };
+  $("#aufhoeren").onclick = () => { Sitzung.pos = Sitzung.schritte.findIndex(x => x.typ === "abschluss"); zeige(); };
+}
 function schrittAbschluss(s, kopf){
   const st = Sitzung.stat, ix = index();
   const morgen = Object.values(KS().karten).filter(c => !c.neu && c.due <= Date.now() + TAG).length;
   const teile = [];
+  const sek = KS().tage[heute()]?.sek || 0;
+  if (sek >= 60) teile.push(`Heute gelernt: etwa ${Math.round(sek/60)} Minuten`);
   if (st.neu) teile.push(`Neu: ${st.neu} Wörter`);
   if (st.wdh) teile.push(`${st.wdh} Abfragen, davon ${st.richtig} sicher gewusst`);
   st.grammatik.forEach(g => teile.push(`Grammatik: ${ix.g[g].titel}`));
@@ -1306,7 +1333,7 @@ function exportFaellig(){ const zuletzt = S.letzterExport || 0; const lernt = Ob
   return lernt && (S.speicherGeschuetzt !== true ? Date.now() - zuletzt > 30*TAG : Date.now() - zuletzt > 90*TAG); }
 async function sichern(){
   const daten = JSON.stringify({ app:"vokal", datum:new Date().toISOString(), zustand:S });
-  const name = `vokal-sicherung-${heute()}.json`;
+  const name = "vokal-sicherung.json";   // immer gleicher Name, damit iOS „Ersetzen“ anbieten kann
   const datei = new File([daten], name, { type:"application/json" });
   try {
     if (navigator.canShare && navigator.canShare({ files:[datei] })) { await navigator.share({ files:[datei], title:"Vokal-Sicherung" }); }
@@ -1319,7 +1346,7 @@ function seiteEinstellungen(){
   const st = stimmen.filter(v => v.lang.toLowerCase().startsWith("es"));
   app(`<h1>Einstellungen</h1>
     <div class="karte"><h3>Lernzeit pro Tag</h3><div class="wahlreihe">${[5,10,20,30].map(m => `<button class="wahl ${e.minuten===m?"an":""}" data-min="${m}">${m} Min.</button>`).join("")}</div>
-      <p class="klein leise">Bestimmt, wie viel Neues pro Tag kommt (${NEU_PRO_TAG[e.minuten]} neue Wörter).</p></div>
+      <p class="klein leise">Bestimmt, wie viel Vokal für einen Tag plant (${NEU_PRO_TAG[e.minuten]} neue Wörter). Ist die Zeit um, bietet Vokal dir an der nächsten passenden Stelle an aufzuhören. Weitermachen darfst du immer, es gibt keine Strafe und keinen Zähler.</p></div>
     <div class="karte"><h3>Abfragen auf Spanisch</h3><div class="wahlreihe"><button class="wahl ${e.eingabe==="tippen"?"an":""}" data-ein="tippen">Eintippen</button><button class="wahl ${e.eingabe==="aufdecken"?"an":""}" data-ein="aufdecken">Nur aufdecken</button></div>
       <p class="klein leise">Eintippen trainiert das Gedächtnis stärker. Aufdecken ist praktisch unterwegs.</p></div>
     <div class="karte"><h3>Stimme</h3>${st.length ? `<select class="eingabe" id="stimme"><option value="">Automatisch (lateinamerikanisch bevorzugt)</option>${st.map(v => `<option value="${esc(v.voiceURI)}" ${e.stimme===v.voiceURI?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select>` : `<p class="leise">Keine spanische Stimme gefunden.</p>`}
@@ -1336,6 +1363,7 @@ function seiteEinstellungen(){
       <p class="klein">Speicher geschützt: <b>${S.speicherGeschuetzt === true ? "ja" : S.speicherGeschuetzt === false ? "nein" : "unbekannt"}</b>. ${S.speicherGeschuetzt === true ? "iOS löscht deine Daten nicht von selbst." : "iOS kann Website-Daten in seltenen Fällen löschen. Sichere ab und zu."}</p>
       <p class="klein leise">Letzte Sicherung: ${S.letzterExport ? new Date(S.letzterExport).toLocaleDateString("de-DE") : "noch keine"}</p>
       <button class="knopf" id="export">Fortschritt sichern</button>
+      <p class="klein leise">Die Datei heißt immer <b>vokal-sicherung.json</b>. Tippe im Teilen-Menü auf „In Dateien sichern“ und wähle immer denselben Ordner. Fragt iOS, ob die Datei ersetzt werden soll, tippe auf „Ersetzen“. Legt iOS trotzdem eine Kopie mit einer Zahl im Namen an, kannst du die ältere Datei in der App „Dateien“ löschen. Die Sicherung enthält ihr Datum, beim Laden siehst du es.</p>
       <label class="knopf zwei" style="cursor:pointer">Sicherung laden<input type="file" id="import" accept="application/json,.json" hidden></label>
       <p id="sich-msg" class="klein"></p></div>
     <div class="karte"><h3>Neu anfangen</h3><p class="klein leise">Löscht allen Fortschritt auf diesem Gerät.</p><button class="knopf zwei" id="reset">Alles zurücksetzen</button></div>
@@ -1354,10 +1382,10 @@ function seiteEinstellungen(){
   $("#reise").addEventListener("change", ev => reiseSetzen(ev.target.value));
   $("#reise").addEventListener("blur", ev => reiseSetzen(ev.target.value));   // iOS „Zurücksetzen“ meldet sich teils nur so
   $("#reise-weg").addEventListener("click", () => { $("#reise").value = ""; reiseSetzen(""); });
-  $("#export").onclick = async () => { $("#sich-msg").textContent = (await sichern()) ? "Gesichert. Bewahre die Datei z. B. in iCloud Drive auf." : "Sicherung abgebrochen."; };
+  $("#export").onclick = async () => { $("#sich-msg").textContent = (await sichern()) ? "Gesichert. Am besten liegt die Datei in iCloud Drive, dann übersteht sie auch einen Gerätewechsel." : "Sicherung abgebrochen."; };
   $("#import").onchange = async ev => {
     const f = ev.target.files[0]; if (!f) return;
-    try { const d = JSON.parse(await f.text()); if (d.app !== "vokal" || !d.zustand) throw 0; S = Object.assign(standardZustand(), d.zustand); IDX = null; speichern(); $("#sich-msg").textContent = "Sicherung geladen."; setTimeout(zeige, 800); }
+    try { const d = JSON.parse(await f.text()); if (d.app !== "vokal" || !d.zustand) throw 0; S = Object.assign(standardZustand(), d.zustand); IDX = null; speichern(); $("#sich-msg").textContent = `Sicherung vom ${new Date(d.datum).toLocaleString("de-DE", { dateStyle:"medium", timeStyle:"short" })} geladen.`; setTimeout(zeige, 800); }
     catch(_){ $("#sich-msg").textContent = "Diese Datei ist keine Vokal-Sicherung."; }
   };
   let bestaetigt = false;
@@ -1428,7 +1456,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (5fb0cda6)";
+const APP_VERSION = "04.12.2026 (da97524d)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});

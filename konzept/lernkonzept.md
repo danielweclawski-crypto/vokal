@@ -198,3 +198,8 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Daniel: „Langsam“ war auf dem iPhone viel zu schnell, Feinheiten nicht hörbar. iOS setzt die Sprechgeschwindigkeit je nach Stimme nur teilweise um, darum hängt die Lösung nicht mehr an der Geschwindigkeit allein.
 - Einstellung „Langsames Vorlesen“: **Sehr langsam** (Standard) = Wort für Wort mit 0,65 s Pause, ein einzelnes Wort zuerst Silbe für Silbe (spanische Silbentrennung im Code, z. B. ha·bi·ta·ción), zum Schluss der ganze Satz ruhig. **Langsam** = Wortgruppen mit Pausen.
 - Beim langsamen Vorlesen zeigt eine Mitlese-Leiste unten, welches Wort bzw. welche Silbe gerade klingt.
+
+## 18. Lernzeit und Sicherung (2026-12-04)
+- Die Lernzeit plant den Tag (Menge an Wiederholungen, Lektionsteilen, neuen Wörtern). Zusätzlich misst Vokal die echte Lernzeit (pro Schritt höchstens 3 Minuten, falls das iPhone liegen bleibt).
+- Ist die Zeit erreicht, kommt an der nächsten passenden Stelle (nach einer Wiederholungskarte, einem abgeschlossenen Teil, Hören oder Mitspielen, nie mitten in neuen Wörtern) einmal am Tag ein ruhiges Angebot: „Für heute aufhören“ oder „Weitermachen“. Keine Strafe, kein Zähler. Der Abschluss nennt die heutige Lernzeit.
+- Sicherung heißt immer vokal-sicherung.json. Eine Web-App kann auf iOS keine Datei selbst überschreiben; der feste Name erlaubt „Ersetzen“ beim Sichern in denselben Ordner, sofern iOS es anbietet.
