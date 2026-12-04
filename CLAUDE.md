@@ -13,11 +13,14 @@ Jede Sprache ist ein eigener Kurs. Erster Kurs: Spanisch (Start bei Null, Ziel A
 - Kein vorhandenes Material: alle Inhalte werden selbst erstellt.
 - Lernzeit, Ziel, Reisebezug usw. fragt die App beim ersten Start in einem ruhigen Onboarding ab
   (inkl. kurzer Einführung in Karteikarten und Sprechen). Alles später in den Einstellungen änderbar.
-- Offen: Sprechen per Selbstbewertung (Aufnahme + Vergleich) oder automatische Erkennung testen.
-- Hosting: GitHub Pages aus einem öffentlichen Repo „vokal“ (Entscheidung 2026-12-04). Fortschritt bleibt lokal auf dem iPhone.
+- Sprechen: Selbstbewertung (Vorlesen, Aufnahme, Vergleich). Spracherkennung nur als optionaler Zusatz.
+- Wiederholung per FSRS, Details in konzept/lernkonzept.md.
+- Daniel will, dass Claude sich selbst organisiert: Details selbst entscheiden und begründen, nur bei Berührung der festen Regeln fragen.
+- Ablage zusätzlich auf Daniels Mac unter ~/Downloads/Vokal.
+- Hosting: GitHub Pages aus dem öffentlichen Repo danielweclawski-crypto/vokal (Entscheidung 2026-12-04), Pages erst beim Bau einschalten. Fortschritt bleibt lokal auf dem iPhone.
 
 ## Ordner
-- konzept/   Lernlogik, Datenmodell, Onboarding
+- konzept/   Lernlogik (lernkonzept.md), Onboarding-Ideen
 - inhalte/<sprache>/   Kursinhalte als Daten (Vokabeln, Grammatik, Situationen)
 - app/   die HTML-Datei
 
