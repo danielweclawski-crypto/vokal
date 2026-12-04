@@ -176,6 +176,12 @@ details.info{margin-bottom:10px}
 .fp-alle{width:auto;padding:0;font-size:.85rem}
 .fp-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
 .fp-zeile>span{min-width:0;font-size:.95rem}.fp-ueben{width:auto;flex:none;padding:8px 12px;font-size:.82rem;margin:0}
+.tw{all:unset;cursor:pointer;border-radius:4px;-webkit-tap-highlight-color:transparent}
+.tw:active,.tw:focus-visible{background:var(--ak2)}
+.g-satz{padding:10px 8px;margin:0 -8px;border-radius:12px;transition:background .2s}.g-satz.an{background:var(--ak2)}
+.g-satz+.g-satz{border-top:1px solid var(--li)}
+.g-zeile{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.g-de{flex-basis:100%}
+.liste-knopf.gesperrt{opacity:.5;cursor:default}
 .zahl{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1;color:var(--ak);margin-bottom:4px}
 .raster{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .raster .karte{margin:0;padding:16px 8px;text-align:center}
@@ -648,12 +654,15 @@ function seiteHeute(){
   html += `</div>`;
   const offenerTest = E().kapitel.filter(k => !k.dialekt && kapitelFertig(k) && !ks.kapitelTest?.[k.id]).pop();
   if (offenerTest) html += `<div class="karte"><p class="oben">Kapitel geschafft</p><p class="klein" style="margin:.2em 0 .8em">Du hast „${esc(offenerTest.titel)}“ abgeschlossen. Magst du einen kurzen Rückblick machen? Etwa 10 Aufgaben, ohne Note.</p><button class="knopf zwei" id="kap-test" data-kid="${offenerTest.id}">Rückblick starten</button></div>`;
+  const neueG = (K().geschichten || []).find(g => geschichteFrei(g) && !ks.geschichten?.[g.id]);
+  if (neueG) html += `<div class="karte"><p class="oben">Neue Geschichte</p><p class="klein" style="margin:.2em 0 .8em"><span class="es-k">„${esc(neueG.titel)}“</span> ist frei. Eine kurze Geschichte zum Hören und Lesen, mit Wörterbuch zum Antippen.</p><button class="knopf zwei" id="neue-g" data-g="${neueG.id}">Geschichte öffnen</button></div>`;
   const reise = reiseEinschaetzung();
   if (reise) html += `<div class="karte"><p class="oben">Deine Reise</p><p class="klein" style="margin:0">${esc(reise.text)}</p></div>`;
   html += `<div class="karte ruhig"><div class="zahl">${sicher}</div><div class="leise klein">${sicher === 1 ? "Wort sitzt" : "Wörter sitzen"} sicher im Langzeitgedächtnis.</div></div>`;
   app(html);
   $("#install-ok")?.addEventListener("click", () => { S.installHinweis = true; speichern(); zeige(); });
   $("#start")?.addEventListener("click", () => Sitzung.start(baueSitzung(p)));
+  $("#neue-g")?.addEventListener("click", ev => { ansicht = "bibliothek"; unterAnsicht = "gesch:" + ev.currentTarget.dataset.g; zeige(); });
   $("#kap-test")?.addEventListener("click", ev => kapitelTestStarten(E().kapitel.find(k => k.id === ev.currentTarget.dataset.kid), "heute"));
   $("#niv-weiter")?.addEventListener("click", ev => { niveauWechseln(ev.currentTarget.dataset.niv); zeige(); });
   $("#extra")?.addEventListener("click", () => { const q = planHeute(); const st = KS().lektionen[q.lid] || {teile:{}}; const t = lektionsTeile(q.lid).filter(x => !st.teile?.[x]).slice(0,2); Sitzung.start(baueSitzung({ ...q, wdh:[], teile:t, neuFrei: Math.max(q.neuFrei, 5) })); });
@@ -1281,6 +1290,82 @@ function schrittTestEnde(s, kopf){
   });
 }
 
+/* ---------- Geschichten zum Hören und Lesen ----------
+   Kurze Geschichten, die nach einer bestimmten Lektion frei werden. Jedes Wort ist antippbar (Tipp-Wörterbuch:
+   erst das Glossar der Geschichte, dann der Kurswortschatz, dann die kleinen Grundwörter). Fragen am Ende ohne Note. */
+let WB = null;
+function wortschatzNachForm(){
+  if (WB && WB.k === E()) return WB.m;
+  const m = {};
+  E().woerter.forEach(w => w.es.replace(/[¿?¡!.…]/g, "").split(" / ").forEach(v => {
+    v = v.trim().toLowerCase().replace(/^(el|la|los|las|un|una) /, ""); if (!v.includes(" ") && !m[v]) m[v] = w; }));
+  WB = { k:E(), m }; return m;
+}
+function wortNachschlagen(form, g){
+  const f = form.toLowerCase();
+  if (g?.glossar?.[f]) return { es:form, de:g.glossar[f] };
+  const w = wortschatzNachForm()[f]; if (w) return { es:w.es, de:w.de, wort:w };
+  const gw = K().grundwoerter?.[f]; if (gw) return { es:form, de:gw };
+  return null;
+}
+function geschichteFrei(g){ return !!KS().lektionen[g.nach]?.fertig; }
+function geschichtenListeHtml(){
+  const ix = index(), ks = KS(), liste = K().geschichten || [];
+  return `<div class="karte">${liste.map(g => { const frei = geschichteFrei(g), gelesen = ks.geschichten?.[g.id];
+    return frei ? `<button class="liste-knopf" data-u="gesch:${g.id}"><span><span class="es-k">${esc(g.titel)}</span><br><span class="leise klein">${esc(g.de_titel)}</span></span><span class="leise klein">${gelesen ? "gelesen" : "neu"}</span></button>`
+      : `<div class="liste-knopf gesperrt"><span><span class="es-k">${esc(g.titel)}</span><br><span class="leise klein">frei nach „${esc(ix.l[g.nach]?.titel || g.nach)}“</span></span><span class="leise klein">später</span></div>`; }).join("")}</div>`;
+}
+function geschichteHtml(g){
+  const satz = (x, i) => `<div class="g-satz" data-gs="${i}"><p class="es-m" style="margin:0">${x.es.split(/(\s+)/).map(t => {
+      const kern = t.match(/[A-Za-zÁÉÍÓÚÑÜáéíóúñü]+/g); if (!kern) return esc(t);
+      return esc(t).replace(/[A-Za-zÁÉÍÓÚÑÜáéíóúñü]+/g, m => `<button class="tw" data-tw="${esc(m)}">${esc(m)}</button>`); }).join("")}</p>
+    <div class="g-zeile">${lautKnopf(x.es, false, true)}${lautKnopf(x.es, true, true)}<span class="g-de leise klein" hidden>${esc(x.de)}</span></div></div>`;
+  return `<h1 class="es-k" style="margin-bottom:4px">${esc(g.titel)}</h1><p class="leise" style="margin-top:0">${esc(g.de_titel)}</p>
+    <div class="hinweis">Tippe auf ein Wort, dann siehst du, was es bedeutet. Mit „Alles vorlesen“ hörst du die ganze Geschichte, der aktuelle Satz ist markiert.</div>
+    <div class="reihe"><button class="knopf" id="g-alles">Alles vorlesen</button><button class="knopf zwei" id="g-de">Übersetzung zeigen</button></div>
+    <div class="karte g-text">${g.saetze.map(satz).join("")}</div>
+    <div class="karte"><p class="oben">Hast du es verstanden?</p><p class="klein leise" style="margin:.2em 0 0">Drei Fragen, ohne Note.</p>${g.fragen.map((f, i) => `<div class="g-frage"><p style="margin:.9em 0 .4em"><b>${esc(f.frage)}</b></p>
+      ${mischen(f.optionen.map((o, j) => j)).map(j => `<button class="wahl" data-gf="${i}" data-go="${j}">${esc(f.optionen[j])}</button>`).join("")}</div>`).join("")}<p id="g-ende" class="klein" hidden></p></div>`;
+}
+function geschichteBinden(g){
+  document.querySelectorAll(".tw").forEach(b => b.onclick = () => wortBlatt(b.dataset.tw, g));
+  let zeigt = false;
+  $("#g-de").onclick = () => { zeigt = !zeigt; document.querySelectorAll(".g-de").forEach(x => x.hidden = !zeigt); $("#g-de").textContent = zeigt ? "Übersetzung ausblenden" : "Übersetzung zeigen"; };
+  let laeuft = false;
+  $("#g-alles").onclick = async () => {
+    if (laeuft) { laeuft = false; window.speechSynthesis?.cancel(); return; }
+    laeuft = true; $("#g-alles").textContent = "Anhalten";
+    for (let i = 0; i < g.saetze.length && laeuft; i++) {
+      document.querySelectorAll(".g-satz").forEach(x => x.classList.toggle("an", +x.dataset.gs === i));
+      $(`[data-gs="${i}"]`)?.scrollIntoView({ block:"center", behavior:"smooth" });
+      await sprich(g.saetze[i].es); await new Promise(r => setTimeout(r, 450));
+    }
+    laeuft = false; document.querySelectorAll(".g-satz").forEach(x => x.classList.remove("an"));
+    if ($("#g-alles")) $("#g-alles").textContent = "Alles vorlesen";
+  };
+  const beantwortet = new Set();
+  document.querySelectorAll("[data-gf]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.gf, f = g.fragen[i]; if (beantwortet.has(i)) return; beantwortet.add(i);
+    document.querySelectorAll(`[data-gf="${i}"]`).forEach(x => { x.disabled = true; if (+x.dataset.go === f.richtig) x.classList.add("richtig"); });
+    if (+b.dataset.go !== f.richtig) b.classList.add("falsch");
+    if (beantwortet.size === g.fragen.length) {
+      const ks = KS(); ks.geschichten = ks.geschichten || {}; ks.geschichten[g.id] = heute(); speichern();
+      const e = $("#g-ende"); e.hidden = false; e.textContent = "Schön. Wenn du magst, hör die Geschichte noch einmal ohne Übersetzung. Beim zweiten Hören verstehst du meist schon mehr.";
+    }
+  });
+}
+function wortBlatt(form, g){
+  const t = wortNachschlagen(form, g);
+  const o = document.createElement("div"); o.className = "blatt"; o.setAttribute("role", "dialog");
+  o.innerHTML = `<div class="blatt-innen"><p class="oben">Wörterbuch</p><p class="es" style="margin:.2em 0">${esc(t ? t.es : form)}</p>
+    <p style="font-size:1.15rem">${t ? esc(t.de) : "Dieses Wort steht noch nicht im Wörterbuch."}</p>
+    ${t?.wort ? `<p class="klein leise">Aus deinem Kurswortschatz.${t.wort.beispiel ? ` Beispiel: <span class="es-k">${esc(t.wort.beispiel.es)}</span>` : ""}</p>` : ""}
+    <div style="display:flex;gap:8px;margin:10px 0 16px">${lautKnopf(form)}${lautKnopf(form, true)}</div><button class="knopf" data-zu>Zurück zur Geschichte</button></div>`;
+  o.addEventListener("click", e => { if (e.target === o || e.target.closest("[data-zu]")) o.remove(); });
+  document.body.appendChild(o);
+  sprich(form);
+}
+
 /* ---------- Dialog mitspielen ---------- */
 function schrittMitspielen(s, kopf){
   const l = index().l[s.lid], rollen = [...new Set(l.dialog.map(z => z.sprecher))];
@@ -1399,6 +1484,7 @@ function seiteBibliothek(){
         <button class="liste-knopf" data-u="grammatik">Grammatik <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="aussprache">Aussprache <span class="leise">›</span></button>
         <button class="liste-knopf" id="hoertraining">Hörtraining <span class="leise klein">${hoerPool().length >= 4 ? "10 Sätze" : "nach den ersten Dialogen"}</span></button>
+        <button class="liste-knopf" data-u="geschichten">Geschichten zum Hören und Lesen <span class="leise klein">${(K().geschichten||[]).filter(geschichteFrei).length} von ${(K().geschichten||[]).length} frei</span></button>
         <button class="liste-knopf" data-u="zahlen">Zahlen, Preise, Uhrzeit <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="spick">Reise-Spickzettel <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="stolper">Stolperfallen <span class="leise">›</span></button>
@@ -1411,6 +1497,12 @@ function seiteBibliothek(){
       else $("#hoer-info").innerHTML = `<p class="leise klein">Das Hörtraining nutzt Sätze, die du schon kennst. Es geht los, sobald du die ersten Dialoge und Wörter gelernt hast.</p>`; };
     return;
   }
+  if (u === "geschichten") { app(zurueck + `<h1>Geschichten</h1><p class="leise">Kurze Geschichten mit Wörtern, die du schon kennst. Jede wird nach einer bestimmten Lektion frei.</p>` + geschichtenListeHtml()); return binden(); }
+  if (u.startsWith("gesch:")) { const g = (K().geschichten||[]).find(x => x.id === u.slice(6));
+    app(`<button class="knopf text" id="zurueck" style="width:auto;padding:6px 0">‹ Geschichten</button>` + geschichteHtml(g));
+    $("#zurueck").onclick = () => { window.speechSynthesis?.cancel(); unterAnsicht = "geschichten"; zeige(); };
+    document.querySelectorAll("[data-u]").forEach(b => b.onclick = () => { unterAnsicht = b.dataset.u; zeige(); });
+    return geschichteBinden(g); }
   if (u === "zahlen") {
     app(zurueck + `<h1>Zahlen, Preise, Uhrzeit</h1><p class="leise">Die App liest vor, du tippst in Ziffern. Jede Runde hat 10 Aufgaben.</p>
       <div class="karte"><button class="liste-knopf" data-zart="zahl">Zahlen <span class="leise klein">von 0 bis 2030</span></button>

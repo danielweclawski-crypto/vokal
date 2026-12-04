@@ -7027,6 +7027,688 @@
    ]
   }
  ],
+ "grundwoerter": {
+  "el": "der (Artikel)",
+  "la": "die (Artikel)",
+  "los": "die (Mehrzahl, männlich)",
+  "las": "die (Mehrzahl, weiblich)",
+  "un": "ein",
+  "una": "eine",
+  "y": "und",
+  "o": "oder",
+  "en": "in, an, auf",
+  "a": "zu, nach, an",
+  "al": "zum (a + el)",
+  "del": "vom (de + el)",
+  "que": "dass, der/die/das",
+  "es": "ist (ser)",
+  "está": "ist, befindet sich (estar)",
+  "son": "sind (ser)",
+  "están": "sind, befinden sich (estar)",
+  "pero": "aber",
+  "también": "auch",
+  "para": "für, um zu",
+  "mi": "mein, meine",
+  "su": "sein, ihr, Ihr",
+  "muy": "sehr",
+  "no": "nein, nicht",
+  "sí": "ja",
+  "hay": "es gibt",
+  "por": "durch, für, wegen",
+  "con": "mit",
+  "sin": "ohne",
+  "hoy": "heute",
+  "ahora": "jetzt",
+  "aquí": "hier",
+  "me": "mich, mir",
+  "te": "dich, dir",
+  "se": "sich",
+  "le": "ihm, ihr, Ihnen",
+  "lo": "ihn, es",
+  "qué": "was",
+  "dónde": "wo",
+  "cuánto": "wie viel",
+  "cómo": "wie",
+  "porque": "weil",
+  "después": "danach",
+  "primero": "zuerst",
+  "todo": "alles",
+  "mucho": "viel",
+  "muchos": "viele",
+  "muchas": "viele",
+  "otro": "ein anderer",
+  "otra": "eine andere",
+  "bueno": "gut",
+  "buena": "gute",
+  "ella": "sie",
+  "él": "er",
+  "ellos": "sie (Mehrzahl)",
+  "nosotros": "wir",
+  "sus": "seine, ihre",
+  "este": "dieser",
+  "esta": "diese",
+  "dice": "sagt (decir)",
+  "pregunta": "fragt (preguntar)",
+  "responde": "antwortet (responder)",
+  "va": "geht, fährt (ir)",
+  "tiene": "hat (tener)",
+  "quiere": "will (querer)",
+  "señor": "Herr",
+  "señora": "Frau",
+  "gracias": "danke",
+  "hola": "hallo"
+ },
+ "geschichten": [
+  {
+   "id": "g01",
+   "titel": "En el avión",
+   "de_titel": "Im Flugzeug",
+   "nach": "k01l3",
+   "saetze": [
+    {
+     "es": "Lena es de Alemania.",
+     "de": "Lena kommt aus Deutschland."
+    },
+    {
+     "es": "Está en el avión a Santo Domingo.",
+     "de": "Sie ist im Flugzeug nach Santo Domingo."
+    },
+    {
+     "es": "A su lado hay un señor muy simpático.",
+     "de": "Neben ihr sitzt ein sehr netter Herr."
+    },
+    {
+     "es": "—Hola, buenas tardes. Me llamo Carlos. ¿Cómo te llamas?",
+     "de": "„Hallo, guten Tag. Ich heiße Carlos. Wie heißt du?“"
+    },
+    {
+     "es": "—Me llamo Lena. Mucho gusto.",
+     "de": "„Ich heiße Lena. Freut mich.“"
+    },
+    {
+     "es": "—¿De dónde eres, Lena?",
+     "de": "„Woher kommst du, Lena?“"
+    },
+    {
+     "es": "—Soy de Alemania, de Berlín. ¿Y tú?",
+     "de": "„Ich komme aus Deutschland, aus Berlin. Und du?“"
+    },
+    {
+     "es": "—Yo soy de Santo Domingo. ¡Bienvenida!",
+     "de": "„Ich bin aus Santo Domingo. Willkommen!“"
+    },
+    {
+     "es": "Lena está contenta. Ya tiene un amigo.",
+     "de": "Lena ist froh. Sie hat schon einen Freund."
+    }
+   ],
+   "glossar": {
+    "avión": "Flugzeug",
+    "lado": "Seite (a su lado = neben ihr)",
+    "simpático": "nett, sympathisch",
+    "soy": "ich bin (ser)",
+    "eres": "du bist (ser)",
+    "berlín": "Berlin",
+    "santo": "Santo (Stadtname)",
+    "domingo": "Domingo (Stadtname); auch: Sonntag",
+    "bienvenida": "willkommen (zu einer Frau)",
+    "contenta": "froh, zufrieden",
+    "ya": "schon",
+    "amigo": "Freund",
+    "carlos": "Carlos (Name)",
+    "lena": "Lena (Name)",
+    "tardes": "Nachmittag (buenas tardes = guten Tag)",
+    "buenas": "gute",
+    "llamo": "ich heiße (llamarse)",
+    "llamas": "du heißt (llamarse)",
+    "gusto": "Vergnügen (mucho gusto = freut mich)",
+    "alemania": "Deutschland",
+    "de": "von, aus",
+    "yo": "ich",
+    "tú": "du"
+   },
+   "fragen": [
+    {
+     "frage": "Woher kommt Carlos?",
+     "optionen": [
+      "Aus Santo Domingo",
+      "Aus Berlin",
+      "Aus Mexiko"
+     ],
+     "richtig": 0
+    },
+    {
+     "frage": "Wie ist der Herr neben Lena?",
+     "optionen": [
+      "Sehr nett",
+      "Müde",
+      "Laut"
+     ],
+     "richtig": 0
+    },
+    {
+     "frage": "Was sagt Carlos am Ende?",
+     "optionen": [
+      "Willkommen!",
+      "Auf Wiedersehen!",
+      "Gute Nacht!"
+     ],
+     "richtig": 0
+    }
+   ]
+  },
+  {
+   "id": "g02",
+   "titel": "El taxi al hotel",
+   "de_titel": "Mit dem Taxi zum Hotel",
+   "nach": "k02l3",
+   "saetze": [
+    {
+     "es": "Lena llega al aeropuerto con su maleta.",
+     "de": "Lena kommt mit ihrem Koffer am Flughafen an."
+    },
+    {
+     "es": "Hace calor. Está un poco cansada.",
+     "de": "Es ist heiß. Sie ist ein bisschen müde."
+    },
+    {
+     "es": "Busca un taxi en la salida.",
+     "de": "Sie sucht am Ausgang ein Taxi."
+    },
+    {
+     "es": "—Buenas noches. Al hotel Mar Azul, por favor.",
+     "de": "„Guten Abend. Zum Hotel Mar Azul, bitte.“"
+    },
+    {
+     "es": "—Claro. ¿Tiene una reserva?",
+     "de": "„Natürlich. Haben Sie eine Reservierung?“"
+    },
+    {
+     "es": "—Sí, tengo una reserva para cuatro noches.",
+     "de": "„Ja, ich habe eine Reservierung für vier Nächte.“"
+    },
+    {
+     "es": "En el hotel, la señora le da la llave.",
+     "de": "Im Hotel gibt ihr die Dame den Schlüssel."
+    },
+    {
+     "es": "La habitación es pequeña, pero tiene aire acondicionado.",
+     "de": "Das Zimmer ist klein, aber es hat eine Klimaanlage."
+    },
+    {
+     "es": "Lena dice: «¡Perfecto! Gracias.»",
+     "de": "Lena sagt: „Perfekt! Danke.“"
+    }
+   ],
+   "glossar": {
+    "llega": "kommt an (llegar)",
+    "aeropuerto": "Flughafen",
+    "maleta": "Koffer",
+    "hace": "macht (hace calor = es ist heiß)",
+    "calor": "Hitze",
+    "poco": "wenig (un poco = ein bisschen)",
+    "cansada": "müde",
+    "busca": "sucht (buscar)",
+    "taxi": "Taxi",
+    "salida": "Ausgang",
+    "noches": "Nächte; buenas noches = guten Abend/gute Nacht",
+    "buenas": "gute",
+    "hotel": "Hotel",
+    "mar": "Meer",
+    "azul": "blau",
+    "favor": "Gefallen (por favor = bitte)",
+    "claro": "klar, natürlich",
+    "reserva": "Reservierung",
+    "tengo": "ich habe (tener)",
+    "cuatro": "vier",
+    "da": "gibt (dar)",
+    "llave": "Schlüssel",
+    "habitación": "Zimmer",
+    "pequeña": "klein",
+    "aire": "Luft",
+    "acondicionado": "aire acondicionado = Klimaanlage",
+    "perfecto": "perfekt",
+    "lena": "Lena (Name)"
+   },
+   "fragen": [
+    {
+     "frage": "Wie fühlt sich Lena am Flughafen?",
+     "optionen": [
+      "Ein bisschen müde",
+      "Sehr hungrig",
+      "Krank"
+     ],
+     "richtig": 0
+    },
+    {
+     "frage": "Für wie viele Nächte hat sie reserviert?",
+     "optionen": [
+      "Vier",
+      "Zwei",
+      "Zehn"
+     ],
+     "richtig": 0
+    },
+    {
+     "frage": "Wie ist das Zimmer?",
+     "optionen": [
+      "Klein, aber mit Klimaanlage",
+      "Groß und laut",
+      "Ohne Fenster"
+     ],
+     "richtig": 0
+    }
+   ]
+  },
+  {
+   "id": "g03",
+   "titel": "¿Dónde está la parada?",
+   "de_titel": "Wo ist die Haltestelle?",
+   "nach": "k03l3",
+   "saetze": [
+    {
+     "es": "Hoy Lena quiere ir al centro.",
+     "de": "Heute will Lena ins Zentrum."
+    },
+    {
+     "es": "Pregunta a un chico en la calle:",
+     "de": "Sie fragt einen jungen Mann auf der Straße:"
+    },
+    {
+     "es": "—Perdón, ¿dónde está la parada del autobús?",
+     "de": "„Entschuldigung, wo ist die Bushaltestelle?“"
+    },
+    {
+     "es": "—Está cerca. Dos cuadras derecho y después a la izquierda.",
+     "de": "„Sie ist in der Nähe. Zwei Blocks geradeaus und dann links.“"
+    },
+    {
+     "es": "—No entiendo. ¿Puede repetir, por favor? Más despacio.",
+     "de": "„Ich verstehe nicht. Können Sie das wiederholen, bitte? Langsamer.“"
+    },
+    {
+     "es": "El chico repite despacio y Lena entiende.",
+     "de": "Der junge Mann wiederholt es langsam, und Lena versteht."
+    },
+    {
+     "es": "En la parada toma el autobús al centro.",
+     "de": "An der Haltestelle nimmt sie den Bus ins Zentrum."
+    },
+    {
+     "es": "El billete cuesta treinta pesos.",
+     "de": "Die Fahrkarte kostet dreißig Pesos."
+    }
+   ],
+   "glossar": {
+    "ir": "gehen, fahren",
+    "centro": "Zentrum",
+    "chico": "Junge, junger Mann",
+    "calle": "Straße",
+    "perdón": "Entschuldigung",
+    "parada": "Haltestelle",
+    "autobús": "Bus",
+    "cerca": "nah",
+    "dos": "zwei",
+    "cuadras": "Häuserblocks",
+    "derecho": "geradeaus",
+    "izquierda": "links",
+    "entiendo": "ich verstehe (entender)",
+    "puede": "können Sie (poder)",
+    "repetir": "wiederholen",
+    "favor": "Gefallen (por favor = bitte)",
+    "más": "mehr",
+    "despacio": "langsam",
+    "repite": "wiederholt (repetir)",
+    "entiende": "versteht (entender)",
+    "toma": "nimmt (tomar)",
+    "billete": "Fahrkarte",
+    "cuesta": "kostet (costar)",
+    "treinta": "dreißig",
+    "pesos": "Pesos",
+    "lena": "Lena (Name)"
+   },
+   "fragen": [
+    {
+     "frage": "Wohin will Lena?",
+     "optionen": [
+      "Ins Zentrum",
+      "Zum Strand",
+      "Zum Flughafen"
+     ],
+     "richtig": 0
+    },
+    {
+     "frage": "Was bittet Lena den jungen Mann?",
+     "optionen": [
+      "Langsamer zu wiederholen",
+      "Ein Taxi zu rufen",
+      "Mitzukommen"
+     ],
+     "richtig": 0
+    },
+    {
+     "frage": "Was kostet die Fahrkarte?",
+     "optionen": [
+      "30 Pesos",
+      "13 Pesos",
+      "300 Pesos"
+     ],
+     "richtig": 0
+    }
+   ]
+  },
+  {
+   "id": "g04",
+   "titel": "El plato del día",
+   "de_titel": "Das Tagesgericht",
+   "nach": "k04l3",
+   "saetze": [
+    {
+     "es": "A la una, Lena tiene hambre.",
+     "de": "Um eins hat Lena Hunger."
+    },
+    {
+     "es": "Va a un comedor pequeño cerca de la playa.",
+     "de": "Sie geht in ein kleines Comedor in der Nähe des Strandes."
+    },
+    {
+     "es": "—Buenas tardes. ¿Qué es el plato del día?",
+     "de": "„Guten Tag. Was ist das Tagesgericht?“"
+    },
+    {
+     "es": "—Hoy tenemos arroz, frijoles y pollo.",
+     "de": "„Heute haben wir Reis, Bohnen und Hähnchen.“"
+    },
+    {
+     "es": "—Quisiera el plato del día y un jugo de maracuyá, por favor.",
+     "de": "„Ich hätte gern das Tagesgericht und einen Maracujasaft, bitte.“"
+    },
+    {
+     "es": "La comida es muy rica. No es picante.",
+     "de": "Das Essen ist sehr lecker. Es ist nicht scharf."
+    },
+    {
+     "es": "Después, Lena pide la cuenta.",
+     "de": "Danach bittet Lena um die Rechnung."
+    },
+    {
+     "es": "Paga en efectivo y deja una propina.",
+     "de": "Sie zahlt bar und lässt ein Trinkgeld da."
+    }
+   ],
+   "glossar": {
+    "una": "eine; a la una = um eins",
+    "hambre": "Hunger",
+    "comedor": "einfaches Restaurant (Comedor)",
+    "pequeño": "klein",
+    "cerca": "nah (cerca de = in der Nähe von)",
+    "de": "von",
+    "playa": "Strand",
+    "buenas": "gute",
+    "tardes": "Nachmittag",
+    "plato": "Teller, Gericht",
+    "día": "Tag (plato del día = Tagesgericht)",
+    "tenemos": "wir haben (tener)",
+    "arroz": "Reis",
+    "frijoles": "Bohnen",
+    "pollo": "Hähnchen",
+    "quisiera": "ich hätte gern",
+    "jugo": "Saft",
+    "maracuyá": "Maracuja",
+    "favor": "Gefallen (por favor = bitte)",
+    "comida": "Essen",
+    "rica": "lecker",
+    "picante": "scharf",
+    "pide": "bittet um, bestellt (pedir)",
+    "cuenta": "Rechnung",
+    "paga": "zahlt (pagar)",
+    "efectivo": "Bargeld (en efectivo = bar)",
+    "deja": "lässt (dejar)",
+    "propina": "Trinkgeld",
+    "lena": "Lena (Name)"
+   },
+   "fragen": [
+    {
+     "frage": "Was gibt es heute als Tagesgericht?",
+     "optionen": [
+      "Reis, Bohnen und Hähnchen",
+      "Fisch und Kochbananen",
+      "Eier und Brot"
+     ],
+     "richtig": 0
+    },
+    {
+     "frage": "Wie ist das Essen?",
+     "optionen": [
+      "Sehr lecker und nicht scharf",
+      "Sehr scharf",
+      "Kalt"
+     ],
+     "richtig": 0
+    },
+    {
+     "frage": "Wie zahlt Lena?",
+     "optionen": [
+      "Bar",
+      "Mit Karte",
+      "Gar nicht"
+     ],
+     "richtig": 0
+    }
+   ]
+  },
+  {
+   "id": "g05",
+   "titel": "En el mercado",
+   "de_titel": "Auf dem Markt",
+   "nach": "k05l3",
+   "saetze": [
+    {
+     "es": "El sábado Lena va al mercado.",
+     "de": "Am Samstag geht Lena auf den Markt."
+    },
+    {
+     "es": "Hay muchas cosas bonitas: sombreros, camisetas y música.",
+     "de": "Es gibt viele schöne Sachen: Hüte, T-Shirts und Musik."
+    },
+    {
+     "es": "Lena quiere comprar un sombrero.",
+     "de": "Lena will einen Hut kaufen."
+    },
+    {
+     "es": "—¿Cuánto cuesta este sombrero?",
+     "de": "„Wie viel kostet dieser Hut?“"
+    },
+    {
+     "es": "—Cuesta quinientos pesos.",
+     "de": "„Er kostet fünfhundert Pesos.“"
+    },
+    {
+     "es": "—Es un poco caro. ¿Me hace un descuento?",
+     "de": "„Das ist ein bisschen teuer. Machen Sie mir einen Rabatt?“"
+    },
+    {
+     "es": "—Bueno, para usted, cuatrocientos.",
+     "de": "„Na gut, für Sie vierhundert.“"
+    },
+    {
+     "es": "Lena paga con un billete de quinientos y recibe el cambio.",
+     "de": "Lena zahlt mit einem Fünfhunderter und bekommt das Wechselgeld."
+    },
+    {
+     "es": "Ahora tiene un sombrero nuevo para la playa.",
+     "de": "Jetzt hat sie einen neuen Hut für den Strand."
+    }
+   ],
+   "glossar": {
+    "sábado": "Samstag",
+    "mercado": "Markt",
+    "cosas": "Sachen",
+    "bonitas": "schön",
+    "sombreros": "Hüte",
+    "camisetas": "T-Shirts",
+    "música": "Musik",
+    "comprar": "kaufen",
+    "sombrero": "Hut",
+    "cuesta": "kostet (costar)",
+    "quinientos": "fünfhundert",
+    "pesos": "Pesos",
+    "poco": "wenig (un poco = ein bisschen)",
+    "caro": "teuer",
+    "hace": "machen Sie (hacer)",
+    "descuento": "Rabatt",
+    "usted": "Sie (höflich)",
+    "cuatrocientos": "vierhundert",
+    "paga": "zahlt (pagar)",
+    "billete": "Geldschein",
+    "de": "von, zu",
+    "recibe": "bekommt (recibir)",
+    "cambio": "Wechselgeld",
+    "nuevo": "neu",
+    "playa": "Strand",
+    "lena": "Lena (Name)"
+   },
+   "fragen": [
+    {
+     "frage": "Was will Lena kaufen?",
+     "optionen": [
+      "Einen Hut",
+      "Ein T-Shirt",
+      "Eine Tasche"
+     ],
+     "richtig": 0
+    },
+    {
+     "frage": "Wie viel zahlt sie am Ende?",
+     "optionen": [
+      "400 Pesos",
+      "500 Pesos",
+      "450 Pesos"
+     ],
+     "richtig": 0
+    },
+    {
+     "frage": "Wofür ist der Hut?",
+     "optionen": [
+      "Für den Strand",
+      "Für eine Feier",
+      "Für ihren Bruder"
+     ],
+     "richtig": 0
+    }
+   ]
+  },
+  {
+   "id": "g06",
+   "titel": "Un día en la playa",
+   "de_titel": "Ein Tag am Strand",
+   "nach": "k08l1",
+   "saetze": [
+    {
+     "es": "Hoy hace sol y Lena está en la playa.",
+     "de": "Heute scheint die Sonne, und Lena ist am Strand."
+    },
+    {
+     "es": "El mar es azul y el agua está tibia.",
+     "de": "Das Meer ist blau, und das Wasser ist angenehm warm."
+    },
+    {
+     "es": "Lena alquila una sombrilla por doscientos pesos.",
+     "de": "Lena mietet einen Sonnenschirm für zweihundert Pesos."
+    },
+    {
+     "es": "Primero se pone protector solar.",
+     "de": "Zuerst cremt sie sich mit Sonnencreme ein."
+    },
+    {
+     "es": "Después nada un poco en el mar.",
+     "de": "Danach schwimmt sie ein bisschen im Meer."
+    },
+    {
+     "es": "Carlos llega con dos amigos y una botella de agua.",
+     "de": "Carlos kommt mit zwei Freunden und einer Flasche Wasser."
+    },
+    {
+     "es": "—¿Quieres ir a bailar esta noche? Hay música en el pueblo.",
+     "de": "„Willst du heute Abend tanzen gehen? Im Ort gibt es Musik.“"
+    },
+    {
+     "es": "—¡Claro! ¿A qué hora?",
+     "de": "„Klar! Um wie viel Uhr?“"
+    },
+    {
+     "es": "—A las nueve. ¡Nos vemos!",
+     "de": "„Um neun. Wir sehen uns!“"
+    }
+   ],
+   "glossar": {
+    "hace": "macht (hace sol = die Sonne scheint)",
+    "sol": "Sonne",
+    "playa": "Strand",
+    "mar": "Meer",
+    "azul": "blau",
+    "agua": "Wasser",
+    "tibia": "lauwarm, angenehm warm",
+    "alquila": "mietet (alquilar)",
+    "sombrilla": "Sonnenschirm",
+    "doscientos": "zweihundert",
+    "pesos": "Pesos",
+    "pone": "legt, setzt (se pone = trägt sich auf)",
+    "protector": "Schutz",
+    "solar": "Sonnen- (protector solar = Sonnencreme)",
+    "nada": "schwimmt (nadar)",
+    "poco": "wenig (un poco = ein bisschen)",
+    "llega": "kommt (llegar)",
+    "dos": "zwei",
+    "amigos": "Freunde",
+    "botella": "Flasche",
+    "de": "von, mit",
+    "quieres": "willst du (querer)",
+    "ir": "gehen",
+    "bailar": "tanzen",
+    "noche": "Nacht, Abend (esta noche = heute Abend)",
+    "música": "Musik",
+    "pueblo": "Ort, Dorf",
+    "claro": "klar",
+    "hora": "Stunde, Uhrzeit (¿a qué hora? = um wie viel Uhr?)",
+    "las": "die; a las nueve = um neun",
+    "nueve": "neun",
+    "nos": "uns",
+    "vemos": "wir sehen (ver); nos vemos = wir sehen uns",
+    "carlos": "Carlos (Name)",
+    "lena": "Lena (Name)"
+   },
+   "fragen": [
+    {
+     "frage": "Was mietet Lena?",
+     "optionen": [
+      "Einen Sonnenschirm",
+      "Ein Boot",
+      "Ein Fahrrad"
+     ],
+     "richtig": 0
+    },
+    {
+     "frage": "Was bringt Carlos mit?",
+     "optionen": [
+      "Zwei Freunde und eine Flasche Wasser",
+      "Seine Familie",
+      "Essen"
+     ],
+     "richtig": 0
+    },
+    {
+     "frage": "Um wie viel Uhr treffen sie sich?",
+     "optionen": [
+      "Um neun",
+      "Um sieben",
+      "Um zehn"
+     ],
+     "richtig": 0
+    }
+   ]
+  }
+ ],
  "dialekte": [
   {
    "id": "do",

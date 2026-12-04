@@ -32,6 +32,12 @@ for m in module:
         kap[kid]["lektionen"] += lektionen
     for gid, (frage, optionen, richtig) in getattr(m, "DENKFRAGEN", {}).items():
         gr[gid]["denkfrage"] = {"frage": frage, "optionen": optionen, "richtig": richtig}
+# Geschichten zum Hören und Lesen
+spec = importlib.util.spec_from_file_location("geschichten", hier / "geschichten.py")
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+kurs["grundwoerter"] = m.GRUNDWOERTER
+kurs["geschichten"] = [{**g, "saetze": [{"es": es, "de": de} for es, de in g["saetze"]],
+                        "fragen": [{"frage": f, "optionen": o, "richtig": r} for f, o, r in g["fragen"]]} for g in m.GESCHICHTEN]
 kurs["dialekte"] = []
 for datei in sorted(hier.glob("dialekt_*.py")):
     spec = importlib.util.spec_from_file_location(datei.stem, datei)

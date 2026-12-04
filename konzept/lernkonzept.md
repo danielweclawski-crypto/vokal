@@ -228,3 +228,7 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Lokal gemerkt, getrennt nach Art: Wörter (Abrufen „nicht gewusst“), Akzente und ñ (Antwort nur ohne Akzent richtig), Grammatik (Übung falsch), Hörverstehen, Zahlen/Preise/Uhrzeit, Sätze, die das Diktat nicht verstanden hat.
 - Jede richtige Antwort zur selben Stelle zählt herunter, bei null verschwindet sie; Einträge älter als 60 Tage werden ausgeblendet.
 - Fortschritt › „Wo es noch hakt“: je Art die häufigsten drei, „Diese Stelle üben“ bzw. „Alle üben“ startet eine freie Runde (Grammatik mit Erklärung vorab), ohne Einfluss auf die FSRS-Planung.
+
+## 24. Geschichten zum Hören und Lesen (2026-12-04)
+- Sechs kurze A1-Geschichten (inhalte/spanisch/geschichten.py), je eine frei nach k01l3, k02l3, k03l3, k04l3, k05l3, k08l1. Fast nur bekannte Wörter; alles andere steht im Glossar der Geschichte oder in den Grundwörtern.
+- Tipp-Wörterbuch: Glossar der Geschichte vor Kurswortschatz vor Grundwörtern; jedes Wort ist geprüft nachschlagbar. Satzweise Anhören (normal/langsam), „Alles vorlesen“ mit Markierung, Übersetzung einblendbar, drei Verständnisfragen ohne Note.
