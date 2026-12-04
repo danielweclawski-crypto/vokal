@@ -77,6 +77,15 @@ p{margin:0 0 .8em}
 .laut.spielt{background:var(--ak);color:var(--ak-tx)}
 .laut.nur-icon{padding:8px;width:38px;justify-content:center}
 .eingabe{width:100%;font-size:1.25rem;padding:14px 16px;border-radius:var(--r-klein);border:1.5px solid var(--li);background:var(--fl);outline:none;transition:border-color .15s,box-shadow .15s}
+.eingabe{display:block;max-width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+.datum-feld{position:relative;margin-top:6px}
+.datum-feld input[type=date]{min-height:54px;line-height:1.3;text-align:left;font-size:1.1rem}
+.datum-feld input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
+.datum-feld input[type=date]::-webkit-calendar-picker-indicator{opacity:.5}
+.datum-feld span{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--tx3);pointer-events:none;font-size:1.05rem}
+.datum-feld input:not([data-leer]) + span{display:none}
+.datum-feld input[data-leer]:not(:focus),.datum-feld input[data-leer]:not(:focus)::-webkit-datetime-edit{color:transparent}
+.datum-feld input:focus + span{display:none}
 .eingabe:focus{border-color:var(--ak);box-shadow:0 0 0 4px var(--ak2)}
 .tasten{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .tasten button{min-width:44px;min-height:44px;padding:8px 10px;border-radius:12px;border:0;background:var(--fl);box-shadow:var(--schatten);font-size:1.1rem;font-family:var(--serif)}
@@ -395,6 +404,7 @@ function hinweis(id){
   if (S.hinweise[id] || !HINWEISE[id]) return "";
   return `<div class="hinweis" data-hinweis="${id}">${esc(HINWEISE[id])}<br><button class="knopf zwei" data-hinweis-ok="${id}">Verstanden</button></div>`;
 }
+document.addEventListener("input", e => { if (e.target.type === "date") e.target.toggleAttribute("data-leer", !e.target.value); });
 document.addEventListener("click", e => { const b = e.target.closest("[data-hinweis-ok]"); if (b) { S.hinweise[b.dataset.hinweisOk] = 1; speichern(); b.closest(".hinweis").remove(); } });
 
 /* ---------- Navigation (ohne Adresswechsel, wegen Mikrofon in iOS) ---------- */
@@ -1024,7 +1034,7 @@ function seiteEinstellungen(){
     <div class="karte"><h3>Zusatzpakete</h3><p class="klein leise">Vokal lehrt lateinamerikanisches Standardspanisch. Regionale Ausdrücke kannst du hier dazunehmen. Sie kommen dann als eigene Lektionen nach und nach in deine Lerneinheiten.</p>
       ${(K().dialekte||[]).map(d => { const an = (e.dialekte||[]).includes(d.id); return `<button class="wahl ${an?"an":""}" data-dialekt="${d.id}"><b>${esc(d.name)}</b> <span class="leise klein">· ${an ? "eingeschaltet" : "aus"}</span><br><span class="klein leise">${esc(d.beschreibung)}</span></button>`; }).join("") || `<p class="leise">Für diesen Kurs gibt es noch keine Zusatzpakete.</p>`}
       <p class="klein leise">Weitere Pakete, zum Beispiel Mexikanisch, kommen bei Bedarf dazu. Ausschalten pausiert die Wörter, dein Fortschritt bleibt gespeichert.</p></div>
-    <div class="karte"><h3>Reise</h3><label class="klein leise" for="reise">Reisedatum (optional)</label><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"></div>
+    <div class="karte"><h3>Reise</h3><label class="klein leise" for="reise">Reisedatum (optional)</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div></div>
     <div class="karte"><h3>Sicherung</h3>
       <p class="klein">Speicher geschützt: <b>${S.speicherGeschuetzt === true ? "ja" : S.speicherGeschuetzt === false ? "nein" : "unbekannt"}</b>. ${S.speicherGeschuetzt === true ? "iOS löscht deine Daten nicht von selbst." : "iOS kann Website-Daten in seltenen Fällen löschen. Sichere ab und zu."}</p>
       <p class="klein leise">Letzte Sicherung: ${S.letzterExport ? new Date(S.letzterExport).toLocaleDateString("de-DE") : "noch keine"}</p>
@@ -1061,7 +1071,7 @@ function onboarding(){
     () => `<h2>Wie viel Zeit möchtest du pro Tag lernen?</h2><p class="leise">Danach richtet sich, wie viel Neues kommt. Du kannst das jederzeit ändern.</p>
       ${[5,10,20,30].map(m => `<button class="wahl ${e.minuten===m?"an":""}" data-min="${m}">${m} Minuten <span class="leise klein">· ${NEU_PRO_TAG[m]} neue Wörter</span></button>`).join("")}${spar}`,
     () => `<h2>Wofür lernst du?</h2>${[["reise","Für eine Reise"],["alltag","Für den Alltag"],["beides","Beides"]].map(([v,t]) => `<button class="wahl ${e.ziel===v?"an":""}" data-ziel="${v}">${t}</button>`).join("")}
-      <label class="klein leise" for="reise">Reisedatum, falls bekannt</label><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"><button class="knopf" id="ok">Weiter</button>${spar}`,
+      <label class="klein leise" for="reise">Reisedatum, falls bekannt</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div><button class="knopf" id="ok">Weiter</button>${spar}`,
     () => `<h2>Kannst du schon etwas Spanisch?</h2>
       <button class="wahl" id="null">Ich fange bei null an</button><button class="wahl" id="check">Ich kann schon etwas – kurz prüfen (10 Wörter)</button>`,
     () => `<h2>Ton und Mikrofon</h2><p>So klingt die Stimme auf deinem Gerät:</p><button class="knopf zwei" data-sprich="Hola, me llamo Vokal. ¿Cómo estás?">${ICON.laut.replace("<svg ","<svg width=\"20\" height=\"20\" ")}Probe hören</button>
@@ -1112,7 +1122,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (2ff8bd56)";
+const APP_VERSION = "04.12.2026 (59e49958)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
