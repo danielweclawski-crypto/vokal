@@ -497,7 +497,8 @@ const HINWEISE = {
   bewerten:"Nicht gewusst: kommt heute noch einmal. Mühsam: kommt bald wieder. Gewusst: normaler Abstand. Leicht: längerer Abstand.",
   dialog:"Hör dir den Dialog an und lies mit. Du musst noch nicht alles verstehen. Die neuen Wörter lernst du gleich.",
   denkfrage:"Kurz raten, bevor die Erklärung kommt. Das wird nicht bewertet. Raten hilft dem Gedächtnis, auch wenn es falsch ist.",
-  diktat:"Beim Sprechen nutzt Vokal das Diktat deiner iPhone-Tastatur. Steht die Tastatur auf Español, versteht das iPhone Spanisch, auch ohne Internet. Grün heißt erkannt, Orange ähnlich, Rot nicht gehört. Es gibt keine Punkte und keine Note.",
+  zahlen:"Zahlen, Preise und Uhrzeiten hörst du auf Reisen ständig: an der Kasse, im Taxi, beim Bus. Hör genau hin und tippe, was du verstehst, in Ziffern. Langsam hilft bei langen Zahlen.",
+  sprechdiktat:"Beim Sprechen nutzt Vokal das Diktat deiner iPhone-Tastatur. Steht die Tastatur auf Español, versteht das iPhone Spanisch, auch ohne Internet. Grün heißt erkannt, Orange ähnlich, Rot nicht gehört. Es gibt keine Punkte und keine Note.",
   uebung:"Grammatik-Übungen kommen später in der Wiederholung zurück, damit die Regel sitzt.",
   mischrunde:"Eine Mischrunde: Hier kommen Dinge gemischt, die man leicht verwechselt. So lernst du, sie auseinanderzuhalten.",
   problem:"Dieses Wort hat sich schon öfter versteckt. Schau es dir in Ruhe noch einmal an, bevor die Abfrage kommt."
@@ -679,7 +680,10 @@ function baueSitzung(p){
       if (t !== "grammatik") schritte.push({ typ:"teil-fertig", lid:p.lid, teil:t });
     }
   }
-  if (schritte.length) { const M = S.einstellungen.minuten; schritte.push(...hoerSchritte(M <= 5 ? 1 : M <= 10 ? 2 : 3)); }
+  if (schritte.length) { const M = S.einstellungen.minuten; schritte.push(...hoerSchritte(M <= 5 ? 1 : M <= 10 ? 2 : 3));
+    // Zahlen, Preise, Uhrzeit: etwa jeden dritten Tag zwei kurze Aufgaben, sobald die ersten Lektionen geschafft sind
+    const ks = KS(), fertig = Object.values(ks.lektionen).filter(l => l.fertig).length;
+    if (fertig >= 2 && (!ks.zahlen || (new Date(heute()) - new Date(ks.zahlen)) / TAG >= 3)) schritte.push(...zahlSchritte(M <= 5 ? 1 : 2)); }
   schritte.push({ typ:"abschluss" });
   return schritte;
 }
@@ -709,7 +713,7 @@ const Sitzung = {
     const anteil = Math.round(this.pos / Math.max(1, this.schritte.length - 1) * 100);
     const kopf = `<div class="kopf"><button class="schliessen" id="abbrechen" aria-label="Sitzung beenden">${ICON.zu}</button><div class="fortschritt-balken"><i style="width:${anteil}%"></i></div></div>`;
     const f = { karte:schrittKarte, dialog:schrittDialog, denkfrage:schrittDenkfrage, erklaerung:schrittErklaerung, uebung:schrittUebung,
-                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss, zeit:schrittZeit, hoeren:schrittHoeren, mitspielen:schrittMitspielen }[s.typ];
+                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss, zeit:schrittZeit, hoeren:schrittHoeren, zahl:schrittZahl, mitspielen:schrittMitspielen }[s.typ];
     f(s, kopf);
     $("#abbrechen")?.addEventListener("click", () => this.ende());
   }
@@ -1013,7 +1017,7 @@ function diktatPruefer(box, ziel, beiErgebnis){
 
 function schrittSprechen(s, kopf){
   const hinweise = hoerhinweise(s.text);
-  app(kopf + hinweis("diktat") +
+  app(kopf + hinweis("sprechdiktat") +
     `<div class="karte wort-vorn"><p class="oben">Sprechen</p><p class="es" style="font-size:1.9rem">${esc(s.text)}</p>${lautKnoepfe(s.text)}</div>
      <div class="kasten"><b>Worauf du achten kannst</b>${hinweise.map(x => `<p class="klein" style="margin:.4em 0 0">${x}</p>`).join("")}</div>
      <div class="kasten"><b>So geht's</b><p class="klein" style="margin:.4em 0 0">1. Tippe auf „Sprechen“, die Tastatur öffnet sich.<br>2. Steht sie nicht auf Español, tippe auf die Globus-Taste unten links.<br>3. Tippe auf das Mikrofon der Tastatur und sprich den Satz.<br>4. Vokal zeigt dir sofort, welche Wörter das iPhone verstanden hat.</p></div>
@@ -1087,6 +1091,76 @@ function diktatVergleich(soll, ist){
   const stufe = fehlt === 0 && rest.length === 0 ? (fast ? "fast" : "gut") : (fehlt <= 1 && sollW.length > 3 ? "fast" : "fehl");
   const text = fast && !fehlt ? "Nur bei den Akzenten hakt es noch." : fehlt === 1 ? `1 von ${sollW.length} Wörtern fehlt oder ist anders.` : fehlt ? `${fehlt} von ${sollW.length} Wörtern fehlen oder sind anders.` : "";
   return { stufe, html, text };
+}
+
+/* ---------- Zahlen, Preise und Uhrzeit hören ----------
+   Die App liest eine Zahl, einen Preis oder eine Uhrzeit vor, du tippst sie in Ziffern. Zahlen werden als Wörter
+   an die Stimme gegeben, damit sie sicher auf Spanisch gelesen werden. */
+const ZW_EINER = ["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince",
+  "dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
+const ZW_ZEHNER = { 3:"treinta", 4:"cuarenta", 5:"cincuenta", 6:"sesenta", 7:"setenta", 8:"ochenta", 9:"noventa" };
+const ZW_HUNDERT = { 1:"ciento", 2:"doscientos", 3:"trescientos", 4:"cuatrocientos", 5:"quinientos", 6:"seiscientos", 7:"setecientos", 8:"ochocientos", 9:"novecientos" };
+function zahlWort(n){
+  if (n < 30) return ZW_EINER[n];
+  if (n < 100) { const z = Math.floor(n/10), e = n % 10; return ZW_ZEHNER[z] + (e ? " y " + ZW_EINER[e] : ""); }
+  if (n === 100) return "cien";
+  if (n < 1000) { const h = Math.floor(n/100), r = n % 100; return ZW_HUNDERT[h] + (r ? " " + zahlWort(r) : ""); }
+  if (n < 1000000) { const t = Math.floor(n/1000), r = n % 1000; return (t === 1 ? "mil" : zahlVorNomen(t) + " mil") + (r ? " " + zahlWort(r) : ""); }
+  return String(n);
+}
+// vor einem männlichen Nomen: uno -> un, veintiuno -> veintiún („un peso“, „veintiún pesos“)
+function zahlVorNomen(n){ return zahlWort(n).replace(/veintiuno$/, "veintiún").replace(/(^| )uno$/, "$1un"); }
+function uhrzeitWort(h, m){
+  let stunde = h, rest = m, menos = false;
+  if (m > 30) { stunde = h % 12 + 1; rest = 60 - m; menos = true; }
+  const st = stunde === 1 ? "Es la una" : `Son las ${zahlWort(stunde)}`;
+  if (!rest) return st + ".";
+  const min = rest === 15 ? "cuarto" : rest === 30 ? "media" : zahlWort(rest);
+  return `${st} ${menos ? "menos" : "y"} ${min}.`;
+}
+const zufall = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function zahlAufgabe(art){
+  if (art === "uhr") { const h = zufall(1, 12), m = [0,5,10,15,20,25,30,35,40,45,50,55][zufall(0, 11)];
+    return { art, h, m, es: uhrzeitWort(h, m), loesung: `${h}:${String(m).padStart(2,"0")}` }; }
+  if (art === "preis") { const n = [zufall(2, 20) * 5, zufall(3, 30) * 10, zufall(1, 19) * 50, zufall(1, 9) * 100 + zufall(0, 1) * 50, zufall(1, 5) * 1000 + zufall(0, 9) * 100][zufall(0, 4)];
+    return { art, n, es: `${n === 1 ? "un peso" : zahlVorNomen(n) + " pesos"}`, loesung: String(n) }; }
+  const n = [zufall(0, 15), zufall(16, 30), zufall(31, 99), zufall(100, 999), zufall(1000, 2030)][zufall(0, 4)];
+  return { art:"zahl", n, es: zahlWort(n), loesung: String(n) };
+}
+function zahlSchritte(anzahl, art){
+  const arten = art ? [art] : ["zahl","preis","uhr"];
+  return [...Array(anzahl)].map((_, i) => ({ typ:"zahl", ...zahlAufgabe(arten[i % arten.length]) }));
+}
+// Eingabe nur in Ziffern: Uhrzeit als 3:30, 3.30, 3 30 oder 330, Stunde 13–24 wird auf 1–12 umgerechnet
+function zahlPruefen(s, eingabe){
+  const ziffern = eingabe.replace(/[^\d]/g, "");
+  if (s.art === "uhr") {
+    const m = eingabe.match(/^\s*(\d{1,2})\s*[:.,h ]\s*(\d{1,2})\s*$/) || ziffern.match(/^(\d{1,2})(\d{2})$/) || ziffern.match(/^(\d{1,2})()$/);
+    if (!m) return { ok:false, gelesen: eingabe.trim() };
+    const h = ((+m[1] + 11) % 12) + 1, min = +(m[2] || 0);
+    return { ok: h === s.h && min === s.m, gelesen: `${h}:${String(min).padStart(2,"0")}` };
+  }
+  return { ok: ziffern !== "" && +ziffern === s.n, gelesen: ziffern };
+}
+function schrittZahl(s, kopf){
+  const titel = { zahl:"Zahlen hören", preis:"Preise hören", uhr:"Uhrzeit hören" }[s.art];
+  const frage = { zahl:"Welche Zahl hörst du? Tippe sie in Ziffern.", preis:"Wie viel kostet es? Tippe den Betrag in Pesos.", uhr:"Wie spät ist es? Tippe z. B. 3:30 oder 330." }[s.art];
+  app(kopf + hinweis("zahlen") + `<div class="karte wort-vorn" style="padding:26px 20px 18px"><p class="oben">${titel}</p><p class="leise" style="margin:0 0 10px">${frage}</p>${hoerKnoepfe(s.es)}</div>
+    <input class="eingabe" id="ein" inputmode="${s.art === "uhr" ? "decimal" : "numeric"}" autocomplete="off" placeholder="${s.art === "uhr" ? "z. B. 3:30" : "in Ziffern"}">
+    <button class="knopf" id="pruef">Prüfen</button><button class="knopf text" id="weiss-nicht">Auflösen</button><div id="aus"></div>`);
+  const fertig = (wert) => {
+    document.querySelectorAll("#pruef,#weiss-nicht").forEach(x => x.remove()); $("#ein").disabled = true;
+    const r = wert.trim() ? zahlPruefen(s, wert) : { ok:false, gelesen:"" };
+    Sitzung.stat.wdh++; if (r.ok) Sitzung.stat.richtig++;
+    const ks = KS(); ks.zahlen = heute(); speichern();
+    $("#aus").innerHTML = `<div class="rueck ${r.ok ? "gut" : "fehl"}">${r.ok ? "Richtig." : r.gelesen ? `Du hast ${esc(r.gelesen)} geschrieben. Gemeint war ${esc(s.loesung)}.` : `Gemeint war ${esc(s.loesung)}.`}<br><span class="es-m">${esc(s.es)}</span></div>
+      ${r.ok ? "" : `<p class="klein leise">Hör es dir noch einmal langsam an. Bei Zahlen helfen die Endungen: -ientos sind Hunderter, -enta sind Zehner.</p>`}<button class="knopf" id="ok">Weiter</button>`;
+    $("#ok").onclick = () => Sitzung.weiter();
+  };
+  $("#pruef").onclick = () => fertig($("#ein").value);
+  $("#ein").addEventListener("keydown", e => { if (e.key === "Enter") $("#pruef")?.click(); });
+  $("#weiss-nicht").onclick = () => fertig("");
+  sprich(s.es);
 }
 
 /* ---------- Dialog mitspielen ---------- */
@@ -1207,6 +1281,7 @@ function seiteBibliothek(){
         <button class="liste-knopf" data-u="grammatik">Grammatik <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="aussprache">Aussprache <span class="leise">›</span></button>
         <button class="liste-knopf" id="hoertraining">Hörtraining <span class="leise klein">${hoerPool().length >= 4 ? "10 Sätze" : "nach den ersten Dialogen"}</span></button>
+        <button class="liste-knopf" data-u="zahlen">Zahlen, Preise, Uhrzeit <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="spick">Reise-Spickzettel <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="stolper">Stolperfallen <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="hilfe">Hilfe und Hinweise <span class="leise">›</span></button>
@@ -1216,6 +1291,17 @@ function seiteBibliothek(){
     $("#niv-lernen")?.addEventListener("click", ev => { niveauWechseln(ev.currentTarget.dataset.niv); aktualisieren(); });
     $("#hoertraining").onclick = () => { const h = hoerSchritte(10); if (h.length) Sitzung.start([...h, { typ:"abschluss" }], "bibliothek");
       else $("#hoer-info").innerHTML = `<p class="leise klein">Das Hörtraining nutzt Sätze, die du schon kennst. Es geht los, sobald du die ersten Dialoge und Wörter gelernt hast.</p>`; };
+    return;
+  }
+  if (u === "zahlen") {
+    app(zurueck + `<h1>Zahlen, Preise, Uhrzeit</h1><p class="leise">Die App liest vor, du tippst in Ziffern. Jede Runde hat 10 Aufgaben.</p>
+      <div class="karte"><button class="liste-knopf" data-z="zahl">Zahlen <span class="leise klein">von 0 bis 2030</span></button>
+      <button class="liste-knopf" data-z="preis">Preise <span class="leise klein">in Pesos</span></button>
+      <button class="liste-knopf" data-z="uhr">Uhrzeit <span class="leise klein">Es la una, son las tres y media</span></button>
+      <button class="liste-knopf" data-z="">Alles gemischt <span class="leise">›</span></button></div>
+      <div class="kasten klein"><b>Zum Nachschlagen</b><p style="margin:.4em 0 0">Zehner enden auf -enta (cuarenta, cincuenta), Hunderter auf -ientos (doscientos, trescientos). Ausnahmen: quinientos (500), setecientos (700), novecientos (900). 100 heißt cien, ab 101 ciento: ciento veinte. Uhrzeit: „Es la una“, aber „Son las dos“. Nach halb zählt man rückwärts: „Son las cuatro menos cuarto“ = 3:45.</p></div>`);
+    binden();
+    document.querySelectorAll("[data-z]").forEach(b => b.onclick = () => Sitzung.start([...zahlSchritte(10, b.dataset.z || null), { typ:"abschluss" }], "bibliothek"));
     return;
   }
   const [art, id] = u.split(":");

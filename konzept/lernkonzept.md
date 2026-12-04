@@ -214,3 +214,7 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Kapitel tragen ein Niveau (A1 ohne Angabe). Inhalte für A2 bis C2 liegen in inhalte/spanisch/a2, b1, b2, c1, c2 mit demselben Aufbau wie teil*.py; baue_kurs.py setzt das Niveau aus dem Ordnernamen und prüft, dass alle IDs eindeutig sind.
 - Neue Lektionen kommen aus dem aktuellen Niveau. Ist es durch, bietet „Heute“ ruhig das nächste an (oder sagt ehrlich, dass es noch vorbereitet wird). In der Bibliothek kann man jederzeit wechseln, auch vor Abschluss; Wiederholungen aller Niveaus laufen weiter.
 - Fortschritt zeigt Lektionen je Niveau; Niveaus ohne Inhalte stehen als „kommt noch“.
+
+## 21. Zahlen, Preise, Uhrzeit (2026-12-04)
+- Die App liest eine Zahl (0 bis 2030), einen Preis in Pesos oder eine Uhrzeit (Es la una, y media, menos cuarto) vor, man tippt Ziffern. Zahlen werden als Wörter an die Stimme gegeben (eigene Umwandlung, inkl. un/veintiún vor Nomen).
+- Prüfung tolerant bei Schreibweise (3:30, 330, 15.30). Bibliothek: 10er-Runden je Art. Tagessitzung: ab zwei fertigen Lektionen etwa jeden dritten Tag 1–2 Aufgaben.
