@@ -529,8 +529,8 @@ function baueSitzung(p){
 const Sitzung = {
   aktiv:false, schritte:[], pos:0, stat:null,
   start(schritte){ this.aktiv = true; this.schritte = schritte; this.pos = 0; this.stat = { neu:0, wdh:0, richtig:0, lektionen:[], grammatik:[] }; zeige(); },
-  ende(){ this.aktiv = false; window.speechSynthesis?.cancel(); Aufnahme.freigeben(); ansicht = "heute"; zeige(); },
-  weiter(){ this.pos++; zeige(); },
+  ende(){ this.aktiv = false; Erkennung.stoppen(); window.speechSynthesis?.cancel(); Aufnahme.freigeben(); ansicht = "heute"; zeige(); },
+  weiter(){ Erkennung.stoppen(); this.pos++; zeige(); },
   nochmal(schritt){ const ziel = Math.min(this.schritte.length - 1, this.pos + 4); this.schritte.splice(ziel, 0, { ...schritt, wieder:true }); },
   zeigen(){
     const s = this.schritte[this.pos]; if (!s) return this.ende();
@@ -744,19 +744,39 @@ function hoerhinweise(text){
 
 /* Optionale Spracherkennung: nur eine ehrliche Zusatz-Rückmeldung, nie eine Note */
 const Erkennung = {
+  aktiv:null,
   verfuegbar(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); },
-  hoeren(){
-    return new Promise((ok, fehl) => {
+  /* iOS liefert bei stop() oft weder Ergebnis noch Ende-Ereignis. Darum: Zwischenergebnisse merken,
+     und nach einem festen Zeitlimit immer selbst abschließen. */
+  hoeren(zwischen){
+    let beenden;
+    const versprechen = new Promise((ok, fehl) => {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const r = new SR(); r.lang = (stimme()?.lang) || K().meta.stimmen[0]; r.interimResults = false; r.maxAlternatives = 3;
-      let fertig = false;
-      r.onresult = e => { fertig = true; ok([...e.results[0]].map(a => a.transcript)); };
-      r.onerror = e => { fertig = true; fehl(e.error || "fehler"); };
-      r.onend = () => { if (!fertig) fehl("nichts gehört"); };
-      try { r.start(); } catch(e){ fehl("start"); }
-      setTimeout(() => { if (!fertig) { try { r.stop(); } catch(_){} } }, 8000);
+      let r; try { r = new SR(); } catch(e){ return fehl("start"); }
+      r.lang = (stimme()?.lang) || K().meta.stimmen[0]; r.interimResults = true; r.continuous = false; r.maxAlternatives = 3;
+      let fertig = false, letzte = [], timer = [];
+      const schluss = (fehler) => {
+        if (fertig) return; fertig = true; timer.forEach(clearTimeout); Erkennung.aktiv = null;
+        try { r.onresult = r.onerror = r.onend = null; r.abort(); } catch(_){}
+        if (fehler) fehl(fehler); else if (letzte.length && letzte[0].trim()) ok(letzte); else fehl("nichts gehört");
+      };
+      r.onresult = e => {
+        const res = e.results[e.results.length - 1];
+        letzte = [...res].map(x => x.transcript);
+        zwischen?.(letzte[0]);
+        if (res.isFinal) schluss();
+      };
+      r.onerror = e => { const f = e.error || "fehler"; schluss(f === "no-speech" || f === "aborted" ? null : f); };
+      r.onend = () => schluss();
+      beenden = () => { try { r.stop(); } catch(_){} timer.push(setTimeout(() => schluss(), 1500)); };
+      timer.push(setTimeout(beenden, 9000));      // spätestens nach 9 s aufhören zuzuhören
+      timer.push(setTimeout(() => schluss(), 12000)); // und nach 12 s auf jeden Fall abschließen
+      Erkennung.aktiv = { beenden };
+      try { r.start(); } catch(e){ schluss("start"); }
     });
-  }
+    return versprechen;
+  },
+  stoppen(){ this.aktiv?.beenden(); }
 };
 function erkennungAuswerten(soll, alternativen){
   const zerlegen = x => ohneAkzent(norm(x)).split(" ").filter(Boolean);
@@ -787,7 +807,7 @@ function schrittSprechen(s, kopf){
     $("#rec").onclick = async () => {
       const knopf = $("#rec");
       if (!laeuft) {
-        try { window.speechSynthesis?.cancel(); await Aufnahme.start(); laeuft = true; knopf.classList.add("laeuft"); knopf.innerHTML = ICON.stopp; knopf.setAttribute("aria-label","Aufnahme stoppen"); $("#rec-txt").textContent = "Nimmt auf …"; }
+        try { Erkennung.stoppen(); window.speechSynthesis?.cancel(); await Aufnahme.start(); laeuft = true; knopf.classList.add("laeuft"); knopf.innerHTML = ICON.stopp; knopf.setAttribute("aria-label","Aufnahme stoppen"); $("#rec-txt").textContent = "Nimmt auf …"; }
         catch(e){ Sitzung.aufnahmeKaputt = true; mitsprechen("Das Mikrofon ist gerade nicht verfügbar. Wir machen es ohne Aufnahme."); }
         return;
       }
@@ -801,18 +821,28 @@ function schrittSprechen(s, kopf){
     };
   }
   $("#erk")?.addEventListener("click", async () => {
-    const txt = $("#erk-txt"); window.speechSynthesis?.cancel();
-    txt.textContent = "Ich höre zu … sprich jetzt den Satz.";
+    const knopf = $("#erk"), txt = $("#erk-txt");
+    if (Erkennung.aktiv) { Erkennung.stoppen(); knopf.disabled = true; knopf.textContent = "Werte aus …"; return; }
+    window.speechSynthesis?.cancel(); Aufnahme.freigeben();   // Mikrofon für die Erkennung frei machen
+    knopf.textContent = "Fertig gesprochen"; knopf.classList.remove("zwei");
+    txt.textContent = "Ich höre zu … sprich jetzt den Satz. Tippe danach auf „Fertig gesprochen“.";
+    const zuruecksetzen = () => { knopf.disabled = false; knopf.classList.add("zwei"); knopf.textContent = "Nochmal testen"; };
     try {
-      const alt = await Erkennung.hoeren(); const r = erkennungAuswerten(s.text, alt);
+      const alt = await Erkennung.hoeren(z => { txt.innerHTML = `Ich höre: <b>${esc(z)}</b>`; });
+      const r = erkennungAuswerten(s.text, alt);
       txt.innerHTML = `Das iPhone hat verstanden: <b>${esc(r.text)}</b><br>` + (r.fehlend.length === 0 ? "Alle Wörter wurden erkannt."
         : `${r.treffer} von ${r.gesamt} Wörtern erkannt. Nicht erkannt: <b>${esc(r.fehlend.join(", "))}</b>. Hör dir diese Stellen noch einmal langsam an.`);
+      zuruecksetzen();
     } catch(e){
-      if (e === "not-allowed" || e === "service-not-allowed" || e === "start") { Sitzung.erkennungKaputt = true; txt.textContent = "Die Spracherkennung ist auf diesem Gerät gerade nicht verfügbar. Hören und Vergleichen reicht völlig."; }
+      zuruecksetzen();
+      if (e === "not-allowed" || e === "service-not-allowed" || e === "start" || e === "audio-capture") {
+        Sitzung.erkennungKaputt = true; knopf.remove();
+        txt.textContent = "Die Spracherkennung ist auf diesem iPhone gerade nicht verfügbar. Sie braucht die Diktierfunktion (Einstellungen → Allgemein → Tastatur → Diktierfunktion) und die Erlaubnis für Spracherkennung. Für das Üben ist sie nicht nötig: Hören und Vergleichen reicht völlig.";
+      } else if (e === "network") txt.textContent = "Die Spracherkennung braucht eine Internetverbindung. Versuch es später noch einmal.";
       else txt.textContent = "Ich habe nichts verstanden. Versuch es noch einmal, etwas lauter und näher am Mikrofon.";
     }
   });
-  $("#nochmal").onclick = () => { schrittSprechen(s, kopf); };
+  $("#nochmal").onclick = () => { Erkennung.stoppen(); schrittSprechen(s, kopf); };
   $("#weiter").onclick = () => Sitzung.weiter();
 }
 
@@ -1074,7 +1104,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (1d034e35)";
+const APP_VERSION = "04.12.2026 (f580cdc6)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
