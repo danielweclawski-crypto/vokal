@@ -133,12 +133,11 @@ Bewusst nicht: Tage in Folge, Punkte, Ränge, Vergleiche, Benachrichtigungen mit
 - **Speicherung** im Browser des iPhones (localStorage), pro Kurs getrennt, mit Versionsnummer, damit spätere App-Updates alte Stände sauber übernehmen.
 - **Sicherung:** Export als Datei (z. B. in iCloud Drive speichern) und Import. Die App erinnert ruhig einmal im Monat daran, weil iOS Website-Daten in seltenen Fällen löschen kann.
 - **Ausgeliefert** über GitHub Pages aus dem Repo *vokal*. Updates kommen automatisch, dein Fortschritt bleibt dabei erhalten.
-- **Offline:** siehe offene Entscheidung unten.
+- **Offline:** über Service Worker, siehe Abschnitt 11.
 
-## 11. Offene Entscheidung
+## 11. Offline-Nutzung (entschieden 2026-12-04)
 
-**Offline-Nutzung auf Reisen.** Damit die App ohne Internet startet (z. B. am Strand oder im Flugzeug), braucht das iPhone neben der HTML-Datei eine kleine Hilfsdatei (einen „Service Worker“, ca. 20 Zeilen) und ein App-Symbol. Das geht technisch nicht innerhalb der HTML-Datei. Die App selbst bleibt trotzdem eine einzige Datei, die Hilfsdateien enthalten keine Logik.
-Empfehlung: ja, die zwei Hilfsdateien dazunehmen. Ohne sie braucht Vokal beim Start Internet.
+Vokal bekommt neben der HTML-Datei zwei kleine Hilfsdateien: einen Service Worker (ca. 20 Zeilen, keine App-Logik) und ein App-Symbol. Damit startet die App auf dem iPhone auch ohne Internet. Alle Logik und alle Inhalte bleiben in der einen HTML-Datei.
 
 ## 12. Was als Nächstes kommt
 

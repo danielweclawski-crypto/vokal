@@ -6,7 +6,7 @@ Jede Sprache ist ein eigener Kurs. Erster Kurs: Spanisch (Start bei Null, Ziel A
 ## Feste Regeln
 - Antworten und App-Texte auf Deutsch, ruhig, erklärend, ernsthaft.
 - Kein Duolingo: keine Herzen, Streaks, Punkte, Ranglisten, kein Druck.
-- Technik: eine einzige HTML-Datei, Fortschritt lokal (localStorage/IndexedDB), kein Konto. Export/Import als Sicherung.
+- Technik: eine einzige HTML-Datei (plus Service Worker und App-Symbol für Offline, von Daniel freigegeben 2026-12-04), Fortschritt lokal (localStorage/IndexedDB), kein Konto. Export/Import als Sicherung.
 - Erst Lernlogik planen und freigeben lassen, dann bauen. Nichts doppelt vorschlagen.
 
 ## Entscheidungen (Stand 2026-12-04)
