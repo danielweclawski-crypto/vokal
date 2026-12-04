@@ -12,21 +12,24 @@ vorlage = (wurzel / "app" / "vokal.html").read_text(encoding="utf-8")
 kurs = json.loads((wurzel / "inhalte" / "spanisch" / "kurs.json").read_text(encoding="utf-8"))
 daten = json.dumps(kurs, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 assert "/*KURSDATEN*/null" in vorlage
-html = vorlage.replace("/*KURSDATEN*/null", daten)
+import datetime
+version = hashlib.sha1((vorlage + daten).encode()).hexdigest()[:8]
+stand = datetime.datetime.now().strftime("%d.%m.%Y")
+html = vorlage.replace("/*KURSDATEN*/null", daten).replace("__APP_VERSION__", f"{stand} ({version})")
 (ziel / "index.html").write_text(html, encoding="utf-8")
-version = hashlib.sha1(html.encode()).hexdigest()[:10]
 
 (ziel / "sw.js").write_text(f"""// Vokal Service Worker: hält die App offline verfügbar. Keine App-Logik.
+// Netz zuerst (immer die neueste Version), Zwischenspeicher nur ohne Internet.
 const CACHE = "vokal-{version}";
 const DATEIEN = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png"];
-self.addEventListener("install", e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting())); }});
+self.addEventListener("install", e => {{ e.waitUntil(caches.open(CACHE).then(c => Promise.all(DATEIEN.map(d => fetch(d, {{ cache: "no-store" }}).then(a => c.put(d, a))))).then(() => self.skipWaiting())); }});
 self.addEventListener("activate", e => {{ e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); }});
 self.addEventListener("fetch", e => {{
-  if (e.request.method !== "GET") return;
-  e.respondWith(caches.match(e.request, {{ ignoreSearch: true }}).then(treffer => {{
-    const netz = fetch(e.request).then(a => {{ if (a.ok) {{ const kopie = a.clone(); caches.open(CACHE).then(c => c.put(e.request, kopie)); }} return a; }}).catch(() => treffer);
-    return treffer || netz;
-  }}));
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(fetch(e.request, {{ cache: "no-store" }}).then(a => {{
+    if (a.ok) {{ const kopie = a.clone(); caches.open(CACHE).then(c => c.put(e.request, kopie)); }}
+    return a;
+  }}).catch(() => caches.match(e.request, {{ ignoreSearch: true }}).then(t => t || caches.match("./index.html"))));
 }});
 """, encoding="utf-8")
 

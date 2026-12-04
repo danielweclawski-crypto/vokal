@@ -909,7 +909,7 @@ function seiteEinstellungen(){
       <label class="knopf zwei" style="cursor:pointer">Sicherung laden<input type="file" id="import" accept="application/json,.json" hidden></label>
       <p id="sich-msg" class="klein"></p></div>
     <div class="karte"><h3>Neu anfangen</h3><p class="klein leise">Löscht allen Fortschritt auf diesem Gerät.</p><button class="knopf zwei" id="reset">Alles zurücksetzen</button></div>
-    <p class="klein leise" style="text-align:center">Vokal · Kurs ${esc(K().meta.name)} · Inhalte Version ${K().meta.version}</p>`);
+    <p class="klein leise" style="text-align:center">Vokal · Version vom ${esc(APP_VERSION)}<br>Kurs ${esc(K().meta.name)} · Inhalte ${K().meta.version}</p>`);
   document.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { e.minuten = +b.dataset.min; speichern(); zeige(); });
   document.querySelectorAll("[data-dialekt]").forEach(b => b.onclick = () => { const id = b.dataset.dialekt, l = e.dialekte = e.dialekte || []; const i = l.indexOf(id); if (i >= 0) l.splice(i,1); else l.push(id); speichern(); zeige(); });
   document.querySelectorAll("[data-ein]").forEach(b => b.onclick = () => { e.eingabe = b.dataset.ein; speichern(); zeige(); });
@@ -989,7 +989,13 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+const APP_VERSION = "04.12.2026 (078229a8)";
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  const hatteSteuerung = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
+  // Neue Version übernommen: einmal neu laden, aber nie mitten in einer Lerneinheit
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hatteSteuerung && !Sitzung.aktiv) location.reload(); });
+}
 </script>
 </body>
 </html>
