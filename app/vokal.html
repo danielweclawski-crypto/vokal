@@ -926,7 +926,7 @@ function loesungText(u){
 function schrittUebung(s, kopf){
   const g = s.g || index().g[s.gid], u = s.u || g.uebungen[s.i];
   const id = s.id || `g:${g.id}:${s.i}`;
-  const titel = s.test ? `Kapitelrückblick · ${s.test.art === "wort" ? "Wortschatz" : "Grammatik: " + g.titel}` : s.karte ? (id.startsWith("m:") ? `Mischrunde: ${g.titel}` : `Grammatik: ${g.titel}`) : `Übung zu: ${g.titel}`;
+  const titel = s.test ? `Kapitelrückblick · ${s.test.art === "wort" ? "Wortschatz" : s.test.art === "kapitel" ? g.titel : "Grammatik: " + g.titel}` : s.karte ? (id.startsWith("m:") ? `Mischrunde: ${g.titel}` : `Grammatik: ${g.titel}`) : `Übung zu: ${g.titel}`;
   let html = kopf + (s.neu ? hinweis("uebung") : "") + `<p class="oben">${esc(titel)}</p><div class="karte">${uebungFrageHtml(u)}</div>`;
   if (g.erklaerung) html += `<button class="knopf text" id="erkl-lesen" style="margin:-6px 0 4px;width:auto">Erklärung nochmal lesen</button>`;
   if (u.typ === "auswahl") html += u.optionen.map((o,i) => `<button class="wahl" data-i="${i}">${esc(o)}</button>`).join("");
@@ -1247,7 +1247,10 @@ function kapitelTestSchritte(kap){
   const woerter = mischen([...new Set(kap.lektionen.flatMap(l => l.woerter || []))].filter(w => ix.w[w])).slice(0, 5);
   woerter.forEach(wid => { const w = ix.w[wid];
     schritte.push({ typ:"uebung", g:{ id:"test", titel:"Wortschatz" }, u:{ typ:"uebersetzen", de:w.de, loesung:[w.es], hinweis:w.notiz || "" }, id:"test", test:{ kid:kap.id, art:"wort", ref:wid, text:`${w.es} – ${w.de}` } }); });
-  const gids = [...new Set(kap.lektionen.map(l => l.grammatik).filter(Boolean))];
+  // Kapitel mit eigenem Abschlusstest (ab A2): diese Aufgaben statt Zufallsauswahl, dazu 2 Wörter und 2 Hörsätze
+  if (kap.abschlusstest?.length) { schritte.splice(2);
+    kap.abschlusstest.forEach((u, i) => schritte.push({ typ:"uebung", g:{ id:"test", titel:kap.titel }, u, id:"test", test:{ kid:kap.id, art:"kapitel", ref:String(i), text: loesungText(u).replace(/\s*\([^)]*\)/g, "") } })); }
+  const gids = kap.abschlusstest?.length ? [] : [...new Set(kap.lektionen.map(l => l.grammatik).filter(Boolean))];
   const proThema = gids.length === 1 ? 3 : gids.length === 2 ? 2 : 1;
   gids.forEach(gid => { const g = ix.g[gid]; mischen(g.uebungen.map((u, i) => i)).slice(0, proThema).forEach(i =>
     schritte.push({ typ:"uebung", gid, i, test:{ kid:kap.id, art:"grammatik", ref:gid, i, text:g.titel } })); });
@@ -1270,7 +1273,7 @@ function schrittTestEnde(s, kopf){
   const kap = E().kapitel.find(k => k.id === s.kid), ix = index(), erg = Sitzung.testErgebnis || [];
   const gut = erg.filter(x => x.ok), offen = erg.filter(x => !x.ok);
   const ks = KS(); ks.kapitelTest = ks.kapitelTest || {}; ks.kapitelTest[s.kid] = { datum: heute(), offen: offen.length, gesamt: erg.length }; speichern();
-  const zeile = x => `<div class="zeile"><span>${x.art === "grammatik" ? "Grammatik: " : x.art === "hoeren" ? "Hören: " : ""}<span class="${x.art === "grammatik" ? "" : "es-k"}">${esc(x.text)}</span></span>${x.art === "grammatik" ? `<button class="knopf text" style="width:auto;padding:0" data-erkl="${x.ref}">Erklärung</button>` : lautKnopf(x.art === "wort" ? ix.w[x.ref].es : x.ref, false, true)}</div>`;
+  const zeile = x => x.art === "kapitel" ? `<div class="zeile"><span class="es-k">${esc(x.text)}</span>${lautKnopf(x.text, false, true)}</div>` : `<div class="zeile"><span>${x.art === "grammatik" ? "Grammatik: " : x.art === "hoeren" ? "Hören: " : ""}<span class="${x.art === "grammatik" ? "" : "es-k"}">${esc(x.text)}</span></span>${x.art === "grammatik" ? `<button class="knopf text" style="width:auto;padding:0" data-erkl="${x.ref}">Erklärung</button>` : lautKnopf(x.art === "wort" ? ix.w[x.ref].es : x.ref, false, true)}</div>`;
   const offenEindeutig = offen.filter((x, i) => offen.findIndex(y => y.art === x.art && y.ref === x.ref) === i);
   app(`<h1>Rückblick: ${esc(kap.titel)}</h1>
     <div class="karte"><p class="oben">Das sitzt</p>${gut.length ? `<p style="margin:.2em 0 0">${gut.length === erg.length ? "Alles aus diesem Rückblick hast du gewusst. Das Kapitel sitzt." : `${gut.length} von ${erg.length} Aufgaben hast du sicher gelöst.`}</p>` : `<p class="leise" style="margin:.2em 0 0">Diesmal war noch nichts ganz sicher. Das ist normal direkt nach einem Kapitel, die Wiederholungen festigen es.</p>`}</div>
@@ -1284,6 +1287,7 @@ function schrittTestEnde(s, kopf){
     offenEindeutig.forEach(x => {
       if (x.art === "wort") { const w = ix.w[x.ref]; schritte.push({ typ:"uebung", g:{ id:"frei", titel:"Wortschatz" }, u:{ typ:"uebersetzen", de:w.de, loesung:[w.es], hinweis:[w.notiz, w.beispiel ? `${w.beispiel.es} – ${w.beispiel.de}` : ""].filter(Boolean).join(" ") }, id:"frei", frei:true }); }
       if (x.art === "grammatik") { schritte.push({ typ:"erklaerung", gid:x.ref }); schritte.push({ typ:"uebung", gid:x.ref, i:x.i, frei:true }); }
+      if (x.art === "kapitel") schritte.push({ typ:"uebung", g:{ id:"frei", titel:kap.titel }, u:kap.abschlusstest[+x.ref], id:"frei", frei:true });
       if (x.art === "hoeren") { schritte.push({ typ:"hoeren", art:"diktat", es:x.ref, de: kap.lektionen.flatMap(l => l.dialog || []).find(z => z.es === x.ref)?.de || "" }); }
     });
     Sitzung.start([...schritte, { typ:"abschluss" }], Sitzung.zurueck);

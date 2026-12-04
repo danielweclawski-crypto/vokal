@@ -232,3 +232,6 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 ## 24. Geschichten zum Hören und Lesen (2026-12-04)
 - Sechs kurze A1-Geschichten (inhalte/spanisch/geschichten.py), je eine frei nach k01l3, k02l3, k03l3, k04l3, k05l3, k08l1. Fast nur bekannte Wörter; alles andere steht im Glossar der Geschichte oder in den Grundwörtern.
 - Tipp-Wörterbuch: Glossar der Geschichte vor Kurswortschatz vor Grundwörtern; jedes Wort ist geprüft nachschlagbar. Satzweise Anhören (normal/langsam), „Alles vorlesen“ mit Markierung, Übersetzung einblendbar, drei Verständnisfragen ohne Note.
+
+## 25. A2 eingebunden (2026-12-04)
+- Inhalte aus inhalte/spanisch/a2 (10 Kapitel, 30 Lektionen, 476 Wörter, 30 Grammatikthemen). Kapitel mit eigenem Feld „abschlusstest“ nutzen im Kapitelrückblick diese 8 Aufgaben plus 2 Wörter und 2 Hörsätze.
