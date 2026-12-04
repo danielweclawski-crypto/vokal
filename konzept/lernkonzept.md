@@ -223,3 +223,8 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Wird frei, wenn alle Lektionen eines Kapitels geschafft sind (Bibliothek › Kapitel, zusätzlich ruhiges Angebot auf „Heute“, bis er einmal gemacht ist).
 - Etwa 10 Aufgaben: 5 Wörter (Deutsch → Spanisch tippen), 3–4 Grammatikübungen des Kapitels, 2 Dialogsätze hören. Keine Note, keine Punkte, ändert die FSRS-Planung nicht.
 - Ende: „Das sitzt“ und „Noch einmal ansehen“ (mit Anhören bzw. Erklärung) und „Diese Stellen jetzt üben“ (freie Übungsrunde, ebenfalls ohne Einfluss auf die Planung).
+
+## 23. Fehlerprofil (2026-12-04)
+- Lokal gemerkt, getrennt nach Art: Wörter (Abrufen „nicht gewusst“), Akzente und ñ (Antwort nur ohne Akzent richtig), Grammatik (Übung falsch), Hörverstehen, Zahlen/Preise/Uhrzeit, Sätze, die das Diktat nicht verstanden hat.
+- Jede richtige Antwort zur selben Stelle zählt herunter, bei null verschwindet sie; Einträge älter als 60 Tage werden ausgeblendet.
+- Fortschritt › „Wo es noch hakt“: je Art die häufigsten drei, „Diese Stelle üben“ bzw. „Alle üben“ startet eine freie Runde (Grammatik mit Erklärung vorab), ohne Einfluss auf die FSRS-Planung.

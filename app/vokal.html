@@ -172,6 +172,10 @@ details.info{margin-bottom:10px}
 .niv-chip:disabled{background:transparent;box-shadow:none;color:var(--tx3);cursor:default}
 .niv-weiter{margin-top:14px;padding-top:14px;border-top:1px solid var(--li)}
 .niv-bald{opacity:.45}.fs-kurs .zeile0>span:last-child{white-space:nowrap}.niv-marke{font-size:.68rem;background:var(--ak2);color:var(--ak);padding:2px 8px;border-radius:999px;margin-left:4px;vertical-align:1px}
+.fp-art{padding:10px 0;border-top:1px solid var(--li)}.fp-art:first-of-type{border-top:0}
+.fp-alle{width:auto;padding:0;font-size:.85rem}
+.fp-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
+.fp-zeile>span{min-width:0;font-size:.95rem}.fp-ueben{width:auto;flex:none;padding:8px 12px;font-size:.82rem;margin:0}
 .zahl{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1;color:var(--ak);margin-bottom:4px}
 .raster{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .raster .karte{margin:0;padding:16px 8px;text-align:center}
@@ -734,7 +738,53 @@ function kartenInhalt(id){
   if (art === "m") return { art:"uebung", g: ix.m[a], u: ix.m[a].uebungen[+b], misch:true };
   return null;
 }
+/* ---------- Fehlerprofil ----------
+   Vokal merkt sich lokal, wo du öfter danebenliegst, getrennt nach Art. Jede richtige Antwort zur selben Stelle
+   zählt einen Fehler wieder herunter; ist er bei null, verschwindet die Stelle. Keine Wertung, nur ein Wegweiser. */
+const FEHLERARTEN = { wort:"Wörter", akzent:"Akzente und ñ", grammatik:"Grammatik", hoeren:"Hörverstehen", zahl:"Zahlen, Preise, Uhrzeit", sprechen:"Sätze, die das iPhone nicht verstanden hat" };
+function fehlerMerken(art, ref, richtig, extra){
+  if (!art || ref == null) return;
+  const ks = KS(); ks.fehler = ks.fehler || {}; const f = ks.fehler[art] = ks.fehler[art] || {};
+  const e = f[ref];
+  if (richtig) { if (e) { e.n--; if (e.n <= 0) delete f[ref]; } }
+  else f[ref] = { ...(e || {}), ...(extra || {}), n: Math.min(9, (e?.n || 0) + 1), zuletzt: heute() };
+  speichern();
+}
+function fehlerListe(){
+  const ks = KS(), ix = index(), grenze = Date.now() - 60*TAG, aus = [];
+  for (const [art, eintraege] of Object.entries(ks.fehler || {})) for (const [ref, e] of Object.entries(eintraege)) {
+    if (new Date(e.zuletzt).getTime() < grenze) continue;
+    if ((art === "wort" || art === "akzent") && !ix.w[ref]) continue;
+    if (art === "grammatik" && !ix.g[ref]) continue;
+    aus.push({ art, ref, ...e });
+  }
+  return aus.sort((a, b) => b.n - a.n || b.zuletzt.localeCompare(a.zuletzt));
+}
+function fehlerText(x){
+  const ix = index();
+  if (x.art === "wort" || x.art === "akzent") return `${ix.w[x.ref].es} – ${ix.w[x.ref].de}`;
+  if (x.art === "grammatik") return ix.g[x.ref].titel;
+  if (x.art === "zahl") return { zahl:"Zahlen", preis:"Preise", uhr:"Uhrzeit" }[x.ref] || x.ref;
+  return x.ref;
+}
+function fehlerUebenSchritte(eintraege){
+  const ix = index(), schritte = [];
+  for (const x of eintraege) {
+    if (x.art === "wort" || x.art === "akzent") { const w = ix.w[x.ref];
+      schritte.push({ typ:"uebung", g:{ id:"frei", titel: x.art === "akzent" ? "Akzente" : "Wortschatz" }, id:"frei", frei:true, fehlerRef:{ art:x.art, ref:x.ref },
+        u:{ typ:"uebersetzen", de:w.de, loesung:[w.es], hinweis:[w.notiz, w.beispiel ? `${w.beispiel.es} – ${w.beispiel.de}` : ""].filter(Boolean).join(" ") } }); }
+    if (x.art === "grammatik") { const g = ix.g[x.ref]; schritte.push({ typ:"erklaerung", gid:x.ref });
+      mischen(g.uebungen.map((u, i) => i)).slice(0, 4).forEach(i => schritte.push({ typ:"uebung", gid:x.ref, i, frei:true, fehlerRef:{ art:"grammatik", ref:x.ref } })); }
+    if (x.art === "hoeren") schritte.push({ typ:"hoeren", art:"diktat", es:x.ref, de:x.de || "" });
+    if (x.art === "zahl") schritte.push(...zahlSchritte(5, x.ref));
+    if (x.art === "sprechen") schritte.push({ typ:"sprechen", text:x.ref });
+  }
+  return schritte;
+}
+function fehlerUeben(eintraege){ const sch = fehlerUebenSchritte(eintraege); if (sch.length) Sitzung.start([...sch, { typ:"abschluss" }], ansicht); }
+
 function nachBewertung(s, g){
+  if (s.id.startsWith("w:")) fehlerMerken("wort", s.id.split(":")[1], g >= 2);
   const c = bewerte(s.id, g);
   if (s.erstmals) { KS().eingefuehrt[s.id.split(":")[1]] = 1; }
   Sitzung.stat.wdh++; if (g >= 3) Sitzung.stat.richtig++;
@@ -776,6 +826,8 @@ function schrittKarte(s, kopf){
   tastenAn("#ein"); $("#ein").focus();
   const pruefen = (wert) => {
     const r = wert == null ? { stufe:"fehl" } : pruefe(wert, w.es);
+    if (r.stufe === "fast" && /Akzent/.test(r.grund || "")) fehlerMerken("akzent", w.id, false);
+    else if (r.stufe === "gut") fehlerMerken("akzent", w.id, true);
     const vorschlag = { gut:3, fast:2, fehl:1 }[r.stufe];
     const kopfzeile = { gut:"Richtig.", fast:"Fast richtig.", fehl:"Noch nicht." }[r.stufe];
     app(kopf + `<div class="rueck ${r.stufe}">${kopfzeile} ${esc(r.grund||"")}${wert && r.stufe!=="gut" ? `<br>Deine Antwort: <b>${esc(wert)}</b>` : ""}</div><div class="karte">${wortRueckseite(w)}</div>` + bewertenLeiste(vorschlag) + hinweis("bewerten"));
@@ -889,6 +941,10 @@ function schrittUebung(s, kopf){
       ${lautKnopf(satz)}<button class="knopf" id="ok">Weiter</button>`;
     sprich(satz);
     $("#ok").onclick = () => {
+      const gut = stufe !== "fehl";
+      if (s.fehlerRef) fehlerMerken(s.fehlerRef.art, s.fehlerRef.ref, s.fehlerRef.art === "akzent" ? stufe === "gut" : gut);
+      else if (s.test?.art === "wort") fehlerMerken("wort", s.test.ref, gut);
+      else if (g.id && index().g[g.id]) fehlerMerken("grammatik", g.id, gut);
       if (s.test) { Sitzung.testErgebnis.push({ ...s.test, ok: stufe !== "fehl" }); return Sitzung.weiter(); }
       if (s.frei) { Sitzung.stat.wdh++; if (stufe === "gut") Sitzung.stat.richtig++; if (stufe === "fehl" && !s.wieder) Sitzung.nochmal({ ...s, wieder:true }); return Sitzung.weiter(); }
       const gNote = { gut:3, fast:2, fehl:1 }[stufe];
@@ -1029,9 +1085,12 @@ function schrittSprechen(s, kopf){
      <div id="sp"></div>
      <div class="reihe"><button class="knopf zwei" id="nochmal">Nochmal hören</button><button class="knopf" id="weiter">Weiter</button></div>`);
   sprich(s.text);
-  diktatPruefer($("#sp"), s.text);
+  let letzte = null;
+  diktatPruefer($("#sp"), s.text, b => letzte = b);
   $("#nochmal").onclick = () => sprich(s.text);
-  $("#weiter").onclick = () => { document.activeElement?.blur(); Sitzung.weiter(); };
+  $("#weiter").onclick = () => { document.activeElement?.blur();
+    if (letzte) fehlerMerken("sprechen", s.text, letzte.woerter.every(w => w.status === "ok"));
+    Sitzung.weiter(); };
 }
 
 /* ---------- Hörverstehen ---------- */
@@ -1061,7 +1120,7 @@ function schrittHoeren(s, kopf){
       const ok = s.optionen[+b.dataset.h] === s.de;
       document.querySelectorAll("[data-h]").forEach(x => { x.disabled = true; if (s.optionen[+x.dataset.h] === s.de) x.classList.add("richtig"); });
       if (!ok) b.classList.add("falsch");
-      merken(); Sitzung.stat.wdh++; if (ok) Sitzung.stat.richtig++;
+      merken(); Sitzung.stat.wdh++; if (ok) Sitzung.stat.richtig++; fehlerMerken("hoeren", s.es, ok, { de:s.de });
       if (s.test) Sitzung.testErgebnis.push({ ...s.test, ok });
       $("#aus").innerHTML = aufloesung(ok ? "gut" : "fehl");
       $("#ok").onclick = () => Sitzung.weiter();
@@ -1072,7 +1131,7 @@ function schrittHoeren(s, kopf){
     const fertig = (wert) => {
       document.querySelectorAll("#pruef,#weiss-nicht").forEach(x => x.remove());
       const r = diktatVergleich(s.es, wert);
-      merken(); Sitzung.stat.wdh++; if (r.stufe === "gut") Sitzung.stat.richtig++;
+      merken(); Sitzung.stat.wdh++; if (r.stufe === "gut") Sitzung.stat.richtig++; fehlerMerken("hoeren", s.es, r.stufe !== "fehl", { de:s.de });
       $("#aus").innerHTML = (wert.trim() ? `<div class="kasten"><p class="klein leise" style="margin:0 0 4px">Deine Abschrift, verglichen mit dem Satz:</p><p class="es-m" style="margin:0">${r.html}</p></div>` : "") + aufloesung(r.stufe, r.text);
       $("#ok").onclick = () => Sitzung.weiter();
     };
@@ -1158,7 +1217,7 @@ function schrittZahl(s, kopf){
     document.querySelectorAll("#pruef,#weiss-nicht").forEach(x => x.remove()); $("#ein").disabled = true;
     const r = wert.trim() ? zahlPruefen(s, wert) : { ok:false, gelesen:"" };
     Sitzung.stat.wdh++; if (r.ok) Sitzung.stat.richtig++;
-    const ks = KS(); ks.zahlen = heute(); speichern();
+    const ks = KS(); ks.zahlen = heute(); fehlerMerken("zahl", s.art, r.ok); speichern();
     $("#aus").innerHTML = `<div class="rueck ${r.ok ? "gut" : "fehl"}">${r.ok ? "Richtig." : r.gelesen ? `Du hast ${esc(r.gelesen)} geschrieben. Gemeint war ${esc(s.loesung)}.` : `Gemeint war ${esc(s.loesung)}.`}<br><span class="es-m">${esc(s.es)}</span></div>
       ${r.ok ? "" : `<p class="klein leise">Hör es dir noch einmal langsam an. Bei Zahlen helfen die Endungen: -ientos sind Hunderter, -enta sind Zehner.</p>`}<button class="knopf" id="ok">Weiter</button>`;
     $("#ok").onclick = () => Sitzung.weiter();
@@ -1354,13 +1413,13 @@ function seiteBibliothek(){
   }
   if (u === "zahlen") {
     app(zurueck + `<h1>Zahlen, Preise, Uhrzeit</h1><p class="leise">Die App liest vor, du tippst in Ziffern. Jede Runde hat 10 Aufgaben.</p>
-      <div class="karte"><button class="liste-knopf" data-z="zahl">Zahlen <span class="leise klein">von 0 bis 2030</span></button>
-      <button class="liste-knopf" data-z="preis">Preise <span class="leise klein">in Pesos</span></button>
-      <button class="liste-knopf" data-z="uhr">Uhrzeit <span class="leise klein">Es la una, son las tres y media</span></button>
-      <button class="liste-knopf" data-z="">Alles gemischt <span class="leise">›</span></button></div>
+      <div class="karte"><button class="liste-knopf" data-zart="zahl">Zahlen <span class="leise klein">von 0 bis 2030</span></button>
+      <button class="liste-knopf" data-zart="preis">Preise <span class="leise klein">in Pesos</span></button>
+      <button class="liste-knopf" data-zart="uhr">Uhrzeit <span class="leise klein">Es la una, son las tres y media</span></button>
+      <button class="liste-knopf" data-zart="">Alles gemischt <span class="leise">›</span></button></div>
       <div class="kasten klein"><b>Zum Nachschlagen</b><p style="margin:.4em 0 0">Zehner enden auf -enta (cuarenta, cincuenta), Hunderter auf -ientos (doscientos, trescientos). Ausnahmen: quinientos (500), setecientos (700), novecientos (900). 100 heißt cien, ab 101 ciento: ciento veinte. Uhrzeit: „Es la una“, aber „Son las dos“. Nach halb zählt man rückwärts: „Son las cuatro menos cuarto“ = 3:45.</p></div>`);
     binden();
-    document.querySelectorAll("[data-z]").forEach(b => b.onclick = () => Sitzung.start([...zahlSchritte(10, b.dataset.z || null), { typ:"abschluss" }], "bibliothek"));
+    document.querySelectorAll("[data-zart]").forEach(b => b.onclick = () => Sitzung.start([...zahlSchritte(10, b.dataset.zart || null), { typ:"abschluss" }], "bibliothek"));
     return;
   }
   const [art, id] = u.split(":");
@@ -1467,8 +1526,25 @@ function seiteFortschritt(){
       ${info("Wiederholungen", "Jede gelernte Karte kommt nach einer Weile zurück, damit du sie nicht vergisst. Vokal plant sie automatisch in deine Tageseinheit ein, du musst dir nichts merken. „Heute“ enthält auch Karten, die schon früher fällig waren.")}
       <p class="klein leise" style="margin:0 0 4px">So viele Karten kommen in den nächsten Tagen zurück.</p>
       ${tage.some(n => n > 0) ? wocheAnzeige(tage, jetzt, kurz) : `<p class="klein" style="margin:8px 0 0">Noch nichts geplant. Sobald du Wörter gelernt hast, siehst du hier, wann sie wiederkommen.</p>`}</div>
+    ${fehlerKarteHtml()}
     ${probleme.length ? `<div class="karte"><h3>Problemwörter</h3><p class="klein leise">Diese Wörter wurden oft vergessen. Sie kommen mit Erklärung wieder.</p>${probleme.map(wortZeile).join("")}</div>` : ""}`);
 }
+function fehlerKarteHtml(){
+  const liste = fehlerListe();
+  const info = `<details class="info"><summary><h3>Wo es noch hakt</h3><span class="i" aria-label="Erklärung">i</span></summary><p class="klein leise">Vokal merkt sich auf deinem iPhone, wo du in den letzten Wochen öfter danebenlagst, getrennt nach Art. Jede richtige Antwort zur selben Stelle zählt wieder herunter. Das ist keine Bewertung, nur ein Wegweiser fürs gezielte Üben.</p></details>`;
+  if (!liste.length) return `<div class="karte">${info}<p class="klein leise" style="margin:0">Gerade gibt es keine Stelle, an der es öfter hakt.</p></div>`;
+  const arten = Object.keys(FEHLERARTEN).filter(a => liste.some(x => x.art === a));
+  return `<div class="karte fehlerprofil">${info}${arten.map(a => { const l = liste.filter(x => x.art === a);
+    return `<div class="fp-art"><div class="zeile0"><b>${FEHLERARTEN[a]}</b>${l.length > 1 ? `<button class="knopf text fp-alle" data-fp-art="${a}">Alle ${l.length} üben</button>` : ""}</div>
+      ${l.slice(0, 3).map(x => `<div class="fp-zeile"><span class="${a === "grammatik" || a === "zahl" ? "" : "es-k"}">${esc(fehlerText(x))}</span><button class="knopf zwei fp-ueben" data-fp="${a}|${encodeURIComponent(x.ref)}">Diese Stelle üben</button></div>`).join("")}
+      ${l.length > 3 ? `<p class="klein leise" style="margin:4px 0 0">und ${l.length - 3} weitere</p>` : ""}</div>`; }).join("")}</div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-fp],[data-fp-art]"); if (!b) return;
+  const liste = fehlerListe();
+  if (b.dataset.fpArt) return fehlerUeben(liste.filter(x => x.art === b.dataset.fpArt).slice(0, 8));
+  const [art, ref] = b.dataset.fp.split("|"); fehlerUeben(liste.filter(x => x.art === art && x.ref === decodeURIComponent(ref)));
+});
 /* Wochenleiste: sieben schmale Spalten, Heute und Morgen hervorgehoben, leere Tage nur als Punkt */
 function wocheAnzeige(tage, jetzt, kurz){
   const wt = ["So","Mo","Di","Mi","Do","Fr","Sa"], maxT = Math.max(1, ...tage);
