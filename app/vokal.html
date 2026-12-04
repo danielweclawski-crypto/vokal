@@ -165,6 +165,13 @@ details.info{margin-bottom:10px}
 .woche .wt{font-size:.72rem;font-weight:600;color:var(--tx)}.woche .tag.leer .wt{color:var(--tx3)}
 .woche .dt{font-size:.68rem;color:var(--tx3);min-height:1em}
 .woche .tag.nah .wt,.woche .tag.nah .dt{color:var(--ak);font-weight:600}
+.niv-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 14px}
+.niv-chip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 7px;border:0;border-radius:14px;background:var(--fl);color:var(--tx);box-shadow:var(--schatten);font:inherit;cursor:pointer}
+.niv-chip b{font-family:var(--serif);font-size:1.05rem}.niv-chip span{font-size:.64rem;color:var(--tx3)}
+.niv-chip.an{background:var(--ak);color:var(--ak-tx)}.niv-chip.an span{color:var(--ak-tx);opacity:.8}
+.niv-chip:disabled{background:transparent;box-shadow:none;color:var(--tx3);cursor:default}
+.niv-weiter{margin-top:14px;padding-top:14px;border-top:1px solid var(--li)}
+.niv-bald{opacity:.45}.fs-kurs .zeile0>span:last-child{white-space:nowrap}.niv-marke{font-size:.68rem;background:var(--ak2);color:var(--ak);padding:2px 8px;border-radius:999px;margin-left:4px;vertical-align:1px}
 .zahl{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1;color:var(--ak);margin-bottom:4px}
 .raster{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .raster .karte{margin:0;padding:16px 8px;text-align:center}
@@ -271,6 +278,15 @@ function E(){
   EK = { schluessel, kurs }; return kurs;
 }
 let IDX = null;
+/* Niveaus nach dem Gemeinsamen Europäischen Referenzrahmen */
+const NIVEAUS = [["A1","Einstieg","Erste Sätze für Reise und Alltag"],["A2","Grundlagen","Alltag sicher meistern, über Vergangenes sprechen"],
+  ["B1","Mittelstufe","Gespräche führen, Meinung sagen, erzählen"],["B2","Gute Mittelstufe","Spontan und ausführlich sprechen, längere Texte"],
+  ["C1","Fortgeschritten","Fließend, genau und vielseitig"],["C2","Sehr fortgeschritten","Fast wie in der Muttersprache"]];
+const niveauInfo = n => NIVEAUS.find(x => x[0] === n);
+function aktuellesNiveau(){ const ix = index(), ks = KS(); return ix.niveaus.includes(ks.niveau) ? ks.niveau : ix.niveaus[0] || "A1"; }
+function niveauStand(n){ const ix = index(), ks = KS(), r = ix.nivReihe[n] || []; const fertig = r.filter(id => ks.lektionen[id]?.fertig).length; return { fertig, gesamt:r.length, durch: r.length > 0 && fertig === r.length }; }
+function naechstesNiveau(n){ const i = NIVEAUS.findIndex(x => x[0] === n); return NIVEAUS[i + 1]?.[0] || null; }
+function niveauWechseln(n){ KS().niveau = n; speichern(); }
 function index(){
   const schluessel = S.kurs + ":" + (S.einstellungen.dialekte||[]).join(",");
   if (IDX && IDX.kurs === schluessel) return IDX;
@@ -278,7 +294,12 @@ function index(){
   k.woerter.forEach(x => w[x.id] = x); k.grammatik.forEach(x => g[x.id] = x);
   k.kapitel.forEach(kap => kap.lektionen.forEach(x => { l[x.id] = x; lk[x.id] = kap; reihe.push(x.id); }));
   const m = {}; (k.mischrunden||[]).forEach(x => m[x.id] = x);
-  return IDX = { kurs:schluessel, w, g, l, lk, reihe, m };
+  // Niveaus: jedes Kapitel gehört zu einem Niveau (ohne Angabe A1). Ein Wort gehört zum Niveau der ersten Lektion, die es einführt.
+  const niv = {}, nivReihe = {}, wortNiv = {};
+  reihe.forEach(id => { const n = lk[id].niveau || "A1"; niv[id] = n; (nivReihe[n] = nivReihe[n] || []).push(id);
+    (l[id].woerter || []).forEach(w => { if (!wortNiv[w]) wortNiv[w] = n; }); });
+  const niveaus = NIVEAUS.map(x => x[0]).filter(n => nivReihe[n]);
+  return IDX = { kurs:schluessel, w, g, l, lk, reihe, m, niv, nivReihe, wortNiv, niveaus };
 }
 
 /* ---------- FSRS-5 (Standardparameter) ---------- */
@@ -523,7 +544,7 @@ function lektionsTeile(lid){ const l = index().l[lid]; return TEILE.filter(t => 
 function naechsteLektion(){
   const ks = KS();
   const offen = lid => { const st = ks.lektionen[lid]; return !st || !st.fertig; };
-  const reihe = index().reihe, basisFertig = reihe.filter(l => !index().lk[l].dialekt && !offen(l)).length;
+  const nv = aktuellesNiveau(), reihe = index().reihe.filter(l => index().niv[l] === nv), basisFertig = reihe.filter(l => !index().lk[l].dialekt && !offen(l)).length;
   const zusatz = reihe.filter(l => index().lk[l].dialekt);
   // Zusatzlektionen verteilt einstreuen: nach 3 Basislektionen eine, dann nach jeder zweiten weiteren
   const zusatzFertig = zusatz.filter(l => !offen(l)).length;
@@ -566,22 +587,31 @@ function reiseEinschaetzung(){
   if (isNaN(tage) || tage < 0) return null;
   if (tage === 0) return { tage, text:"Heute geht die Reise los. ¡Buen viaje! Den Reise-Spickzettel findest du in der Bibliothek, er funktioniert auch offline." };
   const ks = KS(), ix = index();
-  const offen = ix.reihe.filter(id => !ks.lektionen[id]?.fertig);
+  const nivR = ix.nivReihe[aktuellesNiveau()] || ix.reihe;
+  const offen = nivR.filter(id => !ks.lektionen[id]?.fertig);
   // Tempo: erst aus deinem echten Verlauf, sonst aus der Lernzeit (Lektionsteile pro Tag / Teile pro Lektion)
-  const lerntage = Object.keys(ks.tage || {}).length, fertig = ix.reihe.length - offen.length;
+  const lerntage = Object.keys(ks.tage || {}).length, fertig = nivR.length - offen.length;
   const M = S.einstellungen.minuten, teileProTag = M <= 5 ? 1 : M <= 10 ? 2 : 4;
   const tempo = lerntage >= 5 && fertig > 0 ? fertig / lerntage : teileProTag / 3.7;
   const tempoText = lerntage >= 5 && fertig > 0 ? "Bei deinem bisherigen Tempo" : `Bei ${M} Minuten am Tag`;
   const schaffbar = Math.floor(tage * 6 / 7 * tempo);   // an etwa 6 von 7 Tagen üben
   const wann = tage === 1 ? "Morgen geht die Reise los" : `Noch ${tage} Tage bis zur Reise`;
   let text;
-  if (!offen.length) text = `${wann}. Du hast alle Lektionen abgeschlossen.`;
+  if (!offen.length) text = `${wann}. Du hast alle Lektionen von ${aktuellesNiveau()} abgeschlossen.`;
   else if (schaffbar >= offen.length) text = `${wann}. ${tempoText} schaffst du bis dahin voraussichtlich alle ${offen.length} offenen Lektionen.`;
   else if (schaffbar < 1) text = `${wann}. Bis dahin reicht es für keine ganze Lektion mehr. Nimm dir den Reise-Spickzettel in der Bibliothek vor, er hat die wichtigsten Sätze.`;
   else { const kap = ix.lk[offen[schaffbar - 1]];
     text = `${wann}. ${tempoText} schaffst du bis dahin etwa ${schaffbar} weitere Lektion${schaffbar===1?"":"en"}, also ungefähr bis zum Kapitel „${kap.titel}“.`; }
   if (tage <= 14 && offen.length) text += " Für die Reise selbst hilft dir der Reise-Spickzettel in der Bibliothek.";
   return { tage, text };
+}
+/* Ist das aktuelle Niveau durch, ruhig auf das nächste hinweisen */
+function niveauWeiterHtml(){
+  const nv = aktuellesNiveau(); if (!niveauStand(nv).durch) return "";
+  const n = naechstesNiveau(nv); if (!n) return `<p class="leise" style="margin-top:12px">Du hast alle Lektionen abgeschlossen. Die Wiederholungen halten alles frisch.</p>`;
+  const verfuegbar = index().niveaus.includes(n);
+  return `<div class="niv-weiter"><p class="oben">Niveau ${nv} abgeschlossen</p><p style="margin:.3em 0 .8em">Alle Lektionen von ${nv} sind geschafft. ${verfuegbar ? `Als Nächstes kommt ${n}: ${esc(niveauInfo(n)[2])}.` : `${n} wird gerade vorbereitet. Bis dahin halten die Wiederholungen alles frisch.`}</p>
+    ${verfuegbar ? `<button class="knopf" id="niv-weiter" data-niv="${n}">Mit ${n} beginnen</button>` : ""}</div>`;
 }
 function seiteHeute(){
   const p = planHeute(), ix = index(), ks = KS();
@@ -600,6 +630,7 @@ function seiteHeute(){
   if (leer) {
     html += `<p class="oben">Heute</p><h2>Für heute ist alles erledigt</h2><p class="leise">Morgen geht es weiter. Was du gelernt hast, setzt sich jetzt.</p>`;
     if (p.lid) html += `<button class="knopf zwei" id="extra">Trotzdem etwas Neues lernen</button>`;
+    else html += niveauWeiterHtml();
   } else {
     html += `<p class="oben">${p.teile.length && kap ? esc(kap.titel) : "Heute"}</p><h2>${p.teile.length ? esc(l.titel) : "Wiederholen"}</h2>`;
     html += `<div class="chips"><span class="chip ak">etwa ${p.minuten} Min.</span>`;
@@ -616,6 +647,7 @@ function seiteHeute(){
   app(html);
   $("#install-ok")?.addEventListener("click", () => { S.installHinweis = true; speichern(); zeige(); });
   $("#start")?.addEventListener("click", () => Sitzung.start(baueSitzung(p)));
+  $("#niv-weiter")?.addEventListener("click", ev => { niveauWechseln(ev.currentTarget.dataset.niv); zeige(); });
   $("#extra")?.addEventListener("click", () => { const q = planHeute(); const st = KS().lektionen[q.lid] || {teile:{}}; const t = lektionsTeile(q.lid).filter(x => !st.teile?.[x]).slice(0,2); Sitzung.start(baueSitzung({ ...q, wdh:[], teile:t, neuFrei: Math.max(q.neuFrei, 5) })); });
 }
 
@@ -1153,12 +1185,21 @@ function schrittAbschluss(s, kopf){
 }
 
 /* ---------- Bibliothek ---------- */
+let bibNiveau = null;
 function seiteBibliothek(){
   const u = unterAnsicht, ix = index(), k = E(), ks = KS();
   const zurueck = `<button class="knopf text" id="zurueck" style="width:auto;padding:6px 0">‹ Bibliothek</button>`;
   const binden = () => { $("#zurueck")?.addEventListener("click", () => { unterAnsicht = null; zeige(); }); document.querySelectorAll("[data-u]").forEach(b => b.onclick = () => { unterAnsicht = b.dataset.u; zeige(); }); };
   if (!u) {
-    app(`<h1>Bibliothek</h1><div class="karte">${k.kapitel.map(kap => {
+    const nv = aktuellesNiveau(); if (!bibNiveau || !ix.niveaus.includes(bibNiveau)) bibNiveau = nv;
+    const zeigeKap = k.kapitel.filter(kap => (kap.niveau || "A1") === bibNiveau);
+    const vorher = NIVEAUS.slice(0, NIVEAUS.findIndex(x => x[0] === bibNiveau)).map(x => x[0]).filter(n => ix.niveaus.includes(n) && !niveauStand(n).durch);
+    app(`<h1>Bibliothek</h1>
+      <div class="niv-chips">${NIVEAUS.map(([n]) => { const da = ix.niveaus.includes(n), st = da ? niveauStand(n) : null;
+        return `<button class="niv-chip ${n === bibNiveau ? "an" : ""} ${n === nv ? "aktuell" : ""}" data-bib-niv="${n}" ${da ? "" : "disabled"}><b>${n}</b><span>${da ? (st.durch ? "fertig" : n === nv ? "aktuell" : `${st.fertig}/${st.gesamt}`) : "bald"}</span></button>`; }).join("")}</div>
+      <div class="karte"><p class="oben">Niveau ${bibNiveau} · ${esc(niveauInfo(bibNiveau)[1])}</p><p class="klein leise" style="margin:.2em 0 0">${esc(niveauInfo(bibNiveau)[2])}.</p>
+        ${bibNiveau !== nv ? `<p class="klein" style="margin:.8em 0">Du lernst gerade ${nv}.${vorher.length ? ` ${vorher.join(" und ")} ${vorher.length === 1 ? "ist" : "sind"} noch nicht ganz abgeschlossen. Du kannst trotzdem wechseln, deine Wiederholungen laufen weiter.` : ""}</p><button class="knopf zwei" id="niv-lernen" data-niv="${bibNiveau}">Ab jetzt ${bibNiveau} lernen</button>` : ""}</div>
+      <div class="karte">${zeigeKap.map(kap => {
         const fertig = kap.lektionen.filter(l => ks.lektionen[l.id]?.fertig).length;
         return `<button class="liste-knopf" data-u="kap:${kap.id}"><span>${esc(kap.titel)}<br><span class="leise klein">${esc(kap.beschreibung)}</span></span><span class="leise klein">${fertig}/${kap.lektionen.length}</span></button>`; }).join("")}</div>
       <div class="karte">
@@ -1171,6 +1212,8 @@ function seiteBibliothek(){
         <button class="liste-knopf" data-u="hilfe">Hilfe und Hinweise <span class="leise">›</span></button>
       </div><div id="hoer-info"></div>`);
     binden();
+    document.querySelectorAll("[data-bib-niv]").forEach(b => b.onclick = () => { bibNiveau = b.dataset.bibNiv; aktualisieren(); });
+    $("#niv-lernen")?.addEventListener("click", ev => { niveauWechseln(ev.currentTarget.dataset.niv); aktualisieren(); });
     $("#hoertraining").onclick = () => { const h = hoerSchritte(10); if (h.length) Sitzung.start([...h, { typ:"abschluss" }], "bibliothek");
       else $("#hoer-info").innerHTML = `<p class="leise klein">Das Hörtraining nutzt Sätze, die du schon kennst. Es geht los, sobald du die ersten Dialoge und Wörter gelernt hast.</p>`; };
     return;
@@ -1251,11 +1294,12 @@ function seiteFortschritt(){
   k.woerter.forEach(w => { const c = ks.karten[`w:${w.id}:e`]; if (c && !c.neu) { if (c.s > 21) sicher++; else arbeit++; } });
   const ges = k.woerter.length, neu = ges - sicher - arbeit;
   const gram = k.grammatik.filter(g => ks.grammatik[g.id]?.fertig).length;
-  const lek = Object.values(ks.lektionen).filter(l => l.fertig).length, lekGes = index().reihe.length;
+  const nvAkt = aktuellesNiveau(), ixf = index();
   const tage = [...Array(7)].map((_,i) => { const bis = new Date(); bis.setHours(23,59,59,999); const ende = bis.getTime() + i*TAG; const anf = i === 0 ? 0 : ende - TAG;
     return Object.values(ks.karten).filter(c => !c.neu && c.due > anf && c.due <= ende).length; });
   const probleme = k.woerter.filter(w => (ks.karten[`w:${w.id}:e`]?.lapses||0) >= 6 || (ks.karten[`w:${w.id}:a`]?.lapses||0) >= 6);
-  const niveau = sicher < 30 ? "Du legst gerade die Grundlagen." : sicher < 150 ? "Du bist auf dem Weg durch A1." : sicher < 250 ? "Dein Wortschatz nähert sich dem Ende von A1." : "Dein Wortschatz liegt etwa auf A1-Niveau, A2 rückt näher.";
+  const stAkt = niveauStand(nvAkt);
+  const niveau = stAkt.durch ? `Niveau ${nvAkt} hast du abgeschlossen.` : stAkt.fertig === 0 ? `Du beginnst gerade mit ${nvAkt}.` : `Du bist mitten in ${nvAkt}.`;
   const pz = (a, b) => Math.round(a / Math.max(1, b) * 100);
   const info = (titel, text) => `<details class="info"><summary><h3>${titel}</h3><span class="i" aria-label="Erklärung">i</span></summary><p class="klein leise">${text}</p></details>`;
   const kurz = n => n === 1 ? "1 Karte" : `${n} Karten`;
@@ -1266,8 +1310,9 @@ function seiteFortschritt(){
       <div class="balken"><i style="width:${sicher/ges*100}%"></i><i style="width:${arbeit/ges*100}%"></i></div>
       <div class="fs-legende"><span><i class="p1"></i>${sicher} sicher</span><span><i class="p2"></i>${arbeit} in Arbeit</span><span><i class="p3"></i>${neu} noch neu</span></div>
       <p class="klein leise" style="margin:12px 0 0">${esc(niveau)}</p></div>
-    <div class="karte"><h3>Kurs</h3>
-      <div class="fs-kurs"><div class="zeile0"><span>Lektionen</span><span class="leise">${lek} von ${lekGes}</span></div><div class="schmal"><i style="width:${pz(lek,lekGes)}%"></i></div></div>
+    <div class="karte">${info("Kurs", "Der Kurs folgt den Niveaus des Europäischen Referenzrahmens, von A1 (Einstieg) bis C2 (sehr fortgeschritten). Wechseln kannst du in der Bibliothek.")}
+      ${NIVEAUS.map(([n, name]) => { if (!ixf.niveaus.includes(n)) return `<div class="fs-kurs niv-bald"><div class="zeile0"><span><b>${n}</b> ${esc(name)}</span><span class="leise">kommt noch</span></div></div>`;
+        const st = niveauStand(n); return `<div class="fs-kurs ${n === nvAkt ? "niv-akt" : ""}"><div class="zeile0"><span><b>${n}</b> ${esc(name)}${n === nvAkt ? ` <span class="niv-marke">aktuell</span>` : ""}</span><span class="leise">${st.durch ? "abgeschlossen" : `${st.fertig}/${st.gesamt} Lektionen`}</span></div><div class="schmal"><i style="width:${pz(st.fertig,st.gesamt)}%"></i></div></div>`; }).join("")}
       <div class="fs-kurs"><div class="zeile0"><span>Grammatikthemen</span><span class="leise">${gram} von ${k.grammatik.length}</span></div><div class="schmal"><i style="width:${pz(gram,k.grammatik.length)}%"></i></div></div></div>
     <div class="karte">
       ${info("Wiederholungen", "Jede gelernte Karte kommt nach einer Weile zurück, damit du sie nicht vergisst. Vokal plant sie automatisch in deine Tageseinheit ein, du musst dir nichts merken. „Heute“ enthält auch Karten, die schon früher fällig waren.")}

@@ -209,3 +209,8 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Live-Vergleich Wort für Wort mit dem Zielsatz (Ausrichtung wie ein Text-Diff), tolerant bei Groß/klein, Satzzeichen, Akzenten, Ziffern. Zustände: erkannt (grün), ähnlich (orange, z. B. perro → pero), nicht gehört (rot), plus zusätzlich gehörte Wörter. Rückmeldung in einem Satz, keine Punkte.
 - Kommt kein passendes Wort und deutsche/englische Wörter, Hinweis „Tastatur auf Español?“. Fehlt das Mikrofon: Pfad zur Diktierfunktion, sonst laut mitsprechen.
 - Test „Versteht mich das iPhone?“ im Onboarding und in den Einstellungen. Grundlage: konzept/spracherkennung-recherche.md.
+
+## 20. Niveaus A1 bis C2 (2026-12-04)
+- Kapitel tragen ein Niveau (A1 ohne Angabe). Inhalte für A2 bis C2 liegen in inhalte/spanisch/a2, b1, b2, c1, c2 mit demselben Aufbau wie teil*.py; baue_kurs.py setzt das Niveau aus dem Ordnernamen und prüft, dass alle IDs eindeutig sind.
+- Neue Lektionen kommen aus dem aktuellen Niveau. Ist es durch, bietet „Heute“ ruhig das nächste an (oder sagt ehrlich, dass es noch vorbereitet wird). In der Bibliothek kann man jederzeit wechseln, auch vor Abschluss; Wiederholungen aller Niveaus laufen weiter.
+- Fortschritt zeigt Lektionen je Niveau; Niveaus ohne Inhalte stehen als „kommt noch“.

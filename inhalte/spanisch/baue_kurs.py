@@ -9,12 +9,22 @@ kurs = {
     "kapitel": [], "woerter": [], "grammatik": [], "aussprache": [], "spickzettel": [],
     "mischrunden": [], "bruecken": [], "stolperfallen": [],
 }
+# Niveaus: A1 liegt direkt hier (teil*.py), weitere Niveaus in Unterordnern a2/, b1/, b2/, c1/, c2/ mit gleichem Aufbau.
+# Jedes Kapitel bekommt das Niveau seines Ordners. IDs müssen über alle Niveaus eindeutig sein.
+NIVEAU_ORDNER = [("A1", hier)] + [(n.upper(), hier / n) for n in ("a2", "b1", "b2", "c1", "c2")]
 module = []
-for teil in sorted(hier.glob("teil*.py")):
-    spec = importlib.util.spec_from_file_location(teil.stem, teil)
-    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); module.append(m)
-    for name in ("woerter", "grammatik", "kapitel", "aussprache", "spickzettel", "mischrunden", "bruecken", "stolperfallen"):
-        kurs[name] += getattr(m, name.upper(), [])
+for niveau, ordner in NIVEAU_ORDNER:
+    if not ordner.is_dir(): continue
+    for teil in sorted(ordner.glob("teil*.py")):
+        spec = importlib.util.spec_from_file_location(f"{niveau}_{teil.stem}", teil)
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); module.append(m)
+        for kap in getattr(m, "KAPITEL", []): kap.setdefault("niveau", niveau)
+        for name in ("woerter", "grammatik", "kapitel", "aussprache", "spickzettel", "mischrunden", "bruecken", "stolperfallen"):
+            kurs[name] += getattr(m, name.upper(), [])
+for art, liste in (("Wort", kurs["woerter"]), ("Grammatik", kurs["grammatik"]), ("Kapitel", kurs["kapitel"]),
+                   ("Lektion", [l for k in kurs["kapitel"] for l in k["lektionen"]])):
+    ids = [x["id"] for x in liste]; doppelt = {i for i in ids if ids.count(i) > 1}
+    assert not doppelt, f"{art}-IDs doppelt: {sorted(doppelt)[:10]}"
 kap = {k["id"]: k for k in kurs["kapitel"]}
 gr = {g["id"]: g for g in kurs["grammatik"]}
 for m in module:

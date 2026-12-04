@@ -194,7 +194,8 @@
       "Más despacio, por favor."
      ]
     }
-   ]
+   ],
+   "niveau": "A1"
   },
   {
    "id": "k02",
@@ -381,7 +382,8 @@
       "¿A qué hora es el desayuno?"
      ]
     }
-   ]
+   ],
+   "niveau": "A1"
   },
   {
    "id": "k03",
@@ -550,7 +552,8 @@
       "¿Puede parar aquí?"
      ]
     }
-   ]
+   ],
+   "niveau": "A1"
   },
   {
    "id": "k04",
@@ -719,7 +722,8 @@
       "Un café sin azúcar."
      ]
     }
-   ]
+   ],
+   "niveau": "A1"
   },
   {
    "id": "k05",
@@ -896,7 +900,8 @@
       "¿Tiene una talla más grande?"
      ]
     }
-   ]
+   ],
+   "niveau": "A1"
   },
   {
    "id": "k06",
@@ -1055,7 +1060,8 @@
       "¡De acuerdo! Nos vemos."
      ]
     }
-   ]
+   ],
+   "niveau": "A1"
   },
   {
    "id": "k07",
@@ -1210,7 +1216,8 @@
       "¿Va a llover?"
      ]
     }
-   ]
+   ],
+   "niveau": "A1"
   },
   {
    "id": "k08",
@@ -1354,7 +1361,8 @@
       "Me gusta la bachata."
      ]
     }
-   ]
+   ],
+   "niveau": "A1"
   },
   {
    "id": "k09",
@@ -1470,7 +1478,8 @@
       "Soy alérgico a…"
      ]
     }
-   ]
+   ],
+   "niveau": "A1"
   },
   {
    "id": "k10",
@@ -1624,7 +1633,8 @@
       "Poco a poco."
      ]
     }
-   ]
+   ],
+   "niveau": "A1"
   }
  ],
  "woerter": [
