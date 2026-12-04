@@ -1624,6 +1624,62 @@
       "Lo siento.",
       "Poco a poco."
      ]
+    },
+    {
+     "id": "k10l4",
+     "titel": "Dominikanisch im Alltag",
+     "grammatik": null,
+     "woerter": [
+      "w253",
+      "w254",
+      "w255",
+      "w256",
+      "w257",
+      "w258",
+      "w259",
+      "w260",
+      "w261",
+      "w262",
+      "w263"
+     ],
+     "dialog": [
+      {
+       "sprecher": "Luis",
+       "es": "¡Klk, Daniel! ¿Cómo tú 'tá?",
+       "de": "Hey Daniel! Wie geht's dir?"
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Tranquilo. Pero se fue la luz en el hotel.",
+       "de": "Entspannt. Aber im Hotel ist der Strom weg."
+      },
+      {
+       "sprecher": "Luis",
+       "es": "¡Qué vaina! Ven, vamo' pa'l colmado.",
+       "de": "So ein Mist! Komm, wir gehen zum Colmado."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "Dale. ¿Tienen jugo de lechoza?",
+       "de": "Okay. Haben die Papayasaft?"
+      },
+      {
+       "sprecher": "Luis",
+       "es": "Seguro. Y guineos también. To' 'ta bien, mi pana.",
+       "de": "Klar. Und Bananen auch. Alles gut, Kumpel."
+      },
+      {
+       "sprecher": "Daniel",
+       "es": "¡Nítido!",
+       "de": "Bestens!"
+      }
+     ],
+     "sprechen": [
+      "¡Qué vaina!",
+      "¡Nítido!",
+      "Tato."
+     ],
+     "notiz": "Diese Wörter musst du nicht aktiv benutzen. Wenn du sie verstehst, verstehst du den Alltag. Benutzt du sie doch, freuen sich die meisten."
     }
    ]
   }
@@ -4370,6 +4426,141 @@
     "de": "Können Sie es mir aufschreiben?"
    },
    "notiz": "Regelmäßig auf -ir."
+  },
+  {
+   "id": "w253",
+   "es": "la yipeta",
+   "de": "der Geländewagen / SUV",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Tiene una yipeta nueva.",
+    "de": "Er hat einen neuen Geländewagen."
+   },
+   "genus": "f",
+   "notiz": "Von »Jeep«.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w254",
+   "es": "el zafacón",
+   "de": "der Mülleimer",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Bótalo en el zafacón.",
+    "de": "Wirf es in den Mülleimer."
+   },
+   "genus": "m",
+   "notiz": "Standard: la papelera / el basurero.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w255",
+   "es": "el guineo",
+   "de": "die Banane",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Un guineo maduro, por favor.",
+    "de": "Eine reife Banane, bitte."
+   },
+   "genus": "m",
+   "notiz": "Die süße Banane. el plátano ist in der DR die Kochbanane.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w256",
+   "es": "la lechoza",
+   "de": "die Papaya",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El jugo de lechoza es muy rico.",
+    "de": "Papayasaft ist sehr lecker."
+   },
+   "genus": "f",
+   "notiz": "Standard: la papaya.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w257",
+   "es": "¡Qué vaina!",
+   "de": "So ein Mist! / Na so was!",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Se fue la luz otra vez. ¡Qué vaina!",
+    "de": "Schon wieder kein Strom. So ein Mist!"
+   },
+   "dominikanisch": true
+  },
+  {
+   "id": "w258",
+   "es": "nítido",
+   "de": "super / bestens",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "¿Cómo está todo? – ¡Nítido!",
+    "de": "Wie läuft alles? – Bestens!"
+   },
+   "dominikanisch": true
+  },
+  {
+   "id": "w259",
+   "es": "tato",
+   "de": "alles klar / in Ordnung",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Nos vemos a las ocho. – Tato.",
+    "de": "Wir sehen uns um acht. – Alles klar."
+   },
+   "notiz": "Zusammengezogen aus »todo está«.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w260",
+   "es": "los cuartos",
+   "de": "das Geld",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "No tengo cuartos.",
+    "de": "Ich habe kein Geld."
+   },
+   "genus": "m",
+   "notiz": "Umgangssprachlich. Standard: el dinero.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w261",
+   "es": "el tíguere",
+   "de": "das Schlitzohr / der Lebenskünstler",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Ese tipo es un tíguere.",
+    "de": "Der Typ ist ein Schlitzohr."
+   },
+   "genus": "m",
+   "notiz": "Jemand, der sich clever durchschlägt. Kann bewundernd oder warnend gemeint sein.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w262",
+   "es": "guapo / guapa (DR)",
+   "de": "wütend, schlecht gelaunt",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "No le hables, está guapo.",
+    "de": "Sprich ihn nicht an, er ist sauer."
+   },
+   "notiz": "Achtung: In Spanien heißt guapo »hübsch«. In der DR meist »wütend«.",
+   "dominikanisch": true
+  },
+  {
+   "id": "w263",
+   "es": "chulo / chula",
+   "de": "schön / niedlich",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "¡Qué chulo tu sombrero!",
+    "de": "Wie schön dein Hut ist!"
+   },
+   "dominikanisch": true
   }
  ],
  "grammatik": [
@@ -4435,7 +4626,15 @@
    "typische_fehler": [
     "*¿Usted eres…?* – falsch. Zu usted gehört die 3. Person: *¿Usted es…?*",
     "Immer *yo* vor das Verb zu setzen klingt hölzern. Nur zur Betonung verwenden."
-   ]
+   ],
+   "denkfrage": {
+    "frage": "Du sprichst eine ältere Dame im Hotel an. Was meinst du: duzen oder siezen?",
+    "optionen": [
+     "duzen (tú)",
+     "siezen (usted)"
+    ],
+    "richtig": 1
+   }
   },
   {
    "id": "g02",
@@ -4520,7 +4719,15 @@
    ],
    "typische_fehler": [
     "*¿Dónde eres?* heißt »Wo bist du (deinem Wesen nach)?« – Herkunft fragt man mit **¿De dónde eres?**"
-   ]
+   ],
+   "denkfrage": {
+    "frage": "»Ich komme aus Deutschland.« Welches Wort für »sein« passt wohl?",
+    "optionen": [
+     "soy",
+     "estoy"
+    ],
+    "richtig": 0
+   }
   },
   {
    "id": "g03",
@@ -4595,7 +4802,15 @@
    ],
    "typische_fehler": [
     "Das deutsche Geschlecht übertragen: *el playa* statt **la playa**."
-   ]
+   ],
+   "denkfrage": {
+    "frage": "»playa« heißt Strand. Was meinst du: el playa oder la playa?",
+    "optionen": [
+     "el playa",
+     "la playa"
+    ],
+    "richtig": 1
+   }
   },
   {
    "id": "g04",
@@ -4681,7 +4896,15 @@
    ],
    "typische_fehler": [
     "*Soy en el hotel* – für Orte immer **estar**."
-   ]
+   ],
+   "denkfrage": {
+    "frage": "Du bist müde. Was meinst du: soy cansado oder estoy cansado?",
+    "optionen": [
+     "soy cansado",
+     "estoy cansado"
+    ],
+    "richtig": 1
+   }
   },
   {
    "id": "g05",
@@ -4743,7 +4966,15 @@
    ],
    "typische_fehler": [
     "*Hay el hotel* – nach hay kein bestimmter Artikel."
-   ]
+   ],
+   "denkfrage": {
+    "frage": "Du willst wissen, ob es WLAN gibt. ¿___ wifi?",
+    "optionen": [
+     "Hay",
+     "Está"
+    ],
+    "richtig": 0
+   }
   },
   {
    "id": "g06",
@@ -4800,7 +5031,16 @@
      ],
      "hinweis": "Artikel, Nomen und Adjektiv in die Mehrzahl."
     }
-   ]
+   ],
+   "denkfrage": {
+    "frage": "Ein Koffer heißt maleta. Wie heißen wohl zwei Koffer?",
+    "optionen": [
+     "dos maleta",
+     "dos maletas",
+     "dos maletes"
+    ],
+    "richtig": 1
+   }
   },
   {
    "id": "g07",
@@ -4935,7 +5175,15 @@
      ],
      "hinweis": "yo fällt weg, die Endung -o zeigt »ich«."
     }
-   ]
+   ],
+   "denkfrage": {
+    "frage": "hablar heißt sprechen. Wenn »hablo« »ich spreche« heißt, was heißt dann »hablas«?",
+    "optionen": [
+     "du sprichst",
+     "wir sprechen"
+    ],
+    "richtig": 0
+   }
   },
   {
    "id": "g09",
@@ -5224,7 +5472,15 @@
    "typische_fehler": [
     "*Yo gusto el café* – heißt »Ich gefalle dem Kaffee«. Richtig: **Me gusta el café.**",
     "*Me gusta los plátanos* – bei Mehrzahl **gustan**."
-   ]
+   ],
+   "denkfrage": {
+    "frage": "Was meinst du, wie man »Ich mag Kaffee« sagt?",
+    "optionen": [
+     "Yo gusto el café.",
+     "Me gusta el café."
+    ],
+    "richtig": 1
+   }
   },
   {
    "id": "g13",
@@ -5300,7 +5556,15 @@
      ],
      "hinweis": "vivir, ich → vivo."
     }
-   ]
+   ],
+   "denkfrage": {
+    "frage": "»como« heißt »ich esse«. Was heißt wohl »comes«?",
+    "optionen": [
+     "du isst",
+     "er isst"
+    ],
+    "richtig": 0
+   }
   },
   {
    "id": "g14",
@@ -5489,7 +5753,15 @@
      ],
      "hinweis": "Wochentag mit el, ohne Präposition."
     }
-   ]
+   ],
+   "denkfrage": {
+    "frage": "»las ocho y media«: Wie spät ist es?",
+    "optionen": [
+     "7:30",
+     "8:30"
+    ],
+    "richtig": 1
+   }
   },
   {
    "id": "g17",
@@ -5562,7 +5834,15 @@
      ],
      "hinweis": "ir a + hacer."
     }
-   ]
+   ],
+   "denkfrage": {
+    "frage": "»Voy a comer.« Wann wird gegessen?",
+    "optionen": [
+     "gleich / bald",
+     "gestern"
+    ],
+    "richtig": 0
+   }
   },
   {
    "id": "g18",
@@ -5798,7 +6078,15 @@
    ],
    "typische_fehler": [
     "*Estoy caliente* heißt nicht »mir ist heiß«, sondern hat eine sexuelle Bedeutung. Richtig: **Tengo calor.**"
-   ]
+   ],
+   "denkfrage": {
+    "frage": "Dir ist heiß. Was meinst du?",
+    "optionen": [
+     "Estoy caliente.",
+     "Tengo calor."
+    ],
+    "richtig": 1
+   }
   },
   {
    "id": "g22",
@@ -6028,7 +6316,15 @@
      "hinweis": "Fieber → tener.",
      "de": "Ich habe Fieber."
     }
-   ]
+   ],
+   "denkfrage": {
+    "frage": "Was meinst du: »Me duele la cabeza« bedeutet …",
+    "optionen": [
+     "Ich habe Kopfschmerzen.",
+     "Mein Kopf ist groß."
+    ],
+    "richtig": 0
+   }
   },
   {
    "id": "g26",
@@ -6155,7 +6451,15 @@
      ],
      "hinweis": "comer, ich → comí."
     }
-   ]
+   ],
+   "denkfrage": {
+    "frage": "»llego« heißt »ich komme an«. Was heißt wohl »llegué«?",
+    "optionen": [
+     "ich kam an",
+     "ich werde ankommen"
+    ],
+    "richtig": 0
+   }
   },
   {
    "id": "g28",
@@ -6344,6 +6648,26 @@
     [
      "¿Qué lo que?",
      "¿Qué es lo que hay?"
+    ],
+    [
+     "Toy cansao.",
+     "Estoy cansado."
+    ],
+    [
+     "El pescao 'tá rico.",
+     "El pescado está rico."
+    ],
+    [
+     "¿Qué tú quieres?",
+     "¿Qué quieres?"
+    ],
+    [
+     "To' 'ta bien.",
+     "Todo está bien."
+    ],
+    [
+     "Yo no voy no.",
+     "No voy."
     ]
    ]
   }
@@ -6508,6 +6832,461 @@
     [
      "Perdí mi pasaporte.",
      "Ich habe meinen Pass verloren."
+    ]
+   ]
+  }
+ ],
+ "mischrunden": [
+  {
+   "id": "m01",
+   "titel": "ser oder estar?",
+   "nach": [
+    "g02",
+    "g04"
+   ],
+   "erkennen": "ser: was jemand oder etwas IST (Herkunft, Name, Beruf, Eigenschaft). estar: WO etwas ist und WIE es gerade ist.",
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "Carmen ___ dominicana.",
+     "loesung": [
+      "es"
+     ],
+     "hinweis": "Nationalität → ser.",
+     "de": "Carmen ist Dominikanerin."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Carmen ___ en la playa.",
+     "loesung": [
+      "está"
+     ],
+     "hinweis": "Ort → estar.",
+     "de": "Carmen ist am Strand."
+    },
+    {
+     "typ": "luecke",
+     "satz": "La comida ___ muy rica hoy.",
+     "loesung": [
+      "está"
+     ],
+     "hinweis": "Wie es gerade schmeckt → estar.",
+     "de": "Das Essen ist heute sehr lecker."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Yo ___ alemán.",
+     "loesung": [
+      "soy"
+     ],
+     "hinweis": "Herkunft → ser.",
+     "de": "Ich bin Deutscher."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Dónde ___ el hotel?",
+     "loesung": [
+      "está"
+     ],
+     "hinweis": "Ort → estar.",
+     "de": "Wo ist das Hotel?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "Nosotros ___ amigos.",
+     "loesung": [
+      "somos"
+     ],
+     "hinweis": "Beziehung, dauerhaft → ser.",
+     "de": "Wir sind Freunde."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Ella ___ muy cansada.",
+     "loesung": [
+      "está"
+     ],
+     "hinweis": "Zustand → estar.",
+     "de": "Sie ist sehr müde."
+    }
+   ]
+  },
+  {
+   "id": "m02",
+   "titel": "ser, estar oder hay?",
+   "nach": [
+    "g02",
+    "g04",
+    "g05"
+   ],
+   "erkennen": "hay: OB es etwas gibt. estar: WO ein bestimmtes Ding ist. ser: was etwas IST.",
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "¿___ un cajero por aquí?",
+     "loesung": [
+      "Hay"
+     ],
+     "hinweis": "Ob es einen gibt → hay.",
+     "de": "Gibt es hier einen Geldautomaten?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Dónde ___ el cajero?",
+     "loesung": [
+      "está"
+     ],
+     "hinweis": "Wo ein bestimmter ist → estar.",
+     "de": "Wo ist der Geldautomat?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "El cajero ___ nuevo.",
+     "loesung": [
+      "es"
+     ],
+     "hinweis": "Eigenschaft → ser.",
+     "de": "Der Geldautomat ist neu."
+    },
+    {
+     "typ": "luecke",
+     "satz": "En el hotel ___ dos piscinas.",
+     "loesung": [
+      "hay"
+     ],
+     "hinweis": "Es gibt zwei → hay (auch bei Mehrzahl).",
+     "de": "Im Hotel gibt es zwei Pools."
+    }
+   ]
+  },
+  {
+   "id": "m03",
+   "titel": "tener oder estar?",
+   "nach": [
+    "g04",
+    "g11",
+    "g21"
+   ],
+   "erkennen": "Hunger, Durst, Hitze, Kälte, Angst und Alter HAT man (tener). Müde, krank, glücklich IST man (estar).",
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "___ hambre. (ich)",
+     "loesung": [
+      "Tengo"
+     ],
+     "hinweis": "Hunger hat man → tener.",
+     "de": "Ich habe Hunger."
+    },
+    {
+     "typ": "luecke",
+     "satz": "___ cansado. (ich)",
+     "loesung": [
+      "Estoy"
+     ],
+     "hinweis": "Müde ist man → estar.",
+     "de": "Ich bin müde."
+    },
+    {
+     "typ": "luecke",
+     "satz": "___ calor. (ich)",
+     "loesung": [
+      "Tengo"
+     ],
+     "hinweis": "Hitze hat man → tener.",
+     "de": "Mir ist heiß."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Tengo cuarenta ___.",
+     "loesung": [
+      "años"
+     ],
+     "hinweis": "Alter mit tener + años.",
+     "de": "Ich bin vierzig Jahre alt."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Mi amigo ___ enfermo.",
+     "loesung": [
+      "está"
+     ],
+     "hinweis": "Krank ist man → estar.",
+     "de": "Mein Freund ist krank."
+    }
+   ]
+  },
+  {
+   "id": "m04",
+   "titel": "gustar oder querer?",
+   "nach": [
+    "g11",
+    "g12"
+   ],
+   "erkennen": "gustar: was man generell MAG (»mir gefällt«). querer: was man jetzt WILL oder bestellt.",
+   "uebungen": [
+    {
+     "typ": "luecke",
+     "satz": "Me ___ la bachata.",
+     "loesung": [
+      "gusta"
+     ],
+     "hinweis": "Generell mögen → gustar.",
+     "de": "Ich mag Bachata."
+    },
+    {
+     "typ": "luecke",
+     "satz": "___ un jugo, por favor. (ich)",
+     "loesung": [
+      "Quiero"
+     ],
+     "hinweis": "Bestellen → querer.",
+     "de": "Ich möchte einen Saft, bitte."
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Te ___ los plátanos?",
+     "loesung": [
+      "gustan"
+     ],
+     "hinweis": "Mögen, Mehrzahl → gustan.",
+     "de": "Magst du Kochbananen?"
+    },
+    {
+     "typ": "luecke",
+     "satz": "¿Qué ___ comer hoy? (du)",
+     "loesung": [
+      "quieres"
+     ],
+     "hinweis": "Wollen → querer.",
+     "de": "Was willst du heute essen?"
+    }
+   ]
+  }
+ ],
+ "bruecken": [
+  {
+   "id": "b01",
+   "nach": "g03",
+   "muster": "-tion → -ción",
+   "erklaerung": "Fast alle deutschen Wörter auf -tion gibt es auch im Spanischen, mit -ción. Sie sind immer weiblich.",
+   "beispiele": [
+    [
+     "Nation",
+     "la nación"
+    ],
+    [
+     "Information",
+     "la información"
+    ],
+    [
+     "Situation",
+     "la situación"
+    ],
+    [
+     "Station",
+     "la estación"
+    ],
+    [
+     "Reservierung (Reservation)",
+     "la reservación"
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "nach": "g06",
+   "muster": "-tät → -dad",
+   "erklaerung": "Aus -tät wird -dad. Auch diese Wörter sind weiblich.",
+   "beispiele": [
+    [
+     "Universität",
+     "la universidad"
+    ],
+    [
+     "Realität",
+     "la realidad"
+    ],
+    [
+     "Qualität",
+     "la calidad"
+    ],
+    [
+     "Spezialität",
+     "la especialidad"
+    ],
+    [
+     "Identität",
+     "la identidad"
+    ]
+   ]
+  },
+  {
+   "id": "b03",
+   "nach": "g08",
+   "muster": "-ieren → -ar",
+   "erklaerung": "Viele Verben auf -ieren werden zu regelmäßigen Verben auf -ar. Du kannst sie sofort konjugieren.",
+   "beispiele": [
+    [
+     "telefonieren",
+     "telefonear"
+    ],
+    [
+     "organisieren",
+     "organizar"
+    ],
+    [
+     "reservieren",
+     "reservar"
+    ],
+    [
+     "kontrollieren",
+     "controlar"
+    ],
+    [
+     "informieren",
+     "informar"
+    ]
+   ]
+  },
+  {
+   "id": "b04",
+   "nach": "g19",
+   "muster": "-ös → -oso",
+   "erklaerung": "Adjektive auf -ös enden auf -oso (männlich) oder -osa (weiblich).",
+   "beispiele": [
+    [
+     "nervös",
+     "nervioso"
+    ],
+    [
+     "religiös",
+     "religioso"
+    ],
+    [
+     "luxuriös",
+     "lujoso"
+    ],
+    [
+     "famos",
+     "famoso"
+    ],
+    [
+     "generös",
+     "generoso"
+    ]
+   ]
+  },
+  {
+   "id": "b05",
+   "nach": "g13",
+   "muster": "-ik → -ica",
+   "erklaerung": "Wörter auf -ik enden auf -ica und sind weiblich.",
+   "beispiele": [
+    [
+     "Musik",
+     "la música"
+    ],
+    [
+     "Politik",
+     "la política"
+    ],
+    [
+     "Klinik",
+     "la clínica"
+    ],
+    [
+     "Republik",
+     "la república"
+    ],
+    [
+     "Technik",
+     "la técnica"
+    ]
+   ]
+  }
+ ],
+ "stolperfallen": [
+  {
+   "titel": "Falsche Freunde",
+   "eintraege": [
+    [
+     "alto",
+     "heißt groß/hoch, nicht »alt« (alt = viejo, mayor)"
+    ],
+    [
+     "embarazada",
+     "heißt schwanger, nicht »verlegen« (verlegen = tengo vergüenza)"
+    ],
+    [
+     "la carta",
+     "heißt Brief oder Speisekarte, nicht »Karte« allgemein (Ticket = el boleto, Bankkarte = la tarjeta)"
+    ],
+    [
+     "el camino",
+     "heißt Weg, nicht »Kamin« (Kamin = la chimenea)"
+    ],
+    [
+     "el compromiso",
+     "heißt Verpflichtung oder Verlobung, nicht »Kompromiss«"
+    ],
+    [
+     "guapo (DR)",
+     "heißt in der Dominikanischen Republik meist wütend, nicht »hübsch«"
+    ]
+   ]
+  },
+  {
+   "titel": "Typische Fehler",
+   "eintraege": [
+    [
+     "Soy cansado",
+     "→ Estoy cansado. Zustand braucht estar."
+    ],
+    [
+     "Soy cuarenta años",
+     "→ Tengo cuarenta años. Alter mit tener."
+    ],
+    [
+     "Yo gusto el café",
+     "→ Me gusta el café. Wörtlich: Mir gefällt der Kaffee."
+    ],
+    [
+     "Veo mi hermana",
+     "→ Veo a mi hermana. Vor Personen als Objekt steht a."
+    ],
+    [
+     "No veo nadie",
+     "→ No veo a nadie. Die doppelte Verneinung ist im Spanischen richtig."
+    ],
+    [
+     "el playa, la problema",
+     "→ la playa, el problema. Das Geschlecht passt nicht immer zur Endung."
+    ],
+    [
+     "Estoy caliente",
+     "→ Tengo calor. »Estoy caliente« hat eine sexuelle Bedeutung."
+    ]
+   ]
+  },
+  {
+   "titel": "Hören: pero oder perro?",
+   "eintraege": [
+    [
+     "pero / perro",
+     "aber / Hund"
+    ],
+    [
+     "caro / carro",
+     "teuer / Auto"
+    ],
+    [
+     "para / parra",
+     "für / Weinrebe"
+    ],
+    [
+     "cero / cerro",
+     "null / Hügel"
     ]
    ]
   }

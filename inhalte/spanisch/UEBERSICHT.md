@@ -1,6 +1,6 @@
 # Kursübersicht: Spanisch
 
-10 Kapitel · 29 Lektionen · 252 Wörter und Wendungen · 28 Grammatikthemen · 130 Grammatikübungen · 9 Aussprache-Lektionen
+10 Kapitel · 30 Lektionen · 263 Wörter und Wendungen · 28 Grammatikthemen · 130 Grammatikübungen · 9 Aussprache-Lektionen
 
 Mit ◆ markierte Wörter sind typisch dominikanisch.
 
@@ -179,6 +179,10 @@ Etwas funktioniert nicht, etwas ist weg, Missverständnisse.
 ### Missverständnisse klären
 
 *¿Qué significa…?* (Was bedeutet …?), *¿Cómo se dice…?* (Wie sagt man …?), *equivocarse* (sich irren), *lo siento* (es tut mir leid), *No pasa nada.* (Macht nichts.), *otra vez* (noch einmal), *escribir* (schreiben)
+
+### Dominikanisch im Alltag
+
+◆ *la yipeta* (der Geländewagen / SUV), ◆ *el zafacón* (der Mülleimer), ◆ *el guineo* (die Banane), ◆ *la lechoza* (die Papaya), ◆ *¡Qué vaina!* (So ein Mist! / Na so was!), ◆ *nítido* (super / bestens), ◆ *tato* (alles klar / in Ordnung), ◆ *los cuartos* (das Geld), ◆ *el tíguere* (das Schlitzohr / der Lebenskünstler), ◆ *guapo / guapa (DR)* (wütend, schlecht gelaunt), ◆ *chulo / chula* (schön / niedlich)
 
 ## Aussprache
 

@@ -144,3 +144,26 @@ Vokal bekommt neben der HTML-Datei zwei kleine Hilfsdateien: einen Service Worke
 - **Schritt 2, Inhalte:** erledigt: 10 Kapitel, 29 Lektionen mit Dialog, 252 Wörter und Wendungen, 28 Grammatikthemen mit 130 Übungen, 9 Aussprache-Lektionen und Reise-Spickzettel (siehe inhalte/spanisch/UEBERSICHT.md). Weitere Wörter kommen in späteren Versionen dazu.
 - **Schritt 3, Bau:** die HTML-Datei nach diesem Konzept, getestet in iPhone-Darstellung.
 - **Schritt 4:** Test auf deinem iPhone und Feinschliff.
+
+## 13. Ergänzungen aus der Recherche (2026-12-04)
+
+Grundlage: [recherche-ideen.md](recherche-ideen.md). Übernommen:
+
+**Technik auf dem iPhone (im Bau umgesetzt)**
+- **Keine Adresswechsel:** Bildschirme werden nur per JavaScript gewechselt, die Adresse und der #-Teil bleiben gleich. Sonst fragt iOS in Home-Bildschirm-Apps jedes Mal neu nach dem Mikrofon.
+- **Mikrofon nur beim Nachsprechen:** wird erst dort angefordert und danach wieder freigegeben. Nach einem Neustart der App fragt iOS evtl. einmal neu, das erklärt ein ruhiger Hinweis.
+- **Plan B Mitsprechen:** Klappt die Aufnahme nicht, schaltet die Übung ohne Fehlermeldung auf „Mitsprechen“ um (hören, laut mitsprechen, selbst bewerten). Die Sprechübung fällt nie aus.
+- **Stimmen:** Auswahl nach Sprachcode (es-MX, es-US, es-419, dann es-ES). Das Onboarding zeigt, welche Stimme läuft. Klingt sie auf deinem iPhone schlecht, wären vorab aufgenommene Tondateien die Alternative. Das wären zusätzliche Dateien und wird erst nach dem Test entschieden.
+- **Dauerhafter Speicher:** Beim ersten Start fragt die App den geschützten Speicher an und zeigt das Ergebnis in den Einstellungen. Der Sicherungs-Hinweis kommt nur, wenn der Schutz fehlt oder die letzte Sicherung lange her ist.
+
+**Lernlogik**
+- **Denkfrage vor neuer Grammatik:** eine kurze Frage zum Raten, nicht bewertet, nicht gespeichert. Danach sofort die Erklärung.
+- **Mischrunden:** Für leicht verwechselbare Themen (ser/estar, ser/estar/hay, tener/estar, gustar/querer) gibt es gemischte Runden, sobald alle beteiligten Themen gelernt sind. Sie laufen danach mit in der Wiederholung.
+- **Wortbrücken „Das kannst du schon“:** Muster wie -tion → -ción oder -ieren → -ar erschließen viele Wörter auf einmal. Sie erscheinen als Kasten beim passenden Grammatikthema.
+- **Stolperfallen:** falsche Freunde, typische Fehler deutscher Lerner und Hörpaare (pero/perro) als eigene Seite in der Bibliothek. Die Fehler-Erklärungen in den Übungen greifen darauf zurück.
+- **Mehr Dominikanisch:** neue Lektion „Dominikanisch im Alltag“ (yipeta, zafacón, guineo, ¡Qué vaina!, nítido, tato …) und mehr Hörbeispiele (cansao, ¿Qué tú quieres?, to' 'ta bien).
+
+**Später (nach der ersten Version)**
+- Lückensätze als dritte Kartenform, sobald etwa 300 Wörter sicher sitzen.
+- Kurze Hörgeschichten nur aus bekannten Wörtern.
+- Ziel-Erinnerungsquote einstellbar (85 bis 95 %), Lernzeit auch pro Woche statt pro Tag.
