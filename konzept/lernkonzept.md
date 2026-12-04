@@ -239,3 +239,8 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 ## 26. Wochenrückblick (2026-12-04)
 - Montags (bzw. beim ersten Öffnen in einer neuen Woche) einmal auf „Heute“: Rückblick auf die vergangenen sieben Tage, nur wenn geübt wurde. „Später“ blendet ihn für diese Woche aus.
 - Inhalt: Übungstage und Minuten, neue Wörter, Wiederholungen, abgeschlossene Lektionen und Grammatik, gelesene Geschichten, Kapitelrückblicke, eine Stelle aus dem Fehlerprofil, die nächste Lektion. Keine Punkte, keine Serien. Im Fortschritt jederzeit als „Letzte 7 Tage“.
+
+## 27. Eigene Reisesätze (2026-12-04)
+- Spickzettel › „Meine Sätze“: eigener spanischer Satz plus deutsche Bedeutung, optional „Als Karte lernen“ (erst Erkennen, das Abrufen kommt wie üblich nach zwei guten Antworten dazu).
+- Eigene Sätze sind nicht vom Kurs geprüft und tragen sichtbar die Marke „eigener Satz · nicht geprüft“. Löschen mit zwei Tipps entfernt Satz und Karten.
+- Gespeichert lokal im Kursstand, daher in der Sicherung enthalten.

@@ -183,6 +183,9 @@ details.info{margin-bottom:10px}
 .g-zeile{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.g-de{flex-basis:100%}
 .liste-knopf.gesperrt{opacity:.5;cursor:default}
 .wr-block{padding:10px 0 4px;border-top:1px solid var(--li);margin-top:8px}.wr-block .oben{margin:0 0 4px}
+.eigen-marke{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.02em;color:var(--warm);background:var(--warm2);border-radius:999px;padding:2px 8px;vertical-align:1px}
+.eigen-neu summary{list-style:none;margin-top:10px}.eigen-neu summary::-webkit-details-marker{display:none}.eigen-neu[open] summary{margin-bottom:12px}
+.eigen-weg{width:auto;padding:0 6px;font-size:.8rem}
 .zahl{font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1;color:var(--ak);margin-bottom:4px}
 .raster{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .raster .karte{margin:0;padding:16px 8px;text-align:center}
@@ -564,7 +567,7 @@ function naechsteLektion(){
   const basis = reihe.find(l => !index().lk[l].dialekt && offen(l)); if (basis) return basis;
   return reihe.find(offen) || null;
 }
-function aktivKarte(id){ const [art, a] = id.split(":"), ix = index(); return art === "w" ? !!ix.w[a] : art === "g" ? !!ix.g[a] : art === "m" ? !!ix.m[a] : false; }
+function aktivKarte(id){ const [art, a] = id.split(":"), ix = index(); return art === "w" ? !!ix.w[a] : art === "g" ? !!ix.g[a] : art === "m" ? !!ix.m[a] : art === "e" ? !!eigenerSatz(a) : false; }
 function faellig(jetzt = Date.now()){
   const ks = KS(); return Object.entries(ks.karten).filter(([id,c]) => c.due <= jetzt && !c.neu && aktivKarte(id)).sort((a,b) => a[1].due - b[1].due).map(([id]) => id);
 }
@@ -753,6 +756,7 @@ function kartenInhalt(id){
   if (art === "w") return { art:"wort", w: ix.w[a], richtung:b };
   if (art === "g") return { art:"uebung", g: ix.g[a], u: ix.g[a].uebungen[+b] };
   if (art === "m") return { art:"uebung", g: ix.m[a], u: ix.m[a].uebungen[+b], misch:true };
+  if (art === "e") { const e = eigenerSatz(a); return e ? { art:"wort", w:{ id:"e-" + e.id, es:e.es, de:e.de, eigen:true }, richtung:b } : null; }
   return null;
 }
 /* ---------- Fehlerprofil ----------
@@ -812,6 +816,7 @@ function wortZusatz(w){
   return `${w.genus ? `<span class="leise klein">${{m:"männlich",f:"weiblich","m/f":"männlich / weiblich"}[w.genus]}</span> ` : ""}${w.dialekt ? `<span class="dom">${esc(w.dialekt.toUpperCase())}</span>` : ""}`;
 }
 function wortRueckseite(w){
+  if (w.eigen) return `<p class="es">${esc(w.es)}</p><p>${esc(w.de)}</p><p><span class="eigen-marke">eigener Satz · nicht geprüft</span></p>${lautKnoepfe(w.es)}`;
   return `<p class="es">${esc(w.es)}</p><p>${esc(w.de)}</p><p>${wortZusatz(w)}</p>${lautKnoepfe(w.es)}
     <div class="kasten"><span class="es-m">${esc(w.beispiel.es)}</span><br><span class="leise">${esc(w.beispiel.de)}</span><br>${lautKnoepfe(w.beispiel.es)}</div>
     ${w.standard ? `<p class="klein">Standardspanisch: <b>${esc(w.standard)}</b></p>` : ""}
@@ -1417,6 +1422,47 @@ function wocheBlatt(w){
   document.body.appendChild(o);
 }
 
+/* ---------- Eigene Reisesätze ----------
+   Eigene Sätze stehen im Spickzettel und können als Karte gelernt werden. Vokal kann sie nicht prüfen, darum sind
+   sie überall als „nicht geprüft“ markiert. Sie liegen im Fortschritt des Kurses und sind damit Teil der Sicherung. */
+function eigenerSatz(id){ return (KS().eigeneSaetze || []).find(e => e.id === id); }
+function eigenenSatzAnlegen(es, de, lernen){
+  const ks = KS(); ks.eigeneSaetze = ks.eigeneSaetze || [];
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  ks.eigeneSaetze.push({ id, es: es.trim(), de: de.trim(), erstellt: heute(), lernen: !!lernen });
+  if (lernen) ks.karten[`e:${id}:e`] = { neu:true, due: Date.now() };
+  speichern(); return id;
+}
+function eigenenSatzLoeschen(id){
+  const ks = KS(); ks.eigeneSaetze = (ks.eigeneSaetze || []).filter(e => e.id !== id);
+  for (const k of Object.keys(ks.karten)) if (k.startsWith(`e:${id}:`)) delete ks.karten[k];
+  speichern();
+}
+function eigeneSaetzeHtml(){
+  const l = KS().eigeneSaetze || [];
+  return `<div class="karte" id="eigene"><h3>Meine Sätze</h3>
+    <p class="klein leise">Sätze, die du auf der Reise brauchst. Vokal kann sie nicht prüfen. Lass sie am besten von jemandem gegenlesen, der Spanisch spricht.</p>
+    ${l.map(e => `<div class="zeile"><button class="wahl" style="margin:0;border:0;padding:4px 0;background:none" data-gross="${esc(e.es)}" data-de="${esc(e.de)}"><span class="es-m">${esc(e.es)}</span><br><span class="leise klein">${esc(e.de)}</span> <span class="eigen-marke">nicht geprüft${e.lernen ? " · als Karte" : ""}</span></button>
+      <span style="display:flex;gap:4px;flex:none">${lautKnopf(e.es, false, true)}<button class="knopf text eigen-weg" data-eigen-weg="${e.id}" aria-label="Satz löschen">Löschen</button></span></div>`).join("")}
+    <details class="eigen-neu" ${l.length ? "" : "open"}><summary class="knopf zwei">Eigenen Satz hinzufügen</summary>
+      <label class="klein leise" for="eigen-es">Auf Spanisch</label><input class="eingabe" id="eigen-es" lang="es" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="z. B. ¿Dónde puedo comprar una tarjeta SIM?">${tasten()}
+      <label class="klein leise" for="eigen-de">Auf Deutsch</label><input class="eingabe" id="eigen-de" autocomplete="off" placeholder="z. B. Wo kann ich eine SIM-Karte kaufen?">
+      <label class="klein" style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="eigen-lernen" checked> Als Karte lernen</label>
+      <button class="knopf" id="eigen-ok">Speichern</button><p class="klein" id="eigen-msg"></p></details></div>`;
+}
+function eigeneSaetzeBinden(neuZeichnen){
+  tastenAn("#eigen-es");
+  $("#eigen-ok")?.addEventListener("click", () => {
+    const es = $("#eigen-es").value, de = $("#eigen-de").value;
+    if (!es.trim() || !de.trim()) { $("#eigen-msg").textContent = "Bitte beide Felder ausfüllen."; return; }
+    eigenenSatzAnlegen(es, de, $("#eigen-lernen").checked); neuZeichnen();
+  });
+  document.querySelectorAll("[data-eigen-weg]").forEach(b => b.onclick = () => {
+    if (b.dataset.sicher) { eigenenSatzLoeschen(b.dataset.eigenWeg); neuZeichnen(); }
+    else { b.dataset.sicher = "1"; b.textContent = "Wirklich?"; }
+  });
+}
+
 /* ---------- Dialog mitspielen ---------- */
 function schrittMitspielen(s, kopf){
   const l = index().l[s.lid], rollen = [...new Set(l.dialog.map(z => z.sprecher))];
@@ -1611,9 +1657,9 @@ function seiteBibliothek(){
     return binden();
   }
   if (art === "spick") {
-    app(zurueck + `<h1>Reise-Spickzettel</h1><p class="leise klein">Tippe auf einen Satz, um ihn groß zu zeigen.</p>${k.spickzettel.map(sz => `<div class="karte"><h3>${esc(sz.situation)}</h3>${sz.saetze.map(([es,de]) =>
+    app(zurueck + `<h1>Reise-Spickzettel</h1><p class="leise klein">Tippe auf einen Satz, um ihn groß zu zeigen.</p>${eigeneSaetzeHtml()}${k.spickzettel.map(sz => `<div class="karte"><h3>${esc(sz.situation)}</h3>${sz.saetze.map(([es,de]) =>
       `<div class="zeile"><button class="wahl" style="margin:0;border:0;padding:4px 0;background:none" data-gross="${esc(es)}" data-de="${esc(de)}"><span class="es-m">${esc(es)}</span><br><span class="leise klein">${esc(de)}</span></button>${lautKnopf(es, false, true)}</div>`).join("")}</div>`).join("")}`);
-    binden();
+    binden(); eigeneSaetzeBinden(aktualisieren);
     document.querySelectorAll("[data-gross]").forEach(b => b.onclick = () => {
       const o = document.createElement("div"); o.className = "gross";
       o.innerHTML = `<p class="es">${esc(b.dataset.gross)}</p><p class="leise">${esc(b.dataset.de)}</p><button class="knopf zwei" data-sprich="${esc(b.dataset.gross)}">${ICON.laut.replace("<svg ","<svg width=\"20\" height=\"20\" ")}Vorlesen</button><button class="knopf text">Schließen</button>`;
@@ -1824,7 +1870,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (b1728c06)";
+const APP_VERSION = "04.12.2026 (c900ff31)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
