@@ -394,6 +394,9 @@ function pruefe(eingabe, loesung){
 
 /* ---------- Hinweise beim ersten Auftreten ---------- */
 const HINWEISE = {
+  hoeren:"Hörverstehen: Du hörst einen Satz, den du schon kennst, aber ohne Text. Hör ihn ruhig mehrmals, auch langsam. Dann wähle, was er bedeutet.",
+  diktat:"Diktat: Schreib auf, was du hörst. Kleine Fehler sind normal, die App zeigt dir Wort für Wort, was gefehlt hat.",
+  mitspielen:"Beim Mitspielen sprichst du deine Rolle laut. Die App nimmt nichts auf und bewertet nichts. Es geht darum, die Sätze einmal selbst im Gespräch zu sagen.",
   erkennen:"Das ist eine Erkennen-Karte. Überleg dir die Bedeutung, dann deck auf und sag ehrlich, wie gut du es wusstest. Die App plant danach, wann die Karte wiederkommt.",
   abrufen:"Jetzt in die andere Richtung: Du schreibst das spanische Wort selbst. Die Tasten über dem Feld helfen bei á, ñ und ¿. Die App schlägt eine Bewertung vor, du kannst sie ändern.",
   bewerten:"Nicht gewusst: kommt heute noch einmal. Mühsam: kommt bald wieder. Gewusst: normaler Abstand. Leicht: längerer Abstand.",
@@ -563,17 +566,18 @@ function baueSitzung(p){
         if (heuteNeu.length === offen.length) schritte.push({ typ:"teil-fertig", lid:p.lid, teil:"woerter" });
         continue;
       }
-      if (t === "sprechen") { l.sprechen.forEach((s,i) => schritte.push({ typ:"sprechen", text:s, lid:p.lid, i })); }
+      if (t === "sprechen") { l.sprechen.forEach((s,i) => schritte.push({ typ:"sprechen", text:s, lid:p.lid, i })); schritte.push({ typ:"mitspielen", lid:p.lid }); }
       if (t !== "grammatik") schritte.push({ typ:"teil-fertig", lid:p.lid, teil:t });
     }
   }
+  if (schritte.length) { const M = S.einstellungen.minuten; schritte.push(...hoerSchritte(M <= 5 ? 1 : M <= 10 ? 2 : 3)); }
   schritte.push({ typ:"abschluss" });
   return schritte;
 }
 const Sitzung = {
   aktiv:false, schritte:[], pos:0, stat:null,
-  start(schritte){ this.aktiv = true; this.schritte = schritte; this.pos = 0; this.stat = { neu:0, wdh:0, richtig:0, lektionen:[], grammatik:[] }; zeige(); },
-  ende(){ this.aktiv = false; Erkennung.verlassen(); window.speechSynthesis?.cancel(); Aufnahme.freigeben(); ansicht = "heute"; zeige(); },
+  start(schritte, zurueck = "heute"){ this.zurueck = zurueck; this.aktiv = true; this.schritte = schritte; this.pos = 0; this.stat = { neu:0, wdh:0, richtig:0, lektionen:[], grammatik:[] }; zeige(); },
+  ende(){ this.aktiv = false; Erkennung.verlassen(); window.speechSynthesis?.cancel(); Aufnahme.freigeben(); ansicht = this.zurueck || "heute"; zeige(); },
   weiter(){ Erkennung.verlassen(); this.pos++; zeige(); },
   nochmal(schritt){ const ziel = Math.min(this.schritte.length - 1, this.pos + 4); this.schritte.splice(ziel, 0, { ...schritt, wieder:true }); },
   zeigen(){
@@ -581,7 +585,7 @@ const Sitzung = {
     const anteil = Math.round(this.pos / Math.max(1, this.schritte.length - 1) * 100);
     const kopf = `<div class="kopf"><button class="schliessen" id="abbrechen" aria-label="Sitzung beenden">${ICON.zu}</button><div class="fortschritt-balken"><i style="width:${anteil}%"></i></div></div>`;
     const f = { karte:schrittKarte, dialog:schrittDialog, denkfrage:schrittDenkfrage, erklaerung:schrittErklaerung, uebung:schrittUebung,
-                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss }[s.typ];
+                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss, hoeren:schrittHoeren, mitspielen:schrittMitspielen }[s.typ];
     f(s, kopf);
     $("#abbrechen")?.addEventListener("click", () => this.ende());
   }
@@ -908,6 +912,117 @@ function schrittSprechen(s, kopf){
   $("#weiter").onclick = () => Sitzung.weiter();
 }
 
+/* ---------- Hörverstehen ---------- */
+/* Sätze, die du schon kennst: Dialogzeilen aus Lektionen mit erledigtem Dialog und Beispielsätze eingeführter Wörter. */
+function hoerPool(){
+  const ks = KS(), ix = index(), pool = new Map();
+  for (const lid of ix.reihe) { if (!ks.lektionen[lid]?.teile?.dialog) continue; for (const z of ix.l[lid].dialog) pool.set(z.es, z.de); }
+  for (const wid of Object.keys(ks.eingefuehrt)) { const w = ix.w[wid]; if (w?.beispiel) pool.set(w.beispiel.es, w.beispiel.de); }
+  return [...pool].map(([es, de]) => ({ es, de }));
+}
+function hoerSchritte(anzahl){
+  const pool = hoerPool(); if (pool.length < 4 || anzahl < 1) return [];
+  const zuletzt = KS().hoeren || {};
+  const wahl = mischen(pool).sort((a, b) => (zuletzt[a.es] || "").localeCompare(zuletzt[b.es] || "")).slice(0, anzahl);
+  return wahl.map((s, i) => ({ typ:"hoeren", es:s.es, de:s.de, art: i % 2 === 0 ? "verstehen" : "diktat" }));
+}
+function hoerKnoepfe(text){ return `<div style="display:flex;justify-content:center;gap:6px;margin:6px 0 2px">${lautKnopf(text)}${lautKnopf(text, true)}</div>`; }
+function schrittHoeren(s, kopf){
+  const ks = KS(); ks.hoeren = ks.hoeren || {};
+  const kopfHtml = `<div class="karte wort-vorn" style="padding:26px 20px 18px"><p class="oben">Hörverstehen</p><p class="leise" style="margin:0 0 10px">${s.art === "verstehen" ? "Hör zu. Was bedeutet der Satz?" : "Hör zu und schreib auf, was du hörst."}</p>${hoerKnoepfe(s.es)}</div>`;
+  const aufloesung = (stufe, extra = "") => `<div class="rueck ${stufe}">${{gut:"Richtig.",fast:"Fast richtig.",fehl:"Noch nicht."}[stufe]} ${extra}<br><span class="es-m">${esc(s.es)}</span><br><span class="leise">${esc(s.de)}</span></div><button class="knopf" id="ok">Weiter</button>`;
+  const merken = () => { ks.hoeren[s.es] = heute(); speichern(); };
+  if (s.art === "verstehen") {
+    if (!s.optionen) { const andere = mischen(hoerPool().filter(x => x.de !== s.de)).slice(0, 2).map(x => x.de); s.optionen = mischen([s.de, ...andere]); }
+    app(kopf + hinweis("hoeren") + kopfHtml + s.optionen.map((o, i) => `<button class="wahl" data-h="${i}">${esc(o)}</button>`).join("") + `<div id="aus"></div>`);
+    document.querySelectorAll("[data-h]").forEach(b => b.onclick = () => {
+      const ok = s.optionen[+b.dataset.h] === s.de;
+      document.querySelectorAll("[data-h]").forEach(x => { x.disabled = true; if (s.optionen[+x.dataset.h] === s.de) x.classList.add("richtig"); });
+      if (!ok) b.classList.add("falsch");
+      merken(); Sitzung.stat.wdh++; if (ok) Sitzung.stat.richtig++;
+      $("#aus").innerHTML = aufloesung(ok ? "gut" : "fehl");
+      $("#ok").onclick = () => Sitzung.weiter();
+    });
+  } else {
+    app(kopf + hinweis("diktat") + kopfHtml + `<input class="eingabe" id="ein" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="es" placeholder="Was hörst du?">${tasten()}<button class="knopf" id="pruef">Prüfen</button><button class="knopf text" id="weiss-nicht">Auflösen</button><div id="aus"></div>`);
+    tastenAn("#ein");
+    const fertig = (wert) => {
+      document.querySelectorAll("#pruef,#weiss-nicht").forEach(x => x.remove());
+      const r = diktatVergleich(s.es, wert);
+      merken(); Sitzung.stat.wdh++; if (r.stufe === "gut") Sitzung.stat.richtig++;
+      $("#aus").innerHTML = (wert.trim() ? `<div class="kasten"><p class="klein leise" style="margin:0 0 4px">Deine Abschrift, verglichen mit dem Satz:</p><p class="es-m" style="margin:0">${r.html}</p></div>` : "") + aufloesung(r.stufe, r.text);
+      $("#ok").onclick = () => Sitzung.weiter();
+    };
+    $("#pruef").onclick = () => fertig($("#ein").value);
+    $("#ein").addEventListener("keydown", e => { if (e.key === "Enter") $("#pruef")?.click(); });
+    $("#weiss-nicht").onclick = () => fertig("");
+  }
+  sprich(s.es);
+}
+/* Wortweiser Vergleich fürs Diktat: grün = richtig, gelb = nur Akzent fehlt, rot durchgestrichen = fehlt oder falsch */
+function diktatVergleich(soll, ist){
+  const w = x => norm(x).split(" ").filter(Boolean);
+  const sollW = w(soll), istW = w(ist);
+  if (!istW.length) return { stufe:"fehl", html:"", text:"" };
+  const rest = istW.slice(); let gut = 0, fast = 0;
+  const html = sollW.map(x => {
+    let i = rest.indexOf(x); if (i >= 0) { rest.splice(i, 1); gut++; return `<span style="color:var(--gut)">${esc(x)}</span>`; }
+    i = rest.findIndex(y => ohneAkzent(y) === ohneAkzent(x)); if (i >= 0) { rest.splice(i, 1); fast++; return `<span style="color:var(--fast);text-decoration:underline">${esc(x)}</span>`; }
+    return `<s style="color:var(--fehl)">${esc(x)}</s>`;
+  }).join(" ");
+  const fehlt = sollW.length - gut - fast;
+  const stufe = fehlt === 0 && rest.length === 0 ? (fast ? "fast" : "gut") : (fehlt <= 1 && sollW.length > 3 ? "fast" : "fehl");
+  const text = fast && !fehlt ? "Nur bei den Akzenten hakt es noch." : fehlt === 1 ? `1 von ${sollW.length} Wörtern fehlt oder ist anders.` : fehlt ? `${fehlt} von ${sollW.length} Wörtern fehlen oder sind anders.` : "";
+  return { stufe, html, text };
+}
+
+/* ---------- Dialog mitspielen ---------- */
+function schrittMitspielen(s, kopf){
+  const l = index().l[s.lid], rollen = [...new Set(l.dialog.map(z => z.sprecher))];
+  if (!s.rolle) {
+    app(kopf + hinweis("mitspielen") + `<p class="oben">Dialog mitspielen</p><h2>${esc(l.titel)}</h2><p>Du übernimmst eine Rolle, die App spricht die anderen. Wenn du dran bist, siehst du, was du sagen willst, auf Deutsch. Sag es laut auf Spanisch, danach hörst du das Original. Es gibt keine Bewertung.</p>
+      <p class="klein leise">Welche Rolle möchtest du spielen?</p>${rollen.map(r => `<button class="wahl" data-rolle="${esc(r)}">${esc(r)}</button>`).join("")}
+      <button class="knopf text" id="skip">Diesmal überspringen</button>`);
+    document.querySelectorAll("[data-rolle]").forEach(b => b.onclick = () => { s.rolle = b.dataset.rolle; s.zeile = 0; schrittMitspielen(s, kopf); });
+    $("#skip").onclick = () => Sitzung.weiter();
+    return;
+  }
+  const lauf = s.lauf = (s.lauf || 0) + 1;        // alte Abläufe beim Neuzeichnen stoppen
+  const zeichnen = () => {
+    const bisher = l.dialog.slice(0, s.zeile).map(z => `<div class="dialog-zeile"><div class="sprecher">${esc(z.sprecher)}${z.sprecher === s.rolle ? " (du)" : ""}</div><div class="es-m">${esc(z.es)}</div><div class="leise klein">${esc(z.de)}</div></div>`).join("");
+    const z = l.dialog[s.zeile];
+    let jetzt = "";
+    if (!z) jetzt = `<div class="karte"><p class="oben">Geschafft</p><p style="margin:0">Du hast den Dialog als ${esc(s.rolle)} gespielt.</p></div>
+      ${rollen.length > 1 ? `<button class="knopf zwei" id="andere">Mit einer anderen Rolle spielen</button>` : ""}<button class="knopf" id="ok">Weiter</button>`;
+    else if (z.sprecher !== s.rolle) jetzt = `<div class="karte"><div class="sprecher">${esc(z.sprecher)}</div><p class="es-m" style="margin:.2em 0">${esc(z.es)}</p><p class="leise klein" style="margin:0">${esc(z.de)}</p>
+      <div style="margin-top:8px">${lautKnopf(z.es)}${lautKnopf(z.es, true)}</div></div><button class="knopf" id="weiter-zeile">Weiter</button>`;
+    else jetzt = `<div class="karte heute-karte"><p class="oben">Du bist dran (${esc(s.rolle)})</p><p class="es-m" style="margin:.2em 0 .6em">${esc(z.de)}</p>
+      <p class="klein leise" style="margin:0">Sag es laut auf Spanisch.</p><div id="loesung" hidden><p class="es-m" style="margin:.6em 0 0">${esc(z.es)}</p>${lautKnopf(z.es)}${lautKnopf(z.es, true)}</div></div>
+      <button class="knopf zwei" id="hilfe">Hilfe: Spanisch zeigen</button><button class="knopf" id="gesagt">Gesagt – Original hören</button>`;
+    app(kopf + `<p class="oben">Dialog mitspielen: ${esc(l.titel)}</p>${bisher ? `<div class="karte">${bisher}</div>` : ""}${jetzt}`);
+    const naechste = () => { if (lauf !== s.lauf) return; s.zeile++; zeichnen(); };
+    if (!z) {
+      $("#andere")?.addEventListener("click", () => { const i = rollen.indexOf(s.rolle); s.rolle = rollen[(i + 1) % rollen.length]; s.zeile = 0; schrittMitspielen(s, kopf); });
+      $("#ok").onclick = () => Sitzung.weiter();
+      document.querySelector(".kopf + .oben, .oben")?.scrollIntoView?.({ block:"start" });
+      return;
+    }
+    if (z.sprecher !== s.rolle) { sprich(z.es); $("#weiter-zeile").onclick = naechste; }
+    else {
+      $("#hilfe").onclick = () => { $("#loesung").hidden = false; $("#hilfe").remove(); };
+      $("#gesagt").onclick = async () => {
+        $("#loesung").hidden = false; $("#hilfe")?.remove();
+        const k = $("#gesagt"); k.disabled = true; k.textContent = "Original …";
+        await sprich(z.es);
+        if (lauf !== s.lauf || !$("#gesagt")) return;
+        k.disabled = false; k.textContent = "Weiter"; k.onclick = naechste;
+      };
+    }
+    const aktiv = document.querySelector("#weiter-zeile, #gesagt"); aktiv?.scrollIntoView?.({ block:"end", behavior:"smooth" });
+  };
+  zeichnen();
+}
+
 /* --- Teil fertig, Mischrunde, Abschluss --- */
 function schrittTeilFertig(s){
   const ks = KS(); const st = ks.lektionen[s.lid] = ks.lektionen[s.lid] || { teile:{} };
@@ -958,11 +1073,15 @@ function seiteBibliothek(){
         <button class="liste-knopf" data-u="woerter">Alle Wörter <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="grammatik">Grammatik <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="aussprache">Aussprache <span class="leise">›</span></button>
+        <button class="liste-knopf" id="hoertraining">Hörtraining <span class="leise klein">${hoerPool().length >= 4 ? "10 Sätze" : "nach den ersten Dialogen"}</span></button>
         <button class="liste-knopf" data-u="spick">Reise-Spickzettel <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="stolper">Stolperfallen <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="hilfe">Hilfe und Hinweise <span class="leise">›</span></button>
-      </div>`);
-    return binden();
+      </div><div id="hoer-info"></div>`);
+    binden();
+    $("#hoertraining").onclick = () => { const h = hoerSchritte(10); if (h.length) Sitzung.start([...h, { typ:"abschluss" }], "bibliothek");
+      else $("#hoer-info").innerHTML = `<p class="leise klein">Das Hörtraining nutzt Sätze, die du schon kennst. Es geht los, sobald du die ersten Dialoge und Wörter gelernt hast.</p>`; };
+    return;
   }
   const [art, id] = u.split(":");
   if (art === "kap") {
@@ -975,9 +1094,11 @@ function seiteBibliothek(){
     const l = ix.l[id], g = l.grammatik ? ix.g[l.grammatik] : null;
     app(zurueck + `<h1>${esc(l.titel)}</h1><div class="karte">${l.dialog.map(z => `<div class="dialog-zeile"><div class="sprecher">${esc(z.sprecher)}</div><div class="es-m">${esc(z.es)}</div><div class="leise klein">${esc(z.de)}</div>${lautKnopf(z.es, false, true)}</div>`).join("")}</div>
       <h3>Wörter</h3><div class="karte">${l.woerter.map(w => wortZeile(ix.w[w])).join("")}</div>
+      <button class="knopf zwei" id="mitspielen">Dialog mitspielen</button>
       ${g ? `<button class="knopf zwei" data-u="gr:${g.id}">Grammatik: ${esc(g.titel)}</button>` : ""}
       ${ks.lektionen[id]?.fertig ? "" : `<button class="knopf" id="lernen">Diese Lektion jetzt lernen</button>`}`);
     binden();
+    $("#mitspielen").onclick = () => Sitzung.start([{ typ:"mitspielen", lid:id }], "bibliothek");
     $("#lernen")?.addEventListener("click", () => { const st = ks.lektionen[id] || { teile:{} }; const t = lektionsTeile(id).filter(x => !st.teile?.[x]); Sitzung.start(baueSitzung({ lid:id, teile:t, wdh:[], neuFrei:20 })); });
     return;
   }
@@ -1046,9 +1167,15 @@ function seiteFortschritt(){
       <div class="balken"><i style="width:${sicher/k.woerter.length*100}%"></i><i style="width:${arbeit/k.woerter.length*100}%"></i></div>
       <p class="klein leise">„Sicher“ heißt: Das Wort sitzt voraussichtlich länger als drei Wochen. ${esc(niveau)}</p></div>
     <div class="karte"><div class="zeile"><span>Lektionen</span><span>${lek} von ${lekGes}</span></div><div class="zeile"><span>Grammatikthemen</span><span>${gram} von ${k.grammatik.length}</span></div></div>
-    <div class="karte"><h3>Die nächsten 7 Tage</h3><div style="display:flex;align-items:flex-end;gap:8px;height:90px">${tage.map((n,i) => { const d = new Date(jetzt + i*TAG);
-      return `<div style="flex:1;text-align:center"><div class="klein">${n}</div><div style="height:${Math.round(n/maxT*60)}px;background:var(--ak2);border-radius:4px"></div><div class="klein leise">${i===0?"heute":wt[d.getDay()]}</div></div>`; }).join("")}</div>
-      <p class="klein leise">So viele Wiederholungen stehen an.</p></div>
+    <div class="karte"><h3>Wiederholungen in den nächsten 7 Tagen</h3>
+      <p class="klein leise">Jede Karte, die du gelernt hast, kommt nach einer Weile zurück, damit du sie nicht vergisst. So viele Karten werden an diesen Tagen wieder fällig. Du musst dir dafür nichts merken, die App plant sie automatisch in deine Tageseinheit ein.</p>
+      ${tage.some(n => n > 0) ? tage.map((n,i) => { const d = new Date(jetzt + i*TAG);
+        const name = i === 0 ? "Heute" : i === 1 ? "Morgen" : `${wt[d.getDay()]}, ${d.getDate()}.${d.getMonth()+1}.`;
+        return `<div style="display:grid;grid-template-columns:5.6em 1fr 4.6em;align-items:center;gap:10px;padding:6px 0"><span class="klein">${name}</span>
+          <span style="height:10px;border-radius:999px;background:var(--fl2);overflow:hidden"><i style="display:block;height:100%;width:${Math.round(n/maxT*100)}%;background:var(--ak);border-radius:999px"></i></span>
+          <span class="klein" style="text-align:right">${n === 0 ? "keine" : n === 1 ? "1 Karte" : n + " Karten"}</span></div>`; }).join("")
+        : `<p class="klein" style="margin:0">In den nächsten 7 Tagen ist noch nichts fällig. Sobald du Wörter gelernt hast, siehst du hier, wann sie wiederkommen.</p>`}
+      ${tage[0] ? `<p class="klein leise" style="margin:10px 0 0">„Heute“ enthält auch Karten, die schon früher fällig waren.</p>` : ""}</div>
     ${probleme.length ? `<div class="karte"><h3>Problemwörter</h3><p class="klein leise">Diese Wörter wurden oft vergessen. Sie kommen mit Erklärung wieder.</p>${probleme.map(wortZeile).join("")}</div>` : ""}`);
 }
 
@@ -1169,7 +1296,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (c1eed5c4)";
+const APP_VERSION = "04.12.2026 (06e6619a)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
