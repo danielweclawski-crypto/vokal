@@ -1,0 +1,153 @@
+# B1: Aussprache und Hören, Spickzettel, Mischrunden, Wortbrücken, Stolperfallen.
+from niveau_hilfen import L, A
+
+AUSSPRACHE = [
+    {"titel": "Betonung im imperfecto",
+     "text": "Bei -ar-Verben liegt die Betonung im imperfecto immer auf -a-: hablaba, tomábamos. Bei -er- und -ir-Verben trägt das í den Akzent: comía, vivíamos. Das í wird deutlich und getrennt vom folgenden a gesprochen: co-mí-a, nicht »com-ja«. So hörst du sofort den Unterschied zu comía (aß) und comí (habe gegessen).",
+     "beispiele": ["hablaba – hablábamos", "comía – comí", "vivía – viví", "tenía – tuve"]},
+    {"titel": "Subjuntivo hören: der Vokaltausch",
+     "text": "Den Subjuntivo erkennst du am vertauschten Vokal: aus -a- wird -e-, aus -e- und -i- wird -a-. hablas → hables, comes → comas, vives → vivas. Im schnellen Gespräch ist das oft der einzige Unterschied. Achte nach que besonders auf das Ende des Verbs.",
+     "beispiele": ["Hablas español. – Quiero que hables.", "Comes poco. – Es mejor que comas más.", "Vienes mañana. – Ojalá vengas."]},
+    {"titel": "Sinneinheiten und Pausen",
+     "text": "Längere Sätze sprichst du in Gruppen: Pause nach Nebensätzen und nach Konnektoren wie »sin embargo« oder »por lo tanto«. Innerhalb einer Gruppe fließen die Wörter zusammen, wie du es schon kennst. Die Stimme steigt leicht am Ende einer Gruppe, wenn noch etwas kommt, und fällt erst am Satzende.",
+     "beispiele": ["Cuando llegué, / ya no había nadie.", "Quería ir; / sin embargo, / estaba cansado.", "Si tienes tiempo, / llámame."]},
+    {"titel": "Höflicher Ton",
+     "text": "Höflichkeit hört man nicht nur an Wörtern wie »podría« oder »quisiera«, sondern auch an der Stimme: etwas langsamer, weicher und mit leicht steigender Melodie am Ende. Eine Bitte mit fallender, kurzer Melodie klingt schnell wie ein Befehl, auch wenn »por favor« dabei ist.",
+     "beispiele": ["¿Podría ayudarme?", "Quisiera cambiar la reserva.", "¿Me haría un favor?"]},
+    {"titel": "Hören: Nachrichten und Durchsagen",
+     "text": "Nachrichtensprecher und Durchsagen sind schnell, aber deutlich. Sie benutzen viel Passiv mit se (»se informa«, »se ruega«) und offizielle Zahlen (»a las dieciocho horas«). Konzentriere dich zuerst auf Zahlen, Orte und Verben. Den Rest kannst du oft aus dem Zusammenhang erschließen.",
+     "beispiele": ["Se informa a los pasajeros …", "El vuelo saldrá a las dieciocho y treinta.", "Se ruega mantener la calma."]},
+    {"titel": "Hören: verschluckte Endungen",
+     "text": "Im lockeren Gespräch werden Endungen gekürzt: »para« wird zu »pa'«, »nada« zu »na'«, »todo« zu »to'«, »-ado« zu »-ao« (cansao). In der Karibik ist das besonders häufig. Verstehen solltest du es, selbst sprichst du die vollen Formen.",
+     "beispiele": ["Voy pa' la casa. (para la)", "No pasa na'. (nada)", "Estoy cansao. (cansado)"]},
+]
+
+SPICKZETTEL = [
+    {"situation": "Beim Arzt", "saetze": [
+        ["Me duele aquí desde hace tres días.", "Es tut mir hier seit drei Tagen weh."],
+        ["Tengo fiebre y escalofríos.", "Ich habe Fieber und Schüttelfrost."],
+        ["¿Es grave?", "Ist es schlimm?"],
+        ["¿Necesito una receta?", "Brauche ich ein Rezept?"],
+        ["¿Me puede dar un certificado para el seguro?", "Können Sie mir eine Bescheinigung für die Versicherung geben?"],
+        ["Tengo seguro de viaje.", "Ich habe eine Reiseversicherung."]]},
+    {"situation": "Sich beschweren", "saetze": [
+        ["Disculpe, pero esto no es lo que pedí.", "Entschuldigung, aber das habe ich nicht bestellt."],
+        ["Quisiera hablar con el encargado.", "Ich möchte mit dem Verantwortlichen sprechen."],
+        ["Me prometieron una habitación con vista al mar.", "Man hat mir ein Zimmer mit Meerblick versprochen."],
+        ["¿Podrían solucionarlo hoy?", "Könnten Sie das heute lösen?"],
+        ["Quiero que me devuelvan el dinero.", "Ich möchte, dass Sie mir das Geld zurückgeben."],
+        ["Entiendo, pero no estoy de acuerdo.", "Ich verstehe, aber ich bin nicht einverstanden."]]},
+    {"situation": "Mietwagen", "saetze": [
+        ["Quisiera alquilar un carro por una semana.", "Ich möchte ein Auto für eine Woche mieten."],
+        ["¿El seguro cubre todo?", "Deckt die Versicherung alles ab?"],
+        ["¿Hay que devolverlo con el tanque lleno?", "Muss man es vollgetankt zurückgeben?"],
+        ["Tengo una rueda desinflada.", "Ich habe einen platten Reifen."],
+        ["¿Dónde está la gasolinera más cercana?", "Wo ist die nächste Tankstelle?"],
+        ["El carro no arranca.", "Das Auto springt nicht an."]]},
+    {"situation": "Meinung sagen", "saetze": [
+        ["Desde mi punto de vista …", "Aus meiner Sicht …"],
+        ["No creo que sea tan fácil.", "Ich glaube nicht, dass es so einfach ist."],
+        ["Tienes razón en parte, pero …", "Du hast teilweise recht, aber …"],
+        ["Depende de la situación.", "Das hängt von der Situation ab."],
+        ["Lo que más me importa es …", "Was mir am wichtigsten ist, …"],
+        ["¿Qué opinas tú?", "Was meinst du?"]]},
+    {"situation": "Am Telefon", "saetze": [
+        ["¿Me podría comunicar con …?", "Könnten Sie mich mit … verbinden?"],
+        ["Se corta la llamada.", "Die Verbindung bricht ab."],
+        ["¿Puede repetirlo más despacio?", "Können Sie das langsamer wiederholen?"],
+        ["Le llamo por lo de la reserva.", "Ich rufe wegen der Reservierung an."],
+        ["¿Le puedo dejar un mensaje?", "Kann ich ihm/ihr eine Nachricht hinterlassen?"],
+        ["Le vuelvo a llamar más tarde.", "Ich rufe Sie später noch einmal an."]]},
+]
+
+MISCHRUNDEN = [
+    {"titel": "imperfecto oder indefinido?", "nach": ["g01", "g02", "g03"],
+     "erkennen": "imperfecto: Hintergrund, Beschreibung, Gewohnheit, was gerade lief (war, hatte, immer). indefinido: Handlung, die passiert und abgeschlossen ist, oft mit Zeitpunkt (dann, plötzlich, gestern).",
+     "uebungen": [
+        L("Cuando ___ (yo, ser) niño, vivía en el campo.", "era", "Beschreibung früher → imperfecto.", de="Als ich ein Kind war, lebte ich auf dem Land."),
+        L("De repente ___ (empezar) a llover.", "empezó", "de repente → Handlung → indefinido.", de="Plötzlich fing es an zu regnen."),
+        L("Mientras yo ___ (cocinar), sonó el teléfono.", "cocinaba", "Was gerade lief → imperfecto.", de="Während ich kochte, klingelte das Telefon."),
+        L("Ayer ___ (nosotros, ir) al centro.", "fuimos", "ayer, einmalig → indefinido.", de="Gestern sind wir ins Zentrum gegangen."),
+        L("Todos los veranos ___ (nosotros, ir) a la playa.", "íbamos", "Gewohnheit → imperfecto.", de="Jeden Sommer fuhren wir an den Strand."),
+        L("___ (hacer) mucho calor y no había nadie en la calle.", "Hacía", "Hintergrund, Wetter → imperfecto.", de="Es war sehr heiß, und niemand war auf der Straße."),
+     ]},
+    {"titel": "Indikativ oder Subjuntivo?", "nach": ["g09", "g10", "g16", "g22"],
+     "erkennen": "Indikativ: Tatsache, Wissen, Überzeugung (sé que, creo que, es verdad que). Subjuntivo: Wunsch, Gefühl, Bewertung, Zweifel (quiero que, me alegra que, es importante que, no creo que).",
+     "uebungen": [
+        L("Creo que Ana ___ (tener) razón.", "tiene", "creo que → Indikativ.", de="Ich glaube, dass Ana recht hat."),
+        L("No creo que Ana ___ (tener) razón.", "tenga", "no creo que → Zweifel → Subjuntivo.", de="Ich glaube nicht, dass Ana recht hat."),
+        L("Quiero que ___ (tú, venir) conmigo.", "vengas", "Wunsch an andere → Subjuntivo.", de="Ich möchte, dass du mitkommst."),
+        L("Sé que ___ (ellos, estar) en casa.", "están", "Wissen → Indikativ.", de="Ich weiß, dass sie zu Hause sind."),
+        L("Me alegra que ___ (tú, estar) mejor.", "estés", "Gefühl → Subjuntivo.", de="Es freut mich, dass es dir besser geht."),
+        L("Es verdad que el hotel ___ (ser) caro.", "es", "Tatsache → Indikativ.", de="Es stimmt, dass das Hotel teuer ist."),
+        L("Es importante que ___ (nosotros, llegar) a tiempo.", "lleguemos", "Bewertung → Subjuntivo.", de="Es ist wichtig, dass wir pünktlich ankommen."),
+     ]},
+    {"titel": "cuando + Indikativ oder Subjuntivo?", "nach": ["g19"],
+     "erkennen": "Geht es um Gewohnheit oder Vergangenheit, steht nach cuando der Indikativ. Geht es um die Zukunft, steht der Subjuntivo – nie das Futur.",
+     "uebungen": [
+        L("Cuando ___ (yo, llegar) a casa, siempre me ducho.", "llego", "Gewohnheit → Indikativ.", de="Wenn ich nach Hause komme, dusche ich immer."),
+        L("Cuando ___ (yo, llegar) a casa, te llamo.", "llegue", "Zukunft → Subjuntivo.", de="Wenn ich zu Hause ankomme, rufe ich dich an."),
+        L("Cuando ___ (yo, llegar) a casa, no había luz.", "llegué", "Vergangenheit → Indikativ.", de="Als ich nach Hause kam, gab es keinen Strom."),
+        L("En cuanto ___ (tú, saber) algo, avísame.", "sepas", "Zukunft → Subjuntivo.", de="Sobald du etwas weißt, sag mir Bescheid."),
+        L("Esperamos hasta que ___ (parar) la lluvia.", "pare", "hasta que + Zukunft → Subjuntivo.", de="Wir warten, bis der Regen aufhört."),
+     ]},
+    {"titel": "Welches »werden«?", "nach": ["g11"],
+     "erkennen": "ponerse: kurze Gefühls- oder Farbänderung (nervös, rot). volverse: tiefe Charakteränderung. hacerse: durch eigenes Zutun (Beruf, reich, Freunde). quedarse: Ergebnis, oft ein Verlust (blind, ohne Arbeit, sprachlos).",
+     "uebungen": [
+        A("»Er wurde rot.«", ["Se puso rojo.", "Se volvió rojo.", "Se hizo rojo."], 0, "Kurze Veränderung → ponerse."),
+        A("»Sie ist Ärztin geworden.«", ["Se puso médica.", "Se hizo médica.", "Se quedó médica."], 1, "Beruf durch eigenes Zutun → hacerse."),
+        A("»Er hat seine Arbeit verloren.«", ["Se quedó sin trabajo.", "Se puso sin trabajo.", "Se volvió sin trabajo."], 0, "Ergebnis, Verlust → quedarse."),
+        A("»Mit dem Alter ist er misstrauisch geworden.«", ["Se puso desconfiado.", "Se volvió desconfiado.", "Se quedó desconfiado."], 1, "Dauerhafte Charakteränderung → volverse."),
+        A("»Ich werde nervös, wenn ich spreche.«", ["Me pongo nervioso cuando hablo.", "Me hago nervioso cuando hablo."], 0, "Kurzer Zustand → ponerse."),
+     ]},
+    {"titel": "Konditional oder Subjuntivo nach que?", "nach": ["g13", "g14", "g20"],
+     "erkennen": "Konditional: was man tun würde, höfliche Bitte (podría, me gustaría, deberías). para que, quiero que, es mejor que + andere Person → Subjuntivo.",
+     "uebungen": [
+        L("¿___ (usted, poder) cerrar la ventana?", "Podría", "Höfliche Bitte → Konditional.", de="Könnten Sie das Fenster schließen?"),
+        L("Te lo explico para que lo ___ (tú, entender).", "entiendas", "para que → Subjuntivo.", de="Ich erkläre es dir, damit du es verstehst."),
+        L("Yo que tú, no ___ (ir) solo de noche.", "iría", "yo que tú → Konditional.", de="An deiner Stelle würde ich nachts nicht allein gehen."),
+        L("Es mejor que ___ (tú, ir) acompañado.", "vayas", "es mejor que → Subjuntivo.", de="Es ist besser, wenn du in Begleitung gehst."),
+        L("Me ___ (gustar) reservar una mesa.", "gustaría", "Höflicher Wunsch → Konditional.", de="Ich würde gern einen Tisch reservieren."),
+     ]},
+]
+
+BRUECKEN = [
+    {"nach": "g05", "muster": "-ion → -ión",
+     "erklaerung": "Wörter auf -ion gibt es fast alle auch im Spanischen. Sie bekommen einen Akzent auf dem ó, sind weiblich und bilden die Mehrzahl ohne Akzent: la nación – las naciones.",
+     "beispiele": [["Information", "la información"], ["Situation", "la situación"], ["Diskussion", "la discusión"], ["Organisation", "la organización"], ["Religion", "la religión"]]},
+    {"nach": "g12", "muster": "-ieren → -ar",
+     "erklaerung": "Viele deutsche Verben auf -ieren werden zu spanischen Verben auf -ar und sind regelmäßig.",
+     "beispiele": [["organisieren", "organizar"], ["diskutieren", "discutir (Ausnahme: -ir)"], ["reservieren", "reservar"], ["kontrollieren", "controlar"], ["informieren", "informar"]]},
+    {"nach": "g18", "muster": "-lich / -weise → -mente",
+     "erklaerung": "Aus einem Adjektiv wird ein Adverb, indem man -mente an die weibliche Form hängt. Der Akzent des Adjektivs bleibt.",
+     "beispiele": [["natürlich", "naturalmente"], ["glücklicherweise", "afortunadamente"], ["schnell", "rápidamente"], ["normalerweise", "normalmente"], ["leider", "lamentablemente"]]},
+    {"nach": "g23", "muster": "-tät → -dad",
+     "erklaerung": "Deutsche Wörter auf -tät enden im Spanischen auf -dad oder -tad und sind weiblich.",
+     "beispiele": [["Universität", "la universidad"], ["Realität", "la realidad"], ["Qualität", "la calidad"], ["Mentalität", "la mentalidad"], ["Freiheit", "la libertad (Ausnahme)"]]},
+    {"nach": "g27", "muster": "-enz / -anz → -encia / -ancia",
+     "erklaerung": "Wörter auf -enz und -anz enden auf -encia und -ancia und sind weiblich.",
+     "beispiele": [["Konferenz", "la conferencia"], ["Differenz", "la diferencia"], ["Distanz", "la distancia"], ["Toleranz", "la tolerancia"], ["Konsequenz", "la consecuencia"]]},
+]
+
+STOLPERFALLEN = [
+    {"titel": "Falsche Freunde (B1)", "eintraege": [
+        ["actual / actualmente", "heißt aktuell, derzeit, nicht »tatsächlich« (tatsächlich = en realidad, de hecho)"],
+        ["eventual / eventualmente", "heißt möglich, unter Umständen, nicht sicher – »eventuell« passt nur ungefähr"],
+        ["sensible", "heißt empfindlich, sensibel, nicht »vernünftig« (vernünftig = sensato, razonable)"],
+        ["la propaganda", "heißt oft einfach Werbung, nicht nur politische Propaganda"],
+        ["recordar", "heißt sich erinnern oder erinnern an, nicht »aufnehmen« (aufnehmen = grabar)"],
+        ["la oficina", "heißt Büro, nicht »Offizin« (Apotheke = la farmacia)"],
+        ["realizar", "heißt durchführen, verwirklichen, nicht »merken« (merken = darse cuenta)"],
+        ["el sujeto", "heißt Subjekt oder Kerl, nicht »Thema« (Thema = el tema, el asunto)"],
+    ]},
+    {"titel": "Typische Fehler (B1)", "eintraege": [
+        ["Cuando llegaré …", "Nach cuando für Zukunft kein Futur, sondern Subjuntivo: Cuando llegue …"],
+        ["Quiero que vienes.", "Wunsch an andere Person → Subjuntivo: Quiero que vengas."],
+        ["Creo que sea verdad.", "Nach creo que steht der Indikativ: Creo que es verdad. Erst no creo que braucht den Subjuntivo."],
+        ["Ayer hacía mis tareas y salí.", "Einmalige, abgeschlossene Handlung → indefinido: Ayer hice mis tareas y salí."],
+        ["No me llames. → No llámame.", "Beim verneinten Befehl steht das Pronomen vorne: No me llames."],
+        ["Pienso de ti.", "pensar en: Pienso en ti."],
+        ["Me volví nervioso.", "Kurzer Gefühlszustand mit ponerse: Me puse nervioso."],
+        ["Hace tres meses que vivo aquí desde.", "Entweder hace … que oder desde hace: Vivo aquí desde hace tres meses."],
+    ]},
+]
