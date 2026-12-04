@@ -33,7 +33,7 @@ WOERTER = woerter("""
 1.2 | el recuerdo | die Erinnerung / das Souvenir | nomen m | Compré un recuerdo para mi madre. | Ich habe ein Souvenir für meine Mutter gekauft.
 1.2 | la isla | die Insel | nomen f | La isla es más grande de lo que pensé. | Die Insel ist größer, als ich dachte.
 1.2 | el país | das Land (Staat) | nomen m | ¿Qué país te gustó más? | Welches Land hat dir am besten gefallen?
-1.3 | hace (+ Zeitraum) | vor (zeitlich) | wendung | Llegué hace tres días. | Ich bin vor drei Tagen angekommen. | Die Zeitangabe steht hinter hace: hace una semana.
+1.3 | hace tres días | vor drei Tagen | wendung | Llegué hace tres días. | Ich bin vor drei Tagen angekommen. | Die Zeitangabe steht hinter hace: hace una semana.
 1.3 | el año | das Jahr | nomen m | El año pasado viajé a México. | Letztes Jahr bin ich nach Mexiko gereist. | Achtung ñ: año (Jahr) – ano (After).
 1.3 | el mes | der Monat | nomen m | Hace un mes empecé a estudiar español. | Vor einem Monat habe ich angefangen, Spanisch zu lernen.
 1.3 | la vez | das Mal | nomen f | Fue la primera vez que vi ballenas. | Es war das erste Mal, dass ich Wale gesehen habe. | Mehrzahl: las veces. una vez, dos veces.
