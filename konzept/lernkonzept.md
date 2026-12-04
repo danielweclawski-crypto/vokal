@@ -254,3 +254,6 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Suchfeld oben in der Bibliothek, ab zwei Zeichen. Sucht ohne Akzente und Satzzeichen („como“ findet „¿Cómo?“), auf Spanisch und Deutsch.
 - Durchsucht Wörter (inkl. Beispielsätze und eigener Merkhilfen), eigene Sätze, Grammatik, Lektionstitel und Dialoge, Spickzettel, Geschichten (noch gesperrte nur mit Hinweis) und Stolperfallen. Gruppiert, je Gruppe bis 8 Treffer; genaue Worttreffer zuerst.
 - Ein Treffer öffnet die passende Seite; „‹ Bibliothek“ führt zurück zur Suche. Beim Tab-Wechsel wird sie geleert.
+
+## 30. B1 eingebunden (2026-12-04)
+- Inhalte aus inhalte/spanisch/b1 (10 Kapitel, 30 Lektionen, 396 Wörter, 30 Grammatikthemen, je Kapitel ein Abschlusstest mit 8 Aufgaben). Gleiches Format wie A2, IDs mit Präfix b1. Nach A2 bietet „Heute“ B1 an; B2 ist in Arbeit.
