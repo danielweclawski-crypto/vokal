@@ -660,6 +660,7 @@ function seiteHeute(){
   html += `</div>`;
   const offenerTest = E().kapitel.filter(k => !k.dialekt && kapitelFertig(k) && !ks.kapitelTest?.[k.id]).pop();
   if (offenerTest) html += `<div class="karte"><p class="oben">Kapitel geschafft</p><p class="klein" style="margin:.2em 0 .8em">Du hast „${esc(offenerTest.titel)}“ abgeschlossen. Magst du einen kurzen Rückblick machen? Etwa 10 Aufgaben, ohne Note.</p><button class="knopf zwei" id="kap-test" data-kid="${offenerTest.id}">Rückblick starten</button></div>`;
+  if (!offenerTest && standortFaellig()) html += `<div class="karte"><p class="oben">Standortbestimmung</p><p class="klein" style="margin:.2em 0 .8em">${KS().standort?.datum ? "Seit der letzten Standortbestimmung sind einige Wochen vergangen." : "Du lernst jetzt seit einigen Wochen."} Magst du kurz schauen, wo du stehst? Etwa 12 Aufgaben quer durch alles, ohne Note.</p><div class="reihe"><button class="knopf zwei" id="standort-spaeter">Später</button><button class="knopf" id="standort-auf">Jetzt machen</button></div></div>`;
   const montag = (() => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return datumStr(d); })();
   let wocheAngebot = null;
   if (ks.wocheGesehen !== montag && Object.keys(ks.tage || {}).length) { const gestern = new Date(montag + "T12:00:00"); gestern.setDate(gestern.getDate() - 1);
@@ -677,6 +678,8 @@ function seiteHeute(){
   $("#woche-zu")?.addEventListener("click", () => { KS().wocheGesehen = montag; speichern(); aktualisieren(); });
   $("#neue-g")?.addEventListener("click", ev => { ansicht = "bibliothek"; unterAnsicht = "gesch:" + ev.currentTarget.dataset.g; zeige(); });
   $("#kap-test")?.addEventListener("click", ev => kapitelTestStarten(E().kapitel.find(k => k.id === ev.currentTarget.dataset.kid), "heute"));
+  $("#standort-auf")?.addEventListener("click", () => standortStarten("heute"));
+  $("#standort-spaeter")?.addEventListener("click", () => { const ks = KS(); ks.standort = { ...(ks.standort || {}), spaeter: heute() }; speichern(); aktualisieren(); });
   $("#niv-weiter")?.addEventListener("click", ev => { niveauWechseln(ev.currentTarget.dataset.niv); zeige(); });
   $("#extra")?.addEventListener("click", () => { const q = planHeute(); const st = KS().lektionen[q.lid] || {teile:{}}; const t = lektionsTeile(q.lid).filter(x => !st.teile?.[x]).slice(0,2); Sitzung.start(baueSitzung({ ...q, wdh:[], teile:t, neuFrei: Math.max(q.neuFrei, 5) })); });
 }
@@ -1303,7 +1306,56 @@ function kapitelTestSchritte(kap){
   return [{ typ:"testintro", kid:kap.id, anzahl:schritte.length }, ...schritte, { typ:"testende", kid:kap.id }];
 }
 function kapitelTestStarten(kap, zurueck){ Sitzung.start(kapitelTestSchritte(kap), zurueck); }
+/* ---------- Standortbestimmung ----------
+   Nach einigen Wochen (frühestens 21 Tage nach dem ersten Lerntag, mindestens 4 Lektionen) bietet „Heute“ einmal
+   einen kurzen Querschnitt an: ältere und neuere Wörter, Grammatik aus allen gelernten Themen, zwei Hörsätze.
+   Ohne Note, ohne Einfluss auf die Wiederholungsplanung. Danach alle 6 Wochen wieder, „Später“ verschiebt um 7 Tage.
+   Im Fortschritt jederzeit startbar. Ergebnis: was sitzt, was wackelt, und eine ruhige Empfehlung. */
+function ersterLerntag(){ const t = Object.keys(KS().tage || {}).sort(); return t[0] || null; }
+function tageSeit(d){ return d ? Math.floor((Date.now() - new Date(d.slice(0, 10) + "T12:00:00").getTime()) / TAG) : 0; }
+function standortMoeglich(){ const ks = KS(); return Object.values(ks.lektionen).filter(l => l.fertig).length >= 2 && Object.keys(ks.eingefuehrt).length >= 6; }
+function standortFaellig(){
+  const ks = KS(), st = ks.standort;
+  if (Object.values(ks.lektionen).filter(l => l.fertig).length < 4 || !standortMoeglich()) return false;
+  if (st?.spaeter && tageSeit(st.spaeter) < 7) return false;
+  return st?.datum ? tageSeit(st.datum) >= 42 : tageSeit(ersterLerntag()) >= 21;
+}
+function standortSchritte(){
+  const ix = index(), ks = KS(), schritte = [];
+  const woerter = Object.keys(ks.eingefuehrt).filter(w => ix.w[w] && !ix.w[w].dialekt);
+  const stab = w => ks.karten[`w:${w}:e`]?.s || 0;
+  const alt = mischen(woerter.filter(w => stab(w) > 21)), jung = mischen(woerter.filter(w => stab(w) <= 21));
+  const wahl = [...alt.slice(0, 3), ...jung.slice(0, 3)]; for (const w of mischen(woerter)) { if (wahl.length >= 6) break; if (!wahl.includes(w)) wahl.push(w); }
+  mischen(wahl).forEach(wid => { const w = ix.w[wid];
+    schritte.push({ typ:"uebung", g:{ id:"test", titel:"Wortschatz" }, u:{ typ:"uebersetzen", de:w.de, loesung:[w.es], hinweis:w.notiz || "" }, id:"test", test:{ art:"wort", ref:wid, text:`${w.es} – ${w.de}`, sicher: stab(wid) > 21 } }); });
+  const gids = mischen(Object.keys(ks.grammatik).filter(g => ks.grammatik[g]?.fertig && ix.g[g]?.uebungen?.length)).slice(0, 4);
+  gids.forEach(gid => { const g = ix.g[gid], i = Math.floor(Math.random() * g.uebungen.length);
+    schritte.push({ typ:"uebung", gid, i, test:{ art:"grammatik", ref:gid, i, text:g.titel } }); });
+  const pool = hoerPool();
+  if (pool.length >= 4) mischen(pool.filter(z => z.es.split(" ").length >= 3)).slice(0, 2).forEach(z => {
+    const andere = mischen(pool.filter(x => x.de !== z.de)).slice(0, 2).map(x => x.de);
+    schritte.push({ typ:"hoeren", art:"verstehen", es:z.es, de:z.de, optionen: mischen([z.de, ...andere]), test:{ art:"hoeren", ref:z.es, de:z.de, text:z.es } }); });
+  return [{ typ:"testintro", standort:true, anzahl:schritte.length }, ...schritte, { typ:"testende", standort:true }];
+}
+function standortStarten(zurueck){ Sitzung.start(standortSchritte(), zurueck); }
+function standortEmpfehlung(b){
+  const quote = x => x && x[1] ? x[0] / x[1] : 1, aus = [];
+  const wa = b.wortAlt, wj = b.wortNeu;
+  if (wa && wa[1] && quote(wa) < 0.6) aus.push("Ein Teil der älteren Wörter ist verblasst. Das ist normal. Wenn du magst, lerne ein paar Tage lang weniger Neues und nimm dir die Wiederholungen in Ruhe vor.");
+  if (wj && wj[1] && quote(wj) < 0.6) aus.push("Die neueren Wörter sitzen noch nicht fest. Sie kommen in den nächsten Tagen von selbst wieder, du musst nichts extra tun.");
+  if (b.grammatik && b.grammatik[1] && quote(b.grammatik) < 0.6) aus.push("Bei der Grammatik lohnt ein zweiter Blick auf die Erklärungen unten. Oft hilft schon einmal Durchlesen.");
+  if (b.hoeren && b.hoeren[1] && quote(b.hoeren) < 0.6) aus.push("Beim Hören hilft das Hörtraining in der Bibliothek. Fang ruhig mit „Langsam“ an.");
+  if (!aus.length) aus.push("Dein Stand ist solide. Du kannst im bisherigen Tempo weitermachen.");
+  return aus;
+}
 function schrittTestIntro(s, kopf){
+  if (s.standort) {
+    app(kopf + `<div class="karte"><p class="oben">Standortbestimmung</p><h2>Wo stehst du gerade?</h2>
+      <p>${s.anzahl} kurze Aufgaben quer durch alles, was du bisher gelernt hast: ältere und neuere Wörter, Grammatik und Hören.</p>
+      <p class="leise">Keine Note, keine Punkte, und deine Wiederholungsplanung bleibt unverändert. Wenn du etwas nicht weißt, tippe einfach „Weiß ich nicht“.</p></div>
+      <button class="knopf" id="ok">Los geht's</button>`);
+    $("#ok").onclick = () => Sitzung.weiter(); return;
+  }
   const kap = E().kapitel.find(k => k.id === s.kid);
   app(kopf + `<div class="karte"><p class="oben">Kapitelrückblick</p><h2>${esc(kap.titel)}</h2>
     <p>${s.anzahl} kurze Aufgaben aus dem ganzen Kapitel: Wörter, Grammatik und Sätze aus den Dialogen.</p>
@@ -1312,13 +1364,26 @@ function schrittTestIntro(s, kopf){
   $("#ok").onclick = () => Sitzung.weiter();
 }
 function schrittTestEnde(s, kopf){
-  const kap = E().kapitel.find(k => k.id === s.kid), ix = index(), erg = Sitzung.testErgebnis || [];
+  const kap = s.standort ? { titel:"Standortbestimmung", lektionen:[] } : E().kapitel.find(k => k.id === s.kid), ix = index(), erg = Sitzung.testErgebnis || [];
   const gut = erg.filter(x => x.ok), offen = erg.filter(x => !x.ok);
-  const ks = KS(); ks.kapitelTest = ks.kapitelTest || {}; ks.kapitelTest[s.kid] = { datum: heute(), offen: offen.length, gesamt: erg.length }; speichern();
+  const ks = KS();
+  let standortHtml = "";
+  if (s.standort) {
+    const zaehl = f => { const t = erg.filter(f); return [t.filter(x => x.ok).length, t.length]; };
+    const b = { wortAlt: zaehl(x => x.art === "wort" && x.sicher), wortNeu: zaehl(x => x.art === "wort" && !x.sicher), grammatik: zaehl(x => x.art === "grammatik"), hoeren: zaehl(x => x.art === "hoeren") };
+    const vorher = ks.standort?.datum;
+    ks.standort = { datum: heute(), bereiche: b, gut: gut.length, gesamt: erg.length };
+    const zeileB = (name, x) => x[1] ? `<div class="zeile"><span>${name}</span><span class="leise">${x[0] === x[1] ? "sitzt" : x[0] / x[1] >= 0.6 ? "meist sicher" : "noch wackelig"}</span></div>` : "";
+    standortHtml = `<div class="karte"><p class="oben">Dein Stand heute</p>
+      ${zeileB("Ältere Wörter", b.wortAlt)}${zeileB("Neuere Wörter", b.wortNeu)}${zeileB("Grammatik", b.grammatik)}${zeileB("Hören", b.hoeren)}
+      ${standortEmpfehlung(b).map(t => `<p class="klein" style="margin:.8em 0 0">${esc(t)}</p>`).join("")}
+      ${vorher ? `<p class="klein leise" style="margin:.8em 0 0">Letzte Standortbestimmung: ${new Date(vorher).toLocaleDateString("de-DE")}. Die nächste bietet dir „Heute“ in etwa sechs Wochen an.</p>` : `<p class="klein leise" style="margin:.8em 0 0">Die nächste bietet dir „Heute“ in etwa sechs Wochen an. Im Fortschritt kannst du jederzeit eine machen.</p>`}</div>`;
+  } else { ks.kapitelTest = ks.kapitelTest || {}; ks.kapitelTest[s.kid] = { datum: heute(), offen: offen.length, gesamt: erg.length }; }
+  speichern();
   const zeile = x => x.art === "kapitel" ? `<div class="zeile"><span class="es-k">${esc(x.text)}</span>${lautKnopf(x.text, false, true)}</div>` : `<div class="zeile"><span>${x.art === "grammatik" ? "Grammatik: " : x.art === "hoeren" ? "Hören: " : ""}<span class="${x.art === "grammatik" ? "" : "es-k"}">${esc(x.text)}</span></span>${x.art === "grammatik" ? `<button class="knopf text" style="width:auto;padding:0" data-erkl="${x.ref}">Erklärung</button>` : lautKnopf(x.art === "wort" ? ix.w[x.ref].es : x.ref, false, true)}</div>`;
   const offenEindeutig = offen.filter((x, i) => offen.findIndex(y => y.art === x.art && y.ref === x.ref) === i);
-  app(`<h1>Rückblick: ${esc(kap.titel)}</h1>
-    <div class="karte"><p class="oben">Das sitzt</p>${gut.length ? `<p style="margin:.2em 0 0">${gut.length === erg.length ? "Alles aus diesem Rückblick hast du gewusst. Das Kapitel sitzt." : `${gut.length} von ${erg.length} Aufgaben hast du sicher gelöst.`}</p>` : `<p class="leise" style="margin:.2em 0 0">Diesmal war noch nichts ganz sicher. Das ist normal direkt nach einem Kapitel, die Wiederholungen festigen es.</p>`}</div>
+  app(`<h1>${s.standort ? "Standortbestimmung" : `Rückblick: ${esc(kap.titel)}`}</h1>${standortHtml}
+    <div class="karte"><p class="oben">Das sitzt</p>${gut.length ? `<p style="margin:.2em 0 0">${gut.length === erg.length ? (s.standort ? "Alles aus dieser Standortbestimmung hast du gewusst." : "Alles aus diesem Rückblick hast du gewusst. Das Kapitel sitzt.") : `${gut.length} von ${erg.length} Aufgaben hast du sicher gelöst.`}</p>` : `<p class="leise" style="margin:.2em 0 0">${s.standort ? "Diesmal war noch nichts ganz sicher. Die Wiederholungen der nächsten Tage festigen es." : "Diesmal war noch nichts ganz sicher. Das ist normal direkt nach einem Kapitel, die Wiederholungen festigen es."}</p>`}</div>
     ${offenEindeutig.length ? `<div class="karte"><p class="oben">Noch einmal ansehen</p>${offenEindeutig.map(zeile).join("")}
       <button class="knopf" id="ueben" style="margin-top:14px">Diese Stellen jetzt üben</button></div>` : ""}
     <button class="knopf ${offenEindeutig.length ? "zwei" : ""}" id="fertig">Fertig</button>`);
@@ -1330,7 +1395,7 @@ function schrittTestEnde(s, kopf){
       if (x.art === "wort") { const w = ix.w[x.ref]; schritte.push({ typ:"uebung", g:{ id:"frei", titel:"Wortschatz" }, u:{ typ:"uebersetzen", de:w.de, loesung:[w.es], hinweis:[w.notiz, w.beispiel ? `${w.beispiel.es} – ${w.beispiel.de}` : ""].filter(Boolean).join(" ") }, id:"frei", frei:true }); }
       if (x.art === "grammatik") { schritte.push({ typ:"erklaerung", gid:x.ref }); schritte.push({ typ:"uebung", gid:x.ref, i:x.i, frei:true }); }
       if (x.art === "kapitel") schritte.push({ typ:"uebung", g:{ id:"frei", titel:kap.titel }, u:kap.abschlusstest[+x.ref], id:"frei", frei:true });
-      if (x.art === "hoeren") { schritte.push({ typ:"hoeren", art:"diktat", es:x.ref, de: kap.lektionen.flatMap(l => l.dialog || []).find(z => z.es === x.ref)?.de || "" }); }
+      if (x.art === "hoeren") { schritte.push({ typ:"hoeren", art:"diktat", es:x.ref, de: x.de || kap.lektionen.flatMap(l => l.dialog || []).find(z => z.es === x.ref)?.de || "" }); }
     });
     Sitzung.start([...schritte, { typ:"abschluss" }], Sitzung.zurueck);
   });
@@ -1795,8 +1860,16 @@ function seiteFortschritt(){
       ${tage.some(n => n > 0) ? wocheAnzeige(tage, jetzt, kurz) : `<p class="klein" style="margin:8px 0 0">Noch nichts geplant. Sobald du Wörter gelernt hast, siehst du hier, wann sie wiederkommen.</p>`}</div>
     <div class="karte">${info("Letzte 7 Tage", "Eine ruhige Zusammenfassung, ohne Punkte und ohne Serien. Montags bietet dir „Heute“ einmal den Rückblick auf die vergangene Woche an.")}${wocheHtml(wocheDaten(), true)}</div>
     ${fehlerKarteHtml()}
+    ${standortKarteHtml(info)}
     ${probleme.length ? `<div class="karte"><h3>Problemwörter</h3><p class="klein leise">Diese Wörter wurden oft vergessen. Sie kommen mit Erklärung wieder.</p>${probleme.map(wortZeile).join("")}</div>` : ""}`);
 }
+function standortKarteHtml(info){
+  const st = KS().standort;
+  return `<div class="karte">${info("Standortbestimmung", "Etwa 12 Aufgaben quer durch alles Gelernte: ältere und neuere Wörter, Grammatik, Hören. Ohne Note und ohne Einfluss auf die Wiederholungen. Nach einigen Wochen bietet „Heute“ sie von selbst an.")}
+    ${standortMoeglich() ? `<p class="klein" style="margin:0 0 10px">${st?.datum ? `Zuletzt am ${new Date(st.datum).toLocaleDateString("de-DE")}: ${st.gut} von ${st.gesamt} Aufgaben sicher.` : "Du hast noch keine gemacht."}</p><button class="knopf zwei" data-standort>Standort bestimmen</button>`
+      : `<p class="klein leise" style="margin:0">Möglich, sobald du zwei Lektionen abgeschlossen hast.</p>`}</div>`;
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-standort]")) standortStarten(ansicht); });
 function fehlerKarteHtml(){
   const liste = fehlerListe();
   const info = `<details class="info"><summary><h3>Wo es noch hakt</h3><span class="i" aria-label="Erklärung">i</span></summary><p class="klein leise">Vokal merkt sich auf deinem iPhone, wo du in den letzten Wochen öfter danebenlagst, getrennt nach Art. Jede richtige Antwort zur selben Stelle zählt wieder herunter. Das ist keine Bewertung, nur ein Wegweiser fürs gezielte Üben.</p></details>`;
