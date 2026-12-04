@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Vokal Prüfstück: Sprechen mit automatischer Rückmeldung</title>
+<style>
+  :root { --bg:#f6f4ef; --fl:#fff; --tx:#22262b; --le:#6b6f75; --ak:#2f6f5e; --ok:#2f7d4f; --fast:#b7791f; --fehl:#a33a3a; --rand:#e2ded5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.5 -apple-system, system-ui, sans-serif; background:var(--bg); color:var(--tx); padding:max(16px, env(safe-area-inset-top)) 16px 40px; }
+  h1 { font-size:1.3rem; margin:.2em 0 .6em; }
+  .karte { background:var(--fl); border:1px solid var(--rand); border-radius:14px; padding:16px; margin:12px 0; }
+  .es { font-size:1.6rem; margin:.2em 0 .4em; }
+  .leise { color:var(--le); } .klein { font-size:.9rem; }
+  button { font:inherit; border:0; border-radius:12px; padding:12px 16px; width:100%; margin:6px 0; background:var(--ak); color:#fff; }
+  button.zwei { background:#e7efe9; color:var(--ak); }
+  textarea { width:100%; font:inherit; font-size:1.2rem; padding:12px; border:2px solid var(--rand); border-radius:12px; min-height:3.2em; resize:none; }
+  textarea:focus { outline:none; border-color:var(--ak); }
+  .woerter { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .w { padding:6px 10px; border-radius:10px; background:#eee; font-size:1.1rem; }
+  .w.ok { background:#e3f1e8; color:var(--ok); }
+  .w.fast { background:#fbf0dc; color:var(--fast); }
+  .w.fehlt { background:#f6e3e3; color:var(--fehl); text-decoration:underline dotted; }
+  .w small { display:block; font-size:.75rem; }
+  .reihe { display:flex; gap:8px; } .reihe button { flex:1; }
+  code { font-size:.85rem; background:#eee; padding:1px 4px; border-radius:4px; }
+  details { margin-top:8px; }
+</style>
+</head>
+<body>
+<h1>Prüfstück: Sprechen mit automatischer Rückmeldung</h1>
+<p class="leise klein">Nur zum Ausprobieren, nicht Teil der App. Es wird nichts gespeichert und nichts verschickt.</p>
+
+<div class="karte">
+  <p class="leise klein" id="nr"></p>
+  <p class="es" id="ziel"></p>
+  <p class="leise klein" id="de"></p>
+  <div class="reihe"><button class="zwei" id="hoeren">Anhören</button><button class="zwei" id="naechster">Nächster Satz</button></div>
+</div>
+
+<div class="karte">
+  <b>Sprechen</b>
+  <p class="klein">1. Tippe auf <b>Sprechen</b>. Die Tastatur geht auf.<br>
+     2. Tippe in der Tastatur unten rechts auf das <b>Mikrofon</b> und sprich den Satz.<br>
+     3. Tippe noch einmal auf das Mikrofon (oder warte kurz). Die Rückmeldung kommt automatisch.</p>
+  <p class="klein leise">Wichtig: Die Tastatur muss auf <b>Español</b> stehen, sonst hört das iPhone Deutsch. Falls nicht: auf die Weltkugel tippen. iOS merkt sich die Wahl meistens.</p>
+  <button id="sprechen">Sprechen</button>
+  <textarea id="feld" lang="es" inputmode="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Hier erscheint, was das iPhone verstanden hat"></textarea>
+  <div id="ergebnis"></div>
+  <button class="zwei" id="leeren">Nochmal sprechen</button>
+</div>
+
+<div class="karte">
+  <b>Zum Vergleich: Spracherkennung von Safari (Web Speech API)</b>
+  <p class="klein leise">Das ist der Weg, den die App bisher nutzt. Hier siehst du ehrlich, ob er auf deinem iPhone in diesem Modus überhaupt läuft.</p>
+  <button class="zwei" id="webspeech">Mit Safari-Erkennung testen</button>
+  <p class="klein" id="ws-txt"></p>
+  <details><summary class="klein leise">Technische Angaben</summary><p class="klein" id="umgebung"></p></details>
+</div>
+
+<script>
+/* ---------- Testsätze (aus dem Kurs, Standardspanisch) ---------- */
+const SAETZE = [
+  ["Hola, buenos días.", "Hallo, guten Morgen."],
+  ["¿Dónde está el baño?", "Wo ist die Toilette?"],
+  ["Quisiera un café con leche, por favor.", "Ich hätte gern einen Milchkaffee, bitte."],
+  ["¿Cuánto cuesta?", "Wie viel kostet das?"],
+  ["Tengo dos hermanos.", "Ich habe zwei Geschwister."],
+  ["El perro está en la playa.", "Der Hund ist am Strand."],
+  ["Necesito una habitación para tres noches.", "Ich brauche ein Zimmer für drei Nächte."]
+];
+let nr = 0;
+const $ = s => document.querySelector(s);
+
+/* ---------- Bewertung: Wort für Wort gegen den Zielsatz ---------- */
+const ZAHLEN = { "0":"cero","1":"uno","2":"dos","3":"tres","4":"cuatro","5":"cinco","6":"seis","7":"siete","8":"ocho","9":"nueve","10":"diez",
+  "11":"once","12":"doce","13":"trece","14":"catorce","15":"quince","16":"dieciseis","17":"diecisiete","18":"dieciocho","19":"diecinueve","20":"veinte","30":"treinta","100":"cien" };
+const GLEICH = { un:"uno", una:"uno" };   // Diktat schreibt "1" für un/una/uno
+function ohneAkzent(t){ return t.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ñ/g, "n"); }
+function woerter(t){
+  return t.toLowerCase().normalize("NFC").replace(/[¿?¡!.,;:"“”«»()\-–—]/g, " ").split(/\s+/).filter(Boolean)
+    .map(w => { const z = ZAHLEN[w] || w; const o = ohneAkzent(z); return { roh:w, kern: GLEICH[o] || o }; });
+}
+function abstand(a, b){   // Levenshtein auf Buchstaben
+  const d = Array.from({ length:a.length+1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function aehnlich(a, b){ if (a === b) return "ok"; const n = Math.max(a.length, b.length); return n >= 4 && abstand(a, b) <= 1 || n >= 7 && abstand(a, b) <= 2 ? "fast" : null; }
+/* Ausrichtung Zielwörter <-> gehörte Wörter (wie ein Diff), damit Reihenfolge und Lücken stimmen */
+function bewerte(ziel, gehoert){
+  const Z = woerter(ziel), G = woerter(gehoert), n = Z.length, m = G.length;
+  const kosten = (z, g) => { const a = aehnlich(z.kern, g.kern); return a === "ok" ? 0 : a === "fast" ? 0.6 : 2; };
+  const D = Array.from({ length:n+1 }, () => new Array(m+1).fill(0));
+  for (let i = 1; i <= n; i++) D[i][0] = i; for (let j = 1; j <= m; j++) D[0][j] = j * 0.5;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
+    D[i][j] = Math.min(D[i-1][j] + 1, D[i][j-1] + 0.5, D[i-1][j-1] + kosten(Z[i-1], G[j-1]));
+  const ergebnis = new Array(n), extra = [];
+  let i = n, j = m;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && D[i][j] === D[i-1][j-1] + kosten(Z[i-1], G[j-1]) && kosten(Z[i-1], G[j-1]) < 2) {
+      ergebnis[i-1] = { wort:Z[i-1].roh, status: aehnlich(Z[i-1].kern, G[j-1].kern), gehoert:G[j-1].roh }; i--; j--;
+    } else if (i > 0 && D[i][j] === D[i-1][j] + 1) { ergebnis[i-1] = { wort:Z[i-1].roh, status:"fehlt" }; i--; }
+    else if (j > 0 && D[i][j] === D[i][j-1] + 0.5) { extra.unshift(G[j-1].roh); j--; }
+    else { ergebnis[i-1] = { wort:Z[i-1].roh, status:"fehlt" }; extra.unshift(G[j-1].roh); i--; j--; }
+  }
+  return { woerter:ergebnis, extra, ok: ergebnis.filter(w => w.status === "ok").length, gesamt:n };
+}
+/* Ehrliche Rückmeldung in Worten, keine Punkte, keine Note */
+function rueckmeldung(b){
+  const fast = b.woerter.filter(w => w.status === "fast"), fehlt = b.woerter.filter(w => w.status === "fehlt");
+  if (!fast.length && !fehlt.length) return "Das iPhone hat jedes Wort so verstanden, wie es dasteht.";
+  const t = [];
+  fast.forEach(w => t.push(`„${w.wort}“ kam als „${w.gehoert}“ an. Hör dir das Wort noch einmal an und sprich es deutlicher.`));
+  if (fehlt.length) t.push(`Nicht verstanden: ${fehlt.map(w => `„${w.wort}“`).join(", ")}.`);
+  if (b.extra.length) t.push(`Zusätzlich gehört: ${b.extra.map(w => `„${w}“`).join(", ")}.`);
+  t.push("Spracherkennung irrt sich auch mal. Sprich den Satz ruhig noch einmal.");
+  return t.join(" ");
+}
+function zeigeErgebnis(text){
+  if (!text.trim()) { $("#ergebnis").innerHTML = ""; return; }
+  const b = bewerte(SAETZE[nr][0], text);
+  $("#ergebnis").innerHTML = `<div class="woerter">${b.woerter.map(w =>
+      `<span class="w ${w.status}">${w.wort}${w.status === "fast" ? `<small>gehört: ${w.gehoert}</small>` : w.status === "fehlt" ? "<small>nicht gehört</small>" : ""}</span>`).join("")}</div>
+    <p class="klein">${rueckmeldung(b)}</p>`;
+}
+
+/* ---------- Weg A: iOS-Diktat in einem Textfeld ---------- */
+const feld = $("#feld");
+let ruhe;
+feld.addEventListener("input", () => { clearTimeout(ruhe); zeigeErgebnis(feld.value); });   // live mitlaufen
+$("#sprechen").onclick = () => { speechSynthesis.cancel(); feld.value = ""; zeigeErgebnis(""); feld.focus(); };   // focus im Tipp-Ereignis öffnet die Tastatur auf iOS
+$("#leeren").onclick = () => { feld.value = ""; zeigeErgebnis(""); feld.focus(); };
+
+/* ---------- Sätze und Vorlesen ---------- */
+function stimmeEs(){ const v = speechSynthesis.getVoices(); return ["es-MX","es-US","es-419","es-ES"].map(l => v.find(x => x.lang.replace("_","-") === l)).find(Boolean) || v.find(x => x.lang.startsWith("es")); }
+function zeigeSatz(){
+  $("#nr").textContent = `Satz ${nr+1} von ${SAETZE.length}`; $("#ziel").textContent = SAETZE[nr][0]; $("#de").textContent = SAETZE[nr][1];
+  feld.value = ""; zeigeErgebnis(""); $("#ws-txt").textContent = "";
+}
+$("#hoeren").onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(SAETZE[nr][0]); const s = stimmeEs(); if (s) u.voice = s; u.lang = s?.lang || "es-MX"; u.rate = 0.9; speechSynthesis.speak(u); };
+$("#naechster").onclick = () => { nr = (nr + 1) % SAETZE.length; zeigeSatz(); };
+
+/* ---------- Weg B: Web Speech API, mit ehrlicher Fehleranzeige ---------- */
+const standalone = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+$("#umgebung").innerHTML = `Home-Bildschirm-Modus: <code>${standalone ? "ja" : "nein"}</code><br>Web Speech API vorhanden: <code>${!!(window.SpeechRecognition || window.webkitSpeechRecognition)}</code><br>Browser: <code>${navigator.userAgent.replace(/[<>]/g, "")}</code>`;
+$("#webspeech").onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { $("#ws-txt").textContent = "Diese Erkennung gibt es in diesem Modus nicht."; return; }
+  const r = new SR(); r.lang = "es-MX"; r.interimResults = true; r.maxAlternatives = 1;
+  let ereignis = false, zuletzt = "";
+  const wache = setTimeout(() => { if (!ereignis) { try { r.abort(); } catch(_){} $("#ws-txt").textContent = "Nach 6 Sekunden kam keinerlei Reaktion. Genau das ist der bekannte Fehler im Home-Bildschirm-Modus."; } }, 6000);
+  r.onstart = () => { ereignis = true; $("#ws-txt").textContent = "Hört zu …"; };
+  r.onresult = e => { ereignis = true; zuletzt = [...e.results].map(x => x[0].transcript).join(" "); $("#ws-txt").textContent = `Gehört: ${zuletzt}`; };
+  r.onerror = e => { ereignis = true; clearTimeout(wache); $("#ws-txt").textContent = `Fehler: ${e.error}${e.error === "service-not-allowed" ? " (Erkennung in diesem Modus nicht erlaubt oder Siri/Diktat aus)" : e.error === "not-allowed" ? " (Mikrofon nicht erlaubt)" : ""}`; };
+  r.onend = () => { clearTimeout(wache); if (zuletzt) { $("#ws-txt").textContent = `Gehört: ${zuletzt}`; feld.value = zuletzt; zeigeErgebnis(zuletzt); } };
+  try { r.start(); } catch(e){ clearTimeout(wache); $("#ws-txt").textContent = `Start fehlgeschlagen: ${e.message}`; }
+};
+
+zeigeSatz();
+window.__test = { bewerte, rueckmeldung };   // für automatische Tests
+</script>
+</body>
+</html>
