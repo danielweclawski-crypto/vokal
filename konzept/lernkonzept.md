@@ -203,3 +203,9 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Die Lernzeit plant den Tag (Menge an Wiederholungen, Lektionsteilen, neuen Wörtern). Zusätzlich misst Vokal die echte Lernzeit (pro Schritt höchstens 3 Minuten, falls das iPhone liegen bleibt).
 - Ist die Zeit erreicht, kommt an der nächsten passenden Stelle (nach einer Wiederholungskarte, einem abgeschlossenen Teil, Hören oder Mitspielen, nie mitten in neuen Wörtern) einmal am Tag ein ruhiges Angebot: „Für heute aufhören“ oder „Weitermachen“. Keine Strafe, kein Zähler. Der Abschluss nennt die heutige Lernzeit.
 - Sicherung heißt immer vokal-sicherung.json. Eine Web-App kann auf iOS keine Datei selbst überschreiben; der feste Name erlaubt „Ersetzen“ beim Sichern in denselben Ordner, sofern iOS es anbietet.
+
+## 19. Sprechen über das iOS-Diktat (2026-12-04)
+- Ersetzt Aufnahme mit Selbst-Anhören und den Safari-Erkennungstest. Knopf „Sprechen“ öffnet ein Textfeld (lang=es), Daniel diktiert über das Tastatur-Mikrofon mit spanischer Tastatur.
+- Live-Vergleich Wort für Wort mit dem Zielsatz (Ausrichtung wie ein Text-Diff), tolerant bei Groß/klein, Satzzeichen, Akzenten, Ziffern. Zustände: erkannt (grün), ähnlich (orange, z. B. perro → pero), nicht gehört (rot), plus zusätzlich gehörte Wörter. Rückmeldung in einem Satz, keine Punkte.
+- Kommt kein passendes Wort und deutsche/englische Wörter, Hinweis „Tastatur auf Español?“. Fehlt das Mikrofon: Pfad zur Diktierfunktion, sonst laut mitsprechen.
+- Test „Versteht mich das iPhone?“ im Onboarding und in den Einstellungen. Grundlage: konzept/spracherkennung-recherche.md.

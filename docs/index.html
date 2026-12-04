@@ -155,13 +155,15 @@ p{margin:0 0 .8em}
 .gross .es{font-size:2.6rem}
 .wahlreihe{display:flex;gap:8px;flex-wrap:wrap}.wahlreihe .wahl{flex:1;min-width:120px;text-align:center;margin:4px 0;box-shadow:none;background:var(--fl2)}
 .wahlreihe .wahl.an{background:var(--ak2)}
-.aufnahme:disabled{opacity:.45;cursor:default}
-.aufnahme{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;border:0;background:var(--fehl);color:#fff;margin:14px auto 8px;cursor:pointer;
-  box-shadow:0 0 0 8px var(--fehl-bg),0 10px 24px -8px var(--fehl);transition:transform .12s}
-.aufnahme:active{transform:scale(.95)}
-.aufnahme svg{width:32px;height:32px}
-.aufnahme.laeuft{animation:puls 1.4s ease-in-out infinite}
-@keyframes puls{50%{box-shadow:0 0 0 16px var(--fehl-bg),0 10px 24px -8px var(--fehl)}}
+.diktat{margin-top:10px;font-family:inherit;font-size:1.15rem;min-height:3.2em;resize:none}
+.diktat-ergebnis:empty{display:none}
+.sw-reihe{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.sw{display:inline-flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:12px;font-size:1.1rem;font-weight:600;line-height:1.2}
+.sw small{font-size:.72rem;font-weight:400;opacity:.85}
+.sw.ok{background:var(--gut-bg);color:var(--gut)}
+.sw.fast{background:var(--fast-bg);color:var(--fast)}
+.sw.fehlt{background:var(--fehl-bg);color:var(--fehl)}
+.diktat-hilfe{margin-top:10px}.diktat-hilfe summary{cursor:pointer}
 /* Heute */
 .datum{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);margin:6px 0 2px}
 .gruss{margin-bottom:.15em}
@@ -413,42 +415,6 @@ document.addEventListener("click", e => {
   Promise.resolve(sprich(b.dataset.sprich, !!b.dataset.langsam)).finally(() => b.classList.remove("spielt"));
 });
 
-/* ---------- Aufnahme (mit Ausweichlösung) ---------- */
-const Aufnahme = {
-  strom:null, rec:null, teile:[], url:null,
-  moeglich(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); },
-  typ(){ for (const t of ["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/aac"]) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t; return ""; },
-  laeuft:false,
-  /* iOS teilt das Mikrofon zwischen Aufnahme und Spracherkennung. Darum: nie beides gleichzeitig,
-     vor der Aufnahme die Erkennung ganz ausklingen lassen, und in Teilstücken aufnehmen (timeslice),
-     damit auch bei einem holprigen Stopp Daten ankommen. */
-  async start(){
-    if (Erkennung.auslauf) { await Erkennung.auslauf; await new Promise(r => setTimeout(r, 300)); }
-    this.strom = await navigator.mediaDevices.getUserMedia({ audio:true });
-    const typ = this.typ(); this.rec = new MediaRecorder(this.strom, typ ? { mimeType:typ } : undefined);
-    this.teile = []; this.rec.ondataavailable = e => { if (e.data && e.data.size) this.teile.push(e.data); };
-    try { this.rec.start(500); } catch(_) { this.rec.start(); }
-    this.laeuft = true;
-  },
-  stopp(){
-    return new Promise((ok, fehl) => {
-      if (!this.rec) return fehl(new Error("keine Aufnahme"));
-      const zeit = setTimeout(() => fehl(new Error("Zeitüberschreitung")), 4000);
-      this.laeuft = false;
-      this.rec.onstop = () => {
-        clearTimeout(zeit); this.freigeben();
-        if (!this.teile.length) return fehl(new Error("leer"));
-        if (this.url) URL.revokeObjectURL(this.url);
-        this.url = URL.createObjectURL(new Blob(this.teile, { type:this.rec.mimeType || "audio/mp4" })); ok(this.url);
-      };
-      try { if (this.rec.state === "recording") this.rec.requestData(); } catch(_){}
-      try { this.rec.stop(); } catch(e){ clearTimeout(zeit); this.freigeben(); fehl(e); }
-    });
-  },
-  freigeben(){ this.laeuft = false; if (this.strom) this.strom.getTracks().forEach(t => t.stop()); this.strom = null; },
-  abspielen(){ return new Promise(ok => { if (!this.url) return ok(); const a = new Audio(this.url); a.onended = ok; a.onerror = ok; a.play().catch(ok); }); }
-};
-
 /* ---------- Antworten prüfen ---------- */
 const ohneAkzent = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
 const norm = s => String(s).toLowerCase().replace(/[¿?¡!.,;:…"«»()]/g, " ").replace(/\s+/g, " ").trim();
@@ -486,9 +452,7 @@ const HINWEISE = {
   bewerten:"Nicht gewusst: kommt heute noch einmal. Mühsam: kommt bald wieder. Gewusst: normaler Abstand. Leicht: längerer Abstand.",
   dialog:"Hör dir den Dialog an und lies mit. Du musst noch nicht alles verstehen. Die neuen Wörter lernst du gleich.",
   denkfrage:"Kurz raten, bevor die Erklärung kommt. Das wird nicht bewertet. Raten hilft dem Gedächtnis, auch wenn es falsch ist.",
-  sprechen:"Hör den Satz, sprich ihn nach und hör dann Original und dich direkt hintereinander. Es gibt keine Note. Die Hinweise sagen dir, worauf du achten kannst.",
-  mitsprechen:"Die Aufnahme ist gerade nicht verfügbar. Dann sprich einfach laut mit, während oder direkt nachdem du den Satz hörst.",
-  mikrofon:"iOS fragt nach dem Mikrofon, manchmal auch nach jedem Neustart der App. Die Aufnahme bleibt nur auf deinem iPhone und wird nicht gespeichert.",
+  diktat:"Beim Sprechen nutzt Vokal das Diktat deiner iPhone-Tastatur. Steht die Tastatur auf Español, versteht das iPhone Spanisch, auch ohne Internet. Grün heißt erkannt, Orange ähnlich, Rot nicht gehört. Es gibt keine Punkte und keine Note.",
   uebung:"Grammatik-Übungen kommen später in der Wiederholung zurück, damit die Regel sitzt.",
   mischrunde:"Eine Mischrunde: Hier kommen Dinge gemischt, die man leicht verwechselt. So lernst du, sie auseinanderzuhalten.",
   problem:"Dieses Wort hat sich schon öfter versteckt. Schau es dir in Ruhe noch einmal an, bevor die Abfrage kommt."
@@ -673,9 +637,8 @@ const Sitzung = {
     tag.sek = (tag.sek || 0) + d/1000; speichern(); return tag;
   },
   start(schritte, zurueck = "heute"){ this.t = Date.now(); this.zurueck = zurueck; this.aktiv = true; this.schritte = schritte; this.pos = 0; this.stat = { neu:0, wdh:0, richtig:0, lektionen:[], grammatik:[] }; zeige(); },
-  ende(){ if (this.aktiv) this.zeitBuchen(); this.aktiv = false; Erkennung.verlassen(); window.speechSynthesis?.cancel(); Aufnahme.freigeben(); ansicht = this.zurueck || "heute"; zeige(); },
+  ende(){ if (this.aktiv) this.zeitBuchen(); this.aktiv = false; window.speechSynthesis?.cancel(); ansicht = this.zurueck || "heute"; zeige(); },
   weiter(){
-    Erkennung.verlassen();
     const tag = this.zeitBuchen(), jetzt = this.schritte[this.pos], naechster = this.schritte[this.pos + 1];
     const passend = jetzt && (["teil-fertig","hoeren","mitspielen"].includes(jetzt.typ) || (jetzt.typ === "karte" && !jetzt.erstmals))
       && naechster && naechster.typ !== "abschluss" && !(naechster.typ === "karte" && naechster.erstmals);
@@ -914,136 +877,96 @@ function hoerhinweise(text){
   return h.slice(0, 3);
 }
 
-/* Optionale Spracherkennung: nur eine ehrliche Zusatz-Rückmeldung, nie eine Note */
-const Erkennung = {
-  aktiv:null, auslauf:null, klappte:false, laeuft:false,
-  verfuegbar(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); },
-  /* iOS: Bei stop() kommen oft weder Ergebnis noch Ende-Ereignis. Außerdem startet ein neuer Versuch
-     nicht, solange der alte intern noch läuft. Darum: Zwischenergebnisse merken, nach Zeitlimit selbst
-     abschließen, die alte Erkennung ausklingen lassen (auf "end" warten) und jedes Mal frisch anlegen. */
-  async hoeren(zwischen){
-    if (this.auslauf) await this.auslauf;           // vorherige Runde erst ganz beenden lassen
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    return new Promise((ok, fehl) => {
-      let r; try { r = new SR(); } catch(e){ return fehl("start"); }
-      r.lang = (stimme()?.lang) || K().meta.stimmen[0]; r.interimResults = true; r.continuous = false; r.maxAlternatives = 3;
-      let fertig = false, letzte = [], timer = [], endeOk;
-      const zuEnde = new Promise(res => endeOk = res);
-      this.auslauf = Promise.race([zuEnde, new Promise(res => setTimeout(res, 1500))]).then(() => { if (this.auslauf === lauf) this.auslauf = null; });
-      const lauf = this.auslauf;
-      const schluss = (fehler) => {
-        if (fertig) return; fertig = true; timer.forEach(clearTimeout); this.aktiv = null;
-        try { r.stop(); } catch(_){}
-        setTimeout(() => { try { r.abort(); } catch(_){} }, 600);
-        if (fehler) fehl(fehler); else if (letzte.length && letzte[0].trim()) { this.klappte = true; ok(letzte); } else fehl("nichts gehört");
-      };
-      r.onresult = e => {
-        if (fertig) return;
-        const res = e.results[e.results.length - 1];
-        letzte = [...res].map(x => x.transcript);
-        zwischen?.(letzte[0]);
-        if (res.isFinal) schluss();
-      };
-      r.onerror = e => { const f = e.error || "fehler"; schluss(f === "no-speech" || f === "aborted" ? null : f); };
-      r.onend = () => { endeOk(); schluss(); };
-      const beenden = () => { try { r.stop(); } catch(_){} timer.push(setTimeout(() => schluss(), 1500)); };
-      timer.push(setTimeout(beenden, 9000));
-      timer.push(setTimeout(() => schluss(), 12000));
-      this.aktiv = { beenden };
-      try { r.start(); } catch(e){ schluss("start"); }
-    });
-  },
-  stoppen(){ this.aktiv?.beenden(); },
-  verlassen(){ this.stoppen(); this.laeuft = false; }
-};
-function erkennungAuswerten(soll, alternativen){
-  const zerlegen = x => ohneAkzent(norm(x)).split(" ").filter(Boolean);
-  const ziel = zerlegen(soll);
-  let bestes = { treffer:-1, text:"" };
-  for (const a of alternativen) { const g = new Set(zerlegen(a)); const t = ziel.filter(w => g.has(w)).length; if (t > bestes.treffer) bestes = { treffer:t, text:a }; }
-  return { ...bestes, gesamt:ziel.length, fehlend: ziel.filter(w => !new Set(zerlegen(bestes.text)).has(w)) };
+/* ---------- Sprechen über das iOS-Diktat ----------
+   Die Safari-Spracherkennung ist in Home-Bildschirm-Apps laut Apple nicht vorgesehen (WebKit-Bug 225298).
+   Das Diktat der Tastatur funktioniert in jedem Textfeld, offline und auf Spanisch, wenn die Tastatur auf Español steht.
+   Vokal vergleicht den diktierten Text Wort für Wort mit dem Zielsatz. Keine Punkte, keine Note. */
+const ZAHLWORT = { "0":"cero","1":"uno","2":"dos","3":"tres","4":"cuatro","5":"cinco","6":"seis","7":"siete","8":"ocho","9":"nueve","10":"diez",
+  "11":"once","12":"doce","13":"trece","14":"catorce","15":"quince","16":"dieciseis","17":"diecisiete","18":"dieciocho","19":"diecinueve","20":"veinte","30":"treinta","100":"cien" };
+const GLEICHWORT = { un:"uno", una:"uno" };   // Diktat schreibt "1" für un/una/uno
+function sprechWoerter(t){
+  return String(t).toLowerCase().normalize("NFC").replace(/[¿?¡!.,;:"“”„«»()\-–—…]/g, " ").split(/\s+/).filter(Boolean)
+    .map(w => { const o = ohneAkzent(ZAHLWORT[w] || w).replace(/ñ/g, "n"); return { roh:w, kern: GLEICHWORT[o] || o }; });
+}
+function buchstabenAbstand(a, b){
+  const d = Array.from({ length:a.length+1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function wortAehnlich(a, b){ if (a === b) return "ok"; const n = Math.max(a.length, b.length), d = buchstabenAbstand(a, b); return (n >= 4 && d <= 1) || (n >= 7 && d <= 2) ? "fast" : null; }
+/* Ausrichtung Zielwörter <-> gehörte Wörter wie ein Text-Vergleich, damit fehlende und zusätzliche Wörter richtig landen */
+function sprechBewerten(ziel, gehoert){
+  const Z = sprechWoerter(ziel), G = sprechWoerter(gehoert), n = Z.length, m = G.length;
+  const kosten = (z, g) => { const a = wortAehnlich(z.kern, g.kern); return a === "ok" ? 0 : a === "fast" ? 0.6 : 2; };
+  const D = Array.from({ length:n+1 }, () => new Array(m+1).fill(0));
+  for (let i = 1; i <= n; i++) D[i][0] = i; for (let j = 1; j <= m; j++) D[0][j] = j * 0.5;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
+    D[i][j] = Math.min(D[i-1][j] + 1, D[i][j-1] + 0.5, D[i-1][j-1] + kosten(Z[i-1], G[j-1]));
+  const woerter = new Array(n), extra = [];
+  let i = n, j = m;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && kosten(Z[i-1], G[j-1]) < 2 && D[i][j] === D[i-1][j-1] + kosten(Z[i-1], G[j-1])) {
+      woerter[i-1] = { wort:Z[i-1].roh, status: wortAehnlich(Z[i-1].kern, G[j-1].kern), gehoert:G[j-1].roh }; i--; j--;
+    } else if (i > 0 && D[i][j] === D[i-1][j] + 1) { woerter[i-1] = { wort:Z[i-1].roh, status:"fehlt" }; i--; }
+    else if (j > 0 && D[i][j] === D[i][j-1] + 0.5) { extra.unshift(G[j-1].roh); j--; }
+    else { if (i > 0) { woerter[i-1] = { wort:Z[i-1].roh, status:"fehlt" }; i--; } if (j > 0) { extra.unshift(G[j-1].roh); j--; } }
+  }
+  return { woerter, extra, ok: woerter.filter(w => w.status === "ok").length, gesamt:n };
+}
+const FREMDWORT = new Set("ich und der die das ist nicht wie hallo ja nein guten morgen bitte danke the is and you hello how what are this it".split(" "));
+function sprechRueckmeldung(b){
+  const fast = b.woerter.filter(w => w.status === "fast"), fehlt = b.woerter.filter(w => w.status === "fehlt");
+  if (!fast.length && !fehlt.length) return b.extra.length ? `Alle Wörter wurden erkannt. Zusätzlich gehört: ${b.extra.map(w => `„${w}“`).join(", ")}.` : "Das iPhone hat jedes Wort so verstanden, wie es dasteht.";
+  if (!b.woerter.some(w => w.status !== "fehlt")) {
+    const fremd = b.extra.some(w => FREMDWORT.has(ohneAkzent(w)));
+    return fremd ? "Das klingt, als hätte das iPhone Deutsch oder Englisch erwartet. Steht die Tastatur auf Español? Tippe auf die Globus-Taste unten links, wähle Español und sprich noch einmal."
+                 : "Kein Wort passte zum Satz. Hör ihn dir noch einmal an und sprich ihn langsam und deutlich. Prüfe auch, ob die Tastatur auf Español steht.";
+  }
+  const t = [];
+  fast.forEach(w => t.push(`„${w.wort}“ kam als „${w.gehoert}“ an. Hör dir das Wort noch einmal an und sprich es deutlicher.`));
+  if (fehlt.length) t.push(`Nicht verstanden: ${fehlt.map(w => `„${w.wort}“`).join(", ")}.`);
+  if (b.extra.length) t.push(`Zusätzlich gehört: ${b.extra.map(w => `„${w}“`).join(", ")}.`);
+  t.push("Spracherkennung irrt sich auch mal. Sprich den Satz ruhig noch einmal.");
+  return t.join(" ");
+}
+/* Baut Knopf, Diktatfeld und Ergebnis in ein Element. Wird in der Übung, im Onboarding und in den Einstellungen benutzt. */
+function diktatPruefer(box, ziel, beiErgebnis){
+  box.innerHTML = `<button class="knopf" data-diktat-start>${ICON.mikro.replace("<svg ","<svg width=\"20\" height=\"20\" ")}Sprechen</button>
+    <textarea class="eingabe diktat" lang="es" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Hier erscheint, was das iPhone verstanden hat"></textarea>
+    <div class="diktat-ergebnis" aria-live="polite"></div>
+    <div class="reihe" data-diktat-reihe hidden><button class="knopf zwei" data-diktat-neu>Nochmal sprechen</button></div>
+    <details class="klein leise diktat-hilfe"><summary>Kein Mikrofon auf der Tastatur?</summary>
+      <p>Dann ist die Diktierfunktion aus. Schalte sie ein unter Einstellungen → Allgemein → Tastatur → Diktierfunktion. Fehlt die spanische Tastatur, füge sie dort unter „Tastaturen“ hinzu. Bis dahin kannst du einfach laut mitsprechen, die Übung klappt auch so.</p></details>`;
+  const feld = box.querySelector("textarea"), erg = box.querySelector(".diktat-ergebnis");
+  const auswerten = () => {
+    const text = feld.value;
+    box.querySelector("[data-diktat-reihe]").hidden = !text.trim();
+    if (!text.trim()) { erg.innerHTML = ""; return; }
+    const b = sprechBewerten(ziel, text);
+    erg.innerHTML = `<div class="sw-reihe">${b.woerter.map(w => `<span class="sw ${w.status}">${esc(w.wort)}${w.status === "fast" ? `<small>gehört: ${esc(w.gehoert)}</small>` : w.status === "fehlt" ? "<small>nicht gehört</small>" : ""}</span>`).join("")}</div>
+      <p class="klein">${esc(sprechRueckmeldung(b))}</p>`;
+    beiErgebnis?.(b);
+  };
+  feld.addEventListener("input", auswerten);
+  const start = () => { window.speechSynthesis?.cancel(); feld.value = ""; auswerten(); feld.focus(); };   // focus im Tipp öffnet auf iOS die Tastatur
+  box.querySelector("[data-diktat-start]").onclick = start;
+  box.querySelector("[data-diktat-neu]").onclick = start;
 }
 
 function schrittSprechen(s, kopf){
-  const ohneAufnahme = !Aufnahme.moeglich() || Sitzung.aufnahmeKaputt;
   const hinweise = hoerhinweise(s.text);
-  app(kopf + hinweis("sprechen") + (ohneAufnahme ? hinweis("mitsprechen") : hinweis("mikrofon")) +
+  app(kopf + hinweis("diktat") +
     `<div class="karte wort-vorn"><p class="oben">Sprechen</p><p class="es" style="font-size:1.9rem">${esc(s.text)}</p>${lautKnoepfe(s.text)}</div>
      <div class="kasten"><b>Worauf du achten kannst</b>${hinweise.map(x => `<p class="klein" style="margin:.4em 0 0">${x}</p>`).join("")}</div>
+     <div class="kasten"><b>So geht's</b><p class="klein" style="margin:.4em 0 0">1. Tippe auf „Sprechen“, die Tastatur öffnet sich.<br>2. Steht sie nicht auf Español, tippe auf die Globus-Taste unten links.<br>3. Tippe auf das Mikrofon der Tastatur und sprich den Satz.<br>4. Vokal zeigt dir sofort, welche Wörter das iPhone verstanden hat.</p></div>
      <div id="sp"></div>
-     ${Erkennung.verfuegbar() && !Sitzung.erkennungKaputt ? `<div id="erk-box"><button class="knopf zwei" id="erk">Versteht mich das iPhone? (Test)</button><p class="klein leise" id="erk-txt">Optional: Sprich den Satz, das iPhone schreibt auf, was es verstanden hat. Das ist keine Bewertung, Spracherkennung irrt sich oft.</p></div>` : ""}
-     <div class="reihe"><button class="knopf zwei" id="nochmal">Nochmal üben</button><button class="knopf" id="weiter">Weiter</button></div>`);
+     <div class="reihe"><button class="knopf zwei" id="nochmal">Nochmal hören</button><button class="knopf" id="weiter">Weiter</button></div>`);
   sprich(s.text);
-  const mitsprechen = (grund) => {
-    $("#sp").innerHTML = `${grund ? `<p class="leise klein">${esc(grund)}</p>` : ""}<p>Hör zu und sprich laut mit. Dann sag den Satz noch einmal allein.</p><button class="knopf" id="mit">Langsam hören und mitsprechen</button>`;
-    $("#mit").onclick = async () => { await sprich(s.text, true); await new Promise(r => setTimeout(r, 400)); await sprich(s.text); };
-  };
-  if (ohneAufnahme) mitsprechen("");
-  else {
-    $("#sp").innerHTML = `<button class="aufnahme" id="rec" aria-label="Aufnahme starten">${ICON.mikro}</button><p class="leise klein" style="text-align:center" id="rec-txt">Tippen, Satz sprechen, nochmal tippen. Danach hörst du erst das Original, dann dich.</p>`;
-    let laeuft = false, fehlversuche = 0;
-    const erkKnopf = () => $("#erk");
-    const nachFehler = (e) => {
-      fehlversuche++;
-      if (e && (e.name === "NotAllowedError" || e.name === "SecurityError")) {
-        Sitzung.aufnahmeKaputt = true;
-        return mitsprechen("Vokal darf das Mikrofon gerade nicht benutzen. Du kannst es in den iPhone-Einstellungen erlauben. Bis dahin sprichst du einfach laut mit.");
-      }
-      if (fehlversuche >= 2) {
-        $("#rec-txt").innerHTML = `Die Aufnahme bleibt gerade leer. Das liegt an iOS, nicht an dir. Du kannst es noch einmal versuchen oder einfach laut mitsprechen.<br><button class="knopf zwei" id="mit-statt">Stattdessen laut mitsprechen</button>`;
-        $("#mit-statt").onclick = () => { Sitzung.aufnahmeKaputt = true; mitsprechen(""); };
-      } else $("#rec-txt").textContent = "Die Aufnahme ist diesmal leer geblieben. Tippe einfach noch einmal auf das Mikrofon.";
-    };
-    $("#rec").onclick = async () => {
-      const knopf = $("#rec");
-      if (Erkennung.laeuft) return;   // nie gleichzeitig mit der Erkennung
-      if (!laeuft) {
-        knopf.disabled = true; if (erkKnopf()) erkKnopf().disabled = true;
-        try {
-          window.speechSynthesis?.cancel(); await Aufnahme.start(); laeuft = true;
-          knopf.classList.add("laeuft"); knopf.innerHTML = ICON.stopp; knopf.setAttribute("aria-label","Aufnahme stoppen"); $("#rec-txt").textContent = "Nimmt auf …";
-        } catch(e){ nachFehler(e); if (erkKnopf()) erkKnopf().disabled = false; }
-        if ($("#rec")) $("#rec").disabled = false;
-        return;
-      }
-      laeuft = false; knopf.classList.remove("laeuft"); knopf.innerHTML = ICON.mikro; knopf.setAttribute("aria-label","Aufnahme starten");
-      try {
-        await Aufnahme.stopp(); fehlversuche = 0;
-        $("#rec-txt").innerHTML = `<button class="knopf zwei" id="vgl">Nochmal vergleichen: Original, dann du</button><span class="klein leise">Achte auf die Punkte oben. Klingt etwas anders, nimm dich einfach noch einmal auf.</span>`;
-        const vergleichen = async () => { await sprich(s.text); await new Promise(r => setTimeout(r, 300)); await Aufnahme.abspielen(); };
-        $("#vgl").onclick = vergleichen; vergleichen();
-      } catch(e){ nachFehler(e); }
-      if (erkKnopf()) erkKnopf().disabled = false;
-    };
-  }
-  $("#erk")?.addEventListener("click", async () => {
-    const knopf = $("#erk"), txt = $("#erk-txt");
-    if (Erkennung.laeuft) { Erkennung.stoppen(); knopf.disabled = true; knopf.textContent = "Werte aus …"; return; }
-    if (Aufnahme.laeuft) { txt.textContent = "Beende zuerst die Aufnahme. Beides gleichzeitig geht auf dem iPhone nicht."; return; }
-    const marke = {}; Erkennung.laeuft = marke;
-    window.speechSynthesis?.cancel();
-    if ($("#rec")) $("#rec").disabled = true;   // Mikrofon gehört jetzt der Erkennung
-    knopf.textContent = "Fertig gesprochen"; knopf.classList.remove("zwei");
-    txt.textContent = "Ich höre zu … sprich jetzt den Satz. Tippe danach auf „Fertig gesprochen“.";
-    const zuruecksetzen = () => { if (Erkennung.laeuft === marke) Erkennung.laeuft = false; knopf.disabled = false; if ($("#rec")) $("#rec").disabled = false; knopf.classList.add("zwei"); knopf.textContent = "Nochmal testen"; };
-    try {
-      const alt = await Erkennung.hoeren(z => { txt.innerHTML = `Ich höre: <b>${esc(z)}</b>`; });
-      const r = erkennungAuswerten(s.text, alt);
-      txt.innerHTML = `Das iPhone hat verstanden: <b>${esc(r.text)}</b><br>` + (r.fehlend.length === 0 ? "Alle Wörter wurden erkannt."
-        : `${r.treffer} von ${r.gesamt} Wörtern erkannt. Nicht erkannt: <b>${esc(r.fehlend.join(", "))}</b>. Hör dir diese Stellen noch einmal langsam an.`);
-      zuruecksetzen();
-    } catch(e){
-      zuruecksetzen();
-      if (Erkennung.klappte && e !== "network") txt.textContent = "Das hat diesmal nicht geklappt. Warte zwei, drei Sekunden und tippe dann noch einmal auf „Nochmal testen“.";
-      else if (e === "not-allowed" || e === "service-not-allowed" || e === "start" || e === "audio-capture") {
-        Sitzung.erkennungKaputt = true; knopf.remove();
-        txt.textContent = "Die Spracherkennung ist auf diesem iPhone gerade nicht verfügbar. Sie braucht die Diktierfunktion (Einstellungen → Allgemein → Tastatur → Diktierfunktion) und die Erlaubnis für Spracherkennung. Für das Üben ist sie nicht nötig: Hören und Vergleichen reicht völlig.";
-      } else if (e === "network") txt.textContent = "Die Spracherkennung braucht eine Internetverbindung. Versuch es später noch einmal.";
-      else txt.textContent = "Ich habe nichts verstanden. Versuch es noch einmal, etwas lauter und näher am Mikrofon.";
-    }
-  });
-  $("#nochmal").onclick = () => { Erkennung.verlassen(); Aufnahme.freigeben(); schrittSprechen(s, kopf); };
-  $("#weiter").onclick = () => { Erkennung.verlassen(); Aufnahme.freigeben(); Sitzung.weiter(); };
+  diktatPruefer($("#sp"), s.text);
+  $("#nochmal").onclick = () => sprich(s.text);
+  $("#weiter").onclick = () => { document.activeElement?.blur(); Sitzung.weiter(); };
 }
 
 /* ---------- Hörverstehen ---------- */
@@ -1359,6 +1282,7 @@ function seiteEinstellungen(){
       ${(K().dialekte||[]).map(d => { const an = (e.dialekte||[]).includes(d.id); return `<button class="wahl ${an?"an":""}" data-dialekt="${d.id}"><b>${esc(d.name)}</b> <span class="leise klein">· ${an ? "eingeschaltet" : "aus"}</span><br><span class="klein leise">${esc(d.beschreibung)}</span></button>`; }).join("") || `<p class="leise">Für diesen Kurs gibt es noch keine Zusatzpakete.</p>`}
       <p class="klein leise">Weitere Pakete, zum Beispiel Mexikanisch, kommen bei Bedarf dazu. Ausschalten pausiert die Wörter, dein Fortschritt bleibt gespeichert.</p></div>
     <div class="karte"><h3>Reise</h3><label class="klein leise" for="reise">Reisedatum (optional)</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div><p class="klein leise" id="reise-info" style="margin:10px 0 0"></p><button class="knopf zwei" id="reise-weg"${e.reisedatum ? "" : " hidden"}>Reisedatum entfernen</button></div>
+    <div class="karte"><h3>Versteht mich das iPhone?</h3><p class="klein leise">Tastatur auf Español stellen, Mikrofon der Tastatur antippen und „Hola, ¿cómo estás?“ sagen.</p><div id="einst-diktat"></div></div>
     <div class="karte"><h3>Sicherung</h3>
       <p class="klein">Speicher geschützt: <b>${S.speicherGeschuetzt === true ? "ja" : S.speicherGeschuetzt === false ? "nein" : "unbekannt"}</b>. ${S.speicherGeschuetzt === true ? "iOS löscht deine Daten nicht von selbst." : "iOS kann Website-Daten in seltenen Fällen löschen. Sichere ab und zu."}</p>
       <p class="klein leise">Letzte Sicherung: ${S.letzterExport ? new Date(S.letzterExport).toLocaleDateString("de-DE") : "noch keine"}</p>
@@ -1382,6 +1306,7 @@ function seiteEinstellungen(){
   $("#reise").addEventListener("change", ev => reiseSetzen(ev.target.value));
   $("#reise").addEventListener("blur", ev => reiseSetzen(ev.target.value));   // iOS „Zurücksetzen“ meldet sich teils nur so
   $("#reise-weg").addEventListener("click", () => { $("#reise").value = ""; reiseSetzen(""); });
+  diktatPruefer($("#einst-diktat"), "Hola, ¿cómo estás?");
   $("#export").onclick = async () => { $("#sich-msg").textContent = (await sichern()) ? "Gesichert. Am besten liegt die Datei in iCloud Drive, dann übersteht sie auch einen Gerätewechsel." : "Sicherung abgebrochen."; };
   $("#import").onchange = async ev => {
     const f = ev.target.files[0]; if (!f) return;
@@ -1408,10 +1333,10 @@ function onboarding(){
       <label class="klein leise" for="reise">Reisedatum, falls bekannt</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div><button class="knopf" id="ok">Weiter</button>${spar}`,
     () => `<h2>Kannst du schon etwas Spanisch?</h2>
       <button class="wahl" id="null">Ich fange bei null an</button><button class="wahl" id="check">Ich kann schon etwas – kurz prüfen (10 Wörter)</button>`,
-    () => `<h2>Ton und Mikrofon</h2><p>So klingt die Stimme auf deinem Gerät:</p><button class="knopf zwei" data-sprich="Hola, me llamo Vokal. ¿Cómo estás?">${ICON.laut.replace("<svg ","<svg width=\"20\" height=\"20\" ")}Probe hören</button>
+    () => `<h2>Hören und Sprechen</h2><p>So klingt die Stimme auf deinem Gerät:</p><button class="knopf zwei" data-sprich="Hola, me llamo Vokal. ¿Cómo estás?">${ICON.laut.replace("<svg ","<svg width=\"20\" height=\"20\" ")}Probe hören</button>
       <p class="klein leise">Stimme: ${esc(stimme()?.name || "noch keine gefunden")} ${stimme() ? "("+esc(stimme().lang)+")" : ""}. Du kannst sie später in den Einstellungen wechseln.</p>
-      <p>Beim Sprechen nimmst du dich auf und hörst dich direkt nach dem Original. Dazu gibt es konkrete Hinweise, worauf du achten kannst. Bewerten musst du dich nicht. Die Aufnahme bleibt auf deinem Gerät.</p>
-      <button class="knopf zwei" id="mik">Mikrofon testen</button><p id="mik-msg" class="klein"></p><button class="knopf" id="ok">Weiter</button>`,
+      <p>Beim Sprechen nutzt Vokal das Diktat deiner Tastatur. Stell die Tastatur mit der Globus-Taste auf Español, tippe auf ihr Mikrofon und sprich. Vokal zeigt dir dann Wort für Wort, was das iPhone verstanden hat.</p>
+      <p class="klein leise">Probier es aus: Sag „Hola, ¿cómo estás?“</p><div id="ob-diktat"></div><button class="knopf" id="ok">Weiter</button>`,
     () => `<h2>Los geht's</h2><p>Du lernst gleich deine ersten drei Wörter. Neue Funktionen erklärt Vokal kurz, wenn sie zum ersten Mal auftauchen.</p><button class="knopf" id="los">Erste Wörter lernen</button>`
   ];
   app(seiten[obSchritt]());
@@ -1422,12 +1347,7 @@ function onboarding(){
   $("#reise")?.addEventListener("blur", ev => { e.reisedatum = ev.target.value; speichern(); });
   $("#null")?.addEventListener("click", weiter);
   $("#check")?.addEventListener("click", () => einstufung(weiter));
-  $("#mik")?.addEventListener("click", async () => {
-    const m = $("#mik-msg");
-    if (!Aufnahme.moeglich()) { m.textContent = "Aufnahme wird hier nicht unterstützt. Du sprichst dann einfach laut mit."; return; }
-    try { await Aufnahme.start(); m.textContent = "Sag etwas …"; setTimeout(async () => { try { await Aufnahme.stopp(); m.textContent = "Das klang so:"; await Aufnahme.abspielen(); m.textContent = "Mikrofon funktioniert."; } catch(_){ m.textContent = "Die Aufnahme hat nicht geklappt. Dann sprichst du beim Üben einfach laut mit."; } }, 2500); }
-    catch(_){ m.textContent = "Kein Zugriff aufs Mikrofon. Du kannst es später erlauben oder einfach laut mitsprechen."; }
-  });
+  if ($("#ob-diktat")) diktatPruefer($("#ob-diktat"), "Hola, ¿cómo estás?");
   $("#los")?.addEventListener("click", () => {
     e.onboarding = true; speicherSchuetzen(); speichern();
     const erste = ["w001","w002","w007"];
@@ -1456,7 +1376,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (da97524d)";
+const APP_VERSION = "04.12.2026 (4ae1f855)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
