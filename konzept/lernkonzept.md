@@ -98,7 +98,7 @@ Die Kapitel sind Situationen, keine abstrakten Themen:
 - Jedes Kapitel hat einen Dialog, Schlüsselsätze und eine **Kulturnotiz** auf Deutsch (z. B. Begrüßung, Trinkgeld, Umgangston).
 - Dominikanische Ausdrücke sind gekennzeichnet (z. B. *guagua*, *colmado*, *¿Qué lo que?*, *chin* für „ein bisschen“) und werden zusätzlich zur Standardform gelernt.
 - **Reise-Spickzettel:** wichtige Sätze nach Situation geordnet, mit Ton, auch offline nutzbar. Ein Satz kann mit einem Tipp groß angezeigt werden, um ihn jemandem zu zeigen.
-- Gibst du im Onboarding ein Reisedatum an, zieht die App die Reise-Kapitel nach vorne und sagt, was bis zur Abreise realistisch schaffbar ist.
+- Gibst du ein Reisedatum an, sagt die App auf der Startseite und in den Einstellungen, wie weit du bis zur Abreise voraussichtlich kommst (aus deinem echten Tempo, sonst aus der Lernzeit). Ab 14 Tagen vorher weist sie auf den Reise-Spickzettel hin. Die Kapitel werden NICHT umsortiert, weil sie aufeinander aufbauen (Entscheidung 2026-12-04).
 
 ## 8. Erster Start (Onboarding)
 
@@ -106,7 +106,7 @@ Kurz, ruhig, jede Frage überspringbar und später in den Einstellungen änderba
 
 1. **Willkommen:** zwei Sätze, wie Vokal funktioniert und dass es keine Punkte gibt.
 2. **Lernzeit pro Tag:** 5, 10, 20 oder 30 Minuten.
-3. **Wofür lernst du?** Reise, Alltag, beides. Optional Reisedatum.
+3. **Planst du eine Reise?** Optional Reisedatum. (Die Frage „Wofür lernst du?“ wurde am 2026-12-04 entfernt, weil sie keine Wirkung hatte.)
 4. **Vorwissen:** „Ich fange bei null an“ oder ein kurzer Einstufungs-Check mit etwa 10 Karten. Was du schon kannst, startet mit längeren Abständen.
 5. **Ton und Mikrofon:** Stimme anhören und wählen, Mikrofon einmal testen. Ohne Mikrofon geht alles außer Nachsprechen.
 6. **Gleich loslernen:** Die erste Mini-Lektion mit drei Wörtern startet sofort. Keine Erklär-Folien vorab.

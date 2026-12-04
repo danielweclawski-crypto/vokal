@@ -198,7 +198,7 @@ function md(t){
 const SPEICHER_SCHLUESSEL = "vokal:v1";
 let S;
 function standardZustand(){
-  return { version:1, kurs:"es", einstellungen:{ minuten:10, ziel:"beides", reisedatum:"", eingabe:"tippen", stimme:"", onboarding:false, dialekte:[] },
+  return { version:1, kurs:"es", einstellungen:{ minuten:10, reisedatum:"", eingabe:"tippen", stimme:"", onboarding:false, dialekte:[] },
            hinweise:{}, letzterExport:0, speicherGeschuetzt:null, installHinweis:false, kurse:{} };
 }
 function laden(){
@@ -471,6 +471,32 @@ function planHeute(){
 }
 
 /* ---------- Seite: Heute ---------- */
+/* Reisedatum: ehrliche Einschätzung, wie weit du bis zur Abreise kommst.
+   Die Kapitelreihenfolge bleibt, weil die Kapitel aufeinander aufbauen (Grammatik, Wortschatz). */
+function reiseEinschaetzung(){
+  const d = S.einstellungen.reisedatum; if (!d) return null;
+  const ziel = new Date(d + "T00:00:00"), jetzt = new Date(); jetzt.setHours(0,0,0,0);
+  const tage = Math.round((ziel - jetzt) / TAG);
+  if (isNaN(tage) || tage < 0) return null;
+  if (tage === 0) return { tage, text:"Heute geht die Reise los. ¡Buen viaje! Den Reise-Spickzettel findest du in der Bibliothek, er funktioniert auch offline." };
+  const ks = KS(), ix = index();
+  const offen = ix.reihe.filter(id => !ks.lektionen[id]?.fertig);
+  // Tempo: erst aus deinem echten Verlauf, sonst aus der Lernzeit (Lektionsteile pro Tag / Teile pro Lektion)
+  const lerntage = Object.keys(ks.tage || {}).length, fertig = ix.reihe.length - offen.length;
+  const M = S.einstellungen.minuten, teileProTag = M <= 5 ? 1 : M <= 10 ? 2 : 4;
+  const tempo = lerntage >= 5 && fertig > 0 ? fertig / lerntage : teileProTag / 3.7;
+  const tempoText = lerntage >= 5 && fertig > 0 ? "Bei deinem bisherigen Tempo" : `Bei ${M} Minuten am Tag`;
+  const schaffbar = Math.floor(tage * 6 / 7 * tempo);   // an etwa 6 von 7 Tagen üben
+  const wann = tage === 1 ? "Morgen geht die Reise los" : `Noch ${tage} Tage bis zur Reise`;
+  let text;
+  if (!offen.length) text = `${wann}. Du hast alle Lektionen abgeschlossen.`;
+  else if (schaffbar >= offen.length) text = `${wann}. ${tempoText} schaffst du bis dahin voraussichtlich alle ${offen.length} offenen Lektionen.`;
+  else if (schaffbar < 1) text = `${wann}. Bis dahin reicht es für keine ganze Lektion mehr. Nimm dir den Reise-Spickzettel in der Bibliothek vor, er hat die wichtigsten Sätze.`;
+  else { const kap = ix.lk[offen[schaffbar - 1]];
+    text = `${wann}. ${tempoText} schaffst du bis dahin etwa ${schaffbar} weitere Lektion${schaffbar===1?"":"en"}, also ungefähr bis zum Kapitel „${kap.titel}“.`; }
+  if (tage <= 14 && offen.length) text += " Für die Reise selbst hilft dir der Reise-Spickzettel in der Bibliothek.";
+  return { tage, text };
+}
 function seiteHeute(){
   const p = planHeute(), ix = index(), ks = KS();
   const l = p.lid ? ix.l[p.lid] : null, kap = p.lid ? ix.lk[p.lid] : null;
@@ -498,6 +524,8 @@ function seiteHeute(){
     html += `<button class="knopf" id="start">Beginnen</button>`;
   }
   html += `</div>`;
+  const reise = reiseEinschaetzung();
+  if (reise) html += `<div class="karte"><p class="oben">Deine Reise</p><p class="klein" style="margin:0">${esc(reise.text)}</p></div>`;
   html += `<div class="karte ruhig"><div class="zahl">${sicher}</div><div class="leise klein">${sicher === 1 ? "Wort sitzt" : "Wörter sitzen"} sicher im Langzeitgedächtnis.</div></div>`;
   app(html);
   $("#install-ok")?.addEventListener("click", () => { S.installHinweis = true; speichern(); zeige(); });
@@ -1034,7 +1062,7 @@ function seiteEinstellungen(){
     <div class="karte"><h3>Zusatzpakete</h3><p class="klein leise">Vokal lehrt lateinamerikanisches Standardspanisch. Regionale Ausdrücke kannst du hier dazunehmen. Sie kommen dann als eigene Lektionen nach und nach in deine Lerneinheiten.</p>
       ${(K().dialekte||[]).map(d => { const an = (e.dialekte||[]).includes(d.id); return `<button class="wahl ${an?"an":""}" data-dialekt="${d.id}"><b>${esc(d.name)}</b> <span class="leise klein">· ${an ? "eingeschaltet" : "aus"}</span><br><span class="klein leise">${esc(d.beschreibung)}</span></button>`; }).join("") || `<p class="leise">Für diesen Kurs gibt es noch keine Zusatzpakete.</p>`}
       <p class="klein leise">Weitere Pakete, zum Beispiel Mexikanisch, kommen bei Bedarf dazu. Ausschalten pausiert die Wörter, dein Fortschritt bleibt gespeichert.</p></div>
-    <div class="karte"><h3>Reise</h3><label class="klein leise" for="reise">Reisedatum (optional)</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div></div>
+    <div class="karte"><h3>Reise</h3><label class="klein leise" for="reise">Reisedatum (optional)</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div><p class="klein leise" style="margin:10px 0 0">${esc(reiseEinschaetzung()?.text || "Mit Datum zeigt dir die Startseite, wie weit du bis zur Abreise voraussichtlich kommst.")}</p></div>
     <div class="karte"><h3>Sicherung</h3>
       <p class="klein">Speicher geschützt: <b>${S.speicherGeschuetzt === true ? "ja" : S.speicherGeschuetzt === false ? "nein" : "unbekannt"}</b>. ${S.speicherGeschuetzt === true ? "iOS löscht deine Daten nicht von selbst." : "iOS kann Website-Daten in seltenen Fällen löschen. Sichere ab und zu."}</p>
       <p class="klein leise">Letzte Sicherung: ${S.letzterExport ? new Date(S.letzterExport).toLocaleDateString("de-DE") : "noch keine"}</p>
@@ -1047,7 +1075,7 @@ function seiteEinstellungen(){
   document.querySelectorAll("[data-dialekt]").forEach(b => b.onclick = () => { const id = b.dataset.dialekt, l = e.dialekte = e.dialekte || []; const i = l.indexOf(id); if (i >= 0) l.splice(i,1); else l.push(id); speichern(); zeige(); });
   document.querySelectorAll("[data-ein]").forEach(b => b.onclick = () => { e.eingabe = b.dataset.ein; speichern(); zeige(); });
   $("#stimme")?.addEventListener("change", ev => { e.stimme = ev.target.value; speichern(); zeige(); });
-  $("#reise").onchange = ev => { e.reisedatum = ev.target.value; speichern(); };
+  $("#reise").onchange = ev => { e.reisedatum = ev.target.value; speichern(); zeige(); };
   $("#export").onclick = async () => { $("#sich-msg").textContent = (await sichern()) ? "Gesichert. Bewahre die Datei z. B. in iCloud Drive auf." : "Sicherung abgebrochen."; };
   $("#import").onchange = async ev => {
     const f = ev.target.files[0]; if (!f) return;
@@ -1070,7 +1098,7 @@ function onboarding(){
       <p class="leise">Erster Kurs: lateinamerikanisches Standardspanisch, mit Reisesituationen aus der Dominikanischen Republik.</p><button class="knopf" id="ok">Einrichten</button>`,
     () => `<h2>Wie viel Zeit möchtest du pro Tag lernen?</h2><p class="leise">Danach richtet sich, wie viel Neues kommt. Du kannst das jederzeit ändern.</p>
       ${[5,10,20,30].map(m => `<button class="wahl ${e.minuten===m?"an":""}" data-min="${m}">${m} Minuten <span class="leise klein">· ${NEU_PRO_TAG[m]} neue Wörter</span></button>`).join("")}${spar}`,
-    () => `<h2>Wofür lernst du?</h2>${[["reise","Für eine Reise"],["alltag","Für den Alltag"],["beides","Beides"]].map(([v,t]) => `<button class="wahl ${e.ziel===v?"an":""}" data-ziel="${v}">${t}</button>`).join("")}
+    () => `<h2>Planst du eine Reise?</h2><p class="leise">Wenn du das Datum angibst, sagt dir die App auf der Startseite, wie weit du bis zur Abreise voraussichtlich kommst. Du kannst das Feld auch leer lassen.</p>
       <label class="klein leise" for="reise">Reisedatum, falls bekannt</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div><button class="knopf" id="ok">Weiter</button>${spar}`,
     () => `<h2>Kannst du schon etwas Spanisch?</h2>
       <button class="wahl" id="null">Ich fange bei null an</button><button class="wahl" id="check">Ich kann schon etwas – kurz prüfen (10 Wörter)</button>`,
@@ -1084,7 +1112,6 @@ function onboarding(){
   $("#ok")?.addEventListener("click", weiter);
   $("#skip")?.addEventListener("click", weiter);
   document.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { e.minuten = +b.dataset.min; speichern(); weiter(); });
-  document.querySelectorAll("[data-ziel]").forEach(b => b.onclick = () => { e.ziel = b.dataset.ziel; speichern(); document.querySelectorAll("[data-ziel]").forEach(x => x.classList.toggle("an", x === b)); });
   $("#reise")?.addEventListener("change", ev => { e.reisedatum = ev.target.value; speichern(); });
   $("#null")?.addEventListener("click", weiter);
   $("#check")?.addEventListener("click", () => einstufung(weiter));
@@ -1122,7 +1149,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (59e49958)";
+const APP_VERSION = "04.12.2026 (fb58b4d2)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
