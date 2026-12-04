@@ -188,3 +188,8 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - **Konkrete Hörhinweise statt Bewertung:** Zu jedem Satz erzeugt die App bis zu drei Hinweise, worauf man achten kann (gerolltes r, j wie »ch«, stummes h, ll/y, ñ, z/c als s, v wie b, qu als k, Betonung, Satzmelodie bei Fragen).
 - **Optionaler Test »Versteht mich das iPhone?«:** Wo die Spracherkennung verfügbar ist, schreibt sie auf, was sie verstanden hat, und nennt nicht erkannte Wörter. Ausdrücklich keine Bewertung, weil Spracherkennung oft irrt. Ist sie nicht verfügbar, verschwindet der Knopf.
 - **Ohne Mikrofon:** langsam hören und mitsprechen, ebenfalls ohne Note.
+
+## 16. Hörverstehen und Dialog mitspielen (2026-12-04, Daniels Wahl)
+- **Hörverstehen** nutzt nur Sätze, die Daniel schon kennt: Dialogzeilen aus Lektionen mit erledigtem Dialog und Beispielsätze eingeführter Wörter. Zwei Arten im Wechsel: Satz ohne Text hören und Bedeutung aus drei Möglichkeiten wählen; Diktat mit wortweisem Vergleich (grün richtig, gelb nur Akzent, rot fehlt). Pro Tageseinheit 1/2/3 Sätze je nach Lernzeit (5/10/≥20 Min.), am Ende der Einheit. Zusätzlich „Hörtraining“ (10 Sätze) in der Bibliothek. Kein FSRS, zuletzt gehörte Sätze kommen später wieder.
+- **Dialog mitspielen** am Ende des Sprechen-Teils jeder Lektion (überspringbar) und in der Bibliothek bei jeder Lektion. Rolle wählen, die App spricht die anderen Rollen, bei der eigenen Rolle steht der deutsche Satz, Spanisch per „Hilfe“, danach Original hören. Keine Aufnahme, keine Bewertung.
+- **Fortschritt:** Die 7-Tage-Übersicht zeigt Zeilen mit Heute/Morgen/Datum und „x Karten“ statt eines Balkendiagramms, mit Erklärung.
