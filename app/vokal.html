@@ -145,6 +145,9 @@ p{margin:0 0 .8em}
 .balken i:nth-child(1){background:var(--ak)} .balken i:nth-child(2){background:var(--fast)}
 .baustein{display:inline-block;border:0;background:var(--fl);box-shadow:var(--schatten);border-radius:12px;padding:10px 14px;margin:4px;cursor:pointer;font-size:1.08rem;font-family:var(--serif)}
 .bau-ziel{min-height:60px;border:1.5px dashed var(--li);border-radius:var(--r-klein);padding:6px;margin:12px 0}
+.blatt{position:fixed;inset:0;z-index:30;background:rgba(20,18,15,.35);display:flex;align-items:flex-end}
+.blatt-innen{background:var(--bg);width:100%;max-width:640px;margin:0 auto;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  border-radius:22px 22px 0 0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2)}
 .gross{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;justify-content:center;padding:24px;text-align:center}
 .gross .es{font-size:2.6rem}
 .wahlreihe{display:flex;gap:8px;flex-wrap:wrap}.wahlreihe .wahl{flex:1;min-width:120px;text-align:center;margin:4px 0;box-shadow:none;background:var(--fl2)}
@@ -434,6 +437,7 @@ let ansichtHalten = false;
 /* Gleiche Seite neu zeichnen, ohne nach oben zu springen (z. B. nach einer Einstellung) */
 function aktualisieren(){ const y = window.scrollY; ansichtHalten = true; try { zeige(); } finally { ansichtHalten = false; } window.scrollTo(0, y); }
 function zeige(){
+  document.querySelectorAll(".blatt").forEach(x => x.remove());
   if (!ansichtHalten) window.scrollTo(0,0);
   if (!S.einstellungen.onboarding) return onboarding();
   if (Sitzung.aktiv) { leiste(false); return Sitzung.zeigen(); }
@@ -704,6 +708,13 @@ function schrittDenkfrage(s, kopf){
     $("#ok").onclick = () => Sitzung.weiter();
   });
 }
+/* Erklärung über der Übung öffnen, ohne die Übung zu verlassen */
+function erklaerungBlatt(g){
+  const o = document.createElement("div"); o.className = "blatt"; o.setAttribute("role", "dialog");
+  o.innerHTML = `<div class="blatt-innen"><button class="knopf zwei" data-zu style="margin:0 0 14px">Zurück zur Übung</button>${grammatikHtml(g)}<button class="knopf" data-zu>Zurück zur Übung</button></div>`;
+  o.addEventListener("click", e => { if (e.target === o || e.target.closest("[data-zu]")) o.remove(); });
+  document.body.appendChild(o);
+}
 function grammatikHtml(g){
   const br = (K().bruecken||[]).filter(b => b.nach === g.id);
   return `<h2>${esc(g.titel)}</h2><p class="leise">${esc(g.kurz)}</p><div class="karte md">${md(g.erklaerung)}</div>
@@ -733,11 +744,13 @@ function schrittUebung(s, kopf){
   const id = s.id || `g:${g.id}:${s.i}`;
   const titel = s.karte ? (id.startsWith("m:") ? `Mischrunde: ${g.titel}` : `Grammatik: ${g.titel}`) : `Übung zu: ${g.titel}`;
   let html = kopf + (s.neu ? hinweis("uebung") : "") + `<p class="oben">${esc(titel)}</p><div class="karte">${uebungFrageHtml(u)}</div>`;
+  if (g.erklaerung) html += `<button class="knopf text" id="erkl-lesen" style="margin:-6px 0 4px;width:auto">Erklärung nochmal lesen</button>`;
   if (u.typ === "auswahl") html += u.optionen.map((o,i) => `<button class="wahl" data-i="${i}">${esc(o)}</button>`).join("");
   else if (u.typ === "bauen") html += `<div class="bau-ziel" id="ziel"></div><div id="vorrat">${mischen(u.loesung.map((t,i)=>[t,i])).map(([t,i]) => `<button class="baustein" data-b="${i}">${esc(t)}</button>`).join("")}</div><button class="knopf" id="pruef">Prüfen</button>`;
   else html += `<input class="eingabe" id="ein" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="es" placeholder="Antwort …">${tasten()}<button class="knopf" id="pruef">Prüfen</button><button class="knopf text" id="weiss-nicht">Weiß ich nicht</button>`;
   html += `<div id="aus"></div>`;
   app(html);
+  $("#erkl-lesen")?.addEventListener("click", () => erklaerungBlatt(g));
   const fertig = (stufe, antwort) => {
     document.querySelectorAll("#pruef,#weiss-nicht").forEach(x => x.remove());
     const satz = loesungText(u);
@@ -1114,7 +1127,11 @@ function seiteBibliothek(){
     $("#suche").oninput = zeigeTreffer; zeigeTreffer(); return;
   }
   if (art === "grammatik") {
-    app(zurueck + `<h1>Grammatik</h1><div class="karte">${k.grammatik.map(g => `<button class="liste-knopf" data-u="gr:${g.id}"><span>${esc(g.titel)}<br><span class="leise klein">${esc(g.kurz)}</span></span><span class="leise klein">${ks.grammatik[g.id]?.fertig ? "gelernt" : ""}</span></button>`).join("")}</div>`);
+    const gelernt = k.grammatik.filter(g => ks.grammatik[g.id]?.fertig);
+    const zeile = g => `<button class="liste-knopf" data-u="gr:${g.id}"><span>${esc(g.titel)}<br><span class="leise klein">${esc(g.kurz)}</span></span></button>`;
+    app(zurueck + `<h1>Grammatik</h1><p class="leise">Hier kannst du jede Erklärung jederzeit nachlesen, mit Tabellen und Beispielen zum Anhören.</p>
+      <h3>Schon gelernt</h3><div class="karte">${gelernt.length ? gelernt.map(zeile).join("") : `<p class="leise klein" style="margin:0">Noch keins. Sobald du ein Thema in einer Lektion gelernt hast, steht es hier.</p>`}</div>
+      ${gelernt.length < k.grammatik.length ? `<h3>Noch nicht dran</h3><p class="klein leise">Du kannst schon reinschauen, die Lektionen bringen sie später der Reihe nach.</p><div class="karte">${k.grammatik.filter(g => !ks.grammatik[g.id]?.fertig).map(zeile).join("")}</div>` : ""}`);
     return binden();
   }
   if (art === "gr") { app(zurueck + grammatikHtml(ix.g[id])); return binden(); }
