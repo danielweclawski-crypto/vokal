@@ -86,6 +86,12 @@ p{margin:0 0 .8em}
 .datum-feld input:not([data-leer]) + span{display:none}
 .datum-feld input[data-leer]:not(:focus),.datum-feld input[data-leer]:not(:focus)::-webkit-datetime-edit{color:transparent}
 .datum-feld input:focus + span{display:none}
+.luecke{display:inline-block;min-width:3.2em;padding:0 .25em;margin:0 .15em;border-bottom:2px solid var(--ak);color:var(--ak-dunkel);text-align:center;line-height:1.25;transition:background .2s}
+.luecke:empty::after{content:"\00a0"}
+.luecke.gut{color:var(--gut);border-color:var(--gut);background:var(--gut-bg);border-radius:6px 6px 0 0}
+.luecke.fast{color:var(--fast);border-color:var(--fast);background:var(--fast-bg);border-radius:6px 6px 0 0}
+.luecke.fehl{color:var(--gut);border-color:var(--fehl);background:var(--fehl-bg);border-radius:6px 6px 0 0}
+.luecke s{color:var(--fehl);opacity:.8;font-size:.85em}
 .eingabe:focus{border-color:var(--ak);box-shadow:0 0 0 4px var(--ak2)}
 .tasten{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .tasten button{min-width:44px;min-height:44px;padding:8px 10px;border-radius:12px;border:0;background:var(--fl);box-shadow:var(--schatten);font-size:1.1rem;font-family:var(--serif)}
@@ -651,6 +657,7 @@ function tastenAn(sel){
   document.querySelectorAll("[data-z]").forEach(b => b.addEventListener("pointerdown", e => {
     e.preventDefault(); const f = $(sel); const a = f.selectionStart ?? f.value.length, z = f.selectionEnd ?? a;
     f.value = f.value.slice(0,a) + b.dataset.z + f.value.slice(z); f.setSelectionRange(a+1, a+1); f.focus();
+    f.dispatchEvent(new Event("input", { bubbles:true }));
   }));
 }
 
@@ -702,7 +709,7 @@ function schrittErklaerung(s, kopf){
   $("#ok").onclick = () => { KS().grammatik[g.id] = { gesehen: Date.now() }; speichern(); Sitzung.weiter(); };
 }
 function uebungFrageHtml(u){
-  if (u.typ === "luecke") { const [a,b] = u.satz.split("___"); return `<p class="es-m">${esc(a)}<span style="border-bottom:2px solid var(--ak);padding:0 1.5em"> </span>${esc(b)}</p>${u.de?`<p class="leise klein">${esc(u.de)}</p>`:""}`; }
+  if (u.typ === "luecke") { const [a,b] = u.satz.split("___"); return `<p class="es-m">${esc(a)}<span class="luecke" id="luecke" aria-live="polite"></span>${esc(b)}</p>${u.de?`<p class="leise klein">${esc(u.de)}</p>`:""}`; }
   if (u.typ === "auswahl") return `<p class="es-m">${esc(u.frage)}</p>`;
   if (u.typ === "uebersetzen") return `<p class="leise klein">Übersetze ins Spanische:</p><p class="es-m">${esc(u.de)}</p>`;
   if (u.typ === "bauen") return `<p class="leise klein">Bilde den Satz:</p><p class="es-m">${esc(u.de)}</p>`;
@@ -726,6 +733,13 @@ function schrittUebung(s, kopf){
   const fertig = (stufe, antwort) => {
     document.querySelectorAll("#pruef,#weiss-nicht").forEach(x => x.remove());
     const satz = loesungText(u);
+    const lk = $("#luecke");
+    if (lk) {
+      lk.className = "luecke " + stufe;
+      const richtig = u.loesung[0];
+      lk.innerHTML = stufe === "gut" ? esc(antwort.trim() || richtig)
+        : (antwort.trim() && norm(antwort) !== norm(richtig) ? `<s>${esc(antwort.trim())}</s> ` : "") + esc(richtig);
+    }
     $("#aus").innerHTML = `<div class="rueck ${stufe}">${{gut:"Richtig.",fast:"Fast richtig.",fehl:"Noch nicht."}[stufe]}
       ${stufe!=="gut" && antwort ? `<br>Deine Antwort: <b>${esc(antwort)}</b>` : ""}<br>Lösung: <b>${esc(satz)}</b><br>${esc(u.hinweis)}</div>
       ${lautKnopf(satz)}<button class="knopf" id="ok">Weiter</button>`;
@@ -751,6 +765,8 @@ function schrittUebung(s, kopf){
     };
   } else {
     tastenAn("#ein"); const ein = $("#ein"); ein.focus();
+    const lk = $("#luecke");
+    if (lk) ein.addEventListener("input", () => { if (!lk.classList.contains("gut") && !lk.classList.contains("fast") && !lk.classList.contains("fehl")) lk.textContent = ein.value; });
     const loes = u.loesung;
     $("#pruef").onclick = () => { const r = pruefe(ein.value, loes); fertig(r.stufe, ein.value); };
     ein.addEventListener("keydown", e => { if (e.key === "Enter") $("#pruef")?.click(); });
@@ -1149,7 +1165,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (fb58b4d2)";
+const APP_VERSION = "04.12.2026 (50b0eed3)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
