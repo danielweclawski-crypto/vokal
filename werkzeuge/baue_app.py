@@ -86,5 +86,13 @@ for std in range(6, 23):
                 f"SUMMARY:Vokal · {es}", f"DESCRIPTION:{de}\\nWenn du heute schon geübt hast\\, ist alles gut. Sonst reichen ein paar Minuten.\\nhttps://danielweclawski-crypto.github.io/vokal/",
                 "URL:https://danielweclawski-crypto.github.io/vokal/", "TRANSP:TRANSPARENT",
                 "BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:{es}", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"]))
+        def falten(z):   # RFC 5545: Zeilen höchstens 75 Bytes, Fortsetzung mit Leerzeichen
+            aus, b = [], z.encode("utf-8")
+            while len(b) > 75:
+                n = 75 if not aus else 74
+                while (b[n] & 0xC0) == 0x80: n -= 1
+                aus.append(b[:n].decode("utf-8")); b = b[n:]
+            aus.append(b.decode("utf-8")); return "\r\n ".join(aus)
+        ev = ["\r\n".join(falten(z) for z in e.split("\r\n")) for e in ev]
         ics = "\r\n".join(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Vokal//Erinnerung//DE", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Vokal", *ev, "END:VCALENDAR"]) + "\r\n"
         (erinn / f"{hhmm}.ics").write_text(ics, encoding="utf-8", newline="")
