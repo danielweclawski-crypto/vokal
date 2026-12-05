@@ -1,6 +1,6 @@
 # Kursübersicht: Spanisch
 
-10 Kapitel · 30 Lektionen · 258 Wörter und Wendungen · 28 Grammatikthemen · 130 Grammatikübungen · 8 Aussprache-Lektionen
+10 Kapitel · 30 Lektionen · 277 Wörter und Wendungen · 28 Grammatikthemen · 130 Grammatikübungen · 8 Aussprache-Lektionen
 
 Der Kurs lehrt lateinamerikanisches Standardspanisch. Dialekte sind optionale Zusatzpakete (unten).
 

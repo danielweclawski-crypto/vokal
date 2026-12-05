@@ -1833,8 +1833,20 @@ function bibSucheErgebnis(eingabe){
   const k = E(), ix = index(), ks = KS(), passt = (...t) => t.some(x => suchForm(x).includes(q)), gruppen = [];
   const gr = (titel, eintraege) => { if (eintraege.length) gruppen.push({ titel, eintraege }); };
   const woerter = k.woerter.filter(w => passt(w.es, w.de, w.beispiel?.es, w.beispiel?.de, merkhilfe(w.id)));
-  const rang = w => suchForm(w.es) === q || suchForm(w.de) === q ? 0 : passt(w.es, w.de) ? 1 : 2; // genau, im Wort, nur im Beispiel/Merkhilfe
-  woerter.sort((a, b) => rang(a) - rang(b));
+  /* Rangfolge: 0 genau (auch eine Variante bei „/“ oder ohne Klammerzusatz), 1 ganzes Wort, 2 Wortanfang, 3 Wortteil, 4 nur Beispiel/Merkhilfe.
+     Bei Gleichstand zuerst niedrigeres Niveau, dann kürzerer Eintrag. So steht bei „wir“ „nosotros“ vor „wirklich“. */
+  const varianten = t => { const ohneKl = String(t || "").replace(/\([^)]*\)/g, " "); const v = [t, ohneKl, ...ohneKl.split("/")].map(suchForm).filter(Boolean);
+    return v.concat(v.map(x => x.replace(/^(der|die|das|el|la|los|las|un|una|ein|eine) /, ""))); };
+  const rang = w => {
+    if ([...varianten(w.es), ...varianten(w.de)].includes(q)) return 0;
+    const woerterVon = [w.es, w.de].flatMap(t => suchForm(t).split(" "));
+    if (woerterVon.includes(q)) return 1;
+    if (woerterVon.some(x => x.startsWith(q))) return 2;
+    return passt(w.es, w.de) ? 3 : 4;
+  };
+  const nivNr = w => { const i = NIVEAUS.findIndex(x => x[0] === ix.wortNiv[w.id]); return i < 0 ? 9 : i; };
+  const r = new Map(woerter.map(w => [w, rang(w)]));
+  woerter.sort((a, b) => r.get(a) - r.get(b) || nivNr(a) - nivNr(b) || a.es.length - b.es.length);
   gr("Wörter", woerter.map(w => ({ html: wortZeile(w) })));
   gr("Meine Sätze", (ks.eigeneSaetze || []).filter(e => passt(e.es, e.de)).map(e => ({ u:"spick", es:e.es, de:e.de })));
   gr("Grammatik", k.grammatik.filter(g => passt(g.titel, g.kurz)).map(g => ({ u:"gr:" + g.id, es:g.titel, de:g.kurz, deutsch:true })));

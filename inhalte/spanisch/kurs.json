@@ -149,7 +149,9 @@
       "w028",
       "w029",
       "w030",
-      "w032"
+      "w032",
+      "w259",
+      "w260"
      ],
      "dialog": [
       {
@@ -216,7 +218,10 @@
       "w043",
       "w044",
       "w047",
-      "w048"
+      "w048",
+      "w261",
+      "w262",
+      "w263"
      ],
      "dialog": [
       {
@@ -403,7 +408,8 @@
       "w072",
       "w073",
       "w074",
-      "w075"
+      "w075",
+      "w274"
      ],
      "dialog": [
       {
@@ -511,7 +517,9 @@
       "w085",
       "w088",
       "w090",
-      "w091"
+      "w091",
+      "w267",
+      "w268"
      ],
      "dialog": [
       {
@@ -575,7 +583,8 @@
       "w099",
       "w100",
       "w101",
-      "w102"
+      "w102",
+      "w265"
      ],
      "dialog": [
       {
@@ -629,7 +638,9 @@
       "w109",
       "w112",
       "w113",
-      "w114"
+      "w114",
+      "w264",
+      "w266"
      ],
      "dialog": [
       {
@@ -860,7 +871,9 @@
       "w134",
       "w135",
       "w144",
-      "w145"
+      "w145",
+      "w275",
+      "w276"
      ],
      "dialog": [
       {
@@ -1082,7 +1095,8 @@
       "w178",
       "w179",
       "w180",
-      "w181"
+      "w181",
+      "w277"
      ],
      "dialog": [
       {
@@ -1136,7 +1150,9 @@
       "w187",
       "w188",
       "w189",
-      "w190"
+      "w190",
+      "w269",
+      "w270"
      ],
      "dialog": [
       {
@@ -1181,7 +1197,9 @@
       "w193",
       "w194",
       "w195",
-      "w196"
+      "w196",
+      "w271",
+      "w272"
      ],
      "dialog": [
       {
@@ -1274,7 +1292,8 @@
       "w203",
       "w204",
       "w205",
-      "w206"
+      "w206",
+      "w273"
      ],
      "dialog": [
       {
@@ -18939,6 +18958,211 @@
     "es": "¡Cuidado con el sol!",
     "de": "Vorsicht mit der Sonne!"
    }
+  },
+  {
+   "id": "w259",
+   "es": "él",
+   "de": "er",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "Él es de México.",
+    "de": "Er ist aus Mexiko."
+   },
+   "notiz": "Mit Akzent: él = er. Ohne Akzent: el = der."
+  },
+  {
+   "id": "w260",
+   "es": "ella",
+   "de": "sie (eine Frau)",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "Ella es mi amiga.",
+    "de": "Sie ist meine Freundin."
+   }
+  },
+  {
+   "id": "w261",
+   "es": "nosotros / nosotras",
+   "de": "wir",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "Nosotros somos de Alemania.",
+    "de": "Wir sind aus Deutschland."
+   },
+   "notiz": "nosotras sagen nur Frauen unter sich. Wie yo wird es oft weggelassen: Somos de Alemania."
+  },
+  {
+   "id": "w262",
+   "es": "ellos / ellas",
+   "de": "sie (mehrere)",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "Ellos están en el hotel.",
+    "de": "Sie sind im Hotel."
+   },
+   "notiz": "ellas nur für eine Gruppe aus Frauen, sobald ein Mann dabei ist: ellos."
+  },
+  {
+   "id": "w263",
+   "es": "ustedes",
+   "de": "ihr / Sie (mehrere)",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "¿Ustedes están de vacaciones?",
+    "de": "Seid ihr im Urlaub?"
+   },
+   "notiz": "In Lateinamerika für mehrere Personen, egal ob man sie duzt oder siezt. Das spanische vosotros hörst du hier nicht."
+  },
+  {
+   "id": "w264",
+   "es": "y",
+   "de": "und",
+   "wortart": "konjunktion",
+   "beispiel": {
+    "es": "Café y agua, por favor.",
+    "de": "Kaffee und Wasser, bitte."
+   },
+   "notiz": "Vor i- und hi- wird y zu e: padres e hijos."
+  },
+  {
+   "id": "w265",
+   "es": "o",
+   "de": "oder",
+   "wortart": "konjunktion",
+   "beispiel": {
+    "es": "¿Café o té?",
+    "de": "Kaffee oder Tee?"
+   }
+  },
+  {
+   "id": "w266",
+   "es": "pero",
+   "de": "aber",
+   "wortart": "konjunktion",
+   "beispiel": {
+    "es": "Me gusta el café, pero no el té.",
+    "de": "Ich mag Kaffee, aber keinen Tee."
+   },
+   "notiz": "Nicht verwechseln mit perro (Hund)."
+  },
+  {
+   "id": "w267",
+   "es": "¿quién?",
+   "de": "wer?",
+   "wortart": "fragewort",
+   "beispiel": {
+    "es": "¿Quién es él?",
+    "de": "Wer ist er?"
+   },
+   "notiz": "Fragewörter tragen immer einen Akzent."
+  },
+  {
+   "id": "w268",
+   "es": "¿cuál?",
+   "de": "welcher / welche / welches?",
+   "wortart": "fragewort",
+   "beispiel": {
+    "es": "¿Cuál es tu hotel?",
+    "de": "Welches ist dein Hotel?"
+   }
+  },
+  {
+   "id": "w269",
+   "es": "el hombre",
+   "de": "der Mann",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El hombre de la recepción es muy amable.",
+    "de": "Der Mann an der Rezeption ist sehr freundlich."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w270",
+   "es": "la mujer",
+   "de": "die Frau",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "La mujer trabaja en el banco.",
+    "de": "Die Frau arbeitet in der Bank."
+   },
+   "genus": "f",
+   "notiz": "la mujer heißt auch »die Ehefrau«."
+  },
+  {
+   "id": "w271",
+   "es": "bueno / buena",
+   "de": "gut",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "La comida es muy buena.",
+    "de": "Das Essen ist sehr gut."
+   },
+   "notiz": "Vor einem männlichen Nomen wird bueno zu buen: un buen día."
+  },
+  {
+   "id": "w272",
+   "es": "malo / mala",
+   "de": "schlecht",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "Hoy hace mal tiempo.",
+    "de": "Heute ist schlechtes Wetter."
+   },
+   "notiz": "Vor einem männlichen Nomen wird malo zu mal: mal tiempo."
+  },
+  {
+   "id": "w273",
+   "es": "mucho / mucha",
+   "de": "viel",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "Hay mucha gente en la playa.",
+    "de": "Am Strand sind viele Leute."
+   },
+   "notiz": "Passt sich an: mucho dinero, mucha agua, muchos turistas. Als »sehr viel« beim Verb unverändert: Trabajo mucho."
+  },
+  {
+   "id": "w274",
+   "es": "allí",
+   "de": "dort",
+   "wortart": "adverb",
+   "beispiel": {
+    "es": "La parada está allí.",
+    "de": "Die Haltestelle ist dort."
+   }
+  },
+  {
+   "id": "w275",
+   "es": "esto",
+   "de": "das (hier)",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "¿Qué es esto?",
+    "de": "Was ist das?"
+   },
+   "notiz": "Für eine Sache, deren Namen man nicht kennt. Kein Nomen danach."
+  },
+  {
+   "id": "w276",
+   "es": "eso",
+   "de": "das (da)",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "Eso es muy caro.",
+    "de": "Das ist sehr teuer."
+   }
+  },
+  {
+   "id": "w277",
+   "es": "nuestro / nuestra",
+   "de": "unser / unsere",
+   "wortart": "pronomen",
+   "beispiel": {
+    "es": "Nuestra casa está cerca.",
+    "de": "Unser Haus ist in der Nähe."
+   },
+   "notiz": "Passt sich an die Sache an, nicht an den Besitzer: nuestros amigos, nuestras maletas."
   },
   {
    "id": "w235",

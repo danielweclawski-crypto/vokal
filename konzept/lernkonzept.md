@@ -320,3 +320,10 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Einstufung (Onboarding und je Niveau): Als bekannt markierte Wörter zählen nicht mehr als „wiederholt“, sondern eigen („… Wörter hast du in der Einstufung als bekannt markiert“).
 - A1 hat jetzt 30 Lektionen: Kapitel 9 bekam die Lektion „Sonne und Hitze“ (Schatten, stark, Tengo calor, Tengo sed, potable, ¡Cuidado!), ohne neue Grammatik wie „Missverständnisse klären“.
 - Bibliothek: Einstufungs-Link klein, linksbündig, einzeilig. Kapitelzeilen mit einzeiliger Beschreibung (Rest auf der Kapitelseite).
+
+## 43. Suche: ganze Wörter zuerst, fehlende Grundwörter ergänzt (2026-12-05)
+
+- Anlass: Daniel suchte „wir“ und fand „nosotros“ nicht. Das Wort fehlte im Kurs, und die Suche zeigte Wortteile („wirklich“) gleichrangig.
+- Rangfolge der Worttreffer: genau (auch eine Variante bei „/“, ohne Klammerzusatz, ohne Artikel) → ganzes Wort → Wortanfang → Wortteil → nur im Beispiel oder in der Merkhilfe. Bei Gleichstand das niedrigere Niveau, dann der kürzere Eintrag.
+- 19 Grundwörter in A1 ergänzt (w259–w277), verteilt auf passende Lektionen: él, ella, nosotros/nosotras, ellos/ellas, ustedes, y, o, pero, ¿quién?, ¿cuál?, el hombre, la mujer, bueno/buena, malo/mala, mucho/mucha, allí, esto, eso, nuestro/nuestra.
+- Geprüft per Liste häufiger Grundwörter (Pronomen, Konjunktionen, Fragewörter, Grundadjektive). Artikel (el, la, un, una) bleiben bewusst Grammatik, keine Karten.
