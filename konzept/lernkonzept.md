@@ -262,3 +262,6 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Frühestens 21 Tage nach dem ersten Lerntag und nach mindestens 4 Lektionen bietet „Heute“ einmal einen Querschnitt an (nicht gleichzeitig mit einem offenen Kapitelrückblick). Danach alle 6 Wochen wieder; „Später“ verschiebt um 7 Tage. Im Fortschritt jederzeit startbar, sobald zwei Lektionen geschafft sind.
 - Etwa 12 Aufgaben: 6 Wörter (je zur Hälfte ältere, also schon sichere Karten, und neuere), 4 Grammatikaufgaben aus verschiedenen gelernten Themen, 2 Hörsätze. Ohne Note, ohne Einfluss auf FSRS.
 - Ergebnis: je Bereich „sitzt“ / „meist sicher“ (ab 60 %) / „noch wackelig“, dazu eine ruhige Empfehlung je wackeligem Bereich, die offenen Stellen und „Diese Stellen jetzt üben“. Gespeichert in ks.standort.
+
+## 32. B2 eingebunden (2026-12-04)
+- Inhalte aus inhalte/spanisch/b2 (10 Kapitel, 30 Lektionen, 389 Wörter, 30 Grammatikthemen, Abschlusstests). Einige Lücken haben zwei richtige Lösungen (z. B. habría venido / hubiera venido); beide gelten, die Rückmeldung zeigt „Auch richtig: …“. C1/C2 folgen.

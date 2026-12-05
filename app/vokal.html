@@ -991,7 +991,7 @@ function schrittUebung(s, kopf){
         : (antwort.trim() && norm(antwort) !== norm(richtig) ? `<s>${esc(antwort.trim())}</s> ` : "") + esc(richtig);
     }
     $("#aus").innerHTML = `<div class="rueck ${stufe}">${{gut:"Richtig.",fast:"Fast richtig.",fehl:"Noch nicht."}[stufe]}
-      ${stufe!=="gut" && antwort ? `<br>Deine Antwort: <b>${esc(antwort)}</b>` : ""}<br>Lösung: <b>${esc(satz)}</b><br>${esc(u.hinweis)}</div>
+      ${stufe!=="gut" && antwort ? `<br>Deine Antwort: <b>${esc(antwort)}</b>` : ""}<br>Lösung: <b>${esc(satz)}</b>${u.typ === "luecke" && u.loesung.length > 1 ? `<br>Auch richtig: <b>${u.loesung.slice(1).map(esc).join(", ")}</b>` : ""}<br>${esc(u.hinweis)}</div>
       ${lautKnopf(satz)}<button class="knopf" id="ok">Weiter</button>`;
     sprich(satz);
     $("#ok").onclick = () => {
