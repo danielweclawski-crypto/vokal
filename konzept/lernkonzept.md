@@ -265,3 +265,8 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 
 ## 32. B2 eingebunden (2026-12-04)
 - Inhalte aus inhalte/spanisch/b2 (10 Kapitel, 30 Lektionen, 389 Wörter, 30 Grammatikthemen, Abschlusstests). Einige Lücken haben zwei richtige Lösungen (z. B. habría venido / hubiera venido); beide gelten, die Rückmeldung zeigt „Auch richtig: …“. C1/C2 folgen.
+
+## 33. Feinschliff nach Rückmeldung (2026-12-05)
+- Stimmenliste ohne Duplikate (iOS meldet manche Stimmen doppelt).
+- „Versteht mich das iPhone?“ und Onboarding zeigen den Testsatz vorher groß mit Anhören, dazu drei Schritte.
+- Wiederholungen im Fortschritt: nur „heute“ hervorgehoben, alle Balken gleich gefärbt, kurze Legende.

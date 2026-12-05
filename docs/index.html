@@ -160,7 +160,6 @@ details.info{margin-bottom:10px}
 .woche .n{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ak);min-height:1.3em}
 .woche .saeule{height:84px;width:14px;display:flex;align-items:flex-end;justify-content:center}
 .woche .saeule i{display:block;width:100%;min-height:10px;background:var(--ak);border-radius:5px}
-.woche .tag:not(.nah) .saeule i{background:color-mix(in srgb,var(--ak) 70%,var(--fl))}
 .woche .saeule b{display:block;width:5px;height:5px;border-radius:50%;background:var(--li)}
 .woche .wt{font-size:.72rem;font-weight:600;color:var(--tx)}.woche .tag.leer .wt{color:var(--tx3)}
 .woche .dt{font-size:.68rem;color:var(--tx3);min-height:1em}
@@ -1107,6 +1106,7 @@ function sprechRueckmeldung(b){
   return t.join(" ");
 }
 /* Baut Knopf, Diktatfeld und Ergebnis in ein Element. Wird in der Übung, im Onboarding und in den Einstellungen benutzt. */
+function diktatZiel(satz){ return `<div class="kasten" style="text-align:center"><p class="es-m" style="margin:.1em 0 .3em;font-size:1.35rem">${esc(satz)}</p><div style="display:flex;justify-content:center;gap:6px">${lautKnopf(satz)}${lautKnopf(satz, true)}</div></div>`; }
 function diktatPruefer(box, ziel, beiErgebnis){
   box.innerHTML = `<button class="knopf" data-diktat-start>${ICON.mikro.replace("<svg ","<svg width=\"20\" height=\"20\" ")}Sprechen</button>
     <textarea class="eingabe diktat" lang="es" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Hier erscheint, was das iPhone verstanden hat"></textarea>
@@ -1857,7 +1857,7 @@ function seiteFortschritt(){
     <div class="karte">
       ${info("Wiederholungen", "Jede gelernte Karte kommt nach einer Weile zurück, damit du sie nicht vergisst. Vokal plant sie automatisch in deine Tageseinheit ein, du musst dir nichts merken. „Heute“ enthält auch Karten, die schon früher fällig waren.")}
       <p class="klein leise" style="margin:0 0 4px">So viele Karten kommen in den nächsten Tagen zurück.</p>
-      ${tage.some(n => n > 0) ? wocheAnzeige(tage, jetzt, kurz) : `<p class="klein" style="margin:8px 0 0">Noch nichts geplant. Sobald du Wörter gelernt hast, siehst du hier, wann sie wiederkommen.</p>`}</div>
+      ${tage.some(n => n > 0) ? wocheAnzeige(tage, jetzt, kurz) + `<p class="klein leise" style="margin:10px 0 0">Die Zahl über dem Balken ist die Anzahl Karten. Heute ist hervorgehoben, ein Punkt heißt: an diesem Tag kommt nichts.</p>` : `<p class="klein" style="margin:8px 0 0">Noch nichts geplant. Sobald du Wörter gelernt hast, siehst du hier, wann sie wiederkommen.</p>`}</div>
     <div class="karte">${info("Letzte 7 Tage", "Eine ruhige Zusammenfassung, ohne Punkte und ohne Serien. Montags bietet dir „Heute“ einmal den Rückblick auf die vergangene Woche an.")}${wocheHtml(wocheDaten(), true)}</div>
     ${fehlerKarteHtml()}
     ${standortKarteHtml(info)}
@@ -1891,7 +1891,7 @@ function wocheAnzeige(tage, jetzt, kurz){
   const wt = ["So","Mo","Di","Mi","Do","Fr","Sa"], maxT = Math.max(1, ...tage);
   return `<div class="woche">${tage.map((n,i) => { const d = new Date(jetzt + i*TAG);
     const name = i === 0 ? "Heute" : i === 1 ? "Morgen" : `${wt[d.getDay()]}, ${d.getDate()}.`;
-    return `<div class="tag ${i < 2 ? "nah" : ""} ${n ? "" : "leer"}" aria-label="${name}: ${n ? kurz(n) : "keine Karten"}">
+    return `<div class="tag ${i === 0 ? "nah" : ""} ${n ? "" : "leer"}" aria-label="${name}: ${n ? kurz(n) : "keine Karten"}">
       <span class="n">${n || ""}</span><span class="saeule">${n ? `<i style="height:${Math.max(12, Math.round(n/maxT*100))}%"></i>` : `<b></b>`}</span>
       <span class="wt">${wt[d.getDay()]}</span><span class="dt">${i === 0 ? "heute" : i === 1 ? "morgen" : d.getDate() + "."}</span></div>`; }).join("")}</div>`;
 }
@@ -1911,7 +1911,9 @@ async function sichern(){
 }
 function seiteEinstellungen(){
   const e = S.einstellungen;
-  const st = stimmen.filter(v => v.lang.toLowerCase().startsWith("es"));
+  // iOS meldet manche Stimmen doppelt (gleicher Name, andere interne Kennung). Gleiche Name+Sprache nur einmal zeigen, die gewählte bleibt.
+  const st = stimmen.filter(v => v.lang.toLowerCase().startsWith("es"))
+    .filter((v, i, a) => { const gleich = a.filter(x => x.name === v.name && x.lang === v.lang); const behalte = gleich.find(x => x.voiceURI === e.stimme) || gleich[0]; return behalte === v; });
   app(`<h1>Einstellungen</h1>
     <div class="karte"><h3>Lernzeit pro Tag</h3><div class="wahlreihe">${[5,10,20,30].map(m => `<button class="wahl ${e.minuten===m?"an":""}" data-min="${m}">${m} Min.</button>`).join("")}</div>
       <p class="klein leise">Bestimmt, wie viel Vokal für einen Tag plant (${NEU_PRO_TAG[e.minuten]} neue Wörter). Ist die Zeit um, bietet Vokal dir an der nächsten passenden Stelle an aufzuhören. Weitermachen darfst du immer, es gibt keine Strafe und keinen Zähler.</p></div>
@@ -1927,7 +1929,8 @@ function seiteEinstellungen(){
       ${(K().dialekte||[]).map(d => { const an = (e.dialekte||[]).includes(d.id); return `<button class="wahl ${an?"an":""}" data-dialekt="${d.id}"><b>${esc(d.name)}</b> <span class="leise klein">· ${an ? "eingeschaltet" : "aus"}</span><br><span class="klein leise">${esc(d.beschreibung)}</span></button>`; }).join("") || `<p class="leise">Für diesen Kurs gibt es noch keine Zusatzpakete.</p>`}
       <p class="klein leise">Weitere Pakete, zum Beispiel Mexikanisch, kommen bei Bedarf dazu. Ausschalten pausiert die Wörter, dein Fortschritt bleibt gespeichert.</p></div>
     <div class="karte"><h3>Reise</h3><label class="klein leise" for="reise">Reisedatum (optional)</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div><p class="klein leise" id="reise-info" style="margin:10px 0 0"></p><button class="knopf zwei" id="reise-weg"${e.reisedatum ? "" : " hidden"}>Reisedatum entfernen</button></div>
-    <div class="karte"><h3>Versteht mich das iPhone?</h3><p class="klein leise">Tastatur auf Español stellen, Mikrofon der Tastatur antippen und „Hola, ¿cómo estás?“ sagen.</p><div id="einst-diktat"></div></div>
+    <div class="karte"><h3>Versteht mich das iPhone?</h3><p class="klein leise">Hier prüfst du, ob das iPhone dein Spanisch versteht. Sprich dazu diesen Satz:</p>${diktatZiel("Hola, ¿cómo estás?")}
+      <p class="klein leise">So geht's: 1. „Sprechen“ tippen. 2. Tastatur auf Español stellen (Globus-Taste). 3. Mikrofon der Tastatur antippen und den Satz sagen. Danach siehst du Wort für Wort, was verstanden wurde.</p><div id="einst-diktat"></div></div>
     <div class="karte"><h3>Sicherung</h3>
       <p class="klein">Speicher geschützt: <b>${S.speicherGeschuetzt === true ? "ja" : S.speicherGeschuetzt === false ? "nein" : "unbekannt"}</b>. ${S.speicherGeschuetzt === true ? "iOS löscht deine Daten nicht von selbst." : "iOS kann Website-Daten in seltenen Fällen löschen. Sichere ab und zu."}</p>
       <p class="klein leise">Letzte Sicherung: ${S.letzterExport ? new Date(S.letzterExport).toLocaleDateString("de-DE") : "noch keine"}</p>
@@ -1981,7 +1984,7 @@ function onboarding(){
     () => `<h2>Hören und Sprechen</h2><p>So klingt die Stimme auf deinem Gerät:</p><button class="knopf zwei" data-sprich="Hola, me llamo Vokal. ¿Cómo estás?">${ICON.laut.replace("<svg ","<svg width=\"20\" height=\"20\" ")}Probe hören</button>
       <p class="klein leise">Stimme: ${esc(stimme()?.name || "noch keine gefunden")} ${stimme() ? "("+esc(stimme().lang)+")" : ""}. Du kannst sie später in den Einstellungen wechseln.</p>
       <p>Beim Sprechen nutzt Vokal das Diktat deiner Tastatur. Stell die Tastatur mit der Globus-Taste auf Español, tippe auf ihr Mikrofon und sprich. Vokal zeigt dir dann Wort für Wort, was das iPhone verstanden hat.</p>
-      <p class="klein leise">Probier es aus: Sag „Hola, ¿cómo estás?“</p><div id="ob-diktat"></div><button class="knopf" id="ok">Weiter</button>`,
+      <p class="klein leise">Probier es aus und sprich diesen Satz:</p>${diktatZiel("Hola, ¿cómo estás?")}<div id="ob-diktat"></div><button class="knopf" id="ok">Weiter</button>`,
     () => `<h2>Los geht's</h2><p>Du lernst gleich deine ersten drei Wörter. Neue Funktionen erklärt Vokal kurz, wenn sie zum ersten Mal auftauchen.</p><button class="knopf" id="los">Erste Wörter lernen</button>`
   ];
   app(seiten[obSchritt]());
@@ -2021,7 +2024,7 @@ async function speicherSchuetzen(){
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "04.12.2026 (11c0bced)";
+const APP_VERSION = "05.12.2026 (328a59fa)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
