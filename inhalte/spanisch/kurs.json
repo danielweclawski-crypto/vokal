@@ -63632,6 +63632,1589 @@
    ]
   }
  ],
+ "rollenspiele": [
+  {
+   "id": "rollenspiele-do",
+   "name": "Reise-Rollenspiele Dominikanische Republik",
+   "beschreibung": "Acht Gespräche in Standardspanisch: Taxi, Restaurant, Hotel, Apotheke. Du übernimmst deine Rolle, die App spricht die andere.",
+   "szenen": [
+    {
+     "id": "rs-taxi1",
+     "bereich": "Taxi",
+     "titel": "Vom Flughafen ins Hotel",
+     "ziel": "Du kommst in Punta Cana an und nimmst ein Taxi zu deinem Hotel. Kläre den Preis vor der Fahrt.",
+     "saetze": [
+      [
+       "¿Cuánto cuesta ir a …?",
+       "Wie viel kostet es nach …?"
+      ],
+      [
+       "¿Es precio fijo?",
+       "Ist das ein Festpreis?"
+      ],
+      [
+       "¿Acepta tarjeta?",
+       "Nehmen Sie Karte?"
+      ]
+     ],
+     "vor_ort": [
+      [
+       "¿Pa' dónde va?",
+       "= ¿Para dónde va? Wohin fahren Sie? Das »para« wird oft zu »pa'« verkürzt."
+      ],
+      [
+       "Son treinta dólares.",
+       "Am Flughafen nennen Fahrer den Preis oft in US-Dollar. Frag ruhig nach Pesos."
+      ]
+     ],
+     "schritte": [
+      {
+       "typ": "sie",
+       "sprecher": "Taxista",
+       "es": "Buenas tardes. ¿Taxi?",
+       "de": "Guten Tag. Taxi?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag ja und dass du zum Hotel Coral in Bávaro willst.",
+       "optionen": [
+        {
+         "es": "Sí, por favor. Al hotel Coral, en Bávaro.",
+         "de": "Ja, bitte. Zum Hotel Coral in Bávaro.",
+         "passt": true,
+         "rueck": "Kurz und klar: Ziel und Ort."
+        },
+        {
+         "es": "Sí, estoy en el hotel Coral.",
+         "de": "Ja, ich bin im Hotel Coral.",
+         "passt": false,
+         "rueck": "»Estoy en« heißt »ich bin in«. Du willst aber erst dorthin: »al hotel«."
+        },
+        {
+         "es": "No, gracias. Voy a pie.",
+         "de": "Nein danke. Ich gehe zu Fuß.",
+         "passt": false,
+         "rueck": "Damit lehnst du das Taxi ab."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Taxista",
+       "es": "Muy bien. ¿Tiene equipaje?",
+       "de": "Sehr gut. Haben Sie Gepäck?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass du zwei Koffer hast.",
+       "optionen": [
+        {
+         "es": "Sí, tengo dos maletas.",
+         "de": "Ja, ich habe zwei Koffer.",
+         "passt": true,
+         "rueck": "Genau: tener + Anzahl + Sache."
+        },
+        {
+         "es": "Sí, son dos horas.",
+         "de": "Ja, es sind zwei Stunden.",
+         "passt": false,
+         "rueck": "»Horas« sind Stunden, nicht Koffer. Koffer heißt »maletas«."
+        },
+        {
+         "es": "Sí, hay dos hoteles.",
+         "de": "Ja, es gibt zwei Hotels.",
+         "passt": false,
+         "rueck": "Das beantwortet die Frage nach dem Gepäck nicht."
+        }
+       ]
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag nach dem Preis, bevor ihr losfahrt.",
+       "optionen": [
+        {
+         "es": "¿Cuánto cuesta el viaje?",
+         "de": "Wie viel kostet die Fahrt?",
+         "passt": true,
+         "rueck": "Vor der Fahrt fragen ist dort üblich und klug."
+        },
+        {
+         "es": "¿Cuánto tiempo tiene?",
+         "de": "Wie viel Zeit haben Sie?",
+         "passt": false,
+         "rueck": "Das fragt nach seiner Zeit, nicht nach dem Preis."
+        },
+        {
+         "es": "¿Dónde está el viaje?",
+         "de": "Wo ist die Fahrt?",
+         "passt": false,
+         "rueck": "»¿Dónde?« fragt nach dem Ort. Für den Preis: »¿Cuánto cuesta?«"
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Taxista",
+       "es": "Son treinta dólares.",
+       "de": "Das sind dreißig Dollar."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag, wie viel das in Pesos ist.",
+       "optionen": [
+        {
+         "es": "¿Cuánto es en pesos?",
+         "de": "Wie viel ist das in Pesos?",
+         "passt": true,
+         "rueck": "So vergleichst du gut, wenn du Pesos dabei hast."
+        },
+        {
+         "es": "¿Tiene pesos?",
+         "de": "Haben Sie Pesos?",
+         "passt": false,
+         "rueck": "Damit fragst du, ob er Pesos besitzt, nicht nach dem Preis in Pesos."
+        },
+        {
+         "es": "Son treinta pesos.",
+         "de": "Das sind dreißig Pesos.",
+         "passt": false,
+         "rueck": "Du wiederholst den Preis in einer anderen Währung. Das ist kein Nachfragen."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Taxista",
+       "es": "Más o menos mil ochocientos pesos.",
+       "de": "Ungefähr tausendachthundert Pesos."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass das in Ordnung ist, und frag, ob er Karte nimmt.",
+       "optionen": [
+        {
+         "es": "Está bien. ¿Acepta tarjeta?",
+         "de": "In Ordnung. Nehmen Sie Karte?",
+         "passt": true,
+         "rueck": "Gut: zustimmen und gleich die Zahlung klären."
+        },
+        {
+         "es": "Está bien. ¿Tiene una tarjeta postal?",
+         "de": "In Ordnung. Haben Sie eine Postkarte?",
+         "passt": false,
+         "rueck": "»Tarjeta postal« ist eine Postkarte. Für die Zahlung reicht »tarjeta«."
+        },
+        {
+         "es": "Está mal. ¿Acepta tarjeta?",
+         "de": "Das ist schlecht. Nehmen Sie Karte?",
+         "passt": false,
+         "rueck": "»Está mal« heißt »das ist schlecht«. Zustimmen: »Está bien«."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Taxista",
+       "es": "Lo siento, solo efectivo.",
+       "de": "Tut mir leid, nur bar."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass das kein Problem ist und du bar zahlst.",
+       "optionen": [
+        {
+         "es": "No hay problema, pago en efectivo.",
+         "de": "Kein Problem, ich zahle bar.",
+         "passt": true,
+         "rueck": "Freundlich und klar."
+        },
+        {
+         "es": "No hay problema, pago con tarjeta.",
+         "de": "Kein Problem, ich zahle mit Karte.",
+         "passt": false,
+         "rueck": "Er hat gerade gesagt: nur bar."
+        },
+        {
+         "es": "No hay problema, no pago.",
+         "de": "Kein Problem, ich zahle nicht.",
+         "passt": false,
+         "rueck": "Das würde die Fahrt schnell beenden."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Taxista",
+       "es": "Perfecto. Vamos.",
+       "de": "Perfekt. Fahren wir."
+      }
+     ]
+    },
+    {
+     "id": "rs-taxi2",
+     "bereich": "Taxi",
+     "titel": "In der Stadt unterwegs",
+     "ziel": "Du bist in Santo Domingo und willst zur Zona Colonial. Unterwegs bittest du den Fahrer, langsamer zu fahren, und am Ende um eine Quittung.",
+     "saetze": [
+      [
+       "Lléveme a …, por favor.",
+       "Bringen Sie mich bitte zu …"
+      ],
+      [
+       "Más despacio, por favor.",
+       "Langsamer, bitte."
+      ],
+      [
+       "Pare aquí, por favor.",
+       "Halten Sie bitte hier."
+      ],
+      [
+       "¿Me da un recibo?",
+       "Geben Sie mir eine Quittung?"
+      ]
+     ],
+     "vor_ort": [
+      [
+       "Ahorita llegamos.",
+       "»Gleich sind wir da.« »Ahorita« kann in der Dominikanischen Republik fünf Minuten oder deutlich länger bedeuten."
+      ],
+      [
+       "¿Le dejo aquí?",
+       "Soll ich Sie hier rauslassen? Ganz normales Spanisch, nur schnell gesprochen."
+      ]
+     ],
+     "schritte": [
+      {
+       "typ": "sie",
+       "sprecher": "Taxista",
+       "es": "Buenos días. ¿A dónde vamos?",
+       "de": "Guten Morgen. Wohin fahren wir?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Bitte ihn, dich zur Zona Colonial zu bringen.",
+       "optionen": [
+        {
+         "es": "A la Zona Colonial, por favor.",
+         "de": "Zur Zona Colonial, bitte.",
+         "passt": true,
+         "rueck": "Mehr braucht es nicht."
+        },
+        {
+         "es": "Estoy en la Zona Colonial.",
+         "de": "Ich bin in der Zona Colonial.",
+         "passt": false,
+         "rueck": "Das sagt, wo du bist, nicht wohin du willst."
+        },
+        {
+         "es": "¿Dónde está la Zona Colonial?",
+         "de": "Wo ist die Zona Colonial?",
+         "passt": false,
+         "rueck": "Eine Frage nach dem Weg. Dem Taxifahrer sagst du einfach das Ziel."
+        }
+       ]
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag, wie lange die Fahrt ungefähr dauert.",
+       "optionen": [
+        {
+         "es": "¿Cuánto tiempo tarda más o menos?",
+         "de": "Wie lange dauert es ungefähr?",
+         "passt": true,
+         "rueck": "»Tardar« heißt »dauern, brauchen«."
+        },
+        {
+         "es": "¿Cuánto cuesta más o menos?",
+         "de": "Wie viel kostet es ungefähr?",
+         "passt": false,
+         "rueck": "Das fragt nach dem Preis, nicht nach der Zeit."
+        },
+        {
+         "es": "¿Qué hora es?",
+         "de": "Wie spät ist es?",
+         "passt": false,
+         "rueck": "Das fragt nach der Uhrzeit."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Taxista",
+       "es": "Unos veinte minutos, depende del tráfico.",
+       "de": "Etwa zwanzig Minuten, je nach Verkehr."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Der Fahrer fährt sehr schnell. Bitte ihn freundlich, langsamer zu fahren.",
+       "optionen": [
+        {
+         "es": "Más despacio, por favor.",
+         "de": "Langsamer, bitte.",
+         "passt": true,
+         "rueck": "Kurz, höflich und überall verstanden."
+        },
+        {
+         "es": "Más rápido, por favor.",
+         "de": "Schneller, bitte.",
+         "passt": false,
+         "rueck": "Das Gegenteil von dem, was du willst."
+        },
+        {
+         "es": "Más tarde, por favor.",
+         "de": "Später, bitte.",
+         "passt": false,
+         "rueck": "»Más tarde« heißt »später«, nicht »langsamer«."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Taxista",
+       "es": "Claro, disculpe. Ya casi llegamos.",
+       "de": "Klar, Entschuldigung. Wir sind fast da."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Bitte ihn, hier an der Ecke zu halten.",
+       "optionen": [
+        {
+         "es": "Pare aquí en la esquina, por favor.",
+         "de": "Halten Sie bitte hier an der Ecke.",
+         "passt": true,
+         "rueck": "»Pare« ist die höfliche Aufforderung von parar."
+        },
+        {
+         "es": "Para mí la esquina, por favor.",
+         "de": "Für mich die Ecke, bitte.",
+         "passt": false,
+         "rueck": "»Para mí« heißt »für mich«. Halten: »Pare aquí«."
+        },
+        {
+         "es": "Siga todo recto, por favor.",
+         "de": "Fahren Sie bitte geradeaus weiter.",
+         "passt": false,
+         "rueck": "Damit fährt er weiter, statt anzuhalten."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Taxista",
+       "es": "Son cuatrocientos pesos.",
+       "de": "Das sind vierhundert Pesos."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Gib ihm das Geld und bitte um eine Quittung.",
+       "optionen": [
+        {
+         "es": "Aquí tiene. ¿Me da un recibo, por favor?",
+         "de": "Bitte schön. Geben Sie mir bitte eine Quittung?",
+         "passt": true,
+         "rueck": "»Aquí tiene« sagt man beim Überreichen."
+        },
+        {
+         "es": "Aquí tiene. ¿Me da una receta, por favor?",
+         "de": "Bitte schön. Geben Sie mir bitte ein Rezept?",
+         "passt": false,
+         "rueck": "»Receta« ist ein Rezept (Arzt oder Küche). Quittung: »recibo«."
+        },
+        {
+         "es": "Aquí estoy. ¿Me da un recibo?",
+         "de": "Hier bin ich. Geben Sie mir eine Quittung?",
+         "passt": false,
+         "rueck": "»Aquí estoy« heißt »hier bin ich«. Beim Geben: »Aquí tiene«."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Taxista",
+       "es": "Claro, aquí está. ¡Que le vaya bien!",
+       "de": "Klar, hier ist sie. Alles Gute!"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Bedank dich und verabschiede dich.",
+       "optionen": [
+        {
+         "es": "Muchas gracias. ¡Igualmente!",
+         "de": "Vielen Dank. Ebenso!",
+         "passt": true,
+         "rueck": "»Igualmente« gibt den guten Wunsch zurück."
+        },
+        {
+         "es": "De nada. ¡Igualmente!",
+         "de": "Gern geschehen. Ebenso!",
+         "passt": false,
+         "rueck": "»De nada« antwortet auf ein Danke. Hier bedankst du dich selbst."
+        },
+        {
+         "es": "Muchas gracias. ¡Buenos días!",
+         "de": "Vielen Dank. Guten Morgen!",
+         "passt": false,
+         "rueck": "»Buenos días« ist eine Begrüßung. Zum Abschied passt »¡Igualmente!« oder »¡Hasta luego!«."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rs-rest1",
+     "bereich": "Restaurant",
+     "titel": "Einen Tisch bekommen und bestellen",
+     "ziel": "Du gehst abends in ein Restaurant am Strand, bekommst einen Tisch und bestellst Essen und Getränke.",
+     "saetze": [
+      [
+       "Una mesa para dos, por favor.",
+       "Einen Tisch für zwei, bitte."
+      ],
+      [
+       "¿Qué me recomienda?",
+       "Was empfehlen Sie mir?"
+      ],
+      [
+       "Para mí, …",
+       "Für mich …"
+      ],
+      [
+       "Sin hielo, por favor.",
+       "Ohne Eis, bitte."
+      ]
+     ],
+     "vor_ort": [
+      [
+       "¿Qué va a querer?",
+       "Was möchten Sie? So fragt die Bedienung oft nach der Bestellung."
+      ],
+      [
+       "La bandera dominicana",
+       "Reis, Bohnen und Fleisch. Das Nationalgericht steht oft als »plato del día« auf der Karte."
+      ]
+     ],
+     "schritte": [
+      {
+       "typ": "sie",
+       "sprecher": "Mesero",
+       "es": "Buenas noches. ¿Cuántas personas?",
+       "de": "Guten Abend. Wie viele Personen?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass ihr zu zweit seid, und frag nach einem Tisch draußen.",
+       "optionen": [
+        {
+         "es": "Somos dos. ¿Hay una mesa afuera?",
+         "de": "Wir sind zu zweit. Gibt es einen Tisch draußen?",
+         "passt": true,
+         "rueck": "»Somos dos« ist die übliche Antwort."
+        },
+        {
+         "es": "Tenemos dos años. ¿Hay una mesa afuera?",
+         "de": "Wir sind zwei Jahre alt. Gibt es einen Tisch draußen?",
+         "passt": false,
+         "rueck": "»Tener … años« ist das Alter."
+        },
+        {
+         "es": "Somos dos. ¿Hay una mesa adentro?",
+         "de": "Wir sind zu zweit. Gibt es einen Tisch drinnen?",
+         "passt": false,
+         "rueck": "»Adentro« heißt drinnen. Draußen: »afuera«."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Mesero",
+       "es": "Sí, claro. Por aquí, por favor. Aquí tienen el menú.",
+       "de": "Ja, natürlich. Hier entlang, bitte. Hier ist die Karte."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag, was er dir empfiehlt.",
+       "optionen": [
+        {
+         "es": "¿Qué me recomienda?",
+         "de": "Was empfehlen Sie mir?",
+         "passt": true,
+         "rueck": "Höflich mit »usted«: recomienda."
+        },
+        {
+         "es": "¿Qué me pregunta?",
+         "de": "Was fragen Sie mich?",
+         "passt": false,
+         "rueck": "»Preguntar« heißt fragen, nicht empfehlen."
+        },
+        {
+         "es": "¿Qué recomiendo?",
+         "de": "Was empfehle ich?",
+         "passt": false,
+         "rueck": "Das fragt, was du selbst empfiehlst."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Mesero",
+       "es": "El pescado frito con tostones está muy bueno hoy.",
+       "de": "Der frittierte Fisch mit Tostones ist heute sehr gut."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Bestell den Fisch für dich.",
+       "optionen": [
+        {
+         "es": "Para mí, el pescado frito, por favor.",
+         "de": "Für mich den frittierten Fisch, bitte.",
+         "passt": true,
+         "rueck": "»Para mí« ist die übliche Art zu bestellen."
+        },
+        {
+         "es": "Para mí, la cuenta, por favor.",
+         "de": "Für mich die Rechnung, bitte.",
+         "passt": false,
+         "rueck": "Die Rechnung kommt am Ende. Jetzt willst du essen."
+        },
+        {
+         "es": "Para mí, el pescado está frío.",
+         "de": "Für mich ist der Fisch kalt.",
+         "passt": false,
+         "rueck": "Das wäre eine Beschwerde, keine Bestellung."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Mesero",
+       "es": "Muy bien. ¿Y para tomar?",
+       "de": "Sehr gut. Und zu trinken?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Bestell einen Saft aus Passionsfrucht ohne Eis.",
+       "optionen": [
+        {
+         "es": "Un jugo de maracuyá sin hielo, por favor.",
+         "de": "Einen Maracujasaft ohne Eis, bitte.",
+         "passt": true,
+         "rueck": "»Sin hielo« lohnt sich, wenn du beim Eis unsicher bist."
+        },
+        {
+         "es": "Un jugo de maracuyá con hielo, por favor.",
+         "de": "Einen Maracujasaft mit Eis, bitte.",
+         "passt": false,
+         "rueck": "»Con« heißt mit. Ohne: »sin«."
+        },
+        {
+         "es": "Un vaso de hielo, por favor.",
+         "de": "Ein Glas Eis, bitte.",
+         "passt": false,
+         "rueck": "Damit bestellst du nur Eis."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Mesero",
+       "es": "Perfecto. ¿Algo más?",
+       "de": "Perfekt. Noch etwas?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass das alles ist, danke.",
+       "optionen": [
+        {
+         "es": "No, eso es todo. Gracias.",
+         "de": "Nein, das ist alles. Danke.",
+         "passt": true,
+         "rueck": "Damit ist die Bestellung abgeschlossen."
+        },
+        {
+         "es": "No, eso es poco. Gracias.",
+         "de": "Nein, das ist wenig. Danke.",
+         "passt": false,
+         "rueck": "»Poco« heißt wenig. »Eso es todo« schließt ab."
+        },
+        {
+         "es": "Sí, eso es todo. Gracias.",
+         "de": "Ja, das ist alles. Danke.",
+         "passt": false,
+         "rueck": "Auf »¿Algo más?« antwortet man mit »No, eso es todo«. »Sí« würde heißen: Ja, noch etwas."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Mesero",
+       "es": "Enseguida se lo traigo.",
+       "de": "Ich bringe es Ihnen sofort."
+      }
+     ]
+    },
+    {
+     "id": "rs-rest2",
+     "bereich": "Restaurant",
+     "titel": "Allergie erwähnen und bezahlen",
+     "ziel": "Beim Mittagessen sagst du, dass du keine Nüsse verträgst. Danach bezahlst du und gibst Trinkgeld.",
+     "saetze": [
+      [
+       "Soy alérgico a …",
+       "Ich bin allergisch gegen …"
+      ],
+      [
+       "¿Lleva …?",
+       "Ist … drin?"
+      ],
+      [
+       "La cuenta, por favor.",
+       "Die Rechnung, bitte."
+      ],
+      [
+       "¿Está incluida la propina?",
+       "Ist das Trinkgeld inbegriffen?"
+      ]
+     ],
+     "vor_ort": [
+      [
+       "Ley",
+       "Auf vielen Rechnungen steht »10 % ley«: ein gesetzlicher Servicezuschlag. Viele geben trotzdem noch etwas extra."
+      ],
+      [
+       "¿Le traigo la cuenta?",
+       "Soll ich Ihnen die Rechnung bringen? Ganz normales Spanisch."
+      ]
+     ],
+     "schritte": [
+      {
+       "typ": "sie",
+       "sprecher": "Mesera",
+       "es": "¿Ya saben qué van a pedir?",
+       "de": "Wissen Sie schon, was Sie bestellen?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass du gegen Nüsse allergisch bist.",
+       "optionen": [
+        {
+         "es": "Sí, pero soy alérgico a los frutos secos.",
+         "de": "Ja, aber ich bin allergisch gegen Nüsse.",
+         "passt": true,
+         "rueck": "Für Frauen: »alérgica«. »Frutos secos« sind Nüsse und Mandeln."
+        },
+        {
+         "es": "Sí, pero estoy cansado de los frutos secos.",
+         "de": "Ja, aber ich habe genug von Nüssen.",
+         "passt": false,
+         "rueck": "»Estar cansado de« heißt »etwas satthaben«. Das klingt nicht nach Allergie."
+        },
+        {
+         "es": "Sí, me encantan los frutos secos.",
+         "de": "Ja, ich liebe Nüsse.",
+         "passt": false,
+         "rueck": "Das Gegenteil: Damit bekommst du vielleicht extra Nüsse."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Mesera",
+       "es": "Entiendo. ¿Qué le gustaría?",
+       "de": "Verstehe. Was möchten Sie?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag, ob im Hähnchen mit Soße Nüsse drin sind.",
+       "optionen": [
+        {
+         "es": "¿El pollo en salsa lleva frutos secos?",
+         "de": "Sind im Hähnchen mit Soße Nüsse drin?",
+         "passt": true,
+         "rueck": "»Llevar« heißt hier »enthalten«."
+        },
+        {
+         "es": "¿El pollo en salsa lleva mucho tiempo?",
+         "de": "Dauert das Hähnchen mit Soße lange?",
+         "passt": false,
+         "rueck": "»Llevar tiempo« heißt »Zeit brauchen«. Du fragst nach Nüssen."
+        },
+        {
+         "es": "¿Dónde está el pollo en salsa?",
+         "de": "Wo ist das Hähnchen mit Soße?",
+         "passt": false,
+         "rueck": "Das fragt nach dem Ort."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Mesera",
+       "es": "No, no lleva. Es salsa de tomate.",
+       "de": "Nein, sind keine drin. Es ist Tomatensoße."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Bestell das Hähnchen.",
+       "optionen": [
+        {
+         "es": "Entonces, el pollo, por favor.",
+         "de": "Dann das Hähnchen, bitte.",
+         "passt": true,
+         "rueck": "»Entonces« = »dann, also«."
+        },
+        {
+         "es": "Entonces, el pollo no, por favor.",
+         "de": "Dann bitte nicht das Hähnchen.",
+         "passt": false,
+         "rueck": "Das »no« macht daraus eine Absage."
+        },
+        {
+         "es": "Entonces, la salsa de nueces, por favor.",
+         "de": "Dann die Nusssoße, bitte.",
+         "passt": false,
+         "rueck": "Genau das wolltest du vermeiden."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Mesera",
+       "es": "¿Todo bien con la comida?",
+       "de": "Ist alles in Ordnung mit dem Essen?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass es sehr lecker war, und bitte um die Rechnung.",
+       "optionen": [
+        {
+         "es": "Sí, estaba muy rico. La cuenta, por favor.",
+         "de": "Ja, es war sehr lecker. Die Rechnung, bitte.",
+         "passt": true,
+         "rueck": "»Rico« heißt bei Essen »lecker«."
+        },
+        {
+         "es": "Sí, estaba muy rico. El cuento, por favor.",
+         "de": "Ja, es war sehr lecker. Die Geschichte, bitte.",
+         "passt": false,
+         "rueck": "»El cuento« ist eine Geschichte. Rechnung: »la cuenta«."
+        },
+        {
+         "es": "Sí, soy muy rico. La cuenta, por favor.",
+         "de": "Ja, ich bin sehr reich. Die Rechnung, bitte.",
+         "passt": false,
+         "rueck": "»Soy rico« heißt »ich bin reich«. Fürs Essen: »estaba rico«."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Mesera",
+       "es": "Aquí tiene. Son mil doscientos pesos.",
+       "de": "Bitte schön. Das sind tausendzweihundert Pesos."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag, ob das Trinkgeld schon inbegriffen ist.",
+       "optionen": [
+        {
+         "es": "¿Está incluida la propina?",
+         "de": "Ist das Trinkgeld inbegriffen?",
+         "passt": true,
+         "rueck": "Dann weißt du, ob du noch etwas dazugibst."
+        },
+        {
+         "es": "¿Está incluida la comida?",
+         "de": "Ist das Essen inbegriffen?",
+         "passt": false,
+         "rueck": "Das Essen ist ja gerade die Rechnung."
+        },
+        {
+         "es": "¿Dónde está la propina?",
+         "de": "Wo ist das Trinkgeld?",
+         "passt": false,
+         "rueck": "Das klingt, als würdest du Trinkgeld suchen."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Mesera",
+       "es": "El diez por ciento de servicio sí está incluido.",
+       "de": "Die zehn Prozent Service sind inbegriffen."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Gib ihr 1.300 Pesos und sag, dass sie den Rest behalten kann.",
+       "optionen": [
+        {
+         "es": "Aquí tiene. Quédese con el cambio.",
+         "de": "Bitte schön. Behalten Sie den Rest.",
+         "passt": true,
+         "rueck": "»Quédese con el cambio« ist die feste Wendung dafür."
+        },
+        {
+         "es": "Aquí tiene. ¿Me da el cambio?",
+         "de": "Bitte schön. Geben Sie mir das Wechselgeld?",
+         "passt": false,
+         "rueck": "Damit willst du das Wechselgeld zurück."
+        },
+        {
+         "es": "Aquí tiene. Cambie el dinero.",
+         "de": "Bitte schön. Wechseln Sie das Geld.",
+         "passt": false,
+         "rueck": "Das klingt nach Geldwechsel, nicht nach Trinkgeld."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Mesera",
+       "es": "¡Muchas gracias! Que tengan buen día.",
+       "de": "Vielen Dank! Einen schönen Tag noch."
+      }
+     ]
+    },
+    {
+     "id": "rs-hotel1",
+     "bereich": "Hotel",
+     "titel": "Einchecken",
+     "ziel": "Du checkst in deinem Hotel ein, fragst nach dem Frühstück und nach dem WLAN.",
+     "saetze": [
+      [
+       "Tengo una reserva a nombre de …",
+       "Ich habe eine Reservierung auf den Namen …"
+      ],
+      [
+       "¿A qué hora es el desayuno?",
+       "Um wie viel Uhr ist das Frühstück?"
+      ],
+      [
+       "¿Cuál es la contraseña del wifi?",
+       "Wie ist das WLAN-Passwort?"
+      ]
+     ],
+     "vor_ort": [
+      [
+       "Pulsera",
+       "In All-inclusive-Hotels bekommst du oft ein Armband (»pulsera«), das du die ganze Zeit trägst."
+      ],
+      [
+       "¿Me permite su pasaporte?",
+       "Darf ich Ihren Pass sehen? Höfliche Form, sehr häufig an der Rezeption."
+      ]
+     ],
+     "schritte": [
+      {
+       "typ": "sie",
+       "sprecher": "Recepcionista",
+       "es": "Bienvenido. ¿En qué le puedo ayudar?",
+       "de": "Willkommen. Wie kann ich Ihnen helfen?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass du eine Reservierung auf den Namen Weber hast.",
+       "optionen": [
+        {
+         "es": "Hola, tengo una reserva a nombre de Weber.",
+         "de": "Hallo, ich habe eine Reservierung auf den Namen Weber.",
+         "passt": true,
+         "rueck": "»A nombre de« = »auf den Namen«."
+        },
+        {
+         "es": "Hola, me llamo reserva Weber.",
+         "de": "Hallo, ich heiße Reservierung Weber.",
+         "passt": false,
+         "rueck": "Das klingt, als hießest du »Reserva«."
+        },
+        {
+         "es": "Hola, quiero hacer una reserva.",
+         "de": "Hallo, ich möchte eine Reservierung machen.",
+         "passt": false,
+         "rueck": "Du hast schon reserviert. Jetzt checkst du ein."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Recepcionista",
+       "es": "Sí, aquí está. Siete noches, habitación doble. ¿Me permite su pasaporte?",
+       "de": "Ja, hier ist sie. Sieben Nächte, Doppelzimmer. Darf ich Ihren Pass sehen?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Gib ihr den Pass.",
+       "optionen": [
+        {
+         "es": "Claro, aquí tiene.",
+         "de": "Natürlich, bitte schön.",
+         "passt": true,
+         "rueck": "»Aquí tiene« sagst du beim Überreichen."
+        },
+        {
+         "es": "Claro, aquí estoy.",
+         "de": "Natürlich, hier bin ich.",
+         "passt": false,
+         "rueck": "»Aquí estoy« heißt »hier bin ich«."
+        },
+        {
+         "es": "No, gracias.",
+         "de": "Nein, danke.",
+         "passt": false,
+         "rueck": "Ohne Pass kein Check-in."
+        }
+       ]
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag, um wie viel Uhr das Frühstück ist.",
+       "optionen": [
+        {
+         "es": "¿A qué hora es el desayuno?",
+         "de": "Um wie viel Uhr ist das Frühstück?",
+         "passt": true,
+         "rueck": "»¿A qué hora?« fragt nach dem Zeitpunkt."
+        },
+        {
+         "es": "¿Qué hora es el desayuno?",
+         "de": "Wie spät ist das Frühstück?",
+         "passt": false,
+         "rueck": "Ohne »a« fragt es nach der aktuellen Uhrzeit. Für Zeitpunkte: »¿A qué hora …?«"
+        },
+        {
+         "es": "¿Dónde está la cena?",
+         "de": "Wo ist das Abendessen?",
+         "passt": false,
+         "rueck": "»La cena« ist das Abendessen, und »dónde« fragt nach dem Ort."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Recepcionista",
+       "es": "De siete a diez y media, en el restaurante del primer piso.",
+       "de": "Von sieben bis halb elf, im Restaurant im ersten Stock."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag nach dem WLAN-Passwort.",
+       "optionen": [
+        {
+         "es": "¿Y cuál es la contraseña del wifi?",
+         "de": "Und wie ist das WLAN-Passwort?",
+         "passt": true,
+         "rueck": "Bei »wie ist …« für Angaben fragt man mit »¿Cuál es …?«"
+        },
+        {
+         "es": "¿Y qué es el wifi?",
+         "de": "Und was ist WLAN?",
+         "passt": false,
+         "rueck": "Das fragt, was WLAN überhaupt ist."
+        },
+        {
+         "es": "¿Y cómo está el wifi?",
+         "de": "Und wie geht es dem WLAN?",
+         "passt": false,
+         "rueck": "»¿Cómo está?« fragt nach dem Befinden."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Recepcionista",
+       "es": "Está en la tarjeta de la habitación. Su habitación es la 214.",
+       "de": "Es steht auf der Zimmerkarte. Ihr Zimmer ist die 214."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Bedank dich und frag, wo der Aufzug ist.",
+       "optionen": [
+        {
+         "es": "Gracias. ¿Dónde está el ascensor?",
+         "de": "Danke. Wo ist der Aufzug?",
+         "passt": true,
+         "rueck": "»Ascensor« ist der Aufzug."
+        },
+        {
+         "es": "Gracias. ¿Dónde está la salida?",
+         "de": "Danke. Wo ist der Ausgang?",
+         "passt": false,
+         "rueck": "»Salida« ist der Ausgang."
+        },
+        {
+         "es": "Gracias. ¿Cuándo es el ascensor?",
+         "de": "Danke. Wann ist der Aufzug?",
+         "passt": false,
+         "rueck": "»¿Cuándo?« fragt nach der Zeit, nicht nach dem Ort."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Recepcionista",
+       "es": "Al fondo, a la derecha. ¡Que disfrute su estancia!",
+       "de": "Hinten rechts. Genießen Sie Ihren Aufenthalt!"
+      }
+     ]
+    },
+    {
+     "id": "rs-hotel2",
+     "bereich": "Hotel",
+     "titel": "Ein Problem im Zimmer",
+     "ziel": "Die Klimaanlage in deinem Zimmer funktioniert nicht. Du rufst an der Rezeption an und bittest um Hilfe.",
+     "saetze": [
+      [
+       "… no funciona.",
+       "… funktioniert nicht."
+      ],
+      [
+       "¿Puede mandar a alguien?",
+       "Können Sie jemanden schicken?"
+      ],
+      [
+       "¿Es posible cambiar de habitación?",
+       "Ist es möglich, das Zimmer zu wechseln?"
+      ]
+     ],
+     "vor_ort": [
+      [
+       "El aire",
+       "Die Klimaanlage heißt dort meist kurz »el aire«, ausgeschrieben »el aire acondicionado«."
+      ],
+      [
+       "Se fue la luz.",
+       "Der Strom ist weg. Kurze Stromausfälle kommen vor, Hotels haben meist einen Generator."
+      ]
+     ],
+     "schritte": [
+      {
+       "typ": "sie",
+       "sprecher": "Recepcionista",
+       "es": "Recepción, buenas noches.",
+       "de": "Rezeption, guten Abend."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag deine Zimmernummer (214) und dass die Klimaanlage nicht funktioniert.",
+       "optionen": [
+        {
+         "es": "Hola, llamo de la habitación 214. El aire acondicionado no funciona.",
+         "de": "Hallo, ich rufe aus Zimmer 214 an. Die Klimaanlage funktioniert nicht.",
+         "passt": true,
+         "rueck": "Erst wer du bist, dann das Problem."
+        },
+        {
+         "es": "Hola, llamo de la habitación 214. El aire acondicionado funciona muy bien.",
+         "de": "Hallo, ich rufe aus Zimmer 214 an. Die Klimaanlage funktioniert sehr gut.",
+         "passt": false,
+         "rueck": "Ohne »no« gibt es kein Problem."
+        },
+        {
+         "es": "Hola, me llamo habitación 214.",
+         "de": "Hallo, ich heiße Zimmer 214.",
+         "passt": false,
+         "rueck": "»Me llamo« ist dein Name. Anrufen: »llamo de …«."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Recepcionista",
+       "es": "Disculpe la molestia. ¿Ya probó con el control remoto?",
+       "de": "Entschuldigen Sie die Unannehmlichkeit. Haben Sie es schon mit der Fernbedienung versucht?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass du es versucht hast, aber dass es sehr heiß ist.",
+       "optionen": [
+        {
+         "es": "Sí, ya lo probé, pero hace mucho calor.",
+         "de": "Ja, ich habe es schon versucht, aber es ist sehr heiß.",
+         "passt": true,
+         "rueck": "Für Wetter und Raumtemperatur: »hace calor«."
+        },
+        {
+         "es": "Sí, ya lo probé, pero tengo mucho frío.",
+         "de": "Ja, ich habe es schon versucht, aber mir ist sehr kalt.",
+         "passt": false,
+         "rueck": "Kalt passt nicht zu einer kaputten Klimaanlage in der Karibik."
+        },
+        {
+         "es": "Sí, ya lo probé, pero soy muy caliente.",
+         "de": "Ja, ich habe es versucht, aber ich bin sehr heiß.",
+         "passt": false,
+         "rueck": "Achtung: »soy caliente« hat eine eindeutige Bedeutung. Für Hitze: »hace calor« oder »tengo calor«."
+        }
+       ]
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag, ob sie jemanden schicken kann.",
+       "optionen": [
+        {
+         "es": "¿Puede mandar a alguien, por favor?",
+         "de": "Können Sie bitte jemanden schicken?",
+         "passt": true,
+         "rueck": "»Mandar« heißt hier »schicken«."
+        },
+        {
+         "es": "¿Puede mandarme la cuenta, por favor?",
+         "de": "Können Sie mir bitte die Rechnung schicken?",
+         "passt": false,
+         "rueck": "Dann kommt die Rechnung, aber kein Techniker."
+        },
+        {
+         "es": "¿Puedo ir a alguien, por favor?",
+         "de": "Kann ich zu jemandem gehen?",
+         "passt": false,
+         "rueck": "Ungrammatisch und unklar. Du willst, dass jemand kommt."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Recepcionista",
+       "es": "Sí, el técnico sube en diez minutos.",
+       "de": "Ja, der Techniker kommt in zehn Minuten hoch."
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Recepcionista",
+       "es": "Señor, el técnico dice que hoy no se puede reparar.",
+       "de": "Der Techniker sagt, dass es heute nicht repariert werden kann."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag, ob du das Zimmer wechseln kannst.",
+       "optionen": [
+        {
+         "es": "¿Es posible cambiar de habitación?",
+         "de": "Ist es möglich, das Zimmer zu wechseln?",
+         "passt": true,
+         "rueck": "Höflich und direkt."
+        },
+        {
+         "es": "¿Es posible cambiar dinero?",
+         "de": "Ist es möglich, Geld zu wechseln?",
+         "passt": false,
+         "rueck": "»Cambiar dinero« ist Geld wechseln."
+        },
+        {
+         "es": "¿Es posible comprar la habitación?",
+         "de": "Ist es möglich, das Zimmer zu kaufen?",
+         "passt": false,
+         "rueck": "Kaufen willst du es nicht."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Recepcionista",
+       "es": "Sí, le damos la 305. Puede bajar por la llave nueva.",
+       "de": "Ja, wir geben Ihnen die 305. Sie können für den neuen Schlüssel herunterkommen."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Bedank dich und sag, dass du gleich herunterkommst.",
+       "optionen": [
+        {
+         "es": "Muchas gracias. Bajo enseguida.",
+         "de": "Vielen Dank. Ich komme sofort herunter.",
+         "passt": true,
+         "rueck": "»Bajar« heißt »hinuntergehen«."
+        },
+        {
+         "es": "Muchas gracias. Subo enseguida.",
+         "de": "Vielen Dank. Ich komme sofort hoch.",
+         "passt": false,
+         "rueck": "»Subir« ist hinauf. Zur Rezeption gehst du hinunter."
+        },
+        {
+         "es": "Muchas gracias. Bajo mañana.",
+         "de": "Vielen Dank. Ich komme morgen herunter.",
+         "passt": false,
+         "rueck": "Dann schläfst du noch eine Nacht ohne Klimaanlage."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rs-apo1",
+     "bereich": "Apotheke",
+     "titel": "Sonnenbrand",
+     "ziel": "Du hast einen Sonnenbrand und brauchst etwas Kühlendes und eine Sonnencreme mit hohem Schutz.",
+     "saetze": [
+      [
+       "Tengo una quemadura de sol.",
+       "Ich habe einen Sonnenbrand."
+      ],
+      [
+       "¿Tiene algo para …?",
+       "Haben Sie etwas gegen …?"
+      ],
+      [
+       "¿Cada cuánto me lo pongo?",
+       "Wie oft trage ich es auf?"
+      ]
+     ],
+     "vor_ort": [
+      [
+       "Bloqueador",
+       "Sonnencreme heißt dort oft »bloqueador«, Standard ist »protector solar«. Beides wird verstanden."
+      ],
+      [
+       "¿Qué le pasó?",
+       "Was ist Ihnen passiert? Ganz normales Spanisch."
+      ]
+     ],
+     "schritte": [
+      {
+       "typ": "sie",
+       "sprecher": "Farmacéutica",
+       "es": "Buenas tardes. Dígame.",
+       "de": "Guten Tag. Was darf es sein?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass du einen Sonnenbrand hast.",
+       "optionen": [
+        {
+         "es": "Buenas tardes. Tengo una quemadura de sol.",
+         "de": "Guten Tag. Ich habe einen Sonnenbrand.",
+         "passt": true,
+         "rueck": "»Quemadura« kommt von »quemar« (verbrennen)."
+        },
+        {
+         "es": "Buenas tardes. Tengo mucho sol.",
+         "de": "Guten Tag. Ich habe viel Sonne.",
+         "passt": false,
+         "rueck": "Das sagt man so nicht. Sonnenbrand: »quemadura de sol«."
+        },
+        {
+         "es": "Buenas tardes. Tengo una reserva.",
+         "de": "Guten Tag. Ich habe eine Reservierung.",
+         "passt": false,
+         "rueck": "Falscher Ort für diesen Satz."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Farmacéutica",
+       "es": "¿Le duele mucho? ¿Tiene ampollas?",
+       "de": "Tut es sehr weh? Haben Sie Blasen?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass es ein bisschen wehtut, aber keine Blasen da sind.",
+       "optionen": [
+        {
+         "es": "Me duele un poco, pero no tengo ampollas.",
+         "de": "Es tut ein bisschen weh, aber ich habe keine Blasen.",
+         "passt": true,
+         "rueck": "»Me duele« wie »mir tut weh«."
+        },
+        {
+         "es": "Me duele mucho la cabeza.",
+         "de": "Ich habe starke Kopfschmerzen.",
+         "passt": false,
+         "rueck": "Das ist ein anderes Problem."
+        },
+        {
+         "es": "No me gusta un poco.",
+         "de": "Es gefällt mir ein bisschen nicht.",
+         "passt": false,
+         "rueck": "»Gustar« ist gefallen, nicht wehtun."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Farmacéutica",
+       "es": "Le recomiendo este gel de aloe vera. Refresca mucho.",
+       "de": "Ich empfehle Ihnen dieses Aloe-vera-Gel. Es kühlt sehr."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag, wie oft du es auftragen sollst.",
+       "optionen": [
+        {
+         "es": "¿Cada cuánto me lo pongo?",
+         "de": "Wie oft trage ich es auf?",
+         "passt": true,
+         "rueck": "»Cada cuánto« = »wie oft, in welchen Abständen«."
+        },
+        {
+         "es": "¿Cuánto cuesta ponerlo?",
+         "de": "Wie viel kostet es, es aufzutragen?",
+         "passt": false,
+         "rueck": "Das fragt nach einem Preis fürs Auftragen."
+        },
+        {
+         "es": "¿Dónde me lo pongo?",
+         "de": "Wo trage ich es auf?",
+         "passt": false,
+         "rueck": "Das weißt du: auf den Sonnenbrand. Du willst wissen, wie oft."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Farmacéutica",
+       "es": "Tres o cuatro veces al día. Y evite el sol mañana.",
+       "de": "Drei- oder viermal am Tag. Und meiden Sie morgen die Sonne."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag nach einer Sonnencreme mit Lichtschutzfaktor 50.",
+       "optionen": [
+        {
+         "es": "¿Tiene también protector solar de factor cincuenta?",
+         "de": "Haben Sie auch Sonnencreme mit Faktor fünfzig?",
+         "passt": true,
+         "rueck": "»Factor« reicht, alle verstehen es."
+        },
+        {
+         "es": "¿Tiene también gafas de sol?",
+         "de": "Haben Sie auch eine Sonnenbrille?",
+         "passt": false,
+         "rueck": "»Gafas de sol« ist eine Sonnenbrille."
+        },
+        {
+         "es": "¿Tiene también factor quince?",
+         "de": "Haben Sie auch Faktor fünfzehn?",
+         "passt": false,
+         "rueck": "Du wolltest Faktor fünfzig. Fünfzehn ist »quince«."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Farmacéutica",
+       "es": "Sí, este. En total son novecientos cincuenta pesos.",
+       "de": "Ja, diese hier. Insgesamt sind es neunhundertfünfzig Pesos."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Bezahl und bedank dich.",
+       "optionen": [
+        {
+         "es": "Aquí tiene. Muchas gracias por su ayuda.",
+         "de": "Bitte schön. Vielen Dank für Ihre Hilfe.",
+         "passt": true,
+         "rueck": "Freundlicher Abschluss."
+        },
+        {
+         "es": "Aquí tiene. Lo siento mucho.",
+         "de": "Bitte schön. Es tut mir sehr leid.",
+         "passt": false,
+         "rueck": "»Lo siento« ist eine Entschuldigung, kein Dank."
+        },
+        {
+         "es": "Aquí tiene. De nada.",
+         "de": "Bitte schön. Gern geschehen.",
+         "passt": false,
+         "rueck": "»De nada« antwortet auf ein Danke."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rs-apo2",
+     "bereich": "Apotheke",
+     "titel": "Magenprobleme",
+     "ziel": "Dir geht es seit gestern nicht gut: Bauchschmerzen und Durchfall. Du fragst in der Apotheke nach Hilfe.",
+     "saetze": [
+      [
+       "Me duele el estómago.",
+       "Ich habe Bauchschmerzen."
+      ],
+      [
+       "Desde ayer.",
+       "Seit gestern."
+      ],
+      [
+       "¿Necesito receta?",
+       "Brauche ich ein Rezept?"
+      ],
+      [
+       "¿Cuántas veces al día?",
+       "Wie oft am Tag?"
+      ]
+     ],
+     "vor_ort": [
+      [
+       "Suero oral",
+       "Elektrolytlösung zum Trinken. Gibt es in jeder Apotheke, oft fertig in Flaschen."
+      ],
+      [
+       "Tómese …",
+       "Nehmen Sie … (ein). Höfliche Aufforderung, bei Medikamenten sehr häufig."
+      ]
+     ],
+     "schritte": [
+      {
+       "typ": "sie",
+       "sprecher": "Farmacéutico",
+       "es": "Buenos días. ¿En qué le puedo ayudar?",
+       "de": "Guten Morgen. Wie kann ich Ihnen helfen?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass du Bauchschmerzen und Durchfall hast.",
+       "optionen": [
+        {
+         "es": "Me duele el estómago y tengo diarrea.",
+         "de": "Ich habe Bauchschmerzen und Durchfall.",
+         "passt": true,
+         "rueck": "Klar und vollständig."
+        },
+        {
+         "es": "Me duele la espalda y tengo diarrea.",
+         "de": "Mir tut der Rücken weh und ich habe Durchfall.",
+         "passt": false,
+         "rueck": "»Espalda« ist der Rücken."
+        },
+        {
+         "es": "Me gusta el estómago y tengo diarrea.",
+         "de": "Mir gefällt der Magen und ich habe Durchfall.",
+         "passt": false,
+         "rueck": "»Gustar« statt »doler« ergibt keinen Sinn."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Farmacéutico",
+       "es": "¿Desde cuándo? ¿Tiene fiebre?",
+       "de": "Seit wann? Haben Sie Fieber?"
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass es seit gestern so ist und du kein Fieber hast.",
+       "optionen": [
+        {
+         "es": "Desde ayer. No tengo fiebre.",
+         "de": "Seit gestern. Ich habe kein Fieber.",
+         "passt": true,
+         "rueck": "»Desde« = »seit«."
+        },
+        {
+         "es": "Hasta mañana. No tengo fiebre.",
+         "de": "Bis morgen. Ich habe kein Fieber.",
+         "passt": false,
+         "rueck": "»Hasta mañana« heißt »bis morgen« und ist ein Abschiedsgruß."
+        },
+        {
+         "es": "Desde ayer. Tengo mucha fiebre.",
+         "de": "Seit gestern. Ich habe hohes Fieber.",
+         "passt": false,
+         "rueck": "Du hast aber kein Fieber. Mit hohem Fieber solltest du zum Arzt."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Farmacéutico",
+       "es": "Le recomiendo suero oral y estas pastillas.",
+       "de": "Ich empfehle Ihnen eine Elektrolytlösung und diese Tabletten."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag, ob du dafür ein Rezept brauchst.",
+       "optionen": [
+        {
+         "es": "¿Necesito receta para las pastillas?",
+         "de": "Brauche ich für die Tabletten ein Rezept?",
+         "passt": true,
+         "rueck": "»Receta« ist hier das ärztliche Rezept."
+        },
+        {
+         "es": "¿Necesito recibo para las pastillas?",
+         "de": "Brauche ich für die Tabletten eine Quittung?",
+         "passt": false,
+         "rueck": "»Recibo« ist eine Quittung."
+        },
+        {
+         "es": "¿Necesito cocinar las pastillas?",
+         "de": "Muss ich die Tabletten kochen?",
+         "passt": false,
+         "rueck": "Nein, bestimmt nicht."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Farmacéutico",
+       "es": "No, no hace falta.",
+       "de": "Nein, das ist nicht nötig."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Frag, wie oft am Tag du sie nehmen sollst.",
+       "optionen": [
+        {
+         "es": "¿Cuántas veces al día las tomo?",
+         "de": "Wie oft am Tag nehme ich sie?",
+         "passt": true,
+         "rueck": "»Tomar« für Medikamente."
+        },
+        {
+         "es": "¿Cuántas pastillas hay en el mundo?",
+         "de": "Wie viele Tabletten gibt es auf der Welt?",
+         "passt": false,
+         "rueck": "Eine schöne Frage, aber nicht jetzt."
+        },
+        {
+         "es": "¿A qué hora abre la farmacia?",
+         "de": "Wann öffnet die Apotheke?",
+         "passt": false,
+         "rueck": "Du bist schon drin."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Farmacéutico",
+       "es": "Una pastilla cada ocho horas. Y tome mucha agua. Si no mejora en dos días, vaya al médico.",
+       "de": "Eine Tablette alle acht Stunden. Und trinken Sie viel Wasser. Wenn es in zwei Tagen nicht besser wird, gehen Sie zum Arzt."
+      },
+      {
+       "typ": "du",
+       "aufgabe": "Sag, dass du verstanden hast, und bedank dich.",
+       "optionen": [
+        {
+         "es": "Entendido. Muchas gracias.",
+         "de": "Verstanden. Vielen Dank.",
+         "passt": true,
+         "rueck": "»Entendido« bestätigt, dass du alles verstanden hast."
+        },
+        {
+         "es": "No entiendo. Muchas gracias.",
+         "de": "Ich verstehe nicht. Vielen Dank.",
+         "passt": false,
+         "rueck": "Wenn du nichts verstanden hast, frag lieber: »¿Puede repetir, por favor?«"
+        },
+        {
+         "es": "Entendido. Hasta el médico.",
+         "de": "Verstanden. Bis zum Arzt.",
+         "passt": false,
+         "rueck": "Das ist kein Abschiedsgruß."
+        }
+       ]
+      },
+      {
+       "typ": "sie",
+       "sprecher": "Farmacéutico",
+       "es": "De nada. ¡Que se mejore!",
+       "de": "Gern geschehen. Gute Besserung!"
+      }
+     ]
+    }
+   ]
+  }
+ ],
  "verbtabellen": {
   "personen": [
    "yo",

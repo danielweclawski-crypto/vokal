@@ -291,3 +291,8 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Was vom regelmäßigen Muster abweicht, ist farbig unterstrichen. Tippen auf eine Form liest sie mit Pronomen vor („yo tuve“), der Knopf je Zeit liest alle fünf Formen.
 - Suche nach Infinitiv, deutschem Wort oder gebeugter Form, auch ohne Akzente („fui“ → ir, ser, irse; „levanto“ → levantarse). Die Bibliothekssuche zeigt Verbtreffer als eigene Gruppe.
 - Daten in inhalte/spanisch/verben.py: Regeln plus ausdrückliche Ausnahmen, beim Bau erzeugt und von Hand durchgesehen. Reine Nachschlagehilfe, keine Abfrage, kein Einfluss auf FSRS.
+
+## 39. Reise-Rollenspiele Dominikanische Republik (2026-12-05, von Daniel freigegeben)
+- Optionales Zusatzpaket, standardmäßig aus: Einstellungen › Zusatzpakete › „Reise-Rollenspiele Dominikanische Republik“. Eingeschaltet erscheint es in der Bibliothek. Lektionen, Wiederholungen und FSRS bleiben unberührt.
+- Acht Gespräche in Standardspanisch: Taxi (Flughafen, Stadt), Restaurant (bestellen, Allergie und bezahlen), Hotel (Check-in, Problem im Zimmer), Apotheke (Sonnenbrand, Magen). Inhalte in inhalte/spanisch/rollenspiele_do.py.
+- Ablauf: Einführung mit nützlichen Sätzen und einem Kasten „Vor Ort hörst du vielleicht“ (umgangssprachliche Formen nur zum Verstehen). Die App spricht die andere Person, Deutsch auf Wunsch. Du wählst aus drei echten Sätzen; unpassende werden ruhig erklärt (gelb, nicht rot), dann wählst du nochmal. Die passende Antwort kannst du laut sagen und per Diktat Wort für Wort prüfen. Am Ende stehen deine Sätze zum Anhören. Keine Punkte; gespeichert wird nur, dass und wann eine Szene gespielt wurde.

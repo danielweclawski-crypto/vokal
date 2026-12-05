@@ -66,7 +66,7 @@ p{margin:0 0 .8em}
   box-shadow:var(--schatten);transition:border-color .15s,background .15s,transform .12s}
 .wahl:active{transform:scale(.99)}
 .wahl.an{border-color:var(--ak);background:var(--ak2)}
-.wahl.richtig{border-color:var(--gut);background:var(--gut-bg)} .wahl.falsch{border-color:var(--fehl);background:var(--fehl-bg)}
+.wahl.richtig{border-color:var(--gut);background:var(--gut-bg)} .wahl.falsch{border-color:var(--fehl);background:var(--fehl-bg)} .wahl.nicht{border-color:var(--fast);background:var(--fast-bg);opacity:.85}
 .es{font-family:var(--serif);font-size:2rem;line-height:1.25;letter-spacing:-.01em;margin-bottom:.35em}
 .es-m{font-family:var(--serif);font-size:1.2rem;line-height:1.4}
 .dom{color:var(--dom);font-size:.74rem;font-weight:650;letter-spacing:.06em}
@@ -517,6 +517,7 @@ function pruefe(eingabe, loesung){
 const HINWEISE = {
   hoeren:"Hörverstehen: Du hörst einen Satz, den du schon kennst, aber ohne Text. Hör ihn ruhig mehrmals, auch langsam. Dann wähle, was er bedeutet.",
   diktat:"Diktat: Schreib auf, was du hörst. Kleine Fehler sind normal, die App zeigt dir Wort für Wort, was gefehlt hat.",
+  rollenspiel:"Im Rollenspiel gibt es keine Bewertung. Passt eine Antwort nicht, erklärt Vokal kurz, warum, und du wählst einfach noch einmal. Die passende Antwort kannst du danach laut sagen.",
   mitspielen:"Beim Mitspielen sprichst du deine Rolle laut. Die App nimmt nichts auf und bewertet nichts. Es geht darum, die Sätze einmal selbst im Gespräch zu sagen.",
   erkennen:"Das ist eine Erkennen-Karte. Überleg dir die Bedeutung, dann deck auf und sag ehrlich, wie gut du es wusstest. Die App plant danach, wann die Karte wiederkommt.",
   abrufen:"Jetzt in die andere Richtung: Du schreibst das spanische Wort selbst. Die Tasten über dem Feld helfen bei á, ñ und ¿. Die App schlägt eine Bewertung vor, du kannst sie ändern.",
@@ -755,7 +756,7 @@ const Sitzung = {
     const anteil = Math.round(this.pos / Math.max(1, this.schritte.length - 1) * 100);
     const kopf = `<div class="kopf"><button class="schliessen" id="abbrechen" aria-label="Sitzung beenden">${ICON.zu}</button><div class="fortschritt-balken"><i style="width:${anteil}%"></i></div></div>`;
     const f = { karte:schrittKarte, dialog:schrittDialog, denkfrage:schrittDenkfrage, erklaerung:schrittErklaerung, uebung:schrittUebung,
-                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss, zeit:schrittZeit, hoeren:schrittHoeren, zahl:schrittZahl, testintro:schrittTestIntro, testende:schrittTestEnde, mitspielen:schrittMitspielen }[s.typ];
+                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss, zeit:schrittZeit, hoeren:schrittHoeren, zahl:schrittZahl, testintro:schrittTestIntro, testende:schrittTestEnde, mitspielen:schrittMitspielen, rollenspiel:schrittRollenspiel }[s.typ];
     f(s, kopf);
     $("#abbrechen")?.addEventListener("click", () => this.ende());
   }
@@ -1713,6 +1714,78 @@ function bibSucheBinden(){
   f.addEventListener("input", zeigen); f.addEventListener("keydown", e => { if (e.key === "Enter") f.blur(); });
   if (bibSuche) zeigen();
 }
+/* ---------- Reise-Rollenspiele (Zusatzpaket, standardmäßig aus) ----------
+   Die App spricht die andere Person, du wählst, was du sagen willst, aus drei echten Sätzen. Eine passt, die anderen
+   werden kurz erklärt; du wählst einfach nochmal. Danach kannst du den Satz laut sagen (Diktat-Rückmeldung wie beim Sprechen).
+   Keine Punkte, kein Einfluss auf FSRS. Gespielte Szenen merkt sich ks.rollenspiele mit Datum. */
+function rsPakete(){ const an = S.einstellungen.rollenspiele || []; return (K().rollenspiele || []).filter(p => an.includes(p.id)); }
+function rsSzene(paket, id){ return (K().rollenspiele || []).find(p => p.id === paket)?.szenen.find(x => x.id === id); }
+function rsListeHtml(p){
+  const ks = KS(), bereiche = [...new Set(p.szenen.map(x => x.bereich))];
+  return `<h1>${esc(p.name)}</h1><p class="leise">${esc(p.beschreibung)} Ohne Bewertung, so oft du willst.</p>` +
+    bereiche.map(b => `<h3>${esc(b)}</h3><div class="karte">${p.szenen.filter(x => x.bereich === b).map(x => { const g = ks.rollenspiele?.[x.id];
+      return `<button class="liste-knopf" data-rs="${x.id}"><span>${esc(x.titel)}<br><span class="leise klein">${esc(x.ziel)}</span></span><span class="leise klein" style="text-align:right">${g ? "gespielt" : "›"}</span></button>`; }).join("")}</div>`).join("");
+}
+function schrittRollenspiel(s, kopf){
+  const sz = rsSzene(s.paket, s.id); if (!sz) return Sitzung.weiter();
+  s.mix = s.mix || {};
+  if (s.pos === undefined) {
+    app(kopf + hinweis("rollenspiel") + `<p class="oben">Rollenspiel · ${esc(sz.bereich)}</p><h2>${esc(sz.titel)}</h2><p>${esc(sz.ziel)}</p>
+      <div class="karte"><h3>Nützliche Sätze</h3>${sz.saetze.map(([es, de]) => `<div class="zeile"><span><span class="es-m">${esc(es)}</span><br><span class="leise klein">${esc(de)}</span></span>${lautKnopf(es, false, true)}</div>`).join("")}</div>
+      ${sz.vor_ort?.length ? `<div class="kasten klein"><b>Vor Ort hörst du vielleicht</b>${sz.vor_ort.map(([a, b]) => `<p style="margin:.45em 0 0"><span class="es-k">${esc(a)}</span> ${esc(b)}</p>`).join("")}<p class="leise" style="margin:.5em 0 0">Nur zum Verstehen. Du selbst sprichst Standardspanisch, das versteht jeder.</p></div>` : ""}
+      <button class="knopf" id="los">Gespräch beginnen</button><button class="knopf text" id="skip">Zurück</button>`);
+    $("#los").onclick = () => { s.pos = 0; s.gesagt = []; schrittRollenspiel(s, kopf); };
+    $("#skip").onclick = () => Sitzung.weiter();
+    return;
+  }
+  const lauf = s.lauf = (s.lauf || 0) + 1;
+  const verlauf = () => sz.schritte.slice(0, s.pos).map((z, i) => z.typ === "sie"
+    ? `<div class="dialog-zeile"><div class="sprecher">${esc(z.sprecher)}</div><div class="es-m">${esc(z.es)}</div><div class="leise klein">${esc(z.de)}</div></div>`
+    : `<div class="dialog-zeile"><div class="sprecher">Du</div><div class="es-m">${esc(s.gesagt[i] || "")}</div></div>`).join("");
+  const z = sz.schritte[s.pos], bisher = verlauf();
+  const rahmen = jetzt => app(kopf + `<p class="oben">Rollenspiel: ${esc(sz.titel)}</p>${bisher ? `<div class="karte">${bisher}</div>` : ""}${jetzt}`);
+  const naechste = () => { if (lauf !== s.lauf) return; s.pos++; schrittRollenspiel(s, kopf); };
+  const zielSicht = sel => document.querySelector(sel)?.scrollIntoView?.({ block:"end", behavior:"smooth" });
+  if (!z) {
+    const ks = KS(); ks.rollenspiele = ks.rollenspiele || {}; ks.rollenspiele[sz.id] = heute(); speichern();
+    const meine = sz.schritte.map((x, i) => x.typ === "du" ? s.gesagt[i] : null).filter(Boolean);
+    rahmen(`<div class="karte heute-karte"><p class="oben">Gespräch geschafft</p><p style="margin:0 0 .6em">Das hast du gesagt. Tippe zum Hören:</p>
+      ${meine.map(t => `<div class="zeile"><span class="es-m">${esc(t)}</span>${lautKnopf(t, false, true)}</div>`).join("")}</div>
+      <button class="knopf zwei" id="nochmal">Noch einmal spielen</button><button class="knopf" id="ok">Fertig</button>`);
+    $("#nochmal").onclick = () => { s.pos = 0; s.gesagt = []; s.mix = {}; schrittRollenspiel(s, kopf); };
+    $("#ok").onclick = () => Sitzung.weiter();
+    return zielSicht("#ok");
+  }
+  if (z.typ === "sie") {
+    rahmen(`<div class="karte"><div class="sprecher">${esc(z.sprecher)}</div><p class="es-m" style="margin:.2em 0">${esc(z.es)}</p>
+      <p class="leise klein" id="rs-de" hidden style="margin:0">${esc(z.de)}</p>
+      <div style="margin-top:8px">${lautKnopf(z.es)}${lautKnopf(z.es, true)}<button class="laut" id="rs-de-zeigen">Auf Deutsch</button></div></div>
+      <button class="knopf" id="weiter-zeile">Weiter</button>`);
+    $("#rs-de-zeigen").onclick = () => { $("#rs-de").hidden = false; $("#rs-de-zeigen").remove(); };
+    $("#weiter-zeile").onclick = naechste;
+    sprich(z.es); return zielSicht("#weiter-zeile");
+  }
+  const mix = s.mix[s.pos] = s.mix[s.pos] || mischen(z.optionen.map((_, i) => i));
+  rahmen(`<div class="karte heute-karte"><p class="oben">Du bist dran</p><p style="margin:.1em 0 .2em;font-size:1.1rem">${esc(z.aufgabe)}</p></div>
+    ${mix.map(i => `<button class="wahl" data-o="${i}"><span class="es-m">${esc(z.optionen[i].es)}</span></button>`).join("")}<div id="rs-rueck"></div>`);
+  document.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
+    const o = z.optionen[+b.dataset.o];
+    if (!o.passt) {
+      b.classList.add("nicht"); b.disabled = true;
+      $("#rs-rueck").innerHTML = `<div class="rueck fast"><span class="es-m">${esc(o.es)}</span><br><span class="leise">${esc(o.de)}</span><br>${esc(o.rueck)} Wähl einfach noch einmal.</div>`;
+      return;
+    }
+    s.gesagt[s.pos] = o.es;
+    document.querySelectorAll("[data-o]").forEach(x => { x.disabled = true; if (+x.dataset.o === +b.dataset.o) x.classList.add("richtig"); });
+    $("#rs-rueck").innerHTML = `<div class="rueck gut">Passt. ${esc(o.rueck)}<br><span class="leise">${esc(o.de)}</span><div style="margin-top:6px">${lautKnopf(o.es)}${lautKnopf(o.es, true)}</div></div>
+      <button class="knopf zwei" id="rs-sagen">${ICON.mikro.replace("<svg ","<svg width=\"20\" height=\"20\" ")}Laut sagen und prüfen</button><div id="rs-sp"></div>
+      <button class="knopf" id="weiter-zeile">Weiter</button>`;
+    $("#rs-sagen").onclick = () => { $("#rs-sagen").remove(); diktatPruefer($("#rs-sp"), o.es); $("#rs-sp [data-diktat-start]")?.click(); };
+    $("#weiter-zeile").onclick = () => { document.activeElement?.blur(); naechste(); };
+    sprich(o.es); zielSicht("#weiter-zeile");
+  });
+}
+
 /* ---------- Verbtabellen ----------
    Zum Nachschlagen, nicht zum Abfragen: 147 häufige Verben in acht Zeiten plus Imperativ, Gerundium und Partizip.
    Lateinamerikanisch: ustedes statt vosotros. Formen, die vom regelmäßigen Muster abweichen, sind hervorgehoben.
@@ -1806,6 +1879,7 @@ function seiteBibliothek(){
         <button class="liste-knopf" data-u="geschichten">Geschichten zum Hören und Lesen <span class="leise klein">${(K().geschichten||[]).filter(geschichteFrei).length} von ${(K().geschichten||[]).length} frei</span></button>
         <button class="liste-knopf" data-u="zahlen">Zahlen, Preise, Uhrzeit <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="spick">Reise-Spickzettel <span class="leise">›</span></button>
+        ${rsPakete().map(p => `<button class="liste-knopf" data-u="rollen:${p.id}">Rollenspiele: ${esc(p.name.replace(/^Reise-Rollenspiele /, ""))} <span class="leise klein">${p.szenen.length} Gespräche</span></button>`).join("")}
         <button class="liste-knopf" data-u="stolper">Stolperfallen <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="hilfe">Hilfe und Hinweise <span class="leise">›</span></button>
       </div><div id="hoer-info"></div></div>`);
@@ -1872,6 +1946,8 @@ function seiteBibliothek(){
     return binden();
   }
   if (art === "gr") { app(zurueck + grammatikHtml(ix.g[id])); return binden(); }
+  if (art === "rollen") { const p = rsPakete().find(x => x.id === id); if (!p) { unterAnsicht = null; return zeige(); } app(zurueck + rsListeHtml(p)); binden();
+    document.querySelectorAll("[data-rs]").forEach(b => b.onclick = () => Sitzung.start([{ typ:"rollenspiel", paket:p.id, id:b.dataset.rs }], "bibliothek")); return; }
   if (art === "verben") { app(zurueck + verbListeSeite()); binden(); return verbListeBinden(); }
   if (art === "verb") {
     const v = verbNach(u.slice(5)); if (!v) { unterAnsicht = "verben"; return zeige(); }
@@ -2016,6 +2092,7 @@ function seiteEinstellungen(){
       <p class="klein leise" style="margin:12px 0 4px">Zum Ausprobieren:</p><div>${["¿Dónde está la parada?","gracias"].map(x => `<button class="laut" data-sprich="${esc(x)}" data-langsam="1">${ICON.langsam}${esc(x)}</button>`).join("")}</div></div>
     <div class="karte"><h3>Zusatzpakete</h3><p class="klein leise">Vokal lehrt lateinamerikanisches Standardspanisch. Regionale Ausdrücke kannst du hier dazunehmen. Sie kommen dann als eigene Lektionen nach und nach in deine Lerneinheiten.</p>
       ${(K().dialekte||[]).map(d => { const an = (e.dialekte||[]).includes(d.id); return `<button class="wahl ${an?"an":""}" data-dialekt="${d.id}"><b>${esc(d.name)}</b> <span class="leise klein">· ${an ? "eingeschaltet" : "aus"}</span><br><span class="klein leise">${esc(d.beschreibung)}</span></button>`; }).join("") || `<p class="leise">Für diesen Kurs gibt es noch keine Zusatzpakete.</p>`}
+      ${(K().rollenspiele||[]).map(p => { const an = (e.rollenspiele||[]).includes(p.id); return `<button class="wahl ${an?"an":""}" data-rspaket="${p.id}"><b>${esc(p.name)}</b> <span class="leise klein">· ${an ? "eingeschaltet" : "aus"}</span><br><span class="klein leise">${esc(p.beschreibung)} Erscheint in der Bibliothek, ändert nichts an deinen Lektionen.</span></button>`; }).join("")}
       <p class="klein leise">Weitere Pakete, zum Beispiel Mexikanisch, kommen bei Bedarf dazu. Ausschalten pausiert die Wörter, dein Fortschritt bleibt gespeichert.</p></div>
     <div class="karte"><h3>Reise</h3><label class="klein leise" for="reise">Reisedatum (optional)</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div><p class="klein leise" id="reise-info" style="margin:10px 0 0"></p><button class="knopf zwei" id="reise-weg"${e.reisedatum ? "" : " hidden"}>Reisedatum entfernen</button></div>
     <div class="karte"><h3>Tägliche Erinnerung</h3><p class="klein leise">Vokal kann keine Nachrichten schicken, dein Kalender schon. Wähle eine Uhrzeit, dann erinnert dich dein iPhone jeden Tag mit einem kurzen spanischen Satz. Ohne Konto und ohne Server.</p>
@@ -2035,6 +2112,7 @@ function seiteEinstellungen(){
     <div class="karte"><h3>Neu anfangen</h3><p class="klein leise">Löscht allen Fortschritt auf diesem Gerät.</p><button class="knopf zwei" id="reset">Alles zurücksetzen</button></div>
     <p class="klein leise" style="text-align:center">Vokal · Version vom ${esc(APP_VERSION)}<br>Kurs ${esc(K().meta.name)} · Inhalte ${K().meta.version}</p>`);
   document.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { e.minuten = +b.dataset.min; speichern(); aktualisieren(); });
+  document.querySelectorAll("[data-rspaket]").forEach(b => b.onclick = () => { const id = b.dataset.rspaket, l = e.rollenspiele = e.rollenspiele || []; const i = l.indexOf(id); if (i >= 0) l.splice(i,1); else l.push(id); speichern(); aktualisieren(); });
   document.querySelectorAll("[data-dialekt]").forEach(b => b.onclick = () => { const id = b.dataset.dialekt, l = e.dialekte = e.dialekte || []; const i = l.indexOf(id); if (i >= 0) l.splice(i,1); else l.push(id); speichern(); aktualisieren(); });
   document.querySelectorAll("[data-ein]").forEach(b => b.onclick = () => { e.eingabe = b.dataset.ein; speichern(); aktualisieren(); });
   document.querySelectorAll("[data-langsam-stufe]").forEach(b => b.onclick = () => { e.langsam = b.dataset.langsamStufe; speichern(); aktualisieren(); });

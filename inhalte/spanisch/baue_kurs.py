@@ -43,6 +43,10 @@ for datei in sorted(hier.glob("dialekt_*.py")):
     spec = importlib.util.spec_from_file_location(datei.stem, datei)
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     kurs["dialekte"].append(m.DIALEKT)
+# Reise-Rollenspiele (optionales Zusatzpaket, standardmäßig aus)
+spec = importlib.util.spec_from_file_location("rollenspiele_do", hier / "rollenspiele_do.py")
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+kurs["rollenspiele"] = [m.PAKET]
 # Verbtabellen zum Nachschlagen
 spec = importlib.util.spec_from_file_location("verben", hier / "verben.py")
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
