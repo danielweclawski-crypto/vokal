@@ -141,7 +141,7 @@ Vokal bekommt neben der HTML-Datei zwei kleine Hilfsdateien: einen Service Worke
 
 ## 12. Was als Nächstes kommt
 
-- **Schritt 2, Inhalte:** erledigt: 10 Kapitel, 29 Lektionen mit Dialog, 252 Wörter und Wendungen, 28 Grammatikthemen mit 130 Übungen, 9 Aussprache-Lektionen und Reise-Spickzettel (siehe inhalte/spanisch/UEBERSICHT.md). Weitere Wörter kommen in späteren Versionen dazu.
+- **Schritt 2, Inhalte:** erledigt: 10 Kapitel, 29 Lektionen mit Dialog (seit 2026-12-05: 30, siehe Abschnitt 42), 252 Wörter und Wendungen, 28 Grammatikthemen mit 130 Übungen, 9 Aussprache-Lektionen und Reise-Spickzettel (siehe inhalte/spanisch/UEBERSICHT.md). Weitere Wörter kommen in späteren Versionen dazu.
 - **Schritt 3, Bau:** die HTML-Datei nach diesem Konzept, getestet in iPhone-Darstellung.
 - **Schritt 4:** Test auf deinem iPhone und Feinschliff.
 
@@ -309,3 +309,14 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Leiser Farbton je Niveau: nur der Schimmer oben im Hintergrund und die Ecke der Heute-Karte (A1 Sand, A2 Salbei, B1 Ocker, B2 Rosé, C1 Lavendel, C2 Taubenblau), hell und dunkel.
 - Dunkelmodus mit warmem Abendton: Braun- statt Blaugrau, weicheres Weiß.
 - Angleichung: einheitliche Rundungen (--r, --r-klein, --r-mini, --r-knopf), doppelte Pfeile in Listen entfernt, Leiste bleibt bei großer Schrift einzeilig.
+
+## 42. Ruhigere Zahlen, Vorschau und Feinschliff nach den iPhone-Bildern (2026-12-05)
+
+- Fortschritt, Wortschatz: Gezählt wird das aktuelle Niveau („6 Wörter aus A1 gelernt“, in Arbeit, „kommen in A1 noch“), nicht mehr „0 von 2153“. „Sicher“ erscheint erst ab 1. Über alle Niveaus steht nur ein leiser Satz, sobald es mehr ist als im aktuellen Niveau.
+- Fortschritt, Kurs: Jedes Niveau ist aufklappbar, nur das aktuelle ist offen und zeigt seine Kapitel mit x/3.
+- Fortschritt, Wiederholungen: Kommt in den nächsten sieben Tagen nichts, sagt die Karte, wann die nächste Wiederholung ist, statt „noch nichts geplant“.
+- Heute: Die Karte „Wörter sitzen sicher“ erscheint erst ab 1. Unten steht „Danach“ mit den nächsten zwei Lektionen und dem Tag der nächsten Wiederholung.
+- Hinweise in Übungen erscheinen nur beim ersten Mal als Kasten (auch ohne „Verstanden“). Bei der Denkfrage bleibt danach eine leise Zeile „Kurz raten, ohne Bewertung.“
+- Einstufung (Onboarding und je Niveau): Als bekannt markierte Wörter zählen nicht mehr als „wiederholt“, sondern eigen („… Wörter hast du in der Einstufung als bekannt markiert“).
+- A1 hat jetzt 30 Lektionen: Kapitel 9 bekam die Lektion „Sonne und Hitze“ (Schatten, stark, Tengo calor, Tengo sed, potable, ¡Cuidado!), ohne neue Grammatik wie „Missverständnisse klären“.
+- Bibliothek: Einstufungs-Link klein, linksbündig, einzeilig. Kapitelzeilen mit einzeiliger Beschreibung (Rest auf der Kapitelseite).

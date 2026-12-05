@@ -171,7 +171,17 @@ details.info{margin-bottom:10px}
 .fs-legende{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--tx2)}
 .fs-legende i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .fs-legende .p1{background:var(--ak)}.fs-legende .p2{background:var(--fast)}.fs-legende .p3{background:var(--li)}
-.fs-kurs{margin-top:12px}.zeile0{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:6px}
+.fs-kurs{margin-top:12px}
+details.fs-niv summary{list-style:none;cursor:pointer;position:relative;padding-right:22px}
+details.fs-niv summary::-webkit-details-marker{display:none}
+details.fs-niv summary::after{content:"›";position:absolute;right:2px;top:-3px;color:var(--tx3);font-size:1.2rem;transition:transform .2s}
+details.fs-niv[open] summary::after{transform:rotate(90deg)}
+.fs-kap{margin:10px 0 4px;padding-left:12px;border-left:2px solid var(--li)}.fs-kap .zeile0{font-size:.88rem;margin-bottom:4px}
+.vs-zeile{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid var(--li)}.vs-zeile:last-of-type{border-bottom:0}
+.vs-zeile>span:last-child{text-align:right}
+.knopf.text.link-klein{display:block;width:auto;font-size:.9rem;text-align:left;padding:8px 0 0;min-height:40px;white-space:nowrap;margin-bottom:-6px}
+.kap-zeile{padding:10px 0;min-height:48px}.kz-text{display:flex;flex-direction:column;min-width:0;flex:1}
+.kz-besch{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;font-size:.82rem}.zeile0{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:6px}
 .schmal{height:6px;border-radius:999px;background:var(--fl2);overflow:hidden}.schmal i{display:block;height:100%;background:var(--ak);border-radius:999px}
 .woche{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px;align-items:end}
 .woche .tag{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 6px;border-radius:var(--r-klein)}
@@ -375,6 +385,8 @@ function bewerte(id, g, jetzt = Date.now()){
   speichern(); return c;
 }
 const istNeu = c => !c || c.neu;
+/* Wörter, die man in einer Einstufung als bekannt markiert, sind weder neu gelernt noch wiederholt: eigene Zahl */
+function alsBekanntBuchen(){ const t = KS().tage[heute()]; if (!t) return; t.wdh = Math.max(0, (t.wdh || 0) - 1); t.bekannt = (t.bekannt || 0) + 1; speichern(); }
 
 /* ---------- Sprachausgabe ---------- */
 let stimmen = [];
@@ -549,8 +561,10 @@ const HINWEISE = {
   mischrunde:"Eine Mischrunde: Hier kommen Dinge gemischt, die man leicht verwechselt. So lernst du, sie auseinanderzuhalten.",
   problem:"Dieses Wort hat sich schon öfter versteckt. Schau es dir in Ruhe noch einmal an, bevor die Abfrage kommt."
 };
+const hinweisJetzt = new Set();   // in diesem Schritt schon gezeigt: bleibt beim Neuzeichnen stehen
 function hinweis(id){
-  if (S.hinweise[id] || !HINWEISE[id]) return "";
+  if (!HINWEISE[id] || (S.hinweise[id] && !hinweisJetzt.has(id))) return "";
+  if (!S.hinweise[id]) { S.hinweise[id] = 1; hinweisJetzt.add(id); speichern(); }
   return `<div class="hinweis" data-hinweis="${id}">${esc(HINWEISE[id])}<br><button class="knopf zwei" data-hinweis-ok="${id}">Verstanden</button></div>`;
 }
 document.addEventListener("input", e => { if (e.target.type === "date") e.target.toggleAttribute("data-leer", !e.target.value); });
@@ -661,6 +675,31 @@ function niveauWeiterHtml(){
   return `<div class="niv-weiter"><p class="oben">Niveau ${nv} abgeschlossen</p><p style="margin:.3em 0 .8em">Alle Lektionen von ${nv} sind geschafft. ${verfuegbar ? `Als Nächstes kommt ${n}: ${esc(niveauInfo(n)[2])}.` : `${n} wird gerade vorbereitet. Bis dahin halten die Wiederholungen alles frisch.`}</p>
     ${verfuegbar ? `<button class="knopf" id="niv-weiter" data-niv="${n}">Mit ${n} beginnen</button><button class="knopf text" id="niv-einst" data-niv="${n}">Vorher einstufen: Kenne ich in ${n} schon etwas?</button>` : ""}</div>`;
 }
+/* Wann kommt die nächste Wiederholung (nach heute)? */
+function naechsteWiederholung(abMs){
+  const ks = KS(); let min = Infinity;
+  for (const [id, c] of Object.entries(ks.karten)) if (!c.neu && c.due > abMs && aktivKarte(id)) min = Math.min(min, c.due);
+  if (min === Infinity) return null;
+  const tag = new Date(min); tag.setHours(23,59,59,999); const ende = tag.getTime(), anf = ende - TAG;
+  const n = Object.entries(ks.karten).filter(([id, c]) => !c.neu && c.due > Math.max(anf, abMs) && c.due <= ende && aktivKarte(id)).length;
+  return { datum: new Date(min), n };
+}
+function wannText(d){
+  const h = new Date(); h.setHours(0,0,0,0); const t = Math.round((new Date(d).setHours(0,0,0,0) - h) / TAG);
+  return t === 1 ? "morgen" : t === 2 ? "übermorgen" : `am ${new Date(d).toLocaleDateString("de-DE", { weekday:"long", day:"numeric", month:"long" })}`;
+}
+/* Heute unten: ruhige Vorschau, was danach kommt */
+function vorschauHtml(p){
+  const ix = index(), ks = KS(), r = ix.nivReihe[aktuellesNiveau()] || ix.reihe;
+  const ab = p.lid ? r.indexOf(p.lid) + 1 : 0;
+  const naechste = r.slice(ab).filter(id => !ks.lektionen[id]?.fertig && !ix.lk[id].dialekt).slice(0, 2);
+  const ende = new Date(); ende.setHours(23,59,59,999);
+  const nw = naechsteWiederholung(ende.getTime());
+  if (!naechste.length && !nw) return "";
+  return `<div class="karte vorschau"><p class="oben">Danach</p>
+    ${naechste.map(id => `<div class="vs-zeile"><span>${esc(ix.l[id].titel)}</span>${p.lid && ix.lk[id] === ix.lk[p.lid] ? "" : `<span class="leise klein">${esc(ix.lk[id].titel)}</span>`}</div>`).join("")}
+    ${nw ? `<p class="klein leise" style="margin:${naechste.length ? "10px" : "0"} 0 0">Die nächste Wiederholung kommt ${wannText(nw.datum)}${nw.n > 1 ? `, dann sind ${nw.n} Karten dran` : ""}.</p>` : ""}</div>`;
+}
 function seiteHeute(){
   const p = planHeute(), ix = index(), ks = KS();
   const l = p.lid ? ix.l[p.lid] : null, kap = p.lid ? ix.lk[p.lid] : null;
@@ -701,7 +740,8 @@ function seiteHeute(){
   if (neueG) html += `<div class="karte"><p class="oben">Neue Geschichte</p><p class="klein" style="margin:.2em 0 .8em"><span class="es-k">„${esc(neueG.titel)}“</span> ist frei. Eine kurze Geschichte zum Hören und Lesen, mit Wörterbuch zum Antippen.</p><button class="knopf zwei" id="neue-g" data-g="${neueG.id}">Geschichte öffnen</button></div>`;
   const reise = reiseEinschaetzung();
   if (reise) html += `<div class="karte"><p class="oben">Deine Reise</p><p class="klein" style="margin:0">${esc(reise.text)}</p></div>`;
-  html += `<div class="karte ruhig"><div class="zahl">${sicher}</div><div class="leise klein">${sicher === 1 ? "Wort sitzt" : "Wörter sitzen"} sicher im Langzeitgedächtnis.</div></div>`;
+  html += vorschauHtml(p);
+  if (sicher > 0) html += `<div class="karte ruhig"><div class="zahl">${sicher}</div><div class="leise klein">${sicher === 1 ? "Wort sitzt" : "Wörter sitzen"} sicher im Langzeitgedächtnis.</div></div>`;
   app(html);
   $("#install-ok")?.addEventListener("click", () => { S.installHinweis = true; speichern(); zeige(); });
   $("#start")?.addEventListener("click", () => Sitzung.start(baueSitzung(p)));
@@ -761,8 +801,9 @@ const Sitzung = {
     tag.sek = (tag.sek || 0) + d/1000; speichern(); return tag;
   },
   start(schritte, zurueck = "heute"){ this.testErgebnis = []; this.t = Date.now(); this.zurueck = zurueck; this.aktiv = true; this.schritte = schritte; this.pos = 0; this.stat = { neu:0, wdh:0, richtig:0, lektionen:[], grammatik:[] }; zeige(); },
-  ende(){ if (this.aktiv) this.zeitBuchen(); this.aktiv = false; window.speechSynthesis?.cancel(); ansicht = this.zurueck || "heute"; zeige(); },
+  ende(){ hinweisJetzt.clear(); if (this.aktiv) this.zeitBuchen(); this.aktiv = false; window.speechSynthesis?.cancel(); ansicht = this.zurueck || "heute"; zeige(); },
   weiter(){
+    hinweisJetzt.clear();
     const tag = this.zeitBuchen(), jetzt = this.schritte[this.pos], naechster = this.schritte[this.pos + 1];
     const passend = jetzt && (["teil-fertig","hoeren","mitspielen"].includes(jetzt.typ) || (jetzt.typ === "karte" && !jetzt.erstmals))
       && naechster && naechster.typ !== "abschluss" && !(naechster.typ === "karte" && naechster.erstmals);
@@ -960,7 +1001,8 @@ function schrittDialog(s, kopf){
 /* --- Grammatik --- */
 function schrittDenkfrage(s, kopf){
   const g = index().g[s.gid], d = g.denkfrage;
-  app(kopf + hinweis("denkfrage") + `<p class="oben">Was meinst du?</p><div class="karte"><p class="es-m">${esc(d.frage)}</p>
+  const dh = hinweis("denkfrage");
+  app(kopf + dh + `<p class="oben">Was meinst du?</p>${dh ? "" : `<p class="klein leise" style="margin:-4px 0 10px">Kurz raten, ohne Bewertung.</p>`}<div class="karte"><p class="es-m">${esc(d.frage)}</p>
     ${d.optionen.map((o,i) => `<button class="wahl" data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="aus"></div>`);
   document.querySelectorAll("[data-i]").forEach(b => b.onclick = () => {
     document.querySelectorAll("[data-i]").forEach(x => { x.disabled = true; if (+x.dataset.i === d.richtig) x.classList.add("richtig"); });
@@ -1401,7 +1443,7 @@ function einstufungUebernehmen(n, kids){
       for (const w of l.woerter || []) {
         if (ks.eingefuehrt[w]) continue;
         ks.eingefuehrt[w] = 1; const id = `w:${w}:e`;
-        if (!ks.karten[id] || ks.karten[id].neu) { bewerte(id, 4, jetzt); ks.karten[id].due = jetzt + (3 + Math.floor(Math.random() * 28)) * TAG; ks.karten[id].eingestuft = true; }
+        if (!ks.karten[id] || ks.karten[id].neu) { bewerte(id, 4, jetzt); alsBekanntBuchen(); ks.karten[id].due = jetzt + (3 + Math.floor(Math.random() * 28)) * TAG; ks.karten[id].eingestuft = true; }
       }
     }
     ks.kapitelTest = ks.kapitelTest || {}; if (!ks.kapitelTest[kap.id]) ks.kapitelTest[kap.id] = { datum: heute(), offen:0, gesamt:0, eingestuft:true };
@@ -1614,7 +1656,8 @@ function wocheDaten(bis = new Date()){
   const t = tage.map(d => ks.tage?.[d]).filter(Boolean);
   return {
     von: tage[0], bis: tage[6],
-    lerntage: t.filter(x => (x.sek || 0) > 30 || x.wdh || x.neu).length,
+    lerntage: t.filter(x => (x.sek || 0) > 30 || x.wdh || x.neu || x.bekannt).length,
+    bekannt: t.reduce((a, x) => a + (x.bekannt || 0), 0),
     minuten: Math.round(t.reduce((a, x) => a + (x.sek || 0), 0) / 60),
     neu: t.reduce((a, x) => a + (x.neu || 0), 0), wdh: t.reduce((a, x) => a + (x.wdh || 0), 0),
     lektionen: Object.entries(ks.lektionen).filter(([id, l]) => inWoche(l.fertig) && ix.l[id]).map(([id]) => ix.l[id].titel),
@@ -1630,7 +1673,7 @@ function wocheHtml(w, ohneFehler = false){
   if (!w.lerntage) return `<p class="leise">${fmt(w.von)} bis ${fmt(w.bis)}</p><p>In diesen sieben Tagen hast du nicht geübt. Das ist in Ordnung. Wenn du wieder einsteigst, verteilt Vokal die fälligen Karten auf mehrere Tage, damit es nicht zu viel wird.</p>`;
   return `<p class="leise" style="margin-top:0">${fmt(w.von)} bis ${fmt(w.bis)}</p>
     <p>Du hast an ${w.lerntage === 1 ? "einem Tag" : `${w.lerntage} Tagen`} geübt${w.minuten ? `, zusammen etwa ${w.minuten} Minuten` : ""}.
-      ${w.neu ? `${w.neu} ${w.neu === 1 ? "Wort ist" : "Wörter sind"} neu dazugekommen` : "Neue Wörter gab es keine"}${w.wdh ? `, und du hast ${w.wdh} Karten wiederholt` : ""}.</p>
+      ${w.neu ? `${w.neu} ${w.neu === 1 ? "Wort ist" : "Wörter sind"} neu dazugekommen` : "Neue Wörter gab es keine"}${w.wdh ? `, und du hast ${w.wdh} ${w.wdh === 1 ? "Karte" : "Karten"} wiederholt` : ""}.${w.bekannt ? ` ${w.bekannt} ${w.bekannt === 1 ? "Wort hast" : "Wörter hast"} du in der Einstufung als bekannt markiert.` : ""}</p>
     ${liste("Abgeschlossene Lektionen", w.lektionen)}${liste("Grammatik", w.grammatik)}${liste("Gelesene Geschichten", w.geschichten, true)}${liste("Kapitelrückblicke", w.rueckblicke)}
     ${fehler ? `<div class="wr-block"><p class="oben">Eine Stelle für die neue Woche</p><div class="fp-zeile"><span class="${fehler.art === "grammatik" || fehler.art === "zahl" ? "" : "es-k"}">${esc(fehlerText(fehler))}</span><button class="knopf zwei fp-ueben" data-fp="${fehler.art}|${encodeURIComponent(fehler.ref)}">Diese Stelle üben</button></div></div>` : ""}
     ${naechste ? `<div class="wr-block"><p class="oben">Als Nächstes</p><div>${esc(index().l[naechste].titel)} <span class="leise klein">(${esc(index().lk[naechste].titel)})</span></div></div>` : ""}`;
@@ -1981,10 +2024,10 @@ function seiteBibliothek(){
         return `<button class="niv-chip ${n === bibNiveau ? "an" : ""} ${n === nv ? "aktuell" : ""}" data-bib-niv="${n}" ${da ? "" : "disabled"}><b>${n}</b><span>${da ? (st.durch ? "fertig" : n === nv ? "aktuell" : `${st.fertig}/${st.gesamt}`) : "bald"}</span></button>`; }).join("")}</div>
       <div class="karte"><p class="oben">Niveau ${bibNiveau} · ${esc(niveauInfo(bibNiveau)[1])}</p><p class="klein leise" style="margin:.2em 0 0">${esc(niveauInfo(bibNiveau)[2])}.</p>
         ${bibNiveau !== nv ? `<p class="klein" style="margin:.8em 0">Du lernst gerade ${nv}.${vorher.length ? ` ${vorher.join(" und ")} ${vorher.length === 1 ? "ist" : "sind"} noch nicht ganz abgeschlossen. Du kannst trotzdem wechseln, deine Wiederholungen laufen weiter.` : ""}</p><button class="knopf zwei" id="niv-lernen" data-niv="${bibNiveau}">Ab jetzt ${bibNiveau} lernen</button>` : ""}
-        ${einstufungKapitel(bibNiveau).length ? `<button class="knopf text" id="niv-einstufung" data-niv="${bibNiveau}" style="width:auto;padding:8px 0 0">Einstufung: Was kenne ich in ${bibNiveau} schon? ›</button>` : ""}</div>
+        ${einstufungKapitel(bibNiveau).length ? `<button class="knopf text link-klein" id="niv-einstufung" data-niv="${bibNiveau}">Einstufung: Was kenne ich schon?</button>` : ""}</div>
       <div class="karte">${zeigeKap.map(kap => {
         const fertig = kap.lektionen.filter(l => ks.lektionen[l.id]?.fertig).length;
-        return `<button class="liste-knopf" data-u="kap:${kap.id}"><span>${esc(kap.titel)}<br><span class="leise klein">${esc(kap.beschreibung)}</span></span><span class="leise klein">${fertig}/${kap.lektionen.length}</span></button>`; }).join("")}</div>
+        return `<button class="liste-knopf kap-zeile" data-u="kap:${kap.id}"><span class="kz-text">${esc(kap.titel)}<span class="leise klein kz-besch">${esc(kap.beschreibung)}</span></span><span class="leise klein">${fertig}/${kap.lektionen.length}</span></button>`; }).join("")}</div>
       <div class="karte">
         <button class="liste-knopf" data-u="woerter">Alle Wörter</button>
         <button class="liste-knopf" data-u="grammatik">Grammatik</button>
@@ -2110,9 +2153,14 @@ function seiteFortschritt(){
   const k = E(), ks = KS(), jetzt = Date.now();
   let sicher = 0, arbeit = 0;
   k.woerter.forEach(w => { const c = ks.karten[`w:${w.id}:e`]; if (c && !c.neu) { if (c.s > 21) sicher++; else arbeit++; } });
-  const ges = k.woerter.length, neu = ges - sicher - arbeit;
+  const ges = k.woerter.length;
   const gram = k.grammatik.filter(g => ks.grammatik[g.id]?.fertig).length;
   const nvAkt = aktuellesNiveau(), ixf = index();
+  let nSicher = 0, nArbeit = 0; const nWoerter = k.woerter.filter(w => ixf.wortNiv[w.id] === nvAkt);
+  nWoerter.forEach(w => { const c = ks.karten[`w:${w.id}:e`]; if (c && !c.neu) { if (c.s > 21) nSicher++; else nArbeit++; } });
+  const nGes = nWoerter.length, nNeu = nGes - nSicher - nArbeit;
+  const ende7 = (() => { const d = new Date(); d.setHours(23,59,59,999); return d.getTime() + 6*TAG; })();
+  const spaeter = naechsteWiederholung(ende7);
   const tage = [...Array(7)].map((_,i) => { const bis = new Date(); bis.setHours(23,59,59,999); const ende = bis.getTime() + i*TAG; const anf = i === 0 ? 0 : ende - TAG;
     return Object.values(ks.karten).filter(c => !c.neu && c.due > anf && c.due <= ende).length; });
   const probleme = k.woerter.filter(w => (ks.karten[`w:${w.id}:e`]?.lapses||0) >= 6 || (ks.karten[`w:${w.id}:a`]?.lapses||0) >= 6);
@@ -2123,19 +2171,22 @@ function seiteFortschritt(){
   const kurz = n => n === 1 ? "1 Karte" : `${n} Karten`;
   app(`<h1>Fortschritt</h1>
     <div class="karte fs-wort">
-      ${info("Wortschatz", "„Sicher“ heißt: Das Wort sitzt voraussichtlich länger als drei Wochen. „In Arbeit“ sind Wörter, die du schon gelernt hast und die noch wiederkommen.")}
-      <div class="fs-gross"><span class="zahl">${sicher}</span><span class="leise">von ${ges} Wörtern sitzen sicher</span></div>
-      <div class="balken"><i style="width:${sicher/ges*100}%"></i><i style="width:${arbeit/ges*100}%"></i></div>
-      <div class="fs-legende"><span><i class="p1"></i>${sicher} sicher</span><span><i class="p2"></i>${arbeit} in Arbeit</span><span><i class="p3"></i>${neu} noch neu</span></div>
-      <p class="klein leise" style="margin:12px 0 0">${esc(niveau)}</p></div>
+      ${info("Wortschatz", "Gezählt werden die Wörter deines aktuellen Niveaus. „Sicher“ heißt: Das Wort sitzt voraussichtlich länger als drei Wochen. „In Arbeit“ sind Wörter, die du schon gelernt hast und die noch wiederkommen.")}
+      <div class="fs-gross"><span class="zahl">${nSicher + nArbeit}</span><span class="leise">${nSicher + nArbeit === 1 ? "Wort" : "Wörter"} aus ${nvAkt} gelernt</span></div>
+      <div class="balken"><i style="width:${nSicher/Math.max(1,nGes)*100}%"></i><i style="width:${nArbeit/Math.max(1,nGes)*100}%"></i></div>
+      <div class="fs-legende">${nSicher ? `<span><i class="p1"></i>${nSicher} sicher</span>` : ""}<span><i class="p2"></i>${nArbeit} in Arbeit</span><span><i class="p3"></i>${nNeu} kommen in ${nvAkt} noch</span></div>
+      <p class="klein leise" style="margin:12px 0 0">${esc(niveau)}${sicher + arbeit > nSicher + nArbeit ? ` Über alle Niveaus hast du ${sicher + arbeit} Wörter gelernt.` : ""}</p></div>
     <div class="karte">${info("Kurs", "Der Kurs folgt den Niveaus des Europäischen Referenzrahmens, von A1 (Einstieg) bis C2 (sehr fortgeschritten). Wechseln kannst du in der Bibliothek.")}
       ${NIVEAUS.map(([n, name]) => { if (!ixf.niveaus.includes(n)) return `<div class="fs-kurs niv-bald"><div class="zeile0"><span><b>${n}</b> ${esc(name)}</span><span class="leise">kommt noch</span></div></div>`;
-        const st = niveauStand(n); return `<div class="fs-kurs ${n === nvAkt ? "niv-akt" : ""}"><div class="zeile0"><span><b>${n}</b> ${esc(name)}${n === nvAkt ? ` <span class="niv-marke">aktuell</span>` : ""}</span><span class="leise">${st.durch ? "abgeschlossen" : `${st.fertig}/${st.gesamt} Lektionen`}</span></div><div class="schmal"><i style="width:${pz(st.fertig,st.gesamt)}%"></i></div></div>`; }).join("")}
+        const st = niveauStand(n), kaps = k.kapitel.filter(kap => !kap.dialekt && (kap.niveau || "A1") === n);
+        return `<details class="fs-kurs fs-niv ${n === nvAkt ? "niv-akt" : ""}" ${n === nvAkt ? "open" : ""}><summary><div class="zeile0"><span><b>${n}</b> ${esc(name)}${n === nvAkt ? ` <span class="niv-marke">aktuell</span>` : ""}</span><span class="leise">${st.durch ? "abgeschlossen" : `${st.fertig}/${st.gesamt} Lektionen`}</span></div><div class="schmal"><i style="width:${pz(st.fertig,st.gesamt)}%"></i></div></summary>
+          <div class="fs-kap">${kaps.map(kap => { const f = kap.lektionen.filter(l => ks.lektionen[l.id]?.fertig).length;
+            return `<div class="zeile0"><span>${esc(kap.titel)}</span><span class="leise">${f === kap.lektionen.length ? "fertig" : `${f}/${kap.lektionen.length}`}</span></div>`; }).join("")}</div></details>`; }).join("")}
       <div class="fs-kurs"><div class="zeile0"><span>Grammatikthemen</span><span class="leise">${gram} von ${k.grammatik.length}</span></div><div class="schmal"><i style="width:${pz(gram,k.grammatik.length)}%"></i></div></div></div>
     <div class="karte">
       ${info("Wiederholungen", "Jede gelernte Karte kommt nach einer Weile zurück, damit du sie nicht vergisst. Vokal plant sie automatisch in deine Tageseinheit ein, du musst dir nichts merken. „Heute“ enthält auch Karten, die schon früher fällig waren.")}
       <p class="klein leise" style="margin:0 0 4px">So viele Karten kommen in den nächsten Tagen zurück.</p>
-      ${tage.some(n => n > 0) ? wocheAnzeige(tage, jetzt, kurz) + `<p class="klein leise" style="margin:10px 0 0">Die Zahl über dem Balken ist die Anzahl Karten. Heute ist hervorgehoben, ein Punkt heißt: an diesem Tag kommt nichts.</p>` : `<p class="klein" style="margin:8px 0 0">Noch nichts geplant. Sobald du Wörter gelernt hast, siehst du hier, wann sie wiederkommen.</p>`}</div>
+      ${tage.some(n => n > 0) ? wocheAnzeige(tage, jetzt, kurz) + `<p class="klein leise" style="margin:10px 0 0">Die Zahl über dem Balken ist die Anzahl Karten. Heute ist hervorgehoben, ein Punkt heißt: an diesem Tag kommt nichts.</p>` : (spaeter ? `<p class="klein" style="margin:8px 0 0">In den nächsten sieben Tagen kommt nichts zurück. Die nächste Wiederholung ist ${wannText(spaeter.datum)}${spaeter.n > 1 ? ` mit ${spaeter.n} Karten` : ""}.</p>` : `<p class="klein" style="margin:8px 0 0">Noch nichts geplant. Sobald du Wörter gelernt hast, siehst du hier, wann sie wiederkommen.</p>`)}</div>
     <div class="karte">${info("Letzte 7 Tage", "Eine ruhige Zusammenfassung, ohne Punkte und ohne Serien. Montags bietet dir „Heute“ einmal den Rückblick auf die vergangene Woche an.")}${wocheHtml(wocheDaten(), true)}</div>
     ${fehlerKarteHtml()}
     ${standortKarteHtml(info)}
@@ -2310,7 +2361,7 @@ function einstufung(fertig){
       <button class="knopf zwei" id="auf">Auflösen</button><div id="aus"></div>`);
     $("#auf").onclick = () => { $("#aus").innerHTML = `<p class="es-m">${esc(w.de)}</p><div class="reihe"><button class="knopf zwei" id="n">Wusste ich nicht</button><button class="knopf" id="j">Wusste ich</button></div>`;
       $("#n").onclick = () => { i++; frage(); };
-      $("#j").onclick = () => { bewerte(`w:${w.id}:e`, 4); KS().eingefuehrt[w.id] = 1; i++; frage(); }; };
+      $("#j").onclick = () => { bewerte(`w:${w.id}:e`, 4); alsBekanntBuchen(); KS().eingefuehrt[w.id] = 1; i++; frage(); }; };
   };
   frage();
 }
