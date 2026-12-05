@@ -1,0 +1,152 @@
+# C1: Aussprache und Hören, Spickzettel, Mischrunden, Wortbrücken, Stolperfallen.
+from niveau_hilfen import L, A
+
+AUSSPRACHE = [
+    {"titel": "Hören: Varianten Lateinamerikas",
+     "text": "Auf C1 begegnest du vielen Aussprachen. In der Karibik und an vielen Küsten wird das s am Silbenende gehaucht oder fällt weg: »¿cómo estás?« klingt wie »¿cómo ehtá?«. In Argentinien und Uruguay klingen ll und y wie »sch«: »calle« wie »casche«. In Mexiko bleiben Konsonanten deutlich, unbetonte Vokale werden manchmal verschluckt. Du selbst sprichst weiter neutral, musst aber alles verstehen können.",
+     "beispiele": ["¿Cómo estás? → ¿Cómo ehtá? (Karibik)", "la calle → la casche (Río de la Plata)", "pues → pos (umgangssprachlich, Mexiko)"]},
+    {"titel": "Gehobene Rede: Pausen und Betonung",
+     "text": "In Vorträgen und Debatten markieren Konnektoren den Aufbau. Nach »ahora bien«, »no obstante« oder »en definitiva« macht man eine kleine Pause und betont das Wort. So hört das Publikum, dass eine Wendung im Gedankengang kommt.",
+     "beispiele": ["Ahora bien, / hay que matizar.", "No obstante, / los datos son claros.", "En definitiva, / se trata de una cuestión de voluntad."]},
+    {"titel": "Hören: Ironie und Untertreibung",
+     "text": "Ironie erkennt man oft am Tonfall und an Verkleinerungen: »un problemita« kann ein großes Problem meinen. »No está nada mal« mit gedehnter Stimme heißt meist: sehr gut. Achte auf übertriebene Freundlichkeit oder auffällige Pausen.",
+     "beispiele": ["Tenemos un problemita…", "No está nada mal.", "¡Qué puntual! (bei jemandem, der zu spät kommt)"]},
+    {"titel": "Vorlesen: Literatur",
+     "text": "Literarische Sätze sind lang. Lies sie in Sinnabschnitten, mit leichtem Anstieg der Stimme vor jedem Komma und einem deutlichen Abfall am Satzende. Relativsätze mit el cual oder cuyo spricht man ohne Pause direkt an das Bezugswort.",
+     "beispiele": ["Hay un país en el mundo / colocado en el mismo trayecto del sol.", "La casa, cuyas paredes estaban agrietadas, / seguía en pie."]},
+    {"titel": "Hören: Radio und Podcasts",
+     "text": "Moderatoren sprechen schnell und lassen Füllwörter fallen: »o sea«, »digamos«, »este« (in Mexiko und am Río de la Plata ein typisches Zögerwort). Diese Wörter tragen keinen Inhalt. Wer sie erkennt, kann sie beim Zuhören ausblenden.",
+     "beispiele": ["O sea, lo que quiero decir es…", "Este… no sé, digamos que sí.", "Bueno, a ver, vamos por partes."]},
+    {"titel": "Höflicher Widerspruch",
+     "text": "Wer auf C1 widerspricht, mildert den Ton. Die Stimme bleibt ruhig und eher tief, die Einleitung wird betont, der Einwand selbst nicht. »Con todo respeto« oder »permítame discrepar« sind Signale, keine Floskeln ohne Wirkung.",
+     "beispiele": ["Con todo respeto, no lo veo así.", "Permítame discrepar.", "Entiendo su punto, pero…"]},
+]
+
+SPICKZETTEL = [
+    {"situation": "Vortrag halten", "saetze": [
+        ["Quisiera empezar con una pregunta.", "Ich möchte mit einer Frage beginnen."],
+        ["Mi exposición consta de tres partes.", "Mein Vortrag besteht aus drei Teilen."],
+        ["Pasemos ahora al segundo punto.", "Kommen wir nun zum zweiten Punkt."],
+        ["Como se puede apreciar en el gráfico, …", "Wie man in der Grafik sehen kann, …"],
+        ["Para concluir, …", "Abschließend …"],
+        ["Quedo a su disposición para preguntas.", "Für Fragen stehe ich gern zur Verfügung."]]},
+    {"situation": "Vorstellungsgespräch", "saetze": [
+        ["Me motiva especialmente…", "Besonders motiviert mich …"],
+        ["En mi último puesto me encargaba de…", "In meiner letzten Stelle war ich zuständig für …"],
+        ["Uno de mis puntos fuertes es…", "Eine meiner Stärken ist …"],
+        ["Reconozco que me cuesta delegar.", "Ich gebe zu, dass mir Delegieren schwerfällt."],
+        ["¿Cómo se evalúa el desempeño en este puesto?", "Wie wird die Leistung in dieser Stelle bewertet?"],
+        ["¿Cuáles serían los próximos pasos?", "Wie wären die nächsten Schritte?"]]},
+    {"situation": "Beschwerde schriftlich", "saetze": [
+        ["Por medio de la presente, deseo presentar una reclamación.", "Hiermit möchte ich eine Beschwerde einreichen."],
+        ["Pese a mis reiteradas llamadas, …", "Trotz meiner wiederholten Anrufe …"],
+        ["Adjunto copia de la factura.", "Eine Kopie der Rechnung liegt bei."],
+        ["Solicito que se me reembolse el importe.", "Ich bitte um Erstattung des Betrags."],
+        ["De no recibir respuesta, me veré obligado a…", "Sollte ich keine Antwort erhalten, sehe ich mich gezwungen …"],
+        ["Sin otro particular, le saluda atentamente…", "Mit freundlichen Grüßen …"]]},
+    {"situation": "Trost und Anteilnahme", "saetze": [
+        ["Lo siento muchísimo. Te acompaño en el sentimiento.", "Es tut mir sehr leid. Mein herzliches Beileid."],
+        ["Mi más sentido pésame.", "Mein aufrichtiges Beileid."],
+        ["Si necesitas cualquier cosa, aquí estoy.", "Wenn du irgendetwas brauchst, bin ich da."],
+        ["No sé qué decir, pero pienso en ti.", "Ich weiß nicht, was ich sagen soll, aber ich denke an dich."],
+        ["Tómate el tiempo que necesites.", "Nimm dir die Zeit, die du brauchst."],
+        ["Era una persona extraordinaria.", "Er/Sie war ein außergewöhnlicher Mensch."]]},
+    {"situation": "Gesprächsleitung", "saetze": [
+        ["Demos la palabra a…", "Geben wir … das Wort."],
+        ["Le ruego que sea breve.", "Ich bitte Sie, sich kurz zu fassen."],
+        ["Volvamos al tema que nos ocupa.", "Kehren wir zum eigentlichen Thema zurück."],
+        ["Si me permite interrumpirle un momento…", "Wenn Sie erlauben, unterbreche ich Sie kurz …"],
+        ["Recapitulemos lo dicho hasta ahora.", "Fassen wir das bisher Gesagte zusammen."],
+        ["Damos por cerrada la sesión.", "Damit ist die Sitzung geschlossen."]]},
+]
+
+MISCHRUNDEN = [
+    {"titel": "Indikativ oder Subjuntivo nach Meinungsverben?", "nach": ["g01", "g02"],
+     "erkennen": "decir, sentir, comprender: Information → Indikativ, Aufforderung oder Gefühl/Bewertung → Subjuntivo. Nach el hecho de que meist Subjuntivo, bei reiner Feststellung auch Indikativ.",
+     "uebungen": [
+        L("Siento que ___ (tú, estar) molesto.", "estés", "bedauern → Subjuntivo.", de="Es tut mir leid, dass du verärgert bist."),
+        L("Siento que alguien nos ___ (observar). (spüren)", "observa", "wahrnehmen → Indikativ.", de="Ich spüre, dass uns jemand beobachtet."),
+        L("Comprendo que no ___ (querer, tú) venir.", "quieras", "Verständnis zeigen → Subjuntivo.", de="Ich verstehe, dass du nicht kommen willst."),
+        L("Le dije que ___ (él, cerrar) la puerta. (Aufforderung)", "cerrara", "Aufforderung → Subjuntivo.", de="Ich sagte ihm, er solle die Tür schließen."),
+        L("El hecho de que no ___ (él, llamar) me preocupa.", "llame", "el hecho de que → Subjuntivo.", de="Dass er nicht anruft, beunruhigt mich."),
+        A("»Ich verstehe (= mir ist klar), dass das teuer ist.«", ["Comprendo que es caro.", "Comprendo que sea caro."], 0, "Reine Feststellung → Indikativ; mit Verständnis → auch sea."),
+     ]},
+    {"titel": "Einschränken und Bedingen", "nach": ["g04", "g05"],
+     "erkennen": "si bien, y eso que → Indikativ. por más que, aun cuando → Indikativ bei Tatsache, Subjuntivo bei Annahme. siempre y cuando, salvo que, a no ser que → immer Subjuntivo. de no ser por + Nomen.",
+     "uebungen": [
+        L("Si bien ___ (ser) caro, merece la pena.", "es", "si bien → Indikativ.", de="Zwar ist es teuer, aber es lohnt sich."),
+        L("Por más que ___ (tú, insistir), no cambiaré de opinión.", "insistas", "Annahme → Subjuntivo.", de="So sehr du auch drängst, ich ändere meine Meinung nicht."),
+        L("Te lo presto siempre y cuando me lo ___ (devolver) mañana.", "devuelvas", "Bedingung → Subjuntivo.", de="Ich leihe es dir, sofern du es mir morgen zurückgibst."),
+        L("Iremos, salvo que ___ (llover).", "llueva", "salvo que → Subjuntivo.", de="Wir gehen, außer es regnet."),
+        L("De no ser ___ ti, habría abandonado.", "por", "de no ser por.", de="Wärst du nicht gewesen, hätte ich aufgegeben."),
+        L("No aprobó, y eso que ___ (estudiar) mucho.", "estudió", "y eso que → Indikativ.", de="Er hat nicht bestanden, obwohl er viel gelernt hat."),
+     ]},
+    {"titel": "Distanz in der Berichterstattung", "nach": ["g06", "g08", "g09"],
+     "erkennen": "Unbestätigtes → Konditional (habría huido). Allgemeine Aussagen → se dice / se prevé. Distanz → al parecer, presunto. negar que → Subjuntivo.",
+     "uebungen": [
+        L("Según la prensa, el ministro ___ (dimitir) ayer.", "habría dimitido", "unbestätigt, vorbei → Konditional Perfekt.", de="Laut Presse soll der Minister gestern zurückgetreten sein."),
+        L("Se ___ (prever) lluvias para el fin de semana.", "prevén", "se pasiva, Plural.", de="Für das Wochenende wird Regen erwartet."),
+        L("El portavoz negó que ___ (haber) despidos.", "hubiera", "negar que → Subjuntivo.", de="Der Sprecher bestritt, dass es Entlassungen gebe."),
+        L("El ___ autor del robo fue detenido.", "presunto", "mutmaßlich.", de="Der mutmaßliche Täter des Diebstahls wurde festgenommen."),
+        A("Welcher Satz zeigt Distanz?", ["El acusado huyó.", "El acusado habría huido."], 1, "Konditional = unbestätigt."),
+     ]},
+    {"titel": "Relativpronomen im gehobenen Stil", "nach": ["g14", "g21"],
+     "erkennen": "Nach Präpositionen: el cual / la cual oder el que. Personen: quien. Ganzer Satz als Bezug: lo cual / lo que. Besitz: cuyo, passt sich an das Besessene an.",
+     "uebungen": [
+        L("La autora, ___ novela ganó el premio, vive en Santo Domingo.", "cuya", "cuya passt zu novela.", de="Die Autorin, deren Roman den Preis gewann, lebt in Santo Domingo."),
+        L("Llegó tarde, lo ___ molestó a todos.", ["cual", "que"], "Bezug auf den ganzen Satz.", de="Er kam zu spät, was alle störte."),
+        L("Es la razón por la ___ me fui.", ["cual", "que"], "nach Präposition.", de="Das ist der Grund, weshalb ich gegangen bin."),
+        L("___ quiera participar, debe inscribirse.", ["Quien", "El que"], "Vorschrift, Person unbekannt.", de="Wer teilnehmen möchte, muss sich anmelden."),
+        L("Los vecinos, ___ casas se inundaron, pidieron ayuda.", "cuyas", "cuyas passt zu casas.", de="Die Nachbarn, deren Häuser überflutet wurden, baten um Hilfe."),
+     ]},
+    {"titel": "Verstärken, verneinen, gliedern", "nach": ["g22", "g24"],
+     "erkennen": "no … sino = nicht …, sondern (Korrektur). no … sino que vor einem Verb. ni siquiera = nicht einmal. en absoluto = überhaupt nicht. Gliedern: en primer lugar, por otra parte, en definitiva.",
+     "uebungen": [
+        L("No es tímido, ___ reservado.", "sino", "Korrektur → sino.", de="Er ist nicht schüchtern, sondern zurückhaltend."),
+        L("No lo criticó, ___ lo elogió.", "sino que", "vor Verb → sino que.", de="Er kritisierte ihn nicht, sondern lobte ihn."),
+        L("___ siquiera me saludó.", "Ni", "ni siquiera.", de="Er hat mich nicht einmal gegrüßt."),
+        L("¿Te molesta? – En ___.", "absoluto", "überhaupt nicht.", de="Stört es dich? – Überhaupt nicht."),
+        L("En ___ lugar, quiero agradecerles su presencia.", "primer", "Apokope vor Nomen.", de="Zunächst möchte ich Ihnen für Ihr Kommen danken."),
+     ]},
+]
+
+BRUECKEN = [
+    {"nach": "g07", "muster": "-ung → -ción / -miento",
+     "erklaerung": "Für den Nominalstil brauchst du Nomen aus Verben. Deutsch -ung entspricht oft -ción (weiblich) oder -miento (männlich).",
+     "beispiele": [["Erhöhung", "el aumento / la subida"], ["Entwicklung", "el desarrollo"], ["Verbesserung", "la mejora"], ["Abschaffung", "la abolición"], ["Bewegung", "el movimiento"]]},
+    {"nach": "g10", "muster": "-ität → -idad",
+     "erklaerung": "Abstrakte Nomen auf -ität werden zu -idad und sind weiblich.",
+     "beispiele": [["Nachhaltigkeit / Kontinuität", "la sostenibilidad / la continuidad"], ["Biodiversität", "la biodiversidad"], ["Rentabilität", "la rentabilidad"], ["Identität", "la identidad"], ["Mentalität", "la mentalidad"]]},
+    {"nach": "g13", "muster": "Amtsdeutsch → gehobenes Spanisch",
+     "erklaerung": "Auch das Spanische hat einen Verwaltungsstil. Viele feste Formeln lassen sich direkt zuordnen.",
+     "beispiele": [["hiermit", "por medio de la presente"], ["gemäß", "conforme a / de acuerdo con"], ["bezüglich", "en relación con / respecto a"], ["fristgerecht", "dentro del plazo"], ["zuständig", "competente"]]},
+    {"nach": "g25", "muster": "Körperteile in Redewendungen",
+     "erklaerung": "Manche Bilder sind gleich, viele anders. Lerne die Wendung immer als Ganzes.",
+     "beispiele": [["jemandem auf den Leim gehen", "tragarse el cuento"], ["mit offenen Armen", "con los brazos abiertos"], ["ein Auge zudrücken", "hacer la vista gorda"], ["kein Blatt vor den Mund nehmen", "no tener pelos en la lengua"], ["Hals über Kopf", "de golpe y porrazo / a toda prisa"]]},
+    {"nach": "g26", "muster": "Feste Verbindungen (Kollokationen)",
+     "erklaerung": "Welches Verb zu welchem Nomen gehört, ist im Spanischen oft anders als im Deutschen.",
+     "beispiele": [["eine Entscheidung treffen", "tomar una decisión"], ["eine Frage stellen", "hacer una pregunta"], ["Rücksicht nehmen", "tener en cuenta"], ["einen Vortrag halten", "dar una conferencia"], ["Bilanz ziehen", "hacer balance"]]},
+]
+
+STOLPERFALLEN = [
+    {"titel": "Falsche Freunde (C1)", "eintraege": [
+        ["actual / actualmente", "heißt aktuell / derzeit, nicht »tatsächlich« (= en realidad)"],
+        ["eventualmente", "heißt gelegentlich oder zufällig, nicht »eventuell« (= quizás, a lo mejor)"],
+        ["la constipación", "kann je nach Land Verstopfung oder verstopfte Nase heißen; Erkältung neutral = el resfriado"],
+        ["sensible", "heißt empfindlich, feinfühlig, nicht »vernünftig« (= sensato)"],
+        ["el compromiso", "heißt Verpflichtung oder Verlobung, Kompromiss = la concesión mutua / el acuerdo"],
+        ["la tabla", "heißt Brett oder Tabelle, Tablette = la pastilla"],
+        ["el preservativo", "heißt Kondom, Konservierungsstoff = el conservante"],
+        ["ordinario", "heißt gewöhnlich, aber auch vulgär, unhöflich"],
+    ]},
+    {"titel": "Typische Fehler (C1)", "eintraege": [
+        ["No es caro, pero barato.", "Korrektur nach Verneinung mit sino: No es caro, sino barato."],
+        ["Es el mejor libro que he leído. (mit Subj.?)", "Nach Superlativ ist Indikativ üblich, Subjuntivo (haya leído) betont die Einschätzung. Beides richtig."],
+        ["El hecho que …", "Mit de: el hecho de que …"],
+        ["La mujer cuyo marido … / cuya marido", "cuyo passt sich dem Besessenen an: cuyo marido, cuya hija."],
+        ["Debe de pagar la multa. (Pflicht)", "Pflicht: debe pagar. Vermutung: debe de ser."],
+        ["Si bien sea caro …", "Nach si bien Indikativ: si bien es caro."],
+        ["Pienso de que …", "Kein de nach pensar que (Dequeísmo): pienso que …"],
+        ["Me acuerdo que …", "Im Standard: me acuerdo de que … (oder recuerdo que …)"],
+    ]},
+]
