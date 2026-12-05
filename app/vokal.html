@@ -639,7 +639,7 @@ function niveauWeiterHtml(){
   const n = naechstesNiveau(nv); if (!n) return `<div class="niv-weiter"><p class="oben">Niveau ${nv} abgeschlossen</p><p style="margin:.3em 0 0">Du hast den ganzen Kurs von A1 bis C2 geschafft. Die Wiederholungen halten alles frisch, und Geschichten, Hörtraining und Standortbestimmung bleiben für dich da.</p></div>`;
   const verfuegbar = index().niveaus.includes(n);
   return `<div class="niv-weiter"><p class="oben">Niveau ${nv} abgeschlossen</p><p style="margin:.3em 0 .8em">Alle Lektionen von ${nv} sind geschafft. ${verfuegbar ? `Als Nächstes kommt ${n}: ${esc(niveauInfo(n)[2])}.` : `${n} wird gerade vorbereitet. Bis dahin halten die Wiederholungen alles frisch.`}</p>
-    ${verfuegbar ? `<button class="knopf" id="niv-weiter" data-niv="${n}">Mit ${n} beginnen</button>` : ""}</div>`;
+    ${verfuegbar ? `<button class="knopf" id="niv-weiter" data-niv="${n}">Mit ${n} beginnen</button><button class="knopf text" id="niv-einst" data-niv="${n}">Vorher einstufen: Kenne ich in ${n} schon etwas?</button>` : ""}</div>`;
 }
 function seiteHeute(){
   const p = planHeute(), ix = index(), ks = KS();
@@ -692,6 +692,7 @@ function seiteHeute(){
   $("#standort-auf")?.addEventListener("click", () => standortStarten("heute"));
   $("#standort-spaeter")?.addEventListener("click", () => { const ks = KS(); ks.standort = { ...(ks.standort || {}), spaeter: heute() }; speichern(); aktualisieren(); });
   $("#niv-weiter")?.addEventListener("click", ev => { niveauWechseln(ev.currentTarget.dataset.niv); zeige(); });
+  $("#niv-einst")?.addEventListener("click", ev => einstufungStarten(ev.currentTarget.dataset.niv, "heute"));
   $("#extra")?.addEventListener("click", () => { const q = planHeute(); const st = KS().lektionen[q.lid] || {teile:{}}; const t = lektionsTeile(q.lid).filter(x => !st.teile?.[x]).slice(0,2); Sitzung.start(baueSitzung({ ...q, wdh:[], teile:t, neuFrei: Math.max(q.neuFrei, 5) })); });
 }
 
@@ -756,7 +757,7 @@ const Sitzung = {
     const anteil = Math.round(this.pos / Math.max(1, this.schritte.length - 1) * 100);
     const kopf = `<div class="kopf"><button class="schliessen" id="abbrechen" aria-label="Sitzung beenden">${ICON.zu}</button><div class="fortschritt-balken"><i style="width:${anteil}%"></i></div></div>`;
     const f = { karte:schrittKarte, dialog:schrittDialog, denkfrage:schrittDenkfrage, erklaerung:schrittErklaerung, uebung:schrittUebung,
-                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss, zeit:schrittZeit, hoeren:schrittHoeren, zahl:schrittZahl, testintro:schrittTestIntro, testende:schrittTestEnde, mitspielen:schrittMitspielen, rollenspiel:schrittRollenspiel }[s.typ];
+                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss, zeit:schrittZeit, hoeren:schrittHoeren, zahl:schrittZahl, testintro:schrittTestIntro, testende:schrittTestEnde, mitspielen:schrittMitspielen, rollenspiel:schrittRollenspiel, einstufungintro:schrittEinstufungIntro, einstufungcheck:schrittEinstufungCheck, einstufungende:schrittEinstufungEnde }[s.typ];
     f(s, kopf);
     $("#abbrechen")?.addEventListener("click", () => this.ende());
   }
@@ -982,7 +983,7 @@ function loesungText(u){
 function schrittUebung(s, kopf){
   const g = s.g || index().g[s.gid], u = s.u || g.uebungen[s.i];
   const id = s.id || `g:${g.id}:${s.i}`;
-  const titel = s.test ? `Kapitelrückblick · ${s.test.art === "wort" ? "Wortschatz" : s.test.art === "kapitel" ? g.titel : "Grammatik: " + g.titel}` : s.karte ? (id.startsWith("m:") ? `Mischrunde: ${g.titel}` : `Grammatik: ${g.titel}`) : `Übung zu: ${g.titel}`;
+  const titel = s.test ? `${s.test.einstufung ? "Einstufung" : "Kapitelrückblick"} · ${s.test.art === "wort" ? "Wortschatz" : s.test.art === "kapitel" ? g.titel : "Grammatik: " + g.titel}` : s.karte ? (id.startsWith("m:") ? `Mischrunde: ${g.titel}` : `Grammatik: ${g.titel}`) : `Übung zu: ${g.titel}`;
   let html = kopf + (s.neu ? hinweis("uebung") : "") + `<p class="oben">${esc(titel)}</p><div class="karte">${uebungFrageHtml(u)}</div>`;
   if (g.erklaerung) html += `<button class="knopf text" id="erkl-lesen" style="margin:-6px 0 4px;width:auto">Erklärung nochmal lesen</button>`;
   if (u.typ === "auswahl") html += u.optionen.map((o,i) => `<button class="wahl" data-i="${i}">${esc(o)}</button>`).join("");
@@ -1318,6 +1319,99 @@ function kapitelTestSchritte(kap){
   return [{ typ:"testintro", kid:kap.id, anzahl:schritte.length }, ...schritte, { typ:"testende", kid:kap.id }];
 }
 function kapitelTestStarten(kap, zurueck){ Sitzung.start(kapitelTestSchritte(kap), zurueck); }
+/* ---------- Einstufung je Niveau ----------
+   Für Leute, die schon etwas können: Kapitel für Kapitel je 5 kurze Aufgaben (3 Wörter, 2 aus dem Abschlusstest bzw. der
+   Grammatik). Mindestens 4 von 5 richtig: das Kapitel gilt als bekannt. Beim ersten Kapitel mit viel Neuem hört die Einstufung
+   von selbst auf, weil die Kapitel aufeinander aufbauen. Erst am Ende wird auf Wunsch übernommen: Lektionen und Grammatik gelten
+   dann als erledigt, die Wörter kommen verteilt über die nächsten 3 bis 30 Tage zur Bestätigung in die Wiederholungen.
+   Nichts wird abgefragt, was du nicht willst; ohne Note. */
+const EINSTUFUNG_NOETIG = 4;
+function einstufungKapitel(n){ return E().kapitel.filter(k => (k.niveau || "A1") === n && !k.dialekt && !kapitelFertig(k)); }
+function einstufungSchritte(n){
+  const ix = index(), schritte = [], kaps = einstufungKapitel(n);
+  for (const kap of kaps) {
+    const woerter = mischen([...new Set(kap.lektionen.flatMap(l => l.woerter || []))].filter(w => ix.w[w])).slice(0, 3);
+    woerter.forEach(wid => { const w = ix.w[wid];
+      schritte.push({ typ:"uebung", g:{ id:"test", titel:"Wortschatz" }, u:{ typ:"uebersetzen", de:w.de, loesung:[w.es], hinweis:w.notiz || "" }, id:"test", test:{ einstufung:true, kid:kap.id, art:"wort", ref:wid, text:`${w.es} – ${w.de}` } }); });
+    if (kap.abschlusstest?.length) mischen(kap.abschlusstest.map((u, i) => i)).slice(0, 2).forEach(i => { const u = kap.abschlusstest[i];
+      schritte.push({ typ:"uebung", g:{ id:"test", titel:kap.titel }, u, id:"test", test:{ einstufung:true, kid:kap.id, art:"kapitel", ref:String(i), text: loesungText(u) } }); });
+    else { const pool = kap.lektionen.map(l => l.grammatik).filter(g => ix.g[g]?.uebungen?.length).flatMap(g => ix.g[g].uebungen.map((u, i) => [g, i]));
+      mischen(pool).slice(0, 2).forEach(([gid, i]) => schritte.push({ typ:"uebung", gid, i, test:{ einstufung:true, kid:kap.id, art:"grammatik", ref:gid, i, text:ix.g[gid].titel } })); }
+    schritte.push({ typ:"einstufungcheck", kid:kap.id, niveau:n });
+  }
+  return [{ typ:"einstufungintro", niveau:n, anzahl:kaps.length }, ...schritte, { typ:"einstufungende", niveau:n }];
+}
+function einstufungStarten(n, zurueck){ Sitzung.start(einstufungSchritte(n), zurueck); Sitzung.einstufung = { bekannt:[], stopp:null }; }
+function schrittEinstufungIntro(s, kopf){
+  app(kopf + `<div class="karte"><p class="oben">Einstufung ${esc(s.niveau)}</p><h2>Was kennst du schon?</h2>
+    <p>Vokal geht die ${s.anzahl} offenen Kapitel von ${esc(s.niveau)} der Reihe nach durch, mit je 5 kurzen Aufgaben. Sitzen mindestens ${EINSTUFUNG_NOETIG} davon, kannst du das Kapitel überspringen.</p>
+    <p>Beim ersten Kapitel mit viel Neuem hört die Einstufung von selbst auf. Ab dort lernst du ganz normal weiter.</p>
+    <p class="leise">Keine Note. Übernommen wird erst am Ende und nur, wenn du willst. Wenn du etwas nicht weißt, tippe „Weiß ich nicht“.</p></div>
+    <button class="knopf" id="ok">Los geht's</button>`);
+  $("#ok").onclick = () => Sitzung.weiter();
+}
+function schrittEinstufungCheck(s, kopf){
+  const erg = (Sitzung.testErgebnis || []).filter(x => x.kid === s.kid), gut = erg.filter(x => x.ok).length;
+  const kap = E().kapitel.find(k => k.id === s.kid), ein = Sitzung.einstufung = Sitzung.einstufung || { bekannt:[], stopp:null };
+  const sitzt = gut >= Math.min(EINSTUFUNG_NOETIG, erg.length);
+  const zumEnde = () => { Sitzung.pos = Sitzung.schritte.findIndex(x => x.typ === "einstufungende"); zeige(); };
+  const naechstes = Sitzung.schritte.slice(Sitzung.pos + 1).find(x => x.typ === "einstufungcheck");
+  const naechstesKap = naechstes && E().kapitel.find(k => k.id === naechstes.kid);
+  if (sitzt) {
+    if (!ein.bekannt.includes(s.kid)) ein.bekannt.push(s.kid);
+    if (!naechstesKap) return zumEnde();
+    app(kopf + `<div class="rueck gut"><b>${esc(kap.titel)}</b> sitzt (${gut} von ${erg.length}). Dieses Kapitel kannst du überspringen.</div>
+      <button class="knopf" id="ok">Weiter prüfen: ${esc(naechstesKap.titel)}</button><button class="knopf text" id="stopp">Hier aufhören</button>`);
+    $("#ok").onclick = () => Sitzung.weiter(); $("#stopp").onclick = zumEnde;
+  } else {
+    ein.stopp = s.kid;
+    app(kopf + `<div class="rueck fast">Bei <b>${esc(kap.titel)}</b> war einiges neu (${gut} von ${erg.length}). Ab hier lernst du am besten ganz normal weiter, gründlich und in Ruhe.</div>
+      <button class="knopf" id="ok">Zum Ergebnis</button>`);
+    $("#ok").onclick = zumEnde;
+  }
+}
+function einstufungUebernehmen(n, kids){
+  const ks = KS(), jetzt = Date.now();
+  for (const kap of E().kapitel.filter(k => kids.includes(k.id))) {
+    for (const l of kap.lektionen) {
+      const st = ks.lektionen[l.id] = ks.lektionen[l.id] || { teile:{} }; st.teile = st.teile || {};
+      lektionsTeile(l.id).forEach(t => { st.teile[t] = st.teile[t] || heute(); });
+      if (!st.fertig) { st.fertig = heute(); st.eingestuft = true; }
+      if (l.grammatik && !ks.grammatik[l.grammatik]?.fertig) ks.grammatik[l.grammatik] = { ...(ks.grammatik[l.grammatik] || {}), fertig: heute(), eingestuft: true };
+      for (const w of l.woerter || []) {
+        if (ks.eingefuehrt[w]) continue;
+        ks.eingefuehrt[w] = 1; const id = `w:${w}:e`;
+        if (!ks.karten[id] || ks.karten[id].neu) { bewerte(id, 4, jetzt); ks.karten[id].due = jetzt + (3 + Math.floor(Math.random() * 28)) * TAG; ks.karten[id].eingestuft = true; }
+      }
+    }
+    ks.kapitelTest = ks.kapitelTest || {}; if (!ks.kapitelTest[kap.id]) ks.kapitelTest[kap.id] = { datum: heute(), offen:0, gesamt:0, eingestuft:true };
+  }
+  // Mischrunden, die erst durch die Einstufung möglich werden, gelten als erledigt (sonst kämen viele auf einmal)
+  for (const m of (K().mischrunden || [])) if (!ks.mischrunden[m.id] && m.nach.every(g => ks.grammatik[g]?.fertig)) ks.mischrunden[m.id] = heute();
+  ks.einstufung = ks.einstufung || {}; ks.einstufung[n] = { datum: heute(), bekannt: kids };
+  speichern();
+}
+function schrittEinstufungEnde(s, kopf){
+  const ein = Sitzung.einstufung || { bekannt:[] }, kaps = E().kapitel, nv = aktuellesNiveau();
+  const bekannt = ein.bekannt.map(id => kaps.find(k => k.id === id)).filter(Boolean);
+  const rest = einstufungKapitel(s.niveau).filter(k => !ein.bekannt.includes(k.id)), weiterMit = rest[0];
+  const woerter = bekannt.reduce((n, k) => n + new Set(k.lektionen.flatMap(l => l.woerter || [])).size, 0);
+  if (!bekannt.length) {
+    app(`<h1>Einstufung ${esc(s.niveau)}</h1><div class="karte"><p class="oben">Ergebnis</p><p style="margin:.2em 0 0">In ${esc(s.niveau)} ist noch vieles neu für dich. Am besten fängst du ${weiterMit ? `bei „${esc(weiterMit.titel)}“` : "vorne"} an und lernst in Ruhe. Was du schon kennst, geht dann besonders schnell.</p></div>
+      <button class="knopf" id="ok">Fertig</button>`);
+    $("#ok").onclick = () => Sitzung.weiter(); return;
+  }
+  app(`<h1>Einstufung ${esc(s.niveau)}</h1>
+    <div class="karte"><p class="oben">Das kennst du schon</p>${bekannt.map(k => `<div class="zeile"><span>${esc(k.titel)}</span><span class="leise klein">überspringen</span></div>`).join("")}
+      <p class="klein" style="margin:.8em 0 0">${weiterMit ? `Weiter geht es mit „${esc(weiterMit.titel)}“.` : `Damit sitzt alles Offene in ${esc(s.niveau)}.`}</p></div>
+    <div class="kasten klein">Beim Übernehmen gelten diese ${bekannt.length} Kapitel als erledigt. Ihre ${woerter} Wörter kommen verteilt über die nächsten Wochen einmal zur Bestätigung in deine Wiederholungen. Was dann nicht sitzt, übst du ganz normal weiter. Die Lektionen kannst du jederzeit in der Bibliothek ansehen.</div>
+    ${s.niveau !== nv ? `<button class="knopf" id="ueb-wechsel">Übernehmen und ab jetzt ${esc(s.niveau)} lernen</button><button class="knopf zwei" id="ueb">Nur übernehmen, bei ${esc(nv)} bleiben</button>` : `<button class="knopf" id="ueb">Übernehmen</button>`}
+    <button class="knopf text" id="nicht">Nicht übernehmen</button>`);
+  const fertig = wechsel => { einstufungUebernehmen(s.niveau, ein.bekannt); if (wechsel) niveauWechseln(s.niveau); Sitzung.weiter(); };
+  $("#ueb").onclick = () => fertig(false);
+  $("#ueb-wechsel")?.addEventListener("click", () => fertig(true));
+  $("#nicht").onclick = () => Sitzung.weiter();
+}
 /* ---------- Standortbestimmung ----------
    Nach einigen Wochen (frühestens 21 Tage nach dem ersten Lerntag, mindestens 4 Lektionen) bietet „Heute“ einmal
    einen kurzen Querschnitt an: ältere und neuere Wörter, Grammatik aus allen gelernten Themen, zwei Hörsätze.
@@ -1866,7 +1960,8 @@ function seiteBibliothek(){
       <div class="niv-chips">${NIVEAUS.map(([n]) => { const da = ix.niveaus.includes(n), st = da ? niveauStand(n) : null;
         return `<button class="niv-chip ${n === bibNiveau ? "an" : ""} ${n === nv ? "aktuell" : ""}" data-bib-niv="${n}" ${da ? "" : "disabled"}><b>${n}</b><span>${da ? (st.durch ? "fertig" : n === nv ? "aktuell" : `${st.fertig}/${st.gesamt}`) : "bald"}</span></button>`; }).join("")}</div>
       <div class="karte"><p class="oben">Niveau ${bibNiveau} · ${esc(niveauInfo(bibNiveau)[1])}</p><p class="klein leise" style="margin:.2em 0 0">${esc(niveauInfo(bibNiveau)[2])}.</p>
-        ${bibNiveau !== nv ? `<p class="klein" style="margin:.8em 0">Du lernst gerade ${nv}.${vorher.length ? ` ${vorher.join(" und ")} ${vorher.length === 1 ? "ist" : "sind"} noch nicht ganz abgeschlossen. Du kannst trotzdem wechseln, deine Wiederholungen laufen weiter.` : ""}</p><button class="knopf zwei" id="niv-lernen" data-niv="${bibNiveau}">Ab jetzt ${bibNiveau} lernen</button>` : ""}</div>
+        ${bibNiveau !== nv ? `<p class="klein" style="margin:.8em 0">Du lernst gerade ${nv}.${vorher.length ? ` ${vorher.join(" und ")} ${vorher.length === 1 ? "ist" : "sind"} noch nicht ganz abgeschlossen. Du kannst trotzdem wechseln, deine Wiederholungen laufen weiter.` : ""}</p><button class="knopf zwei" id="niv-lernen" data-niv="${bibNiveau}">Ab jetzt ${bibNiveau} lernen</button>` : ""}
+        ${einstufungKapitel(bibNiveau).length ? `<button class="knopf text" id="niv-einstufung" data-niv="${bibNiveau}" style="width:auto;padding:8px 0 0">Einstufung: Was kenne ich in ${bibNiveau} schon? ›</button>` : ""}</div>
       <div class="karte">${zeigeKap.map(kap => {
         const fertig = kap.lektionen.filter(l => ks.lektionen[l.id]?.fertig).length;
         return `<button class="liste-knopf" data-u="kap:${kap.id}"><span>${esc(kap.titel)}<br><span class="leise klein">${esc(kap.beschreibung)}</span></span><span class="leise klein">${fertig}/${kap.lektionen.length}</span></button>`; }).join("")}</div>
@@ -1886,6 +1981,7 @@ function seiteBibliothek(){
     binden(); bibSucheBinden();
     document.querySelectorAll("[data-bib-niv]").forEach(b => b.onclick = () => { bibNiveau = b.dataset.bibNiv; aktualisieren(); });
     $("#niv-lernen")?.addEventListener("click", ev => { niveauWechseln(ev.currentTarget.dataset.niv); aktualisieren(); });
+    $("#niv-einstufung")?.addEventListener("click", ev => einstufungStarten(ev.currentTarget.dataset.niv, "bibliothek"));
     $("#hoertraining").onclick = () => { const h = hoerSchritte(10); if (h.length) Sitzung.start([...h, { typ:"abschluss" }], "bibliothek");
       else $("#hoer-info").innerHTML = `<p class="leise klein">Das Hörtraining nutzt Sätze, die du schon kennst. Es geht los, sobald du die ersten Dialoge und Wörter gelernt hast.</p>`; };
     return;
