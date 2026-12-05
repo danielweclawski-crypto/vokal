@@ -219,6 +219,15 @@ details.info{margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
 .chip{display:inline-flex;align-items:center;gap:5px;background:var(--fl2);color:var(--tx2);border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:550}
 .chip.ak{background:var(--ak2);color:var(--ak-dunkel)}
+.vz-kopf{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vz-kopf h3{margin:0}
+.vz-reihe{display:grid;grid-template-columns:minmax(92px,38%) 1fr;align-items:center;gap:8px;border-bottom:1px solid var(--li);min-height:46px}
+.vz-reihe:last-child{border-bottom:0}
+.vz-person{color:var(--tx2);font-size:.88rem;line-height:1.25}
+.vz-form{background:none;border:0;padding:8px 0;text-align:left;font-family:var(--serif);font-size:1.15rem;color:var(--tx);cursor:pointer;line-height:1.3}
+.vz-form.abw,.abw-bsp{color:var(--warm);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--warm) 40%,transparent);text-underline-offset:3px}
+.vz-form.spielt{color:var(--ak)}
+.verb-treffer{color:var(--ak-dunkel)}
 .heute-karte .knopf{margin-top:18px}
 .ruhig{display:flex;align-items:center;gap:12px;padding:16px 18px}
 .ruhig .zahl{font-size:1.8rem;margin:0}
@@ -1671,6 +1680,7 @@ function bibSucheErgebnis(eingabe){
   gr("Wörter", woerter.map(w => ({ html: wortZeile(w) })));
   gr("Meine Sätze", (ks.eigeneSaetze || []).filter(e => passt(e.es, e.de)).map(e => ({ u:"spick", es:e.es, de:e.de })));
   gr("Grammatik", k.grammatik.filter(g => passt(g.titel, g.kurz)).map(g => ({ u:"gr:" + g.id, es:g.titel, de:g.kurz, deutsch:true })));
+  gr("Verbtabellen", verbSuchen(eingabe).map(({ v, hinweis }) => ({ u:"verb:" + v.inf, es:v.inf, de: hinweis || v.de })));
   const lek = [];
   for (const kap of k.kapitel) for (const l of kap.lektionen) {
     const z = l.dialog.find(z => passt(z.es, z.de));
@@ -1703,6 +1713,72 @@ function bibSucheBinden(){
   f.addEventListener("input", zeigen); f.addEventListener("keydown", e => { if (e.key === "Enter") f.blur(); });
   if (bibSuche) zeigen();
 }
+/* ---------- Verbtabellen ----------
+   Zum Nachschlagen, nicht zum Abfragen: 147 häufige Verben in acht Zeiten plus Imperativ, Gerundium und Partizip.
+   Lateinamerikanisch: ustedes statt vosotros. Formen, die vom regelmäßigen Muster abweichen, sind hervorgehoben.
+   Tippen auf eine Form liest sie mit Pronomen vor („yo tengo“). Die Suche findet auch gebeugte Formen („fui“ → ir, ser). */
+let verbSuche = "";
+const VERB_PRON = ["yo", "tú", "él", "nosotros", "ellos"];
+const IMP_PERS = ["tú", "tú, verneint", "usted", "ustedes"];
+function verbNach(inf){ return (K().verbtabellen?.verben || []).find(v => v.inf === inf); }
+function verbFormen(v){
+  const t = K().verbtabellen, o = [];
+  for (const z of t.zeiten) (v[z.id] || []).forEach((f, i) => o.push({ f, wo: `${z.name}, ${t.personen[i]}` }));
+  (v.imp || []).forEach((f, i) => o.push({ f, wo: `Imperativ, ${IMP_PERS[i]}` }));
+  o.push({ f: v.ger, wo: "Gerundium" }, { f: v.part, wo: "Partizip" });
+  return o;
+}
+function verbSuchen(eingabe){
+  const q = suchForm(eingabe); if (q.length < 2) return [];
+  const vs = K().verbtabellen?.verben || [], genau = [], teil = [];
+  for (const v of vs) {
+    const inf = suchForm(v.inf);
+    if (inf === q || inf.replace(/se$/, "") === q) { genau.push({ v }); continue; }
+    // gebeugte Form: ganze Form oder ohne Pronomen/„no“ („levanto“ findet „me levanto“)
+    const hit = verbFormen(v).filter(x => { const f = suchForm(x.f); return f === q || f.split(" ").pop() === q; });
+    if (hit.length) { genau.push({ v, hinweis: `${hit[0].f}: ${hit.slice(0, 2).map(x => x.wo).join(" · ")}${hit.length > 2 ? " …" : ""}` }); continue; }
+    if (inf.includes(q) || suchForm(v.de).includes(q)) teil.push({ v });
+  }
+  return [...genau, ...teil];
+}
+function verbZeile(v, hinweis){
+  return `<button class="liste-knopf" data-u="verb:${esc(v.inf)}"><span><span class="es-m">${esc(v.inf)}</span><br><span class="leise klein ${hinweis ? "verb-treffer" : ""}">${esc(hinweis || v.de)}</span></span><span class="leise klein" style="text-align:right">${esc(v.art[0])}</span></button>`;
+}
+function verbListeHtml(){
+  const q = suchForm(verbSuche), vs = K().verbtabellen?.verben || [];
+  if (q.length >= 2) { const t = verbSuchen(verbSuche);
+    return t.length ? `<div class="karte">${t.map(({ v, hinweis }) => verbZeile(v, hinweis)).join("")}</div>`
+      : `<div class="karte"><p class="leise" style="margin:0">Kein Verb gefunden. Versuch den Infinitiv (tener), eine Form (tuve) oder das deutsche Wort (haben).</p></div>`; }
+  return `<div class="karte">${vs.map(v => verbZeile(v)).join("")}</div>`;
+}
+function verbListeSeite(){
+  return `<h1>Verbtabellen</h1><p class="leise klein">Zum Nachschlagen. Suche nach Infinitiv, gebeugter Form oder deutschem Wort. Lateinamerikanisch: <i>ustedes</i> statt <i>vosotros</i>.</p>
+    <input class="eingabe bib-suche" id="verb-suche" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="z. B. tener, fui, schlafen" value="${esc(verbSuche)}">
+    <div id="verb-liste">${verbListeHtml()}</div>`;
+}
+function verbListeBinden(){
+  const f = $("#verb-suche"), bindeListe = () => document.querySelectorAll("#verb-liste [data-u]").forEach(b => b.onclick = () => { unterAnsicht = b.dataset.u; zeige(); });
+  f.addEventListener("input", () => { verbSuche = f.value; $("#verb-liste").innerHTML = verbListeHtml(); bindeListe(); });
+  f.addEventListener("keydown", e => { if (e.key === "Enter") f.blur(); });
+  bindeListe();
+}
+function verbSeite(v){
+  const t = K().verbtabellen, abw = new Set(v.abw), reflexiv = /se$/.test(v.inf);
+  const sprechForm = (f, i) => `${VERB_PRON[i]} ${f}`;
+  const form = (f, key, sprich) => `<button class="vz-form ${abw.has(key) ? "abw" : ""}" data-sprich="${esc(sprich)}">${esc(f)}</button>`;
+  const zeit = z => !v[z.id] ? "" : `<div class="karte"><div class="vz-kopf"><h3>${esc(z.name)}</h3>${lautKnopf(v[z.id].join(", "), false, true)}</div>
+    <p class="leise klein" style="margin:.3em 0 .4em">${esc(z.info)}</p>
+    ${v[z.id].map((f, i) => `<div class="vz-reihe"><span class="vz-person">${esc(t.personen[i])}</span>${form(f, z.id + i, sprechForm(f, i))}</div>`).join("")}</div>`;
+  const imp = !v.imp ? "" : `<div class="karte"><div class="vz-kopf"><h3>Imperativ</h3>${lautKnopf(v.imp.join(", "), false, true)}</div>
+    <p class="leise klein" style="margin:.3em 0 .4em">Aufforderungen. Verneint mit usted und ustedes: einfach „no“ davor${reflexiv ? `, das Pronomen rückt nach vorn (no se ${esc(v.imp[2].replace(/se$/, "").normalize("NFD").replace(/[́]/g, "").normalize("NFC"))})` : ` (no ${esc(v.imp[2])})`}.</p>
+    ${v.imp.map((f, i) => `<div class="vz-reihe"><span class="vz-person">${esc(IMP_PERS[i])}</span>${form(f, "imp" + i, f)}</div>`).join("")}</div>`;
+  return `<div class="karte"><p class="oben">${v.art.map(esc).join(" · ")}</p><p class="es" style="margin:.15em 0">${esc(v.inf)}</p><p style="margin:0 0 .6em">${esc(v.de)}</p>
+      <div class="vz-reihe"><span class="vz-person">Gerundium<br><span class="klein">estoy …</span></span>${form(v.ger, "ger", v.ger)}</div>
+      <div class="vz-reihe"><span class="vz-person">Partizip<br><span class="klein">he …</span></span>${form(v.part, "part", v.part)}</div>
+      ${v.notiz ? `<div class="kasten klein" style="margin-top:10px">${esc(v.notiz)}</div>` : ""}
+      <p class="leise klein" style="margin:.8em 0 0">Tippe auf eine Form, um sie zu hören. <span class="abw-bsp">Hervorgehoben</span> ist, was vom regelmäßigen Muster abweicht.</p></div>
+    ${t.zeiten.slice(0, 4).map(zeit).join("")}${imp}${t.zeiten.slice(4).map(zeit).join("")}`;
+}
 function seiteBibliothek(){
   const u = unterAnsicht, ix = index(), k = E(), ks = KS();
   const zurueck = `<button class="knopf text" id="zurueck" style="width:auto;padding:6px 0">‹ Bibliothek</button>`;
@@ -1724,6 +1800,7 @@ function seiteBibliothek(){
       <div class="karte">
         <button class="liste-knopf" data-u="woerter">Alle Wörter <span class="leise">›</span></button>
         <button class="liste-knopf" data-u="grammatik">Grammatik <span class="leise">›</span></button>
+        <button class="liste-knopf" data-u="verben">Verbtabellen <span class="leise klein">${(K().verbtabellen?.verben || []).length} Verben</span></button>
         <button class="liste-knopf" data-u="aussprache">Aussprache <span class="leise">›</span></button>
         <button class="liste-knopf" id="hoertraining">Hörtraining <span class="leise klein">${hoerPool().length >= 4 ? "10 Sätze" : "nach den ersten Dialogen"}</span></button>
         <button class="liste-knopf" data-u="geschichten">Geschichten zum Hören und Lesen <span class="leise klein">${(K().geschichten||[]).filter(geschichteFrei).length} von ${(K().geschichten||[]).length} frei</span></button>
@@ -1795,6 +1872,13 @@ function seiteBibliothek(){
     return binden();
   }
   if (art === "gr") { app(zurueck + grammatikHtml(ix.g[id])); return binden(); }
+  if (art === "verben") { app(zurueck + verbListeSeite()); binden(); return verbListeBinden(); }
+  if (art === "verb") {
+    const v = verbNach(u.slice(5)); if (!v) { unterAnsicht = "verben"; return zeige(); }
+    app(`<button class="knopf text" id="zurueck-v" style="width:auto;padding:6px 0">‹ Verbtabellen</button>` + verbSeite(v));
+    $("#zurueck-v").onclick = () => { unterAnsicht = "verben"; zeige(); };
+    return;
+  }
   if (art === "aussprache") {
     app(zurueck + `<h1>Aussprache</h1>${k.aussprache.map(a => `<div class="karte"><h3>${esc(a.titel)}</h3><p>${esc(a.text)}</p>
       <div>${a.beispiele.map(b => `<button class="laut" data-sprich="${esc(b)}">${esc(b)}</button>`).join("")}</div>

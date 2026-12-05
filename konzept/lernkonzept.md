@@ -285,3 +285,9 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 ## 37. Inhaltsprüfung C1/C2 (2026-12-05)
 - Alle C1/C2-Übungen, Tests und Wörter durchgesehen (Struktur maschinell, Inhalt von Hand). Korrigiert: fehlende zweite Lösungen (de ahí que → hayan subido/subieran, quieras o no, suponiendo que → supiera/hubiera sabido), eine mehrdeutige Testaufgabe ersetzt (Argentinien: colectivo), eine Aufgabe ohne nötigen Kontext ergänzt, „desde hace meses“.
 - Beim Imperfecto de subjuntivo gilt die -se-Form überall genauso wie die -ra-Form (hubiese = hubiera, fuese = fuera, pasases = pasaras). Ähnliche Wörter wie pase/para oder clase/clara bleiben falsch.
+
+## 38. Verbtabellen zum Nachschlagen (2026-12-05, von Daniel freigegeben)
+- Bibliothek › „Verbtabellen“: 147 häufige Verben (alle wichtigen unregelmäßigen, Stammwechsel, Schreibänderungen, reflexive, regelmäßige Vorbilder hablar/comer/vivir). Je Verb: Gerundium, Partizip, kurze Notiz, Presente, Indefinido, Imperfecto, Perfecto, Imperativ (tú, tú verneint, usted, ustedes), Futuro, Condicional, Subjuntivo presente und imperfecto. Lateinamerikanisch: ustedes, kein vosotros.
+- Was vom regelmäßigen Muster abweicht, ist farbig unterstrichen. Tippen auf eine Form liest sie mit Pronomen vor („yo tuve“), der Knopf je Zeit liest alle fünf Formen.
+- Suche nach Infinitiv, deutschem Wort oder gebeugter Form, auch ohne Akzente („fui“ → ir, ser, irse; „levanto“ → levantarse). Die Bibliothekssuche zeigt Verbtreffer als eigene Gruppe.
+- Daten in inhalte/spanisch/verben.py: Regeln plus ausdrückliche Ausnahmen, beim Bau erzeugt und von Hand durchgesehen. Reine Nachschlagehilfe, keine Abfrage, kein Einfluss auf FSRS.

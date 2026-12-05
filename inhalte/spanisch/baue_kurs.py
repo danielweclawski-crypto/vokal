@@ -43,4 +43,8 @@ for datei in sorted(hier.glob("dialekt_*.py")):
     spec = importlib.util.spec_from_file_location(datei.stem, datei)
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     kurs["dialekte"].append(m.DIALEKT)
+# Verbtabellen zum Nachschlagen
+spec = importlib.util.spec_from_file_location("verben", hier / "verben.py")
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+kurs["verbtabellen"] = m.tabellen()
 (hier / "kurs.json").write_text(json.dumps(kurs, ensure_ascii=False, indent=1), encoding="utf-8")
