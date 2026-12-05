@@ -270,3 +270,6 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Stimmenliste ohne Duplikate (iOS meldet manche Stimmen doppelt).
 - „Versteht mich das iPhone?“ und Onboarding zeigen den Testsatz vorher groß mit Anhören, dazu drei Schritte.
 - Wiederholungen im Fortschritt: nur „heute“ hervorgehoben, alle Balken gleich gefärbt, kurze Legende.
+
+## 34. C1 eingebunden (2026-12-05)
+- Inhalte aus inhalte/spanisch/c1 (10 Kapitel, 340 Wörter, 30 Grammatikthemen, Abschlusstests). C2 folgt.
