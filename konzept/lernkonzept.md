@@ -273,3 +273,6 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 
 ## 34. C1 eingebunden (2026-12-05)
 - Inhalte aus inhalte/spanisch/c1 (10 Kapitel, 340 Wörter, 30 Grammatikthemen, Abschlusstests). C2 folgt.
+
+## 35. C2 eingebunden, Kurs A1–C2 komplett (2026-12-05)
+- Inhalte aus inhalte/spanisch/c2 (10 Kapitel, 300 Wörter, 30 Grammatikthemen, Abschlusstests). Nach C2 zeigt „Heute“ einen ruhigen Abschluss des ganzen Kurses; Wiederholungen, Geschichten, Hörtraining und Standortbestimmung laufen weiter.

@@ -624,7 +624,7 @@ function reiseEinschaetzung(){
 /* Ist das aktuelle Niveau durch, ruhig auf das nächste hinweisen */
 function niveauWeiterHtml(){
   const nv = aktuellesNiveau(); if (!niveauStand(nv).durch) return "";
-  const n = naechstesNiveau(nv); if (!n) return `<p class="leise" style="margin-top:12px">Du hast alle Lektionen abgeschlossen. Die Wiederholungen halten alles frisch.</p>`;
+  const n = naechstesNiveau(nv); if (!n) return `<div class="niv-weiter"><p class="oben">Niveau ${nv} abgeschlossen</p><p style="margin:.3em 0 0">Du hast den ganzen Kurs von A1 bis C2 geschafft. Die Wiederholungen halten alles frisch, und Geschichten, Hörtraining und Standortbestimmung bleiben für dich da.</p></div>`;
   const verfuegbar = index().niveaus.includes(n);
   return `<div class="niv-weiter"><p class="oben">Niveau ${nv} abgeschlossen</p><p style="margin:.3em 0 .8em">Alle Lektionen von ${nv} sind geschafft. ${verfuegbar ? `Als Nächstes kommt ${n}: ${esc(niveauInfo(n)[2])}.` : `${n} wird gerade vorbereitet. Bis dahin halten die Wiederholungen alles frisch.`}</p>
     ${verfuegbar ? `<button class="knopf" id="niv-weiter" data-niv="${n}">Mit ${n} beginnen</button>` : ""}</div>`;
