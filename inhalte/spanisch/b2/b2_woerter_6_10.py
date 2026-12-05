@@ -69,10 +69,10 @@ WOERTER = woerter("""
 7.2 | el mandado | die Besorgung | nomen m | Voy a hacer unos mandados. | Ich mache ein paar Besorgungen. | Lateinamerika; Spanien: el recado.
 7.2 | transmitir | weitergeben / übertragen | verb | Le transmito su mensaje. | Ich gebe ihm Ihre Nachricht weiter.
 7.2 | dar recuerdos | Grüße ausrichten | wendung | Dale recuerdos a tu madre. | Grüß deine Mutter von mir.
-7.2 | el / la guía | der Reiseleiter / die Reiseleiterin | nomen m/f | La guía nos pidió que fuéramos puntuales. | Die Reiseleiterin bat uns, pünktlich zu sein. | la guía = auch der Reiseführer (Buch).
+7.2 | el itinerario | der Reiseplan / die Route | nomen m | La guía nos explicó el itinerario. | Die Reiseleiterin erklärte uns den Reiseplan.
 7.2 | impuntual | unpünktlich | adjektiv | La guía nos pidió que no fuéramos impuntuales. | Die Reiseleiterin bat uns, nicht unpünktlich zu sein.
 7.3 | acabar por | schließlich (doch) | wendung | Acabé por aceptar. | Schließlich habe ich doch zugestimmt.
-7.3 | volver a (+ Inf.) | wieder … / noch einmal … | wendung | Volví a perder el autobús. | Ich habe wieder den Bus verpasst.
+7.3 | a duras penas | mit Mühe und Not | wendung | Llegamos a duras penas. | Wir kamen mit Mühe und Not an.
 7.3 | seguir sin | immer noch nicht | wendung | Sigo sin entender por qué. | Ich verstehe immer noch nicht, warum.
 7.3 | estar a punto de | kurz davor sein | wendung | Estábamos a punto de salir. | Wir wollten gerade losgehen.
 7.3 | ponerse a | anfangen zu | wendung | Se puso a llorar. | Sie fing an zu weinen.
@@ -188,7 +188,7 @@ WOERTER = woerter("""
 10.2 | el madrugón | das frühe Aufstehen | nomen m | ¡Qué madrugón! Me levanté a las cuatro. | So früh aufgestanden! Ich bin um vier aufgestanden.
 10.2 | el / la soñador / soñadora | der Träumer / die Träumerin | nomen m/f | Siempre fue un soñador. | Er war immer ein Träumer.
 10.2 | la cucharada | der Löffel voll | nomen f | Añade dos cucharadas de azúcar. | Gib zwei Löffel Zucker dazu.
-10.2 | el cochecito | der Kinderwagen | nomen m | La madre empujaba el cochecito. | Die Mutter schob den Kinderwagen.
+10.2 | el cochecito | der Kinderwagen | nomen m | La madre empujaba el cochecito. | Die Mutter schob den Kinderwagen. | In Mexiko: la carriola.
 10.2 | imprescindible | unverzichtbar | adjektiv | El protector solar es imprescindible. | Sonnencreme ist unverzichtbar.
 10.3 | estimado / estimada | sehr geehrte(r) | adjektiv | Estimada señora Pérez: | Sehr geehrte Frau Pérez, | Nach der Anrede steht im Spanischen ein Doppelpunkt.
 10.3 | atentamente | mit freundlichen Grüßen | adverb | Atentamente, Daniel Weber | Mit freundlichen Grüßen, Daniel Weber

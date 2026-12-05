@@ -88,7 +88,7 @@ KAPITEL = [
        B("Ich auch nicht.", ["Yo", "tampoco."], "auch nicht → tampoco.")]),
 
     K(3, "Markt und Küche", "Auf dem Markt einkaufen, zusammen kochen, im Restaurant um etwas bitten.",
-      "Auf lokalen Märkten wird nach Gewicht oder Stück verkauft, oft in »libras«. Handeln ist bei Obst und Gemüse unüblich, bei Kunsthandwerk normal. Früchte gibt es je nach Saison: Mangos vor allem im Sommer, Avocados ab etwa Juni. Typisch zu Mittag ist ein Teller mit Reis, Bohnen, Fleisch und Salat. Das Mittagessen ist die Hauptmahlzeit.",
+      "Auf lokalen Märkten wird nach Gewicht oder Stück verkauft, oft in »libras«. Obst und Gemüse haben meist feste Preise, bei größeren Mengen gibt es oft einen kleinen Nachlass. Bei Kunsthandwerk ist Handeln normal. Früchte gibt es je nach Saison: Mangos vor allem im Sommer, Avocados ab etwa Juni. Typisch zu Mittag ist ein Teller mit Reis, Bohnen, Fleisch und Salat. Das Mittagessen ist die Hauptmahlzeit.",
       [Lek(1, "Auf dem Markt", "g07", """
             Vendedora | Buenos días, mi amor. ¿Qué le doy? | Guten Morgen, mein Lieber. Was darf es sein?
             Daniel | Buenos días. ¿A cuánto está la libra de tomates? | Guten Morgen. Was kostet das Pfund Tomaten?
@@ -111,13 +111,13 @@ KAPITEL = [
             Daniel | Huele muy bien. ¡Ya tengo hambre! | Das riecht sehr gut. Ich habe schon Hunger!
             """, ["¿Qué hago?", "Corta la cebolla.", "Pon un poco de aceite.", "Huele muy bien."]),
        Lek(3, "Im Restaurant um etwas bitten", "g09", """
-            Camarero | ¿Les traigo algo de beber? | Darf ich Ihnen etwas zu trinken bringen?
+            Mesero | ¿Les traigo algo de beber? | Darf ich Ihnen etwas zu trinken bringen?
             Daniel | Sí, ¿nos trae dos jugos de mango, por favor? | Ja, bringen Sie uns bitte zwei Mangosäfte?
-            Camarero | Enseguida. | Sofort.
+            Mesero | Enseguida. | Sofort.
             Daniel | Perdón, la sopa está fría. ¿Me la puede calentar? | Entschuldigung, die Suppe ist kalt. Können Sie sie mir aufwärmen?
-            Camarero | Disculpe. Ahora mismo se la traigo caliente. | Entschuldigen Sie. Ich bringe sie Ihnen gleich heiß.
+            Mesero | Disculpe. Ahora mismo se la traigo caliente. | Entschuldigen Sie. Ich bringe sie Ihnen gleich heiß.
             Daniel | Y a mi amiga le falta un tenedor. | Und meiner Freundin fehlt eine Gabel.
-            Camarero | Aquí tiene. ¿Les traigo el postre después? | Bitte sehr. Soll ich Ihnen danach den Nachtisch bringen?
+            Mesero | Aquí tiene. ¿Les traigo el postre después? | Bitte sehr. Soll ich Ihnen danach den Nachtisch bringen?
             Daniel | No, gracias. ¿Nos trae la cuenta, por favor? | Nein, danke. Bringen Sie uns bitte die Rechnung?
             """, ["¿Nos trae dos jugos?", "La sopa está fría.", "Le falta un tenedor.", "¿Nos trae la cuenta, por favor?"],
             notiz="»me la«, »se la« sind zwei Pronomen zusammen. Das kommt genauer in Kapitel 5."),
@@ -129,7 +129,7 @@ KAPITEL = [
        A("»ein halbes Kilo«", ["medio kilo", "un medio kilo", "media kilo"], 0, "medio ohne un, kilo ist männlich."),
        A("»Die Suppe hat zu viel Salz.«", ["La sopa tiene demasiada sal.", "La sopa tiene demasiado sal."], 0, "sal ist weiblich → demasiada."),
        U("Bringen Sie mir bitte noch einen Löffel?", ["¿Me trae otra cuchara, por favor?"], "cuchara ist weiblich → otra."),
-       B("Ich gebe dem Kellner das Trinkgeld.", ["Le", "doy", "la", "propina", "al", "camarero."], "le + al camarero.")]),
+       B("Ich gebe dem Kellner das Trinkgeld.", ["Le", "doy", "la", "propina", "al", "mesero."], "le + al mesero.")]),
 
     K(4, "Eine Reise planen", "Tickets buchen, Daten nennen, Pläne machen und über Geld sprechen.",
       "Für Fernstrecken gibt es in der Dominikanischen Republik bequeme Reisebusse mit Klimaanlage und festen Abfahrtszeiten. Tickets kauft man am Busbahnhof der jeweiligen Gesellschaft, oft auch online. Nimm eine Jacke mit: Die Klimaanlage ist meist sehr kalt eingestellt. In Mittel- und Südamerika gilt dasselbe für Nachtbusse.",

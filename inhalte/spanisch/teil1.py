@@ -95,7 +95,7 @@ WOERTER = [
     W("w074", "¿Cómo llego a…?", "Wie komme ich zu …?", "wendung", "¿Cómo llego a la playa?", "Wie komme ich zum Strand?"),
     W("w075", "el centro", "das Zentrum", "nomen", "El hotel está en el centro.", "Das Hotel ist im Zentrum.", genus="m"),
     W("w076", "la parada", "die Haltestelle", "nomen", "¿Dónde está la parada del autobús?", "Wo ist die Bushaltestelle?", genus="f"),
-    W("w077", "el billete / el boleto", "die Fahrkarte", "nomen", "Un boleto para Samaná, por favor.", "Eine Fahrkarte nach Samaná, bitte.", genus="m", notiz="In Lateinamerika eher boleto, in Spanien billete."),
+    W("w077", "el boleto / el pasaje", "die Fahrkarte", "nomen", "Un boleto para Samaná, por favor.", "Eine Fahrkarte nach Samaná, bitte.", genus="m", notiz="In Spanien: el billete. »El billete« heißt in Lateinamerika der Geldschein."),
     W("w078", "tomar", "nehmen", "verb", "Tomo el autobús todos los días.", "Ich nehme jeden Tag den Bus.", notiz="Regelmäßig auf -ar."),
     W("w079", "hablar", "sprechen", "verb", "Hablo un poco de español.", "Ich spreche ein bisschen Spanisch.", notiz="Regelmäßig auf -ar: hablo, hablas, habla, hablamos, hablan."),
     W("w080", "un poco", "ein bisschen", "wendung", "Hablo un poco de español.", "Ich spreche ein bisschen Spanisch."),

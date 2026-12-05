@@ -39,7 +39,7 @@ GRAMMATIK = [
        A("»Mich interessieren Museen.«", ["Me interesa los museos.", "Me interesan los museos."], 1, "Mehrzahl → interesan."),
        U("Was hältst du von der Wohnung?", ["¿Qué te parece el apartamento?"], "¿Qué te parece …?"),
        B("Ihr steht das rote Kleid sehr gut.", ["A", "ella", "le", "queda", "muy", "bien", "el", "vestido", "rojo."], "A ella le queda …")],
-      typische_fehler=["*Yo encanto la playa* – richtig: **Me encanta la playa.**", "*Me encanta mucho* – *encantar* ist schon stark, *mucho* ist überflüssig."]),
+      typische_fehler=["*Yo encanto la playa* – richtig: **Me encanta la playa.**", "*Me encanta mucho* ist möglich und wird oft gesagt, aber *encantar* ist schon stark: *Me encanta* reicht."]),
 
     G("g18", "Meiner, deiner: mío, tuyo, suyo", "Wem gehört das?",
       "In A1 hast du *mi, tu, su* gelernt – die stehen **vor** einem Nomen. Wenn das Nomen wegfällt oder man betonen will, nimmt man die langen Formen:\n\n"

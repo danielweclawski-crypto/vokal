@@ -23,7 +23,7 @@ KAPITEL = [
             Daniel | Hidrátate bien. Come más fruta. Y el alcohol, ¡no lo tomes durante una semana! | Trink genug. Iss mehr Obst. Und den Alkohol – trink ihn eine Woche lang nicht!
             Carmen | Ja, ja. Pues hazle caso. | Haha. Dann hör auf sie.
             Daniel | Sí. Y me dijo: «Tómese las pastillas con comida, no se las tome con el estómago vacío». | Ja. Und sie sagte: »Nehmen Sie die Tabletten mit dem Essen, nehmen Sie sie nicht auf leeren Magen.«
-            Carmen | Es buen consejo. Y no te preocupes por la excursión. Vamos la semana que viene. | Guter Rat. Und mach dir keine Sorgen wegen des Ausflugs. Wir fahren nächste Woche.
+            Carmen | Es un buen consejo. Y no te preocupes por la excursión. Vamos la semana que viene. | Guter Rat. Und mach dir keine Sorgen wegen des Ausflugs. Wir fahren nächste Woche.
             Daniel | Perfecto. Tómatelo con calma, me dijo también. ¡Eso sí lo hago! | Perfekt. Nimm es gelassen, hat sie auch gesagt. Das mache ich gern!
             """, ["Hidrátate bien.", "No lo tomes.", "No te preocupes.", "Tómatelo con calma."]),
        Lek(3, "Stress und Entspannung", "g18", """
@@ -140,7 +140,7 @@ KAPITEL = [
             Daniel | Sí, por favor. Dile que el sábado no puedo ir a la playa. | Ja, bitte. Sag ihm, dass ich am Samstag nicht an den Strand kann.
             Carmen | ¿Pasó algo? | Ist etwas passiert?
             Daniel | Mi jefe me dijo que tenía que trabajar. Pero el domingo estoy libre. | Mein Chef hat mir gesagt, dass ich arbeiten muss. Aber am Sonntag habe ich frei.
-            Carmen | Vale. Le digo que te llame el domingo por la mañana, ¿no? | Okay. Ich sage ihm, dass er dich am Sonntagmorgen anrufen soll, ja?
+            Carmen | Está bien. Le digo que te llame el domingo por la mañana, ¿no? | In Ordnung. Ich sage ihm, dass er dich am Sonntagmorgen anrufen soll, ja?
             Daniel | Perfecto. Y dile que me prometió una camiseta del Licey. | Perfekt. Und sag ihm, dass er mir ein Trikot von Licey versprochen hat.
             Carmen | ¡Ja, ja! Se lo digo. | Haha! Ich sag's ihm.
             """, ["¿Quieres dejarle un recado?", "Dile que no puedo ir.", "Me dijo que tenía que trabajar.", "Se lo digo."],
@@ -149,7 +149,7 @@ KAPITEL = [
             Daniel | Buenos días. ¿Me podría decir dónde tengo que pedir la extensión de la visa? | Guten Morgen. Könnten Sie mir sagen, wo ich die Verlängerung des Visums beantragen muss?
             Empleado | En la ventanilla tres. ¿Sabe qué documentos necesita? | Am Schalter drei. Wissen Sie, welche Dokumente Sie brauchen?
             Daniel | No estoy seguro. No sé si necesito una foto. | Ich bin mir nicht sicher. Ich weiß nicht, ob ich ein Foto brauche.
-            Empleado | Sí: dos fotos, el pasaporte y una fotocopia. Y rellene este formulario. | Ja: zwei Fotos, den Pass und eine Kopie. Und füllen Sie dieses Formular aus.
+            Empleado | Sí: dos fotos, el pasaporte y una fotocopia. Y llene este formulario. | Ja: zwei Fotos, den Pass und eine Kopie. Und füllen Sie dieses Formular aus.
             Daniel | ¿Me puede explicar qué significa esta parte? | Können Sie mir erklären, was dieser Teil bedeutet?
             Empleado | Aquí escribe cuándo llegó al país y cuánto tiempo quiere quedarse. | Hier schreiben Sie, wann Sie ins Land gekommen sind und wie lange Sie bleiben wollen.
             Daniel | Gracias. ¿Y sabe cuánto tarda el trámite? | Danke. Und wissen Sie, wie lange das Verfahren dauert?

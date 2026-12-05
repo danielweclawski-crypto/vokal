@@ -123,7 +123,7 @@ BRUECKEN = [
      "beispiele": [["natürlich", "naturalmente"], ["glücklicherweise", "afortunadamente"], ["schnell", "rápidamente"], ["normalerweise", "normalmente"], ["leider", "lamentablemente"]]},
     {"nach": "g23", "muster": "-tät → -dad",
      "erklaerung": "Deutsche Wörter auf -tät enden im Spanischen auf -dad oder -tad und sind weiblich.",
-     "beispiele": [["Universität", "la universidad"], ["Realität", "la realidad"], ["Qualität", "la calidad"], ["Mentalität", "la mentalidad"], ["Freiheit", "la libertad (Ausnahme)"]]},
+     "beispiele": [["Universität", "la universidad"], ["Realität", "la realidad"], ["Qualität", "la calidad"], ["Mentalität", "la mentalidad"], ["Fakultät", "la facultad"]]},
     {"nach": "g27", "muster": "-enz / -anz → -encia / -ancia",
      "erklaerung": "Wörter auf -enz und -anz enden auf -encia und -ancia und sind weiblich.",
      "beispiele": [["Konferenz", "la conferencia"], ["Differenz", "la diferencia"], ["Distanz", "la distancia"], ["Toleranz", "la tolerancia"], ["Konsequenz", "la consecuencia"]]},

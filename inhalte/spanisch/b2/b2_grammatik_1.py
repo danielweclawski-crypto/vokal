@@ -277,7 +277,7 @@ GRAMMATIK = [
       "**Ergänzen:** **además, asimismo** (ebenso, formell), **incluso** (sogar).\n\n"
       "Achtung: *de modo que* mit **Subjuntivo** heißt **damit** (Zweck): *Habla alto **de modo que** todos te **oigan**.* – Sprich laut, damit dich alle hören.",
       [("El hotel estaba lleno, así que buscamos otro.", "Das Hotel war voll, also suchten wir ein anderes."), ("La calle no tiene alumbrado; por consiguiente, es peligrosa de noche.", "Die Straße hat keine Beleuchtung; folglich ist sie nachts gefährlich."),
-       ("Es caro; no obstante, merece la pena.", "Es ist teuer; dennoch lohnt es sich."), ("Mi hermano es tranquilo, mientras que yo soy muy nervioso.", "Mein Bruder ist ruhig, während ich sehr nervös bin.")],
+       ("Es caro; no obstante, vale la pena.", "Es ist teuer; dennoch lohnt es sich."), ("Mi hermano es tranquilo, mientras que yo soy muy nervioso.", "Mein Bruder ist ruhig, während ich sehr nervös bin.")],
       [L("No tenía llave, ___ que llamé al timbre. (also)", "así", "así que = also.", de="Ich hatte keinen Schlüssel, also klingelte ich."),
        L("El barrio se inunda a menudo; por ___, hay que mejorar el alcantarillado.", "consiguiente", "por consiguiente = folglich.", de="Das Viertel wird oft überschwemmt; folglich muss die Kanalisation verbessert werden."),
        L("Es una ciudad ruidosa; no ___, me encanta.", "obstante", "no obstante = dennoch.", de="Es ist eine laute Stadt; dennoch liebe ich sie."),
@@ -299,7 +299,7 @@ GRAMMATIK = [
       "**superior / inferior a** – höher / niedriger als: *una calidad **superior a** la media*.",
       [("Cuanto más vivo aquí, más me gusta.", "Je länger ich hier lebe, desto besser gefällt es mir."), ("La vida es cada vez más cara.", "Das Leben wird immer teurer."),
        ("Aquí no hay tanto tráfico como en la capital.", "Hier gibt es nicht so viel Verkehr wie in der Hauptstadt."), ("Cuanto antes, mejor.", "Je früher, desto besser.")],
-      [L("___ más estudio, más aprendo.", "Cuanto", "cuanto más … más.", de="Je mehr ich lerne, desto mehr verstehe ich."),
+      [L("___ más estudio, más sé.", "Cuanto", "cuanto más … más.", de="Je mehr ich lerne, desto mehr weiß ich."),
        L("Hay ___ vez más turistas.", "cada", "cada vez más.", de="Es gibt immer mehr Touristen."),
        L("Cuanto menos duermo, ___ me siento. (schlechter)", "peor", "desto schlechter = peor.", de="Je weniger ich schlafe, desto schlechter fühle ich mich."),
        L("No hay ___ gente como ayer.", "tanta", "tanto passt sich an gente an.", de="Es sind nicht so viele Leute da wie gestern."),

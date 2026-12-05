@@ -16,7 +16,7 @@ KAPITEL = [
             """, ["Se me olvidaron las llaves.", "Se me cayó el celular.", "¡Qué despiste!", "¿Se te ocurre algo?"],
             notiz="»Tener mala cara« = schlecht aussehen (müde, krank). »Estar torpe« = gerade ungeschickt sein."),
        Lek(2, "Enttäuscht", "g17", """
-            Ana | ¿Sigues enfadado con Luis? | Bist du noch sauer auf Luis?
+            Ana | ¿Sigues enojado con Luis? | Bist du noch sauer auf Luis?
             Daniel | Un poco. Me dolió que no viniera a mi cumpleaños. | Ein bisschen. Es hat mir wehgetan, dass er nicht zu meinem Geburtstag gekommen ist.
             Ana | ¿No te avisó? | Hat er dir nicht Bescheid gegeben?
             Daniel | No. Y me decepcionó que no me hubiera dicho nada antes. | Nein. Und es hat mich enttäuscht, dass er vorher nichts gesagt hatte.
@@ -36,7 +36,7 @@ KAPITEL = [
             Daniel | Perfecto. Recuérdame el día, que soy muy despistado. | Perfekt. Erinnere mich an den Tag, ich bin sehr zerstreut.
             """, ["¿Te acuerdas de …?", "Quedamos en ir al cine.", "Nos llevamos muy bien.", "Yo me ocupo de las entradas."]),
       ],
-      [L("Se me ___ (caer) las gafas.", "cayeron", "Verb nach der Sache.", de="Mir ist die Brille heruntergefallen."),
+      [L("Se me ___ (caer) los lentes.", "cayeron", "Verb nach der Sache.", de="Mir ist die Brille heruntergefallen."),
        L("Se ___ acabó la gasolina. (uns)", "nos", "uns → nos.", de="Uns ist das Benzin ausgegangen."),
        L("Me dolió que no ___ (tú, llamar).", "llamaras", "Vergangenheit → imperfecto de subjuntivo.", de="Es hat mir wehgetan, dass du nicht angerufen hast."),
        L("¿Te ___ de mí?", "acuerdas", "acordarse de.", de="Erinnerst du dich an mich?"),
@@ -105,7 +105,7 @@ KAPITEL = [
             notiz="»estar harto / harta de algo« = etwas satthaben."),
        Lek(2, "Für alle Fälle", "g23", """
             Luis | ¿Vamos al festival este sábado? Por lo visto, viene un grupo muy bueno. | Gehen wir am Samstag zum Festival? Anscheinend kommt eine sehr gute Band.
-            Daniel | Vale. Pero llevemos chubasquero por si acaso. | Okay. Aber nehmen wir für alle Fälle eine Regenjacke mit.
+            Daniel | Está bien. Pero llevemos impermeable por si acaso. | In Ordnung. Aber nehmen wir für alle Fälle eine Regenjacke mit.
             Luis | ¿Te acuerdas del año pasado? Llegamos tarde y, para colmo, llovió. | Erinnerst du dich an letztes Jahr? Wir kamen zu spät, und obendrein hat es geregnet.
             Daniel | Sí. Y por poco pierdo la cartera. | Ja. Und beinahe hätte ich meinen Geldbeutel verloren.
             Luis | Esta vez salimos temprano. Por lo menos una hora antes. | Diesmal fahren wir früh los. Mindestens eine Stunde vorher.
@@ -113,13 +113,13 @@ KAPITEL = [
             Luis | Ya. Por cierto, ¿encontraste las entradas? | Ja. Übrigens, hast du die Eintrittskarten gefunden?
             Daniel | Sí, por casualidad, debajo del sofá. | Ja, zufällig, unter dem Sofa.
             """, ["Por lo visto, viene un grupo bueno.", "Por si acaso.", "Para colmo, llovió.", "Por poco pierdo la cartera."],
-            notiz="»el chubasquero« = die Regenjacke. In Lateinamerika auch »el impermeable« oder »la capa de lluvia«."),
+            notiz="»el impermeable« = die Regenjacke. In Spanien auch »el chubasquero«."),
        Lek(3, "Die Debatte", "g24", """
             Moderadora | Hoy debatimos sobre el turismo. ¿Cuál es su postura? | Heute debattieren wir über den Tourismus. Was ist Ihr Standpunkt?
             Luis | Al ver tantos hoteles nuevos, pienso en el medio ambiente. De seguir así, perderemos nuestras playas. | Wenn ich so viele neue Hotels sehe, denke ich an die Umwelt. Wenn es so weitergeht, verlieren wir unsere Strände.
             Ana | Quisiera matizar eso. El turismo es el punto de partida de muchos empleos. | Das möchte ich präzisieren. Der Tourismus ist der Ausgangspunkt vieler Arbeitsplätze.
             Luis | No lo niego. Pero con construir menos, ya ganaríamos mucho. | Das bestreite ich nicht. Aber allein durch weniger Bauen würden wir schon viel gewinnen.
-            Ana | Su argumento es interesante, pero es difícil de rebatir que el país necesita ingresos. | Ihr Argument ist interessant, aber es ist schwer zu widerlegen, dass das Land Einnahmen braucht.
+            Ana | Su argumento es interesante, pero es difícil rebatir que el país necesita ingresos. | Ihr Argument ist interessant, aber es ist schwer zu widerlegen, dass das Land Einnahmen braucht.
             Moderadora | ¿Y qué propondrían? | Und was würden Sie vorschlagen?
             Luis | Nada más aprobar una ley, habría que controlarla en serio. | Gleich nach der Verabschiedung eines Gesetzes müsste man es ernsthaft kontrollieren.
             Ana | En eso estamos de acuerdo. Al final, los dos defendemos el país. | Darin sind wir uns einig. Am Ende verteidigen wir beide das Land.
@@ -139,15 +139,15 @@ KAPITEL = [
       [Lek(1, "In der Zona Colonial", "g25", """
             Guía | Bienvenidos a la Zona Colonial. Santo Domingo fue fundada en 1496. | Willkommen in der Zona Colonial. Santo Domingo wurde 1496 gegründet.
             Daniel | ¿Es la ciudad europea más antigua de América? | Ist es die älteste europäische Stadt Amerikas?
-            Guía | Así es. Una vez terminada la catedral, llegaron muchos colonos. | So ist es. Nachdem die Kathedrale fertig war, kamen viele Siedler.
+            Guía | Así es. Una vez fundada la ciudad, llegaron muchos colonos. | So ist es. Nachdem die Stadt gegründet war, kamen viele Siedler.
             Ana | ¿Y qué pasó con los indígenas? | Und was geschah mit den Einheimischen?
-            Guía | La conquista fue terrible para los taínos. Después llegó la esclavitud, dejando profundas huellas. | Die Eroberung war schrecklich für die Taínos. Danach kam die Sklaverei, die tiefe Spuren hinterließ.
+            Guía | La conquista fue terrible para los taínos. Después llegó la esclavitud, que dejó profundas huellas. | Die Eroberung war schrecklich für die Taínos. Danach kam die Sklaverei, die tiefe Spuren hinterließ.
             Daniel | ¿Cuándo se independizó el país? | Wann wurde das Land unabhängig?
             Guía | En 1844. Y habiendo vivido después una larga dictadura, la gente valora mucho la democracia. | 1844. Und da die Menschen später eine lange Diktatur erlebt haben, schätzen sie die Demokratie sehr.
             Ana | Paseando por aquí, se siente toda la historia. | Wenn man hier spazieren geht, spürt man die ganze Geschichte.
             Guía | Exacto. Es parte de nuestro patrimonio. | Genau. Es ist Teil unseres Erbes.
-            """, ["Santo Domingo fue fundada en 1496.", "Una vez terminada la catedral, …", "Habiendo vivido una dictadura, …", "Paseando por aquí, …"],
-            notiz="»dejando profundas huellas« steht hier für etwas Gleichzeitiges und ist darum korrekt. Für eine spätere Folge besser »y dejó«."),
+            """, ["Santo Domingo fue fundada en 1496.", "Una vez fundada la ciudad, …", "Habiendo vivido una dictadura, …", "Paseando por aquí, …"],
+            notiz="»que dejó profundas huellas«: Für eine Folge nimmt man einen Nebensatz, kein Gerundio (siehe Grammatik)."),
        Lek(2, "Musik, die bewegt", "g26", """
             Carmen | ¿Qué te parece la bachata? | Was hältst du von Bachata?
             Daniel | Me encanta. Lo que más me gusta es la melodía de la guitarra. | Ich liebe sie. Was mir am besten gefällt, ist die Melodie der Gitarre.

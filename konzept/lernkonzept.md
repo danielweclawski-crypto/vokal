@@ -327,3 +327,12 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Rangfolge der Worttreffer: genau (auch eine Variante bei „/“, ohne Klammerzusatz, ohne Artikel) → ganzes Wort → Wortanfang → Wortteil → nur im Beispiel oder in der Merkhilfe. Bei Gleichstand das niedrigere Niveau, dann der kürzere Eintrag.
 - 19 Grundwörter in A1 ergänzt (w259–w277), verteilt auf passende Lektionen: él, ella, nosotros/nosotras, ellos/ellas, ustedes, y, o, pero, ¿quién?, ¿cuál?, el hombre, la mujer, bueno/buena, malo/mala, mucho/mucha, allí, esto, eso, nuestro/nuestra.
 - Geprüft per Liste häufiger Grundwörter (Pronomen, Konjunktionen, Fragewörter, Grundadjektive). Artikel (el, la, un, una) bleiben bewusst Grammatik, keine Karten.
+
+## 44. Inhaltsprüfung A1–B2 (2026-12-05)
+
+Alle Wörter, Dialoge, Grammatikerklärungen, Übungslösungen, Geschichten, Rollenspiele und Zusatzinhalte von A1 bis B2 wurden von Hand gelesen (kein spanisches Rechtschreibwerkzeug im Container). 77 Stellen korrigiert, dazu ein neues A1-Wort *el mesero / la mesera*. Schwerpunkte:
+- **Lateinamerikanischer Standard statt Spanien:** mesero statt camarero, lentes statt gafas, enojarse statt enfadarse, llenar statt rellenar, boleto/pasaje statt billete, la tarea statt los deberes, impermeable statt chubasquero, confiable statt fiable, rumor statt bulo, vale la pena statt merece la pena, Está bien statt Vale, carro statt coche, derecho statt todo recto. Die Spanien-Form steht jeweils als Notiz dabei.
+- **Fehler:** »Es buen consejo« → »Es un buen consejo«, »la próxima« für den Bus → »el próximo«, »difícil de rebatir que« → »difícil rebatir que«, Gerundio der Folge (»dejando huellas«) → Relativsatz, »la comida es rica« → »está rica«, du/Sie-Wechsel im Dialog, schiefe Übersetzungen (z. B. »darse cuenta«, »Tenía que ir«, »necesito que«).
+- **Doppelte Wörter** in B2 (habitante, guía, volver a) durch neue Wörter ersetzt.
+- **Uneinheitliche Kulturhinweise** zum Handeln auf dem Markt (A1 und A2) angeglichen.
+- **Bewusst gelassen:** *Me he cortado* (A2 erklärt das Perfekt), *echar de menos* in B2 mit Notiz zu *extrañar*, *quedar* mit Notiz zu *nos vemos*, gewollte Wiederholungen von Grammatik (aunque, ojalá).

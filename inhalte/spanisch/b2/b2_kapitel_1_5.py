@@ -16,7 +16,7 @@ KAPITEL = [
             """, ["Me alegra que hayas vuelto.", "Fue un reto enorme.", "No me arrepiento.", "Es posible que ya haya encontrado trabajo."]),
        Lek(2, "Wie wir erzogen wurden", "g02", """
             Ana | ¿Tus padres eran estrictos? | Waren deine Eltern streng?
-            Daniel | Bastante. Mi padre exigía que hiciéramos los deberes antes de jugar. | Ziemlich. Mein Vater verlangte, dass wir die Hausaufgaben vor dem Spielen machten.
+            Daniel | Bastante. Mi padre exigía que hiciéramos la tarea antes de jugar. | Ziemlich. Mein Vater verlangte, dass wir die Hausaufgaben vor dem Spielen machten.
             Ana | Los míos también. No me dejaban salir de noche hasta los dieciocho. | Meine auch. Sie ließen mich bis achtzehn nachts nicht ausgehen.
             Daniel | ¿Y si no te portabas bien? | Und wenn du dich nicht benommen hast?
             Ana | Me castigaban sin televisión. Pero mi abuela me mimaba muchísimo. | Dann gab es kein Fernsehen. Aber meine Großmutter verwöhnte mich sehr.
@@ -24,7 +24,7 @@ KAPITEL = [
             Ana | Ahora entiendo que querían que fuéramos independientes. | Jetzt verstehe ich, dass sie wollten, dass wir selbstständig werden.
             Daniel | Sí, y nos dieron mucha libertad en otras cosas. | Ja, und in anderen Dingen gaben sie uns viel Freiheit.
             """, ["Mis padres eran estrictos.", "No me dejaban salir de noche.", "Querían que fuéramos independientes.", "Mi abuela me mimaba."],
-            notiz="»hacer los deberes« = Hausaufgaben machen. In Lateinamerika sagt man auch »hacer la tarea«."),
+            notiz="»hacer la tarea« = Hausaufgaben machen. In Spanien sagt man »hacer los deberes«."),
        Lek(3, "Auswandern", "g03", """
             Luis | Mis tíos emigraron a Nueva York cuando yo era niño. | Meine Onkel und Tanten sind ausgewandert, als ich ein Kind war.
             Daniel | ¿Por qué se fueron? | Warum sind sie weggegangen?
@@ -77,7 +77,7 @@ KAPITEL = [
             Daniel | Las apariencias engañan. A lo mejor es tímido. | Der Schein trügt. Vielleicht ist er schüchtern.
             Ana | ¿Tímido? ¡Ni que fuera un niño! | Schüchtern? Als ob er ein Kind wäre!
             Daniel | Bueno, a mí me trata como si fuéramos amigos de toda la vida. | Na ja, mich behandelt er, als wären wir alte Freunde.
-            Ana | ¿De verdad? Le tengo un poco de envidia a tu paciencia. | Wirklich? Ich beneide dich ein bisschen um deine Geduld.
+            Ana | ¿De verdad? Te envidio un poco la paciencia. | Wirklich? Ich beneide dich ein bisschen um deine Geduld.
             Daniel | ¡Ojalá todos los vecinos fueran tan fáciles! | Wenn doch nur alle Nachbarn so einfach wären!
             """, ["Habla como si fuera el dueño.", "Fingió que no me conocía.", "Las apariencias engañan.", "¡Ojalá todos fueran así!"]),
       ],
@@ -120,9 +120,9 @@ KAPITEL = [
             Ana | No sé. Se hizo viral en las redes sociales. | Keine Ahnung. Es ist in den sozialen Netzwerken viral gegangen.
             Daniel | Lo importante es comprobarlo antes de compartirlo. | Das Wichtige ist, es zu prüfen, bevor man es teilt.
             Ana | Tienes razón. Lo malo es que todo se difunde tan rápido. | Du hast recht. Das Schlechte ist, dass sich alles so schnell verbreitet.
-            Daniel | Mira: la empresa de agua dice que no es cierto. Es un bulo. | Schau: Die Wasserwerke sagen, dass es nicht stimmt. Es ist eine Falschmeldung.
+            Daniel | Mira: la empresa de agua dice que no es cierto. Es un rumor falso. | Schau: Die Wasserwerke sagen, dass es nicht stimmt. Es ist eine Falschmeldung.
             Ana | No te imaginas lo fácil que es engañar a la gente. | Du kannst dir nicht vorstellen, wie leicht man Leute täuschen kann.
-            Daniel | Por eso lo que leo en internet siempre lo compruebo en una página fiable. | Darum überprüfe ich, was ich im Internet lese, immer auf einer zuverlässigen Seite.
+            Daniel | Por eso lo que leo en internet siempre lo compruebo en una página confiable. | Darum überprüfe ich, was ich im Internet lese, immer auf einer zuverlässigen Seite.
             """, ["¿Cuál es la fuente?", "Lo importante es comprobarlo.", "Lo malo es que todo se difunde rápido.", "No te imaginas lo fácil que es."]),
       ],
       [L("La catedral ___ construida en el siglo dieciséis.", "fue", "Vorgang → ser.", de="Die Kathedrale wurde im 16. Jahrhundert gebaut."),

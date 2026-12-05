@@ -34,7 +34,7 @@ WOERTER = woerter("""
 1.2 | el futuro | die Zukunft | nomen m | Nadie sabe qué pasará en el futuro. | Niemand weiß, was in der Zukunft passieren wird.
 1.3 | mientras | während (+ Satz) | konjunktion | Mientras dormíamos, empezó la tormenta. | Während wir schliefen, begann das Gewitter.
 1.3 | sonar | klingeln / klingen | verb | Estaba en la ducha cuando sonó el teléfono. | Ich war unter der Dusche, als das Telefon klingelte. | Stammwechsel o→ue: suena.
-1.3 | darse cuenta de | merken / bemerken | wendung | No me di cuenta de la hora. | Ich habe nicht auf die Uhr geachtet.
+1.3 | darse cuenta de | merken / bemerken | wendung | No me di cuenta de la hora. | Ich habe nicht gemerkt, wie spät es war.
 1.3 | asustarse | erschrecken / Angst bekommen | verb | Me asusté mucho con el ruido. | Ich bin bei dem Geräusch sehr erschrocken.
 1.3 | oscuro / oscura | dunkel | adjektiv | La calle estaba muy oscura. | Die Straße war sehr dunkel.
 1.3 | la luna | der Mond | nomen f | Había luna llena. | Es war Vollmond.
@@ -117,7 +117,7 @@ WOERTER = woerter("""
 3.3 | querer que | wollen, dass | wendung | Quiero que vengas a mi casa. | Ich möchte, dass du zu mir kommst.
 3.3 | pedir que | bitten, dass | wendung | Te pido que me ayudes. | Ich bitte dich, mir zu helfen.
 3.3 | preferir que | lieber haben, dass | wendung | Prefiero que nos veamos mañana. | Mir ist lieber, wenn wir uns morgen sehen.
-3.3 | necesitar que | brauchen, dass | wendung | Necesito que me llames. | Ich brauche es, dass du mich anrufst.
+3.3 | necesitar que | brauchen, dass | wendung | Necesito que me llames. | Du musst mich bitte anrufen.
 3.3 | permitir | erlauben | verb | Mis padres no me permitían salir de noche. | Meine Eltern erlaubten mir nicht, nachts auszugehen.
 3.3 | prohibir | verbieten | verb | Prohíben que fumemos en el hotel. | Sie verbieten, dass wir im Hotel rauchen. | ich verbiete: prohíbo.
 3.3 | recomendar | empfehlen | verb | Te recomiendo que pruebes el sancocho. | Ich empfehle dir, den Sancocho zu probieren. | Stammwechsel e→ie: recomiendo.
@@ -141,7 +141,7 @@ WOERTER = woerter("""
 4.1 | orgulloso / orgullosa | stolz | adjektiv | Estoy orgulloso de ti. | Ich bin stolz auf dich.
 4.1 | celoso / celosa | eifersüchtig | adjektiv | Mi novio es un poco celoso. | Mein Freund ist ein bisschen eifersüchtig.
 4.1 | la vergüenza | die Scham / die Verlegenheit | nomen f | Me da vergüenza hablar español en público. | Es ist mir peinlich, vor Leuten Spanisch zu sprechen.
-4.1 | enfadarse | sich ärgern / wütend werden | verb | No te enfades conmigo. | Sei nicht sauer auf mich. | In Lateinamerika häufig: enojarse.
+4.1 | enojarse | sich ärgern / wütend werden | verb | No te enojes conmigo. | Sei nicht sauer auf mich. | In Spanien: enfadarse.
 4.2 | ponerse | werden (vorübergehend) / anziehen | verb | Se puso rojo. | Er wurde rot.
 4.2 | volverse | werden (Charakter, dauerhaft) | verb | Se volvió muy tranquilo con los años. | Mit den Jahren wurde er sehr ruhig.
 4.2 | hacerse | werden (durch Einsatz) | verb | Se hizo médico. | Er wurde Arzt.

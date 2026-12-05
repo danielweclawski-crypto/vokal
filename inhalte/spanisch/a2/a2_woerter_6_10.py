@@ -12,7 +12,7 @@ WOERTER = woerter("""
 6.1 | los zapatos | die Schuhe | nomen m | Necesito zapatos para caminar. | Ich brauche Schuhe zum Wandern.
 6.1 | las sandalias | die Sandalen | nomen f | Compré unas sandalias en el mercado. | Ich habe auf dem Markt Sandalen gekauft.
 6.1 | la gorra | die Kappe / die Schirmmütze | nomen f | Ponte la gorra, hace mucho sol. | Setz die Kappe auf, die Sonne scheint stark.
-6.1 | las gafas de sol | die Sonnenbrille | nomen f | Perdí mis gafas de sol en la playa. | Ich habe meine Sonnenbrille am Strand verloren. | In Lateinamerika oft: los lentes de sol.
+6.1 | los lentes de sol | die Sonnenbrille | nomen m | Perdí mis lentes de sol en la playa. | Ich habe meine Sonnenbrille am Strand verloren. | In Spanien: las gafas de sol.
 6.1 | el traje de baño | die Badehose / der Badeanzug | nomen m | No olvides el traje de baño. | Vergiss die Badesachen nicht.
 6.1 | probarse | anprobieren | verb | ¿Me puedo probar esta camisa? | Kann ich dieses Hemd anprobieren? | Stammwechsel o→ue: me pruebo.
 6.1 | el probador | die Umkleidekabine | nomen m | El probador está al fondo. | Die Umkleidekabine ist hinten.

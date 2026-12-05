@@ -10,7 +10,7 @@ GRAMMATIK = [
       "Das **Verb richtet sich nach der Sache**, nicht nach der Person: *se me olvid**ó** el libro* – *se me olvid**aron** los libros*.\n\n"
       "Typische Verben: *olvidar, caer, romper, perder, acabar, ocurrir, quedar (se me quedó en casa – ich habe es zu Hause liegen lassen), escapar (se me escapó el bus)*.\n\n"
       "Der Unterschied ist fein, aber wichtig: *Rompí el vaso.* (ich habe es kaputt gemacht) – *Se me rompió el vaso.* (es ist mir kaputtgegangen, nicht meine Absicht).",
-      [("Se me olvidó tu cumpleaños. ¡Lo siento!", "Ich habe deinen Geburtstag vergessen. Tut mir leid!"), ("Se le perdieron las gafas.", "Ihm ist die Brille abhandengekommen."),
+      [("Se me olvidó tu cumpleaños. ¡Lo siento!", "Ich habe deinen Geburtstag vergessen. Tut mir leid!"), ("Se le perdieron los lentes.", "Ihm ist die Brille abhandengekommen."),
        ("Se nos acabó el agua.", "Uns ist das Wasser ausgegangen."), ("¿Se te ocurre algo?", "Fällt dir etwas ein?")],
       [L("___ me olvidó el pasaporte.", "Se", "se + me + Verb.", de="Ich habe den Pass vergessen."),
        L("Se me ___ (caer) las llaves.", "cayeron", "Verb nach der Sache (Mehrzahl).", de="Mir sind die Schlüssel heruntergefallen."),
@@ -50,7 +50,7 @@ GRAMMATIK = [
       "| **parecer** – scheinen | **parecerse a** – ähneln |\n| **dormir** – schlafen | **dormirse** – einschlafen |\n| **ir** – gehen (zu) | **irse** – weggehen |\n"
       "| **negar** – leugnen | **negarse a** – sich weigern |\n| **ocupar** – besetzen | **ocuparse de** – sich kümmern um |\n| **despedir** – entlassen | **despedirse de** – sich verabschieden |\n\n"
       "- ***Acordamos** vernos el lunes, pero no **me acordé**.* – Wir haben vereinbart, uns Montag zu sehen, aber ich habe nicht daran gedacht.\n"
-      "- ***Quedamos** a las ocho. Yo **me quedo** en casa.* – Wir sind um acht verabredet. Ich bleibe zu Hause.",
+      "- ***Quedamos** a las ocho. Yo **me quedo** en casa.* – Wir sind um acht verabredet. Ich bleibe zu Hause. In Lateinamerika sagt man für Verabredungen oft auch: *Nos vemos a las ocho.*",
       [("¿Te acuerdas de Carmen?", "Erinnerst du dich an Carmen?"), ("Quedamos en llamarnos mañana.", "Wir haben ausgemacht, uns morgen anzurufen."),
        ("Me quedo con esta camisa.", "Ich nehme dieses Hemd (behalte es)."), ("Se parece mucho a su padre.", "Er ähnelt seinem Vater sehr.")],
       [L("¿Te ___ de mí? (erinnern)", "acuerdas", "acordarse de.", de="Erinnerst du dich an mich?"),
@@ -131,7 +131,7 @@ GRAMMATIK = [
       "**Etwas richtigstellen:** ***No es que** + Subjuntivo, **sino que** + Indikativ*: *No es que no **quiera**, sino que no **puedo**.* – Es ist nicht so, dass ich nicht will, sondern ich kann nicht.",
       [("Me parece injusto que paguen tan poco.", "Ich finde es ungerecht, dass sie so wenig zahlen."), ("Está claro que hay que hacer algo.", "Es ist klar, dass man etwas tun muss."),
        ("No es que sea caro, sino que no lo necesito.", "Es ist nicht so, dass es teuer ist, sondern ich brauche es nicht."), ("Es increíble que todavía exista discriminación.", "Es ist unglaublich, dass es immer noch Diskriminierung gibt.")],
-      [L("Es lógico que la gente ___ (estar) enfadada.", "esté", "Bewertung → Subjuntivo.", de="Es ist verständlich, dass die Leute verärgert sind."),
+      [L("Es lógico que la gente ___ (estar) enojada.", "esté", "Bewertung → Subjuntivo.", de="Es ist verständlich, dass die Leute verärgert sind."),
        L("Está claro que ___ (haber) un problema.", "hay", "Gewissheit → Indikativ.", de="Es ist klar, dass es ein Problem gibt."),
        L("No está claro que ___ (haber) un problema.", "haya", "verneint → Subjuntivo.", de="Es ist nicht klar, dass es ein Problem gibt."),
        L("Me parece fatal que no ___ (ellos, votar).", "voten", "me parece fatal que.", de="Ich finde es furchtbar, dass sie nicht wählen gehen."),
@@ -263,7 +263,7 @@ GRAMMATIK = [
       "**Vorsilben**\n- **des-** = Gegenteil: *hacer → **des**hacer, conocido → **des**conocido, aparecer → **des**aparecer*\n- **in- / im- / i-** = un-: *cómodo → **in**cómodo, paciente → **im**paciente, legal → **i**legal*\n"
       "- **re-** = wieder, neu: *hacer → **re**hacer, leer → **re**leer*\n\n"
       "**Nachsilben**\n- **-azo** = Schlag oder etwas Großes: *la puerta → el port**azo** (Türknallen), el codo → el cod**azo** (Ellbogenstoß), el golpe → el golp**azo***\n"
-      "- **-ada** = Menge oder Handlung: *la cuchara → la cuchar**ada** (Löffel voll), el puño → la puñ**ada***\n- **-dor / -dora** = jemand, der etwas tut, oder Gerät: *soñar → el soña**dor**, trabajar → el trabaja**dor**, lavar → la lava**dora***\n"
+      "- **-ada** = Menge oder Handlung: *la cuchara → la cuchar**ada** (Löffel voll), mirar → la mir**ada** (Blick)*\n- **-dor / -dora** = jemand, der etwas tut, oder Gerät: *soñar → el soña**dor**, trabajar → el trabaja**dor**, lavar → la lava**dora***\n"
       "- **-ón** = Vergrößerung oder plötzliche Handlung: *madrugar → el madrug**ón** (sehr frühes Aufstehen), el empuj**ón** (Stoß)*\n- **-ble** = -bar: *imprescindi**ble**, comprensi**ble**, fia**ble***\n\n"
       "**-ito, -ita** (B1) verkleinern; **-ote, -azo** vergrößern: *un perr**azo*** (ein riesiger Hund).",
       [("Todavía no he deshecho la maleta.", "Ich habe den Koffer noch nicht ausgepackt."), ("Se fue dando un portazo.", "Er ging und knallte die Tür zu."),

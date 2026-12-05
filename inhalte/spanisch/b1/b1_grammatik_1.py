@@ -50,7 +50,7 @@ GRAMMATIK = [
       "| imperfecto | indefinido |\n|---|---|\n| Hintergrund, Beschreibung | einzelne Ereignisse |\n| was gerade lief | was dazwischenkam |\n| Gewohnheit | einmalige Handlung |\n| ohne Ende im Blick | abgeschlossen |\n\n"
       "Typischer Satz: ***Estaba** en la ducha cuando **sonó** el teléfono.* – Ich war unter der Dusche (Hintergrund), als das Telefon klingelte (Ereignis).\n\n"
       "*Mientras **dormíamos**, **empezó** la tormenta.* – Während wir schliefen, begann das Gewitter.\n\n"
-      "Mit dem Wechsel ändert sich die Bedeutung:\n- *Conocía a Luis.* – Ich kannte Luis. / *Conocí a Luis.* – Ich lernte Luis kennen.\n- *Sabía la verdad.* – Ich wusste die Wahrheit. / *Supe la verdad.* – Ich erfuhr die Wahrheit.\n- *Tenía que ir.* – Ich hätte gehen müssen (offen) / *Tuve que ir.* – Ich musste gehen (und ging).\n\n"
+      "Mit dem Wechsel ändert sich die Bedeutung:\n- *Conocía a Luis.* – Ich kannte Luis. / *Conocí a Luis.* – Ich lernte Luis kennen.\n- *Sabía la verdad.* – Ich wusste die Wahrheit. / *Supe la verdad.* – Ich erfuhr die Wahrheit.\n- *Tenía que ir.* – Ich musste gehen (ob ich ging, bleibt offen) / *Tuve que ir.* – Ich musste gehen (und ging).\n\n"
       "Faustregel: Kannst du fragen »Und was passierte dann?«, ist es *indefinido*.",
       [("Hacía sol cuando llegamos.", "Die Sonne schien, als wir ankamen."), ("Mientras cenábamos, se fue la luz.", "Während wir aßen, fiel der Strom aus."),
        ("Leía en la hamaca cuando empezó a llover.", "Ich las in der Hängematte, als es anfing zu regnen."), ("Conocí a mi mujer cuando vivía en Madrid.", "Ich habe meine Frau kennengelernt, als ich in Madrid wohnte.")],
@@ -75,7 +75,7 @@ GRAMMATIK = [
       "*Nunca **había visto** un mar tan azul.* – Ich hatte noch nie so ein blaues Meer gesehen.",
       [("Cuando llegué, el avión ya había salido.", "Als ich ankam, war das Flugzeug schon weg."), ("No sabía que habías vuelto.", "Ich wusste nicht, dass du zurückgekommen warst."),
        ("Nunca había probado el mango verde.", "Ich hatte noch nie grüne Mango probiert."), ("Ya habíamos facturado las maletas.", "Wir hatten die Koffer schon aufgegeben.")],
-      [L("Cuando llegamos, la película ya ___ empezado.", "había", "es (película) → había.", de="Als wir ankamen, hatte der Film schon angefangen."),
+      [L("Cuando llegamos, la película ya ___ empezado.", "había", "la película (3. Person) → había.", de="Als wir ankamen, hatte der Film schon angefangen."),
        L("Nunca ___ visto ballenas. (yo)", "había", "yo → había.", de="Ich hatte noch nie Wale gesehen."),
        L("Ya ___ comido cuando llamaste. (nosotros)", "habíamos", "nosotros → habíamos.", de="Wir hatten schon gegessen, als du angerufen hast."),
        L("Me dijo que había ___ (perder) su pasaporte.", "perdido", "Partizip: perdido.", de="Er sagte mir, dass er seinen Pass verloren hatte."),

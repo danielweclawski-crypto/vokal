@@ -79,9 +79,9 @@ WOERTER = woerter("""
 2.3 | la envidia | der Neid | nomen f | Le tengo un poco de envidia. | Ich bin ein bisschen neidisch auf ihn.
 2.3 | envidiar | beneiden | verb | No envidio su vida. | Ich beneide ihn nicht um sein Leben.
 2.3 | a gusto | wohl / behaglich | wendung | Me siento a gusto aquí, como si fuera mi casa. | Ich fühle mich hier wohl, als wäre es mein Zuhause.
-2.3 | tratar de tú | duzen | wendung | Me trata como si fuéramos amigos de toda la vida. | Er behandelt mich, als wären wir alte Freunde. | Siezen: tratar de usted.
+2.3 | tratar de tú | duzen | wendung | Aquí todos se tratan de tú. | Hier duzen sich alle. | Siezen: tratar de usted.
 2.3 | de verdad | wirklich / echt | wendung | ¿De verdad lo crees? | Glaubst du das wirklich?
-2.3 | aparentar | vorgeben / jünger … wirken | verb | Aparenta menos años de los que tiene. | Er wirkt jünger, als er ist.
+2.3 | aparentar | vorgeben / wirken (Alter) | verb | Aparenta menos años de los que tiene. | Er wirkt jünger, als er ist.
 2.3 | la apariencia | der Anschein / das Aussehen | nomen f | Las apariencias engañan. | Der Schein trügt.
 2.3 | ni que fuera | als ob … wäre (ironisch) | wendung | ¡Ni que fuera millonario! | Als ob er Millionär wäre!
 
@@ -110,15 +110,15 @@ WOERTER = woerter("""
 3.2 | el / la sospechoso / sospechosa | der / die Verdächtige | nomen m/f | El sospechoso huyó. | Der Verdächtige floh.
 3.2 | huir | fliehen | verb | Los ladrones huyeron en moto. | Die Diebe flohen auf einem Motorrad. | huyo, huyó (mit y).
 3.2 | el ladrón / la ladrona | der Dieb / die Diebin | nomen m/f | El ladrón habría entrado por la ventana. | Der Dieb soll durchs Fenster eingestiegen sein.
-3.2 | a eso de | gegen (Uhrzeit) | wendung | Llegaría a eso de las diez. | Er wird gegen zehn angekommen sein.
+3.2 | a eso de | gegen (Uhrzeit) | wendung | Llegaría a eso de las diez. | Er kam wohl gegen zehn an.
 3.2 | presuntamente | mutmaßlich | adverb | El hombre presuntamente robó un banco. | Der Mann hat mutmaßlich eine Bank überfallen.
 3.2 | robar | stehlen / ausrauben | verb | Le robaron la cartera en el autobús. | Man hat ihm im Bus den Geldbeutel gestohlen.
 3.3 | las redes sociales | die sozialen Netzwerke | nomen f | Lo bueno de las redes sociales es la rapidez. | Das Gute an sozialen Netzwerken ist die Schnelligkeit.
 3.3 | la noticia falsa | die Falschmeldung | wendung | Lo peor son las noticias falsas. | Das Schlimmste sind die Falschmeldungen.
-3.3 | el bulo | das Gerücht / die Falschmeldung | nomen m | Ese mensaje es un bulo. | Diese Nachricht ist eine Falschmeldung. | Lateinamerika auch: la noticia falsa, el rumor.
+3.3 | el rumor | das Gerücht | nomen m | El rumor resultó falso. | Das Gerücht erwies sich als falsch. | In Spanien für Falschmeldung auch: el bulo.
 3.3 | comprobar | überprüfen | verb | Lo importante es comprobar la fuente. | Das Wichtige ist, die Quelle zu überprüfen. | o→ue: compruebo.
 3.3 | la fuente | die Quelle / der Brunnen | nomen f | ¿Cuál es la fuente de esa información? | Was ist die Quelle dieser Information?
-3.3 | fiable | zuverlässig | adjektiv | Esta página no es fiable. | Diese Seite ist nicht zuverlässig. | Lateinamerika oft: confiable.
+3.3 | confiable | zuverlässig | adjektiv | Esta página no es confiable. | Diese Seite ist nicht zuverlässig. | In Spanien: fiable.
 3.3 | compartir | teilen | verb | No compartas nada sin leerlo. | Teile nichts, ohne es zu lesen.
 3.3 | el seguidor / la seguidora | der Follower / die Anhängerin | nomen m/f | Tiene miles de seguidores. | Sie hat Tausende Follower.
 3.3 | difundir | verbreiten | verb | Lo que se difunde rápido no siempre es cierto. | Was sich schnell verbreitet, stimmt nicht immer.
@@ -173,7 +173,7 @@ WOERTER = woerter("""
 5.1 | ya que | da / weil ja | konjunktion | Ya que estás aquí, ayúdame. | Da du schon hier bist, hilf mir.
 5.1 | puesto que | da / weil | konjunktion | Puesto que no hay agua, cerramos. | Da es kein Wasser gibt, schließen wir. | Eher schriftlich.
 5.1 | dado que | angesichts dessen, dass | konjunktion | Dado que el plazo vence hoy, hay que darse prisa. | Da die Frist heute abläuft, muss man sich beeilen.
-5.1 | el ayuntamiento | das Rathaus / die Stadtverwaltung | nomen m | El ayuntamiento cerró la calle. | Die Stadtverwaltung hat die Straße gesperrt. | Lateinamerika oft: la alcaldía, el municipio.
+5.1 | el ayuntamiento | das Rathaus / die Stadtverwaltung | nomen m | El ayuntamiento cerró la calle. | Die Stadtverwaltung hat die Straße gesperrt. | In der Dominikanischen Republik üblich; anderswo in Lateinamerika oft: la alcaldía, el municipio.
 5.1 | la alcaldía | das Bürgermeisteramt | nomen f | Hay que pedir el permiso en la alcaldía. | Die Genehmigung muss man im Bürgermeisteramt beantragen.
 5.1 | el / la alcalde / alcaldesa | der Bürgermeister / die Bürgermeisterin | nomen m/f | La alcaldesa visitó el barrio. | Die Bürgermeisterin hat das Viertel besucht.
 5.1 | el permiso de construcción | die Baugenehmigung | wendung | Necesitas un permiso de construcción. | Du brauchst eine Baugenehmigung.
@@ -203,7 +203,7 @@ WOERTER = woerter("""
 5.3 | la calidad de vida | die Lebensqualität | wendung | La calidad de vida es mejor en el campo. | Die Lebensqualität ist auf dem Land besser.
 5.3 | el costo de vida | die Lebenshaltungskosten | wendung | El costo de vida ha subido mucho. | Die Lebenshaltungskosten sind stark gestiegen. | Spanien: el coste de la vida.
 5.3 | la vivienda social | die Sozialwohnung | wendung | Faltan viviendas sociales. | Es fehlen Sozialwohnungen.
-5.3 | el / la habitante | der Einwohner / die Einwohnerin | nomen m/f | La ciudad tiene tres millones de habitantes. | Die Stadt hat drei Millionen Einwohner.
+5.3 | la densidad de población | die Bevölkerungsdichte | nomen f | La capital tiene una densidad de población muy alta. | Die Hauptstadt hat eine sehr hohe Bevölkerungsdichte.
 5.3 | la periferia | der Stadtrand | nomen f | Vivo en la periferia, lejos del centro. | Ich wohne am Stadtrand, weit vom Zentrum.
 5.3 | urbano / urbana | städtisch | adjektiv | La vida urbana es más estresante. | Das Stadtleben ist stressiger.
 5.3 | rural | ländlich | adjektiv | En las zonas rurales hay menos servicios. | In ländlichen Gebieten gibt es weniger Angebote.

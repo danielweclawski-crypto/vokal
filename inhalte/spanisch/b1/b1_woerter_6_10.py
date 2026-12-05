@@ -150,8 +150,8 @@ WOERTER = woerter("""
 9.2 | preguntar si | fragen, ob | wendung | Me preguntó si tenía tiempo. | Er hat mich gefragt, ob ich Zeit habe.
 9.2 | saber | wissen / können (gelernt) | verb | No sé dónde está la oficina. | Ich weiß nicht, wo das Büro ist. | Unregelmäßig: sé.
 9.2 | averiguar | herausfinden | verb | Voy a averiguar a qué hora abre. | Ich finde heraus, wann es öffnet.
-9.2 | el formulario | das Formular | nomen m | Rellene este formulario, por favor. | Füllen Sie bitte dieses Formular aus.
-9.2 | rellenar | ausfüllen | verb | ¿Me ayuda a rellenar el formulario? | Helfen Sie mir, das Formular auszufüllen? | In Lateinamerika auch: llenar.
+9.2 | el formulario | das Formular | nomen m | Llene este formulario, por favor. | Füllen Sie bitte dieses Formular aus.
+9.2 | llenar | ausfüllen / füllen | verb | ¿Me ayuda a llenar el formulario? | Helfen Sie mir, das Formular auszufüllen? | In Spanien: rellenar.
 9.2 | la oficina de migración | die Einwanderungsbehörde | nomen f | Tengo que ir a la oficina de migración. | Ich muss zur Einwanderungsbehörde.
 9.2 | la ventanilla de información | der Informationsschalter | nomen f | Pregunte en la ventanilla de información. | Fragen Sie am Informationsschalter.
 9.2 | la fotocopia | die Kopie | nomen f | Traiga una fotocopia del pasaporte. | Bringen Sie eine Kopie des Reisepasses mit.
@@ -181,7 +181,7 @@ WOERTER = woerter("""
 10.1 | alguien | jemand | pronomen | ¿Alguien habla inglés? | Spricht jemand Englisch?
 10.1 | algún / alguna | irgendein(e) | adjektiv | ¿Hay algún taller cerca? | Gibt es irgendeine Werkstatt in der Nähe? | Vor männlichem Nomen: algún. Mehrzahl: algunos = einige.
 10.1 | cualquier | irgendein / jeder beliebige | adjektiv | Puede ir a cualquier taller. | Sie können in jede beliebige Werkstatt fahren. | Nach dem Nomen: cualquiera (un taller cualquiera).
-10.1 | otro / otra | ein anderer / noch ein | adjektiv | Necesitamos otra rueda. | Wir brauchen noch ein Rad. | Nie »un otro«: otro coche.
+10.1 | otro / otra | ein anderer / noch ein | adjektiv | Necesitamos otra rueda. | Wir brauchen noch ein Rad. | Nie »un otro«: otro carro.
 10.1 | todo / toda | ganz / alle | adjektiv | Esperamos toda la tarde. | Wir haben den ganzen Nachmittag gewartet.
 10.1 | cada uno | jeder (einzelne) | wendung | Cada uno paga lo suyo. | Jeder zahlt seins.
 10.1 | el motor | der Motor | nomen m | El motor hace un ruido raro. | Der Motor macht ein komisches Geräusch.

@@ -131,7 +131,7 @@ BRUECKEN = [
 STOLPERFALLEN = [
     {"titel": "Falsche Freunde (C1)", "eintraege": [
         ["actual / actualmente", "heißt aktuell / derzeit, nicht »tatsächlich« (= en realidad)"],
-        ["eventualmente", "heißt gelegentlich oder zufällig, nicht »eventuell« (= quizás, a lo mejor)"],
+        ["eventualmente", "heißt unter Umständen, möglicherweise; in Lateinamerika oft auch »gelegentlich«. Für »eventuell« im Alltag sagt man meist quizás oder a lo mejor"],
         ["la constipación", "kann je nach Land Verstopfung oder verstopfte Nase heißen; Erkältung neutral = el resfriado"],
         ["sensible", "heißt empfindlich, feinfühlig, nicht »vernünftig« (= sensato)"],
         ["el compromiso", "heißt Verpflichtung oder Verlobung, Kompromiss = la concesión mutua / el acuerdo"],
