@@ -302,3 +302,10 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Kapitel für Kapitel je 5 Aufgaben: 3 Wörter (Deutsch → Spanisch) und 2 aus dem Abschlusstest des Kapitels bzw. aus der Grammatik. Ab 4 von 5 gilt das Kapitel als bekannt; danach „Weiter prüfen“ oder „Hier aufhören“. Beim ersten Kapitel mit viel Neuem endet die Einstufung von selbst, weil die Kapitel aufeinander aufbauen.
 - Erst am Ende und nur auf Wunsch wird übernommen („Übernehmen“, bei anderem Niveau auch „… und ab jetzt X lernen“, oder „Nicht übernehmen“). Dann gelten Lektionen, Grammatik und Kapitelrückblick als erledigt (markiert mit eingestuft). Die Wörter bekommen eine Karte als „leicht“ und kommen zufällig verteilt in 3 bis 30 Tagen einmal zur Bestätigung; was dann nicht sitzt, läuft normal weiter. Mischrunden, die erst dadurch möglich würden, gelten als erledigt, damit nicht viele auf einmal kommen.
 - Ohne Note, gespeichert in ks.einstufung[Niveau] mit Datum und bekannten Kapiteln.
+
+## 41. Optik verfeinert (2026-12-05, von Daniel freigegeben)
+- Weiche Übergänge: Bildschirme blenden sanft ein, Rückmeldungen und Hinweise erscheinen weich, Blätter gleiten von unten herein. Mit „Bewegung reduzieren“ in iOS ist alles aus, auch das weiche Scrollen.
+- Textgröße automatisch, ohne Einstellung: Vokal übernimmt die iOS-Textgröße (-apple-system-body) und passt sie leicht an die Bildschirmbreite an (unter 350 px etwas kleiner, ab 428 px etwas größer), begrenzt auf 15–24 px. Ohne iOS-Angabe bleibt es bei 17 px. Mehr Zeilenabstand und Absatzluft in Erklärungen und längeren Texten.
+- Leiser Farbton je Niveau: nur der Schimmer oben im Hintergrund und die Ecke der Heute-Karte (A1 Sand, A2 Salbei, B1 Ocker, B2 Rosé, C1 Lavendel, C2 Taubenblau), hell und dunkel.
+- Dunkelmodus mit warmem Abendton: Braun- statt Blaugrau, weicheres Weiß.
+- Angleichung: einheitliche Rundungen (--r, --r-klein, --r-mini, --r-knopf), doppelte Pfeile in Listen entfernt, Leiste bleibt bei großer Schrift einzeilig.
