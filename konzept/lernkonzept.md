@@ -336,3 +336,11 @@ Alle Wörter, Dialoge, Grammatikerklärungen, Übungslösungen, Geschichten, Rol
 - **Doppelte Wörter** in B2 (habitante, guía, volver a) durch neue Wörter ersetzt.
 - **Uneinheitliche Kulturhinweise** zum Handeln auf dem Markt (A1 und A2) angeglichen.
 - **Bewusst gelassen:** *Me he cortado* (A2 erklärt das Perfekt), *echar de menos* in B2 mit Notiz zu *extrañar*, *quedar* mit Notiz zu *nos vemos*, gewollte Wiederholungen von Grammatik (aunque, ojalá).
+
+## 45. Automatische Rechtschreibprüfung (2026-12-05)
+
+- Werkzeug: `werkzeuge/rechtschreibung.py` mit hunspell und den Wörterbüchern es_MX und es_DO (Paket hunspell-es). Geprüft werden alle spanischen Texte A1–C2: Wörter, Beispiele, Dialoge, Sprechsätze, Übungen und Lösungen, Grammatikbeispiele, Geschichten, Rollenspiele, Spickzettel, Stolperfallen, Brücken, Aussprache, Verbtabellen und die kursiven spanischen Stellen in den Erklärungen.
+- Erster Lauf: 23.658 Texte, 11.253 verschiedene Wortformen, 1.301 dem Wörterbuch unbekannt. Davon 136 in rein spanischen Feldern, alle einzeln gelesen. Der Rest stand in Erklärungen (Wortteile, Endungen, Deutsch) und in absichtlich falschen Antwortoptionen und Fehlerbeispielen. Ein deutsches Wörterbuch (de_DE) hat die deutschen Wörter herausgefiltert, die übrigen 283 wurden einzeln gelesen.
+- Alle Treffer waren erklärbar: Eigennamen, Formen mit angehängten Pronomen und Akzent (dúchese, Tómatelo), Regionalwörter und Voseo in den Dialektstellen, Fachwörter, Anglizismen, gewollte Fehlerbeispiele. Einziger echter Befund: Die Verbtabelle zeigte für *soler* ein Indefinido (solí, soliste …), das praktisch nicht gebraucht wird. Es ist jetzt ausgeblendet, mit Hinweis auf *solía*.
+- Zusätzlich per Suchmuster geprüft: Akzentpaare, die ein Wörterbuch nicht findet (qué/que, está/esta, tú/tu, él/el, sí/si, sé/se, más/mas, mí/mi), und fehlende ¿ ¡. Keine Fehler gefunden.
+- Grenze: Ein Wörterbuch erkennt keine falsche Grammatik und kein falsches, aber existierendes Wort. Dafür bleibt die Durchsicht von Hand (Abschnitt 44).

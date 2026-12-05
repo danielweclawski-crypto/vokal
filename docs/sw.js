@@ -1,6 +1,6 @@
 // Vokal Service Worker: hält die App offline verfügbar. Keine App-Logik.
 // Netz zuerst (immer die neueste Version), Zwischenspeicher nur ohne Internet.
-const CACHE = "vokal-4233144c";
+const CACHE = "vokal-50db638d";
 const DATEIEN = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(DATEIEN.map(d => fetch(d, { cache: "no-store" }).then(a => c.put(d, a))))).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });

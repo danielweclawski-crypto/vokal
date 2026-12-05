@@ -348,7 +348,7 @@ VERBEN = [
     V("almorzar", "zu Mittag essen", wechsel="ue"),
     V("devolver", "zurückgeben", wechsel="ue", part="devuelto"),
     V("resolver", "lösen", wechsel="ue", part="resuelto"),
-    V("soler", "gewöhnlich tun", wechsel="ue", ohne=["imp", "futuro", "condicional"], notiz="Immer mit Infinitiv: Suelo desayunar a las ocho."),
+    V("soler", "gewöhnlich tun", wechsel="ue", ohne=["imp", "futuro", "condicional", "indefinido"], notiz="Immer mit Infinitiv: Suelo desayunar a las ocho. Für die Vergangenheit nimmt man das Imperfecto: Solía desayunar a las ocho."),
     V("rogar", "bitten, flehen", wechsel="ue"),
     V("aprobar", "bestehen, genehmigen", wechsel="ue"),
     V("repetir", "wiederholen", wechsel="i"),
