@@ -1,0 +1,151 @@
+# C2: Aussprache und Hören, Spickzettel, Mischrunden, Wortbrücken, Stolperfallen.
+from niveau_hilfen import L, A
+
+AUSSPRACHE = [
+    {"titel": "Hören: Sprechtempo und Verschleifungen",
+     "text": "Auf C2 verstehst du auch schnelles, nachlässiges Sprechen. In der Karibik fallen Endsilben weg (»pa'« statt »para«, »na'« statt »nada«), das d zwischen Vokalen verschwindet (»cansao« statt »cansado«), und r/l werden am Silbenende vertauscht (»Puelto Rico«). Du sprichst selbst deutlich, erkennst diese Formen aber sofort.",
+     "beispiele": ["Estoy cansao. (cansado)", "No hay na'. (nada)", "Voy pa' la playa. (para la)", "Puelto Rico (Puerto Rico, umgangssprachlich)"]},
+    {"titel": "Betonung als Bedeutungsträger",
+     "text": "Viele Wortpaare unterscheiden sich nur durch die Betonung: »el término« (Begriff) – »termino« (ich beende) – »terminó« (er beendete). Auch »el público« – »publico« – »publicó«. In schneller Rede hilft die Betonung, die Wortart zu erkennen.",
+     "beispiele": ["el término – termino – terminó", "el público – publico – publicó", "el cálculo – calculo – calculó", "la práctica – practica – practicó"]},
+    {"titel": "Rede halten: Rhythmus und Pausen",
+     "text": "In Reden wirken Dreierreihen und Wiederholungen nur mit dem richtigen Rhythmus: gleiche Länge, gleiche Melodie, Pause vor dem letzten Glied. Am Ende fällt die Stimme deutlich. Wer zu schnell spricht, verschenkt die Wirkung.",
+     "beispiele": ["Queremos trabajo, / queremos justicia, / … queremos paz.", "No pedimos favores; / exigimos derechos.", "Dios, / Patria / y Libertad."]},
+    {"titel": "Gedichte vorlesen: Synalöphe",
+     "text": "Im spanischen Vers verschmelzen der letzte Vokal eines Wortes und der erste des nächsten zu einer Silbe (Synalöphe). Beim Vorlesen bindet man sie zusammen: »la_esperanza« wird wie »laes-pe-ran-za« gesprochen. So bleibt der Rhythmus erhalten.",
+     "beispiele": ["la_esperanza", "todo_el_amor", "como_una_ola", "que_espera_en_silencio"]},
+    {"titel": "Ironie am Tonfall erkennen",
+     "text": "Ironie verrät sich durch übertriebene Betonung, Dehnung und eine überraschend fröhliche Melodie bei schlechten Nachrichten. »¡Qué bien, otra reunión!« mit hoher, gedehnter Stimme heißt das Gegenteil. Auch »Sí, claro« mit fallender Melodie ist meist Zweifel.",
+     "beispiele": ["¡Qué bien, otra reunión!", "Sí, claaaro.", "¡Genial! Ahora llueve.", "¡Qué puntual eres! (bei Verspätung)"]},
+    {"titel": "Fachsprache aussprechen",
+     "text": "Griechische und lateinische Fachwörter folgen den normalen spanischen Betonungsregeln: »la gastritis« (gas-TRI-tis), »la cefalea« (ce-fa-LE-a), »el diagnóstico« (diag-NÓS-ti-co). Das deutsche »ps« in »Psicología« wird oft nur »s« gesprochen; man darf auch »sicología« schreiben.",
+     "beispiele": ["la gastritis", "la cefalea", "el diagnóstico", "la psicología / sicología"]},
+]
+
+SPICKZETTEL = [
+    {"situation": "Eine Tischrede halten", "saetze": [
+        ["Quisiera decir unas breves palabras.", "Ich möchte ein paar kurze Worte sagen."],
+        ["Es un honor estar hoy aquí con ustedes.", "Es ist mir eine Ehre, heute hier bei Ihnen zu sein."],
+        ["No puedo dejar pasar la ocasión sin agradecer a …", "Ich kann die Gelegenheit nicht verstreichen lassen, ohne … zu danken."],
+        ["Como dice el refrán, …", "Wie das Sprichwort sagt …"],
+        ["Levantemos las copas por …", "Erheben wir das Glas auf …"],
+        ["¡Salud y que vivan los novios!", "Zum Wohl, und es lebe das Brautpaar!"]]},
+    {"situation": "Diplomatisch Nein sagen", "saetze": [
+        ["Le agradezco mucho la propuesta, pero …", "Vielen Dank für den Vorschlag, aber …"],
+        ["En este momento no me es posible.", "Im Moment ist es mir nicht möglich."],
+        ["Lo tendré en cuenta para más adelante.", "Ich behalte es für später im Hinterkopf."],
+        ["Me temo que no va a poder ser.", "Ich fürchte, das wird nicht gehen."],
+        ["No es que no quiera, es que no puedo.", "Nicht dass ich nicht will, ich kann nur nicht."],
+        ["Quizá en otra ocasión.", "Vielleicht ein anderes Mal."]]},
+    {"situation": "Über ein Buch sprechen", "saetze": [
+        ["Me lo leí de un tirón.", "Ich habe es in einem Zug gelesen."],
+        ["La trama engancha desde la primera página.", "Die Handlung fesselt von der ersten Seite an."],
+        ["El final me dejó con un nudo en la garganta.", "Das Ende hat mir die Kehle zugeschnürt."],
+        ["Los personajes no me resultaron verosímiles.", "Die Figuren fand ich nicht glaubwürdig."],
+        ["Lo recomiendo sin reservas.", "Ich empfehle es uneingeschränkt."],
+        ["No es mi estilo, pero reconozco su calidad.", "Es ist nicht mein Stil, aber ich erkenne seine Qualität an."]]},
+    {"situation": "In einer Fachdiskussion", "saetze": [
+        ["Si me permite una objeción, …", "Wenn Sie mir einen Einwand erlauben …"],
+        ["Habría que matizar esa afirmación.", "Diese Aussage müsste man einschränken."],
+        ["Los datos no avalan esa conclusión.", "Die Daten stützen diesen Schluss nicht."],
+        ["¿En qué fuentes se basa?", "Auf welche Quellen stützen Sie sich?"],
+        ["Coincido en lo esencial, aunque discrepo en un punto.", "Im Wesentlichen stimme ich zu, in einem Punkt aber nicht."],
+        ["Dejémoslo en que hay opiniones distintas.", "Belassen wir es dabei, dass es unterschiedliche Meinungen gibt."]]},
+    {"situation": "Arztbefund verstehen", "saetze": [
+        ["¿Me lo podría explicar con palabras sencillas?", "Könnten Sie mir das in einfachen Worten erklären?"],
+        ["¿Es algo agudo o crónico?", "Ist es etwas Akutes oder Chronisches?"],
+        ["¿Cuáles son las alternativas al tratamiento?", "Welche Alternativen zur Behandlung gibt es?"],
+        ["¿Qué efectos secundarios puede tener?", "Welche Nebenwirkungen kann es haben?"],
+        ["¿Necesito una segunda opinión?", "Brauche ich eine zweite Meinung?"],
+        ["¿Me da una copia del informe?", "Geben Sie mir eine Kopie des Befunds?"]]},
+]
+
+MISCHRUNDEN = [
+    {"titel": "Subjuntivo jenseits der Regeln", "nach": ["g01", "g06", "g26"],
+     "erkennen": "Subjuntivo bei: zurückgewiesenem Grund (no porque), Nichtexistenz (no hay quien), Annahmen (suponiendo que, a poco que, con que), Bestreiten (negar que), Vorschlagen (proponer que). Indikativ bei: echtem Grund, Behaupten (sostener, admitir), Andeuten (sugerir = andeuten).",
+     "uebungen": [
+        L("No hay quien lo ___ (convencer).", "convenza", "Nichtexistenz.", de="Den überzeugt keiner."),
+        L("Lo hice no porque me lo ___ (pedir, tú), sino porque quise.", "pidieras", "zurückgewiesener Grund, Vergangenheit.", de="Ich tat es nicht, weil du mich darum gebeten hattest, sondern weil ich wollte."),
+        L("A poco que ___ (llover), se inunda la calle.", "llueva", "a poco que.", de="Schon bei ein bisschen Regen wird die Straße überflutet."),
+        L("El informe sostiene que la medida ___ (ser) eficaz.", "es", "sostener → Indikativ.", de="Der Bericht vertritt, dass die Maßnahme wirksam ist."),
+        L("La oposición niega que la medida ___ (ser) eficaz.", "sea", "negar → Subjuntivo.", de="Die Opposition bestreitet, dass die Maßnahme wirksam ist."),
+        A("»El estudio sugiere que hay riesgos« – warum Indikativ?", ["sugerir = andeuten", "nach sugerir immer Indikativ"], 0, "Bedeutung entscheidet."),
+     ]},
+    {"titel": "haber und Partizip in allen Lagen", "nach": ["g05", "g10", "g11"],
+     "erkennen": "de haber + Partizip = hätte. ¡haber + Partizip! = Vorwurf. Partizip vorn mit Nomen (terminada la guerra) = nachdem. tener + Partizip angepasst (tengo leídas tres) = Ergebnis. haber + Partizip im Perfekt bleibt unverändert.",
+     "uebungen": [
+        L("De ___ (llegar) antes, lo habríamos visto.", "haber llegado", "irreale Bedingung.", de="Wären wir früher gekommen, hätten wir ihn gesehen."),
+        L("¡___ (avisarme)!", "Haberme avisado", "Vorwurf.", de="Du hättest mir Bescheid sagen sollen!"),
+        L("___ (firmar) el acuerdo, empezaron las obras.", "Firmado", "absolutes Partizip.", de="Nach Unterzeichnung des Abkommens begannen die Arbeiten."),
+        L("Tengo ___ (corregir) diez exámenes.", "corregidos", "tener + Partizip angepasst.", de="Ich habe zehn Prüfungen korrigiert."),
+        L("He ___ (corregir) diez exámenes.", "corregido", "haber: unverändert.", de="Ich habe zehn Prüfungen korrigiert."),
+     ]},
+    {"titel": "Wie beginnt, dauert, endet es?", "nach": ["g11", "g19"],
+     "erkennen": "Plötzlicher Beginn: echarse a, romper a, estallar en. Sich daranmachen: ponerse a. Dauer bis jetzt: venir + Gerundio, llevar + Gerundio. Anhaltender Zustand: quedarse + Gerundio. Ergebnis: tener / llevar + Partizip.",
+     "uebungen": [
+        L("Al oír la noticia, ___ a llorar.", ["rompió", "se echó"], "plötzlicher Beginn.", de="Als sie die Nachricht hörte, brach sie in Tränen aus."),
+        L("Después de comer, se ___ a trabajar.", "puso", "sich daranmachen.", de="Nach dem Essen machte er sich an die Arbeit."),
+        L("Te lo ___ diciendo desde hace un año.", "vengo", "Dauer bis jetzt.", de="Ich sage dir das schon seit einem Jahr."),
+        L("Se quedó ___ (dormir) en el sofá.", "dormido", "quedarse + Partizip: Ergebnis.", de="Er ist auf dem Sofa eingeschlafen."),
+        L("Llevo ___ (leer) la mitad del libro.", "leída", "llevar + Partizip angepasst.", de="Ich habe die Hälfte des Buches gelesen."),
+     ]},
+    {"titel": "Werten mit Endungen und Steigerungen", "nach": ["g13", "g15", "g23"],
+     "erkennen": "Lob: -azo (golazo), de lo más, sumamente, -ísimo. Abwertung: -ucho, -ejo, -uza, oft auch -ón. Aktive Partizipien beschreiben Menschen: leído, callado, atrevido. Absolute Adjektive (excelente, perfecto) nicht steigern.",
+     "uebungen": [
+        A("Was ist ein Lob?", ["un partidazo", "un pueblucho"], 0, "-azo."),
+        A("Welche Steigerung ist falsch?", ["muy perfecto", "de lo más curioso"], 0, "perfecto ist absolut."),
+        L("Es un hombre muy ___; ha leído de todo.", "leído", "aktives Partizip.", de="Er ist ein sehr belesener Mann; er hat alles gelesen."),
+        L("Vivían en un ___ (cuarto + -ucho) oscuro.", "cuartucho", "abwertend.", de="Sie lebten in einem dunklen, elenden Zimmer."),
+        L("La película es ___ lo más divertida.", "de", "de lo más.", de="Der Film ist äußerst unterhaltsam."),
+     ]},
+    {"titel": "Wer handelt? Wer spricht?", "nach": ["g09", "g21", "g27"],
+     "erkennen": "Verschleiern: se + Verb, Passiv ohne por, Nominalisierung. Erlebte Rede: dritte Person, Vergangenheit, aber Fragen und Gefühle der Figur. Textbezüge: dicho (ohne Artikel), este último, aquel, respectivamente.",
+     "uebungen": [
+        A("»Se tomaron medidas.« Wer hat gehandelt?", ["bleibt offen", "der Sprecher"], 0, "se verschleiert."),
+        A("»¿Y si la había olvidado? No, imposible.« ist …", ["erlebte Rede", "Erzählerkommentar"], 0, "Gedanke der Figur."),
+        L("___ propuesta fue aprobada ayer. (genannt)", "Dicha", "ohne Artikel.", de="Der genannte Vorschlag wurde gestern angenommen."),
+        L("Vinieron Ana y Luis; este ___ trajo vino.", "último", "zuletzt genannt.", de="Ana und Luis kamen; Letzterer brachte Wein mit."),
+        L("Se ___ (detectar) varias irregularidades.", "detectaron", "se + Plural.", de="Es wurden mehrere Unregelmäßigkeiten festgestellt."),
+     ]},
+]
+
+BRUECKEN = [
+    {"nach": "g16", "muster": "Medizinische Fachwörter fast gleich",
+     "erklaerung": "Fachwörter aus dem Griechischen und Lateinischen sind im Deutschen und Spanischen fast identisch. Oft ändert sich nur die Endung: -ie → -ía, -ose → -osis.",
+     "beispiele": [["Therapie", "la terapia"], ["Diagnose", "el diagnóstico"], ["Thrombose", "la trombosis"], ["Allergie", "la alergia"], ["Neurologie", "la neurología"]]},
+    {"nach": "g24", "muster": "Sprichwörter: gleicher Sinn, anderes Bild",
+     "erklaerung": "Viele deutsche Sprichwörter haben ein spanisches Gegenstück mit anderem Bild. Lerne das Paar, nicht die wörtliche Übersetzung.",
+     "beispiele": [["Morgenstund hat Gold im Mund.", "Al que madruga, Dios lo ayuda."], ["Viele Köche verderben den Brei.", "Muchas manos en un plato hacen mucho garabato."], ["Wer zuletzt lacht, lacht am besten.", "El que ríe último ríe mejor."], ["Kleider machen Leute.", "Aunque la mona se vista de seda, mona se queda. (Gegenteil!)"]]},
+    {"nach": "g25", "muster": "Wissenschaftsdeutsch → Wissenschaftsspanisch",
+     "erklaerung": "Viele feste Formeln aus deutschen Fachtexten haben ein direktes Gegenstück.",
+     "beispiele": [["Es ist darauf hinzuweisen, dass …", "Cabe señalar que …"], ["Daraus folgt, dass …", "De ello se deduce que …"], ["im Rahmen dieser Arbeit", "en el marco de este trabajo"], ["vor diesem Hintergrund", "en este contexto / a la luz de esto"], ["im Folgenden", "a continuación"]]},
+    {"nach": "g28", "muster": "Anglizismen im Deutschen und im Spanischen",
+     "erklaerung": "Manches, was im Deutschen englisch bleibt, hat im Spanischen ein eigenes Wort – und umgekehrt.",
+     "beispiele": [["Handy", "el celular / el móvil"], ["Laptop", "la computadora portátil / la laptop"], ["Meeting", "la reunión"], ["Download", "la descarga"], ["Feedback", "la retroalimentación / el feedback"]]},
+    {"nach": "g07", "muster": "Rhetorische Fachbegriffe",
+     "erklaerung": "Die Namen der Stilmittel stammen aus dem Griechischen und sind fast gleich. Im Spanischen enden viele auf -a und sind weiblich.",
+     "beispiele": [["Anapher", "la anáfora"], ["Antithese", "la antítesis"], ["Metapher", "la metáfora"], ["Hyperbel", "la hipérbole"], ["Ironie", "la ironía"]]},
+]
+
+STOLPERFALLEN = [
+    {"titel": "Falsche Freunde (C2)", "eintraege": [
+        ["la tesis", "heißt These, aber auch Doktor- oder Abschlussarbeit"],
+        ["la ironía", "heißt Ironie; Sarkasmus = el sarcasmo, Spott = la sorna"],
+        ["el argumento", "heißt Argument, aber auch Handlung eines Films oder Romans"],
+        ["la novela", "heißt Roman; Novelle = la novela corta; Fernsehserie = la telenovela"],
+        ["eventual", "heißt vorübergehend oder möglich (trabajo eventual = Aushilfsarbeit), nicht »eventuell«"],
+        ["la crítica", "heißt Kritik, aber auch Rezension; der Kritiker = el crítico"],
+        ["sensible", "heißt empfindlich, nicht vernünftig (= sensato)"],
+        ["el compromiso", "heißt Verpflichtung oder Verlobung, nicht in erster Linie »Kompromiss«"],
+    ]},
+    {"titel": "Typische Fehler (C2)", "eintraege": [
+        ["No hay nadie que sabe …", "Nichtexistenz → Subjuntivo: No hay nadie que sepa …"],
+        ["Terminado la reunión, …", "Das Partizip passt sich an: Terminada la reunión, …"],
+        ["He leídas tres novelas.", "Bei haber unverändert: He leído; angepasst nur bei tener: Tengo leídas."],
+        ["el dicho informe", "dicho ohne Artikel: dicho informe."],
+        ["Se analizó las muestras.", "Verb nach der Sache: Se analizaron las muestras."],
+        ["Niega que es verdad.", "negar que + Subjuntivo: Niega que sea verdad."],
+        ["la dije la verdad", "Laísmo, im Standard: le dije la verdad."],
+        ["muy excelente", "Absolute Adjektive nicht steigern: excelente, sumamente bueno."],
+    ]},
+]
