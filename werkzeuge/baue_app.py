@@ -61,3 +61,30 @@ def icon(groesse):
 icon(180).save(ziel / "icon-180.png"); icon(512).save(ziel / "icon-512.png")
 (ziel / ".nojekyll").write_text("")
 print(f"docs/ gebaut, Version {version}, index.html {len(html)//1024} KB")
+
+# Tägliche Kalender-Erinnerung (ohne Server): je Uhrzeit eine .ics mit 7 wöchentlichen Terminen,
+# jeder Wochentag mit eigenem ruhigen spanischen Satz. Ortszeit ohne Zeitzone („floating“), Hinweis zur Startzeit.
+SAETZE = [
+    ("Poco a poco se va lejos.", "Schritt für Schritt kommt man weit."),
+    ("Cada día aprendo algo nuevo.", "Jeden Tag lerne ich etwas Neues."),
+    ("Paso a paso.", "Schritt für Schritt."),
+    ("Más vale poco que nada.", "Wenig ist besser als nichts."),
+    ("Despacio, pero seguro.", "Langsam, aber sicher."),
+    ("El español te espera.", "Das Spanische wartet auf dich."),
+    ("Diez minutos también cuentan.", "Zehn Minuten zählen auch."),
+]
+erinn = ziel / "erinnerung"; erinn.mkdir(exist_ok=True)
+for std in range(6, 23):
+    for minute in (0, 30):
+        hhmm = f"{std:02d}{minute:02d}"
+        ev = []
+        for i, (es, de) in enumerate(SAETZE):   # 2026-11-30 ist ein Montag
+            tag = f"202611{30:02d}" if i == 0 else f"202612{i:02d}"
+            ev.append("\r\n".join([
+                "BEGIN:VEVENT", f"UID:vokal-erinnerung-{hhmm}-{i}@vokal", "DTSTAMP:20261205T000000Z",
+                f"DTSTART:{tag}T{hhmm}00", "DURATION:PT15M", "RRULE:FREQ=WEEKLY",
+                f"SUMMARY:Vokal · {es}", f"DESCRIPTION:{de}\\nWenn du heute schon geübt hast\\, ist alles gut. Sonst reichen ein paar Minuten.\\nhttps://danielweclawski-crypto.github.io/vokal/",
+                "URL:https://danielweclawski-crypto.github.io/vokal/", "TRANSP:TRANSPARENT",
+                "BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:{es}", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"]))
+        ics = "\r\n".join(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Vokal//Erinnerung//DE", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Vokal", *ev, "END:VCALENDAR"]) + "\r\n"
+        (erinn / f"{hhmm}.ics").write_text(ics, encoding="utf-8", newline="")

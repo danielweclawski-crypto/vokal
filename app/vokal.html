@@ -1929,6 +1929,10 @@ function seiteEinstellungen(){
       ${(K().dialekte||[]).map(d => { const an = (e.dialekte||[]).includes(d.id); return `<button class="wahl ${an?"an":""}" data-dialekt="${d.id}"><b>${esc(d.name)}</b> <span class="leise klein">· ${an ? "eingeschaltet" : "aus"}</span><br><span class="klein leise">${esc(d.beschreibung)}</span></button>`; }).join("") || `<p class="leise">Für diesen Kurs gibt es noch keine Zusatzpakete.</p>`}
       <p class="klein leise">Weitere Pakete, zum Beispiel Mexikanisch, kommen bei Bedarf dazu. Ausschalten pausiert die Wörter, dein Fortschritt bleibt gespeichert.</p></div>
     <div class="karte"><h3>Reise</h3><label class="klein leise" for="reise">Reisedatum (optional)</label><div class="datum-feld"><input class="eingabe" type="date" id="reise" value="${esc(e.reisedatum)}"${e.reisedatum ? "" : " data-leer"}><span>Datum wählen</span></div><p class="klein leise" id="reise-info" style="margin:10px 0 0"></p><button class="knopf zwei" id="reise-weg"${e.reisedatum ? "" : " hidden"}>Reisedatum entfernen</button></div>
+    <div class="karte"><h3>Tägliche Erinnerung</h3><p class="klein leise">Vokal kann keine Nachrichten schicken, dein Kalender schon. Wähle eine Uhrzeit und tippe auf „In Kalender übernehmen“. Dann erinnert dich dein iPhone jeden Tag mit einem kurzen spanischen Satz. Ohne Konto und ohne Server.</p>
+      <label class="klein leise" for="erinn-zeit">Uhrzeit</label><select class="eingabe" id="erinn-zeit">${Array.from({ length:34 }, (_, i) => { const h = 6 + Math.floor(i / 2), m = i % 2 ? "30" : "00", v = String(h).padStart(2, "0") + m; return `<option value="${v}" ${(e.erinnerung || "1900") === v ? "selected" : ""}>${h}:${m} Uhr</option>`; }).join("")}</select>
+      <a class="knopf zwei" id="erinn-ok" href="erinnerung/${e.erinnerung || "1900"}.ics" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:10px">In Kalender übernehmen</a>
+      <p class="klein leise" id="erinn-info">${e.erinnerungGesetzt ? `Zuletzt übernommen: ${e.erinnerungGesetzt.slice(0,2)}:${e.erinnerungGesetzt.slice(2)} Uhr. ` : ""}iOS zeigt danach „Alle hinzufügen“. Zum Ändern lösche die alten Vokal-Termine im Kalender und übernimm die neue Uhrzeit. Die Erinnerung kommt auch an Tagen, an denen du schon geübt hast.</p></div>
     <div class="karte"><h3>Versteht mich das iPhone?</h3><p class="klein leise">Hier prüfst du, ob das iPhone dein Spanisch versteht. Sprich dazu diesen Satz:</p>${diktatZiel("Hola, ¿cómo estás?")}
       <p class="klein leise">So geht's: 1. „Sprechen“ tippen. 2. Tastatur auf Español stellen (Globus-Taste). 3. Mikrofon der Tastatur antippen und den Satz sagen. Danach siehst du Wort für Wort, was verstanden wurde.</p><div id="einst-diktat"></div></div>
     <div class="karte"><h3>Sicherung</h3>
@@ -1951,6 +1955,8 @@ function seiteEinstellungen(){
     $("#reise-weg").hidden = !e.reisedatum; $("#reise").toggleAttribute("data-leer", !e.reisedatum); };
   const reiseSetzen = wert => { wert = wert || ""; if (wert !== (e.reisedatum || "")) { e.reisedatum = wert; speichern(); } reiseInfo(); };
   reiseInfo();
+  $("#erinn-zeit").addEventListener("change", ev => { e.erinnerung = ev.target.value; speichern(); $("#erinn-ok").setAttribute("href", `erinnerung/${e.erinnerung}.ics`); });
+  $("#erinn-ok").addEventListener("click", () => { e.erinnerungGesetzt = e.erinnerung || "1900"; speichern(); });
   $("#reise").addEventListener("change", ev => reiseSetzen(ev.target.value));
   $("#reise").addEventListener("blur", ev => reiseSetzen(ev.target.value));   // iOS „Zurücksetzen“ meldet sich teils nur so
   $("#reise-weg").addEventListener("click", () => { $("#reise").value = ""; reiseSetzen(""); });

@@ -276,3 +276,8 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 
 ## 35. C2 eingebunden, Kurs A1–C2 komplett (2026-12-05)
 - Inhalte aus inhalte/spanisch/c2 (10 Kapitel, 300 Wörter, 30 Grammatikthemen, Abschlusstests). Nach C2 zeigt „Heute“ einen ruhigen Abschluss des ganzen Kurses; Wiederholungen, Geschichten, Hörtraining und Standortbestimmung laufen weiter.
+
+## 36. Tägliche Erinnerung über den Kalender (2026-12-05, von Daniel freigegeben)
+- Kein Server, kein Push: Einstellungen › „Tägliche Erinnerung“, Uhrzeit 6:00–22:30 in halben Stunden, „In Kalender übernehmen“ öffnet eine statische .ics (docs/erinnerung/HHMM.ics, beim Bau erzeugt).
+- Die Datei enthält 7 wöchentliche Termine (je Wochentag ein eigener ruhiger spanischer Satz mit Übersetzung), Ortszeit, Hinweis zur Startzeit, Link zur App. Keine Serien, kein Druck; kommt auch an Übungstagen.
+- Ändern: alte Vokal-Termine im Kalender löschen und neue Uhrzeit übernehmen.

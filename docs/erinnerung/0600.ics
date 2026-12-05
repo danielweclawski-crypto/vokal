@@ -1,0 +1,118 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Vokal//Erinnerung//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Vokal
+BEGIN:VEVENT
+UID:vokal-erinnerung-0600-0@vokal
+DTSTAMP:20261205T000000Z
+DTSTART:20261130T060000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY
+SUMMARY:Vokal · Poco a poco se va lejos.
+DESCRIPTION:Schritt für Schritt kommt man weit.\nWenn du heute schon geübt hast\, ist alles gut. Sonst reichen ein paar Minuten.\nhttps://danielweclawski-crypto.github.io/vokal/
+URL:https://danielweclawski-crypto.github.io/vokal/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Poco a poco se va lejos.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vokal-erinnerung-0600-1@vokal
+DTSTAMP:20261205T000000Z
+DTSTART:20261201T060000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY
+SUMMARY:Vokal · Cada día aprendo algo nuevo.
+DESCRIPTION:Jeden Tag lerne ich etwas Neues.\nWenn du heute schon geübt hast\, ist alles gut. Sonst reichen ein paar Minuten.\nhttps://danielweclawski-crypto.github.io/vokal/
+URL:https://danielweclawski-crypto.github.io/vokal/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cada día aprendo algo nuevo.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vokal-erinnerung-0600-2@vokal
+DTSTAMP:20261205T000000Z
+DTSTART:20261202T060000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY
+SUMMARY:Vokal · Paso a paso.
+DESCRIPTION:Schritt für Schritt.\nWenn du heute schon geübt hast\, ist alles gut. Sonst reichen ein paar Minuten.\nhttps://danielweclawski-crypto.github.io/vokal/
+URL:https://danielweclawski-crypto.github.io/vokal/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Paso a paso.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vokal-erinnerung-0600-3@vokal
+DTSTAMP:20261205T000000Z
+DTSTART:20261203T060000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY
+SUMMARY:Vokal · Más vale poco que nada.
+DESCRIPTION:Wenig ist besser als nichts.\nWenn du heute schon geübt hast\, ist alles gut. Sonst reichen ein paar Minuten.\nhttps://danielweclawski-crypto.github.io/vokal/
+URL:https://danielweclawski-crypto.github.io/vokal/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Más vale poco que nada.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vokal-erinnerung-0600-4@vokal
+DTSTAMP:20261205T000000Z
+DTSTART:20261204T060000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY
+SUMMARY:Vokal · Despacio, pero seguro.
+DESCRIPTION:Langsam, aber sicher.\nWenn du heute schon geübt hast\, ist alles gut. Sonst reichen ein paar Minuten.\nhttps://danielweclawski-crypto.github.io/vokal/
+URL:https://danielweclawski-crypto.github.io/vokal/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Despacio, pero seguro.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vokal-erinnerung-0600-5@vokal
+DTSTAMP:20261205T000000Z
+DTSTART:20261205T060000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY
+SUMMARY:Vokal · El español te espera.
+DESCRIPTION:Das Spanische wartet auf dich.\nWenn du heute schon geübt hast\, ist alles gut. Sonst reichen ein paar Minuten.\nhttps://danielweclawski-crypto.github.io/vokal/
+URL:https://danielweclawski-crypto.github.io/vokal/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:El español te espera.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:vokal-erinnerung-0600-6@vokal
+DTSTAMP:20261205T000000Z
+DTSTART:20261206T060000
+DURATION:PT15M
+RRULE:FREQ=WEEKLY
+SUMMARY:Vokal · Diez minutos también cuentan.
+DESCRIPTION:Zehn Minuten zählen auch.\nWenn du heute schon geübt hast\, ist alles gut. Sonst reichen ein paar Minuten.\nhttps://danielweclawski-crypto.github.io/vokal/
+URL:https://danielweclawski-crypto.github.io/vokal/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Diez minutos también cuentan.
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
