@@ -13399,12 +13399,12 @@
     },
     {
      "typ": "luecke",
-     "satz": "En España, el autobús urbano se llama ___ y el celular, móvil.",
+     "satz": "En Argentina, el autobús urbano se llama ___.",
      "loesung": [
-      "autobús"
+      "colectivo"
      ],
-     "hinweis": "Spanien: autobús.",
-     "de": "In Spanien heißt der Stadtbus autobús und das Handy móvil."
+     "hinweis": "Río de la Plata: colectivo.",
+     "de": "In Argentinien heißt der Stadtbus colectivo."
     },
     {
      "typ": "luecke",
@@ -14537,7 +14537,7 @@
     },
     {
      "typ": "luecke",
-     "satz": "Te lo ___ (venir) diciendo hace meses.",
+     "satz": "Te lo ___ (venir) diciendo desde hace meses.",
      "loesung": [
       "vengo"
      ],
@@ -52365,9 +52365,10 @@
      "typ": "luecke",
      "satz": "Hubo sequía; de ahí que los precios ___ (subir).",
      "loesung": [
-      "hayan subido"
+      "hayan subido",
+      "subieran"
      ],
-     "hinweis": "de ahí que + Subjuntivo.",
+     "hinweis": "de ahí que + Subjuntivo (Perfekt oder Imperfekt).",
      "de": "Es gab Dürre; daher sind die Preise gestiegen."
     },
     {
@@ -53789,7 +53790,9 @@
      "typ": "uebersetzen",
      "de": "Ob du willst oder nicht, du musst kommen.",
      "loesung": [
-      "Quieras o no, tienes que venir."
+      "Quieras o no, tienes que venir.",
+      "Quieras o no quieras, tienes que venir.",
+      "Quieras o no, debes venir."
      ],
      "hinweis": "quieras o no."
     },
@@ -55184,9 +55187,10 @@
      "typ": "luecke",
      "satz": "Suponiendo que lo ___ (él, saber) ayer, ¿por qué no dijo nada?",
      "loesung": [
-      "supiera"
+      "supiera",
+      "hubiera sabido"
      ],
-     "hinweis": "Vergangenheit → imperfecto de subjuntivo.",
+     "hinweis": "Vergangenheit → imperfecto (oder pluscuamperfecto) de subjuntivo.",
      "de": "Angenommen, er wusste es gestern, warum hat er nichts gesagt?"
     },
     {
@@ -57029,7 +57033,7 @@
     },
     {
      "typ": "auswahl",
-     "frage": "Warum ist »¡Qué sentado estás!« lustig?",
+     "frage": "»–¿Qué le dijo un banco a otro banco? –¡Qué sentado estás!« Warum ist das lustig?",
      "optionen": [
       "banco = Bank zum Sitzen und Geldinstitut",
       "weil Banken nicht sprechen"
@@ -57151,7 +57155,7 @@
     },
     {
      "typ": "uebersetzen",
-     "de": "Wart einen Moment.",
+     "de": "Wart mal ein Momentchen.",
      "loesung": [
       "Espera un momentito.",
       "Espérame un momentito."

@@ -216,7 +216,7 @@ KAPITEL = [
       ],
       [L("vos tenés = tú ___", "tienes", "voseo.", de="du hast"),
        L("¡Vení! = ¡___!", "Ven", "Imperativ voseo.", de="Komm!"),
-       L("En España, el autobús urbano se llama ___ y el celular, móvil.", "autobús", "Spanien: autobús.", de="In Spanien heißt der Stadtbus autobús und das Handy móvil."),
+       L("En Argentina, el autobús urbano se llama ___.", "colectivo", "Río de la Plata: colectivo.", de="In Argentinien heißt der Stadtbus colectivo."),
        L("A ___ del huracán, se mudaron.", "raíz", "a raíz de.", de="Infolge des Hurrikans zogen sie um."),
        A("Welches Verb ist für »den Bus nehmen« überall sicher?", ["tomar", "coger"], 0, "tomar."),
        A("»vor dem Richter« (formell)", ["ante el juez", "delante del juez de la casa"], 0, "ante."),

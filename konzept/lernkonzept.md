@@ -281,3 +281,7 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Kein Server, kein Push: Einstellungen › „Tägliche Erinnerung“, Uhrzeit 6:00–22:30 in halben Stunden, „Im Kalender abonnieren“ öffnet per webcal:// die Kalender-App als Abo der statischen .ics (docs/erinnerung/HHMM.ics, beim Bau erzeugt). Ein https-Link öffnete in der Home-Bildschirm-App nur eine leere Browseransicht (am iPhone gesehen). Beim Abo muss „Alarme entfernen“ aus sein. Notweg: Datei über das Teilen-Menü sichern und in der Dateien-App „Alle hinzufügen“.
 - Die Datei enthält 7 wöchentliche Termine (je Wochentag ein eigener ruhiger spanischer Satz mit Übersetzung), Ortszeit, Hinweis zur Startzeit, Link zur App. Keine Serien, kein Druck; kommt auch an Übungstagen.
 - Ändern: altes Vokal-Abo bzw. alte Termine im Kalender löschen und neue Uhrzeit übernehmen.
+
+## 37. Inhaltsprüfung C1/C2 (2026-12-05)
+- Alle C1/C2-Übungen, Tests und Wörter durchgesehen (Struktur maschinell, Inhalt von Hand). Korrigiert: fehlende zweite Lösungen (de ahí que → hayan subido/subieran, quieras o no, suponiendo que → supiera/hubiera sabido), eine mehrdeutige Testaufgabe ersetzt (Argentinien: colectivo), eine Aufgabe ohne nötigen Kontext ergänzt, „desde hace meses“.
+- Beim Imperfecto de subjuntivo gilt die -se-Form überall genauso wie die -ra-Form (hubiese = hubiera, fuese = fuera, pasases = pasaras). Ähnliche Wörter wie pase/para oder clase/clara bleiben falsch.

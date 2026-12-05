@@ -178,7 +178,7 @@ GRAMMATIK = [
        ("No llovió en meses; de ahí que haya escasez de agua.", "Es regnete monatelang nicht; daher herrscht Wassermangel."), ("Por eso hay escasez de agua.", "Deshalb herrscht Wassermangel.")],
       [L("Se creó el parque con el fin ___ proteger la fauna.", "de", "con el fin de + Infinitiv.", de="Der Park wurde geschaffen, um die Tierwelt zu schützen."),
        L("Les avisamos a fin de que ___ (ellos, poder) prepararse.", "puedan", "a fin de que + Subjuntivo.", de="Wir benachrichtigen sie, damit sie sich vorbereiten können."),
-       L("Hubo sequía; de ahí que los precios ___ (subir).", "hayan subido", "de ahí que + Subjuntivo.", de="Es gab Dürre; daher sind die Preise gestiegen."),
+       L("Hubo sequía; de ahí que los precios ___ (subir).", ["hayan subido", "subieran"], "de ahí que + Subjuntivo (Perfekt oder Imperfekt).", de="Es gab Dürre; daher sind die Preise gestiegen."),
        L("Hubo sequía; por eso los precios ___ (subir).", "subieron", "por eso + Indikativ.", de="Es gab Dürre; deshalb stiegen die Preise."),
        A("Nach »de ahí que« steht …", ["der Subjuntivo", "der Indikativ"], 0, "fest mit Subjuntivo."),
        A("»um die Strände zu schützen« (gleiche Person)", ["con el fin de proteger las playas", "con el fin de que protejan las playas"], 0, "gleiche Person → Infinitiv."),

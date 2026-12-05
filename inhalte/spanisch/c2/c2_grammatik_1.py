@@ -130,7 +130,7 @@ GRAMMATIK = [
        L("A poco que te ___ (esforzar), lo conseguirás.", "esfuerces", "a poco que + Subjuntivo.", de="Wenn du dich nur ein wenig anstrengst, schaffst du es."),
        L("Con que ___ (tú, traer) el pan, basta.", "traigas", "con que + Subjuntivo.", de="Es reicht, wenn du das Brot mitbringst."),
        L("En el supuesto de que no ___ (haber) acuerdo, se votará.", "haya", "formell, Subjuntivo.", de="Für den Fall, dass es keine Einigung gibt, wird abgestimmt."),
-       L("Suponiendo que lo ___ (él, saber) ayer, ¿por qué no dijo nada?", "supiera", "Vergangenheit → imperfecto de subjuntivo.", de="Angenommen, er wusste es gestern, warum hat er nichts gesagt?"),
+       L("Suponiendo que lo ___ (él, saber) ayer, ¿por qué no dijo nada?", ["supiera", "hubiera sabido"], "Vergangenheit → imperfecto (oder pluscuamperfecto) de subjuntivo.", de="Angenommen, er wusste es gestern, warum hat er nichts gesagt?"),
        A("»Conque no vienes, ¿eh?« bedeutet …", ["Du kommst also nicht, was?", "Es reicht, wenn du nicht kommst."], 0, "conque = also."),
        U("Angenommen, du hast recht …", ["Suponiendo que tengas razón …", "Suponiendo que tienes razón …"], "Subjuntivo üblich, Indikativ möglich, wenn man es für wahr hält."),
        B("Es reicht, wenn du mich anrufst.", ["Con", "que", "me", "llames,", "basta."], "con que + Subjuntivo.")],

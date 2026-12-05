@@ -169,7 +169,7 @@ KAPITEL = [
       ],
       [L("___ (terminar) la guerra, se firmó la paz.", "Terminada", "absolutes Partizip.", de="Nach dem Krieg wurde Frieden geschlossen."),
        L("Una vez ___ (aprobar) la ley, entrará en vigor.", "aprobada", "passt zu la ley.", de="Sobald das Gesetz verabschiedet ist, tritt es in Kraft."),
-       L("Te lo ___ (venir) diciendo hace meses.", "vengo", "venir + Gerundio.", de="Das sage ich dir schon seit Monaten."),
+       L("Te lo ___ (venir) diciendo desde hace meses.", "vengo", "venir + Gerundio.", de="Das sage ich dir schon seit Monaten."),
        L("Tengo ___ (leer) dos libros suyos.", "leídos", "tener + Partizip angepasst.", de="Ich habe zwei Bücher von ihm gelesen."),
        L("Años más tarde, ___ (ser) presidente.", "sería", "Zukunft in der Vergangenheit.", de="Jahre später sollte er Präsident werden."),
        A("»Nadie sabía que iba a ganar« zeigt …", ["die Sicht der Beteiligten damals", "einen Wunsch"], 0, "ir a im imperfecto."),

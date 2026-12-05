@@ -154,7 +154,7 @@ GRAMMATIK = [
        L("Hay que mantener ___ orden en la sala.", "el", "Ordnung = el orden.", de="Man muss im Saal für Ordnung sorgen."),
        A("»Se quedó sin luz y encendió una vela.« – vela heißt hier …", ["Kerze", "Segel"], 0, "ohne Strom."),
        A("»Hice cola dos horas« bedeutet …", ["Ich stand zwei Stunden an.", "Ich habe zwei Stunden geklebt."], 0, "hacer cola."),
-       A("Warum ist »¡Qué sentado estás!« lustig?", ["banco = Bank zum Sitzen und Geldinstitut", "weil Banken nicht sprechen"], 0, "Polysemie."),
+       A("»–¿Qué le dijo un banco a otro banco? –¡Qué sentado estás!« Warum ist das lustig?", ["banco = Bank zum Sitzen und Geldinstitut", "weil Banken nicht sprechen"], 0, "Polysemie."),
        U("Der Priester kam ins Krankenhaus.", ["El cura vino al hospital.", "El cura llegó al hospital."], "el cura = Priester.")],
       typische_fehler=["*la orden* (Befehl) und *el orden* (Ordnung) verwechseln."],
       denkfrage=("»La cura del cura« – wie viele Bedeutungen?", ["zwei: Heilung und Priester", "eine"], 0)),
@@ -178,7 +178,7 @@ GRAMMATIK = [
        A("Was ist »el sillón«?", ["ein Sessel", "ein großer Stuhl (abwertend)"], 0, "lexikalisiert."),
        A("»Un pueblucho« klingt …", ["abwertend", "liebevoll"], 0, "-ucho."),
        A("»¡Qué partidazo!« ist …", ["ein Lob", "eine Kritik"], 0, "-azo als Lob."),
-       U("Wart einen Moment.", ["Espera un momentito.", "Espérame un momentito."], "-ito höflich.")],
+       U("Wart mal ein Momentchen.", ["Espera un momentito.", "Espérame un momentito."], "-ito höflich.")],
       typische_fehler=["*-ón* immer als »groß« deuten – *el ratón* (Maus) und *el cajón* (Schublade) sind eigene Wörter."],
       denkfrage=("»Un cochazo« oder »un carrazo« – was meint der Sprecher?", ["ein beeindruckendes Auto", "ein kaputtes Auto"], 0)),
 

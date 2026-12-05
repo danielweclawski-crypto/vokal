@@ -146,7 +146,7 @@ GRAMMATIK = [
        L("Hagas lo que ___, hazlo con cariño.", "hagas", "hagas lo que hagas.", de="Was du auch tust, tu es mit Liebe."),
        L("Pasara lo que ___, siempre sonreía.", "pasara", "Vergangenheit.", de="Was auch geschah, er lächelte immer."),
        A("»koste es, was es wolle«", ["cueste lo que cueste", "cuesta lo que cuesta"], 0, "Subjuntivo."),
-       U("Ob du willst oder nicht, du musst kommen.", ["Quieras o no, tienes que venir."], "quieras o no."),
+       U("Ob du willst oder nicht, du musst kommen.", ["Quieras o no, tienes que venir.", "Quieras o no quieras, tienes que venir.", "Quieras o no, debes venir."], "quieras o no."),
        B("Wer auch kommt, er ist willkommen.", ["Venga", "quien", "venga,", "es", "bienvenido."], "venga quien venga.")],
       typische_fehler=["*pasa lo que pasa* – die Formel braucht den Subjuntivo: **pase lo que pase**."]),
 

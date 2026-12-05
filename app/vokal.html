@@ -490,6 +490,8 @@ function varianten(loesung){
     o.add(l);
     if (l.includes(" / ")) l.split(" / ").forEach(x => o.add(x));
     const ohneArt = l.replace(/^(el|la|los|las|un|una)\s+/i, ""); o.add(ohneArt);
+    // Imperfecto de subjuntivo: die -se-Form gilt genauso (hubiera = hubiese, pasaras = pasases)
+    for (const x of [l, ohneArt]) { const se = x.replace(/([a-záéíóúñ]{2,}(?:ie|ué|ue|a|á|ié))r(a|as|amos|ais|an)\b/gi, (m, st, end) => m.length >= 6 ? st + "s" + (end === "amos" ? "emos" : end === "ais" ? "eis" : end.replace(/^a/, "e")) : m); if (se !== x) o.add(se); const fu = x.replace(/\bfu(?:é)?(era|eras|éramos|erais|eran)\b/gi, (m, e) => "fu" + e.replace("era","ese").replace("éra","ése")); if (fu !== x) o.add(fu); }
   }
   return [...o].map(norm).filter(Boolean);
 }
