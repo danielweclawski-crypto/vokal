@@ -1,6 +1,6 @@
 # Vokal – Smarte Anpassung statt Einstellungen
 
-Stand: 2026-12-06 · nur Konzept, nichts gebaut · Akzente und ¿ ¡ sind ein Teilbereich (Abschnitt 4A)
+Stand: 2026-12-06 · komplett umgesetzt (lernkonzept.md Abschnitte 46–48) · Akzente und ¿ ¡ sind ein Teilbereich (Abschnitt 4A)
 
 ## 1. Ausgangslage
 

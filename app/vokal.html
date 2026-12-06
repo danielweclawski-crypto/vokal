@@ -373,8 +373,10 @@ const abrufbar = (t,s) => Math.pow(1 + FACTOR*t/s, DECAY);
 const abstandTage = s => s/FACTOR*(Math.pow(ZIEL, 1/DECAY) - 1);
 function bewerte(id, g, jetzt = Date.now()){
   const ks = KS(); let c = ks.karten[id];
-  if (!c || c.neu) { c = { s:FW[g-1], d:d0(g), reps:1, lapses:g===1?1:0, last:jetzt }; }
+  let jung = false;
+  if (!c || c.neu) { c = { s:FW[g-1], d:d0(g), reps:1, lapses:g===1?1:0, last:jetzt, erst:jetzt }; }
   else {
+    jung = c.erst ? jetzt - c.erst < 7*TAG : c.reps <= 3;
     const t = Math.max(0, (jetzt - c.last)/TAG), r = c.s > 0 ? abrufbar(t, c.s) : 1;
     if (t < 0.5) c.s = c.s * Math.exp(FW[17]*(g - 3 + FW[18]));
     else if (g === 1) { c.s = Math.min(c.s, FW[11]*Math.pow(c.d,-FW[12])*(Math.pow(c.s+1,FW[13])-1)*Math.exp(FW[14]*(1-r))); }
@@ -389,6 +391,8 @@ function bewerte(id, g, jetzt = Date.now()){
   ks.karten[id] = c;
   const tag = ks.tage[heute()] = ks.tage[heute()] || { neu:0, wdh:0 };
   tag.wdh++;
+  // Trefferquote junger Karten (unter 7 Tage alt) fürs Tempo (4D)
+  if (jung) { const j = tag.jung || (tag.jung = { n:0, ok:0 }); j.n++; if (g >= 2) j.ok++; }
   // Abrufen freischalten, sobald ein Wort zweimal sicher erkannt wurde
   if (id.endsWith(":e") && (c.gut||0) >= 2) { const a = id.slice(0,-2)+":a"; if (!ks.karten[a]) ks.karten[a] = { neu:true, due: jetzt + TAG }; }
   speichern(); return c;
@@ -821,6 +825,23 @@ function faellig(jetzt = Date.now()){
 function freigeschalteteNeue(jetzt = Date.now()){
   const ks = KS(); return Object.entries(ks.karten).filter(([id,c]) => c.neu && c.due <= jetzt && aktivKarte(id)).map(([id]) => id);
 }
+/* Tempo aus der Trefferquote (4D): Über die letzten drei Lerntage vor heute zählt Vokal, wie oft junge Karten
+   (unter 7 Tage alt) gewusst wurden. Ziel sind etwa 85 %. Unter 70 % kommt ein Drittel weniger Neues und eine kurze
+   Festigungsrunde, über 92 % zwei neue Wörter mehr (höchstens 14). Erst ab 10 solchen Abfragen. Keine Einstellung. */
+function tempo(){
+  const ks = KS(), h = heute();
+  const tage = Object.keys(ks.tage || {}).filter(d => d < h && ks.tage[d].jung?.n).sort().slice(-3);
+  const n = tage.reduce((a, d) => a + ks.tage[d].jung.n, 0), ok = tage.reduce((a, d) => a + ks.tage[d].jung.ok, 0);
+  if (n < 10) return { stufe:"normal", rate:null, n };
+  const rate = ok / n;
+  return { stufe: rate < 0.70 ? "langsam" : rate > 0.92 ? "schneller" : "normal", rate, n };
+}
+function neuProTag(M = S.einstellungen.minuten){
+  const basis = NEU_PRO_TAG[M] || 7, t = tempo();
+  return t.stufe === "langsam" ? Math.max(2, Math.round(basis * 2 / 3)) : t.stufe === "schneller" ? Math.min(14, basis + 2) : basis;
+}
+const TEMPO_TEXT = { langsam:"Heute etwas weniger Neues. Die Wörter der letzten Tage brauchen noch einen Durchgang.",
+  schneller:"Die letzten Tage lief es gut. Heute kommt etwas mehr Neues." };
 function planHeute(){
   const ks = KS(), M = S.einstellungen.minuten, tag = ks.tage[heute()] || { neu:0, wdh:0 };
   const lid = naechsteLektion();
@@ -834,7 +855,7 @@ function planHeute(){
     const anzahl = M <= 5 ? 1 : M <= 10 ? 2 : 4;
     teile = offen.slice(0, anzahl);
   }
-  const neuFrei = Math.max(0, NEU_PRO_TAG[M] - tag.neu);
+  const neuFrei = Math.max(0, neuProTag(M) - tag.neu);
   const minuten = Math.max(1, Math.round((wdh.length*12 + teile.length*180)/60));
   return { lid, teile, wdh, rest: alleFaellig.length - wdh.length, neuFrei, minuten };
 }
@@ -924,6 +945,7 @@ function seiteHeute(){
     if (p.wdh.length) html += `<span class="chip">${p.wdh.length} Wiederholung${p.wdh.length===1?"":"en"}</span>`;
     p.teile.forEach(x => html += `<span class="chip">${teilName[x]}</span>`);
     html += `</div>`;
+    const tp = tempo().stufe; if (TEMPO_TEXT[tp] && p.teile.length) html += `<p class="leise klein" style="margin-top:10px">${TEMPO_TEXT[tp]}</p>`;
     if (p.rest > 0) html += `<p class="leise klein" style="margin-top:10px">${p.rest} weitere Karten sind fällig. Sie werden auf die nächsten Tage verteilt, damit es nicht zu viel wird.</p>`;
     html += `<button class="knopf" id="start">Beginnen</button>`;
   }
@@ -961,6 +983,13 @@ function kartenSchritt(id){ return { typ:"karte", id }; }
 function baueSitzung(p){
   const schritte = [], ix = index();
   p.wdh.forEach(id => schritte.push(kartenSchritt(id)));
+  // Festigung (4D): bei niedriger Trefferquote einmal am Tag bis zu 4 Wörter, die in den letzten 3 Tagen gehakt haben
+  const tagF = KS().tage[heute()] || {};
+  if (p.lid && tempo().stufe === "langsam" && !tagF.festigung) {
+    const grenze = datumStr(new Date(Date.now() - 3*TAG));
+    const f = fehlerListe().filter(x => x.art === "wort" && x.zuletzt >= grenze).slice(0, 4);
+    if (f.length) { schritte.push(...fehlerUebenSchritte(f).map(x => ({ ...x, festigung:true }))); const ks = KS(); (ks.tage[heute()] = ks.tage[heute()] || { neu:0, wdh:0 }).festigung = true; speichern(); }
+  }
   if (p.lid) {
     const l = ix.l[p.lid];
     for (const t of p.teile) {
@@ -974,7 +1003,7 @@ function baueSitzung(p){
       }
       if (t === "woerter") {
         const ks = KS(); const offen = l.woerter.filter(w => !ks.eingefuehrt[w]);
-        const heuteNeu = offen.slice(0, Math.max(3, p.neuFrei));
+        const heuteNeu = offen.slice(0, Math.max(tempo().stufe === "langsam" ? 2 : 3, p.neuFrei));
         heuteNeu.forEach(w => schritte.push({ typ:"einfuehrung", wid:w }));
         mischen(heuteNeu).forEach(w => schritte.push({ typ:"karte", id:`w:${w}:e`, erstmals:true }));
         if (heuteNeu.length === offen.length) schritte.push({ typ:"teil-fertig", lid:p.lid, teil:"woerter" });
@@ -1333,6 +1362,18 @@ function loesungText(u){
   if (u.typ === "uebersetzen") return u.loesung[0];
   if (u.typ === "bauen") return u.loesung.join(" ");
 }
+/* Erklärungstiefe je Grammatikthema (4C): Beim ersten Fehler nur der kurze Hinweis. Beim zweiten Fehler im selben
+   Thema innerhalb von 7 Tagen kommt die ausführliche Erklärung mit Beispielen. Nach 5 richtigen Antworten hintereinander
+   bleibt der Hinweis bei richtigen Antworten weg, bis wieder ein Fehler kommt. */
+function themaBuchen(gid, richtig){
+  const ks = KS(), th = (ks.themen || (ks.themen = {}))[gid] || (ks.themen[gid] = { f:[], serie:0 });
+  const grenze = datumStr(new Date(Date.now() - 7*TAG));
+  th.f = th.f.filter(d => d >= grenze);
+  if (richtig) th.serie++; else { th.f.push(heute()); th.f = th.f.slice(-5); th.serie = 0; }
+  speichern();
+  return { ausfuehrlich: !richtig && th.f.length >= 2, sicher: richtig && th.serie > 5 };
+}
+function themaAusfuehrlich(gid){ const th = KS().themen?.[gid]; if (!th) return false; const grenze = datumStr(new Date(Date.now() - 7*TAG)); return th.f.filter(d => d >= grenze).length >= 2; }
 function schrittUebung(s, kopf){
   const g = s.g || index().g[s.gid], u = s.u || g.uebungen[s.i];
   const id = s.id || `g:${g.id}:${s.i}`;
@@ -1349,6 +1390,12 @@ function schrittUebung(s, kopf){
     document.querySelectorAll("#pruef,#weiss-nicht").forEach(x => x.remove());
     const satz = loesungText(u);
     const lk = $("#luecke");
+    const gidT = g.id && index().g[g.id] && !s.erklaerungBuchenAus ? g.id : null;
+    const tz = gidT ? themaBuchen(gidT, stufe !== "fehl") : {};
+    const ausf = tz.ausfuehrlich ? `<div class="kasten"><b>Noch einmal ausführlicher: ${esc(g.titel)}</b><p class="klein" style="margin:.3em 0">${esc(g.kurz || "")}</p>
+      ${(g.beispiele || []).slice(0, 2).map(b => `<div class="klein"><span class="es-k">${esc(b.es)}</span> – <span class="leise">${esc(b.de)}</span></div>`).join("")}
+      ${(g.typische_fehler || [])[0] ? `<p class="klein leise" style="margin:.4em 0 0">Typischer Fehler: ${esc(g.typische_fehler[0].replace(/\*/g, ""))}</p>` : ""}
+      <button class="knopf text" id="erkl-ganz" style="width:auto">Ganze Erklärung lesen</button></div>` : "";
     if (lk) {
       lk.className = "luecke " + stufe;
       const richtig = u.loesung[0];
@@ -1356,8 +1403,9 @@ function schrittUebung(s, kopf){
         : (antwort.trim() && norm(antwort) !== norm(richtig) ? `<s>${esc(antwort.trim())}</s> ` : "") + esc(richtig);
     }
     $("#aus").innerHTML = `<div class="rueck ${stufe}">${{gut:"Richtig.",fast:"Fast richtig.",fehl:"Noch nicht."}[stufe]} ${esc(r.grund || "")}
-      ${(stufe!=="gut" || r.akzent) && antwort ? `<br>Deine Antwort: <b>${esc(antwort)}</b>` : ""}<br>Lösung: <b>${esc(satz)}</b>${u.typ === "luecke" && u.loesung.length > 1 ? `<br>Auch richtig: <b>${u.loesung.slice(1).map(esc).join(", ")}</b>` : ""}<br>${esc(u.hinweis)}</div>
-      ${lautKnopf(satz)}<button class="knopf" id="ok">Weiter</button>`;
+      ${(stufe!=="gut" || r.akzent) && antwort ? `<br>Deine Antwort: <b>${esc(antwort)}</b>` : ""}<br>Lösung: <b>${esc(satz)}</b>${u.typ === "luecke" && u.loesung.length > 1 ? `<br>Auch richtig: <b>${u.loesung.slice(1).map(esc).join(", ")}</b>` : ""}${u.hinweis && !(stufe === "gut" && tz.sicher) ? `<br>${esc(u.hinweis)}` : ""}</div>
+      ${ausf}${lautKnopf(satz)}<button class="knopf" id="ok">Weiter</button>`;
+    $("#erkl-ganz")?.addEventListener("click", () => erklaerungBlatt(g));
     sprich(satz);
     $("#ok").onclick = () => {
       const gut = stufe !== "fehl";
@@ -2500,9 +2548,27 @@ function seiteFortschritt(){
       <p class="klein leise" style="margin:0 0 4px">So viele Karten kommen in den nächsten Tagen zurück.</p>
       ${tage.some(n => n > 0) ? wocheAnzeige(tage, jetzt, kurz) + `<p class="klein leise" style="margin:10px 0 0">Die Zahl über dem Balken ist die Anzahl Karten. Heute ist hervorgehoben, ein Punkt heißt: an diesem Tag kommt nichts.</p>` : (spaeter ? `<p class="klein" style="margin:8px 0 0">In den nächsten sieben Tagen kommt nichts zurück. Die nächste Wiederholung ist ${wannText(spaeter.datum)}${spaeter.n > 1 ? ` mit ${spaeter.n} Karten` : ""}.</p>` : `<p class="klein" style="margin:8px 0 0">Noch nichts geplant. Sobald du Wörter gelernt hast, siehst du hier, wann sie wiederkommen.</p>`)}</div>
     <div class="karte">${info("Letzte 7 Tage", "Eine ruhige Zusammenfassung, ohne Punkte und ohne Serien. Montags bietet dir „Heute“ einmal den Rückblick auf die vergangene Woche an.")}${wocheHtml(wocheDaten(), true)}</div>
+    ${anpassungKarteHtml(info)}
     ${fehlerKarteHtml()}
     ${standortKarteHtml(info)}
     ${probleme.length ? `<div class="karte"><h3>Problemwörter</h3><p class="klein leise">Diese Wörter wurden oft vergessen. Sie kommen mit Erklärung wieder.</p>${probleme.map(wortZeile).join("")}</div>` : ""}`);
+}
+/* „So passt sich Vokal gerade an“ (4G): nur zum Lesen, ohne Schalter. */
+function anpassungKarteHtml(info){
+  const ks = KS(), ix = index(), z = [];
+  const sicherA = Object.values(ks.akzente || {}).filter(a => (a.r || 0) >= 2).length;
+  z.push(sicherA ? `Akzente: Bei ${sicherA} ${sicherA === 1 ? "Wort, das" : "Wörtern, die"} du sicher mit Akzent schreibst, achte ich darauf. Bei neuen Wörtern noch nicht.`
+    : "Akzente: Sie zählen bei dir noch nicht. Sobald du ein Wort zweimal mit Akzent schreibst, achte ich dort darauf.");
+  const t = tempo();
+  z.push(t.rate == null ? "Neues Tempo: normal. Sobald es genug Abfragen gibt, richte ich die Menge an neuen Wörtern nach deiner Trefferquote."
+    : `Neues Tempo: ${{ langsam:"etwas langsamer", normal:"normal", schneller:"etwas schneller" }[t.stufe]} (die letzten Lerntage lagst du bei etwa ${Math.round(t.rate * 100)} %, Ziel sind etwa 85 %). Heute ${neuProTag()} neue Wörter.`);
+  const ausf = Object.keys(ks.themen || {}).filter(gid => ix.g[gid] && themaAusfuehrlich(gid)).map(gid => ix.g[gid].titel);
+  z.push(ausf.length ? `Erklärungen: Bei ${ausf.map(x => `„${x}“`).join(", ")} erkläre ich gerade ausführlicher.` : "Erklärungen: überall kurz, weil es zuletzt kein Thema gab, bei dem es mehrmals gehakt hat.");
+  const h = Object.values(ks.haengt || {}).filter(n => n >= 2).length;
+  if (h) z.push(`${h} ${h === 1 ? "Wort frage" : "Wörter frage"} ich beim nächsten Mal einmal mit Auswahl ab, weil ${h === 1 ? "es" : "sie"} zweimal gehakt ${h === 1 ? "hat" : "haben"}.`);
+  if (S.aufdeckenTag === heute()) z.push("Heute deckst du Abrufkarten nur auf. Ab morgen wird wieder getippt.");
+  return `<div class="karte">${info("So passt sich Vokal gerade an", "Vokal stellt sich selbst auf dich ein, ohne Einstellungen: wie streng Akzente zählen, wie viel Neues kommt und wie ausführlich Erklärungen sind. Hier steht, wo es gerade steht.")}
+    ${z.map(x => `<p class="klein" style="margin:0 0 8px">${esc(x)}</p>`).join("")}</div>`;
 }
 function standortKarteHtml(info){
   const st = KS().standort;
@@ -2560,7 +2626,7 @@ function seiteEinstellungen(){
     .filter((v, i, a) => { const gleich = a.filter(x => x.name === v.name && x.lang === v.lang); const behalte = gleich.find(x => x.voiceURI === e.stimme) || gleich[0]; return behalte === v; });
   app(`<h1>Einstellungen</h1>
     <div class="karte"><h3>Lernzeit pro Tag</h3><div class="wahlreihe">${[5,10,20,30].map(m => `<button class="wahl ${e.minuten===m?"an":""}" data-min="${m}">${m} Min.</button>`).join("")}</div>
-      <p class="klein leise">Bestimmt, wie viel Vokal für einen Tag plant (${NEU_PRO_TAG[e.minuten]} neue Wörter). Ist die Zeit um, bietet Vokal dir an der nächsten passenden Stelle an aufzuhören. Weitermachen darfst du immer, es gibt keine Strafe und keinen Zähler.</p></div>
+      <p class="klein leise">Bestimmt, wie viel Vokal für einen Tag plant (etwa ${NEU_PRO_TAG[e.minuten]} neue Wörter; läuft es schwer oder sehr leicht, passt Vokal das selbst etwas an). Ist die Zeit um, bietet Vokal dir an der nächsten passenden Stelle an aufzuhören. Weitermachen darfst du immer, es gibt keine Strafe und keinen Zähler.</p></div>
     <div class="karte"><h3>Stimme</h3>${st.length ? `<select class="eingabe" id="stimme"><option value="">Automatisch (lateinamerikanisch bevorzugt)</option>${st.map(v => `<option value="${esc(v.voiceURI)}" ${e.stimme===v.voiceURI?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select>` : `<p class="leise">Keine spanische Stimme gefunden.</p>`}
       <p class="klein leise">Gerade aktiv: ${esc(stimme()?.name || "keine")} ${stimme() ? "("+esc(stimme().lang)+")" : ""}</p><button class="knopf zwei" data-sprich="Hola, ¿cómo estás? Bienvenido a la República Dominicana.">Probe hören</button></div>
     <div class="karte"><h3>Langsames Vorlesen</h3><p class="klein leise">So klingt der Knopf „Langsam“.</p><div class="wahlreihe">
