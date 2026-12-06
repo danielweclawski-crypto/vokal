@@ -20,7 +20,39 @@
    "¿",
    "¡"
   ],
-  "version": 1
+  "version": 1,
+  "erstkontakt": [
+   {
+    "id": "frage",
+    "muster": "¿",
+    "titel": "Das umgedrehte Fragezeichen ¿",
+    "text": "Spanische Fragen beginnen mit ¿ und enden mit ?. So sieht man schon am Anfang, dass eine Frage kommt, und hebt beim Lesen die Stimme. Beim Tippen musst du ¿ nie setzen.",
+    "beispiel": "¿Cómo está usted?"
+   },
+   {
+    "id": "akzent",
+    "muster": "[áéíóú]",
+    "titel": "Der Strich über dem Vokal",
+    "text": "Der Akzentstrich zeigt, welche Silbe betont wird: ca-FÉ, a-QUÍ. Bei neuen Wörtern zählt er beim Tippen noch nicht, du sollst ihn erst einmal sehen. Bei Wörtern, die du sicher kannst, achtet Vokal später darauf.",
+    "beispiel": "café",
+    "mehr": "a02"
+   },
+   {
+    "id": "ausruf",
+    "muster": "¡",
+    "titel": "Das umgedrehte Ausrufezeichen ¡",
+    "text": "Wie bei Fragen: ¡ steht am Anfang, ! am Ende. Tippen musst du ¡ nie.",
+    "beispiel": "¡Buen viaje!"
+   },
+   {
+    "id": "enye",
+    "muster": "ñ",
+    "titel": "Der Buchstabe ñ",
+    "text": "ñ ist ein eigener Buchstabe und klingt wie nj in Champagner. Tippst du bei neuen Wörtern n statt ñ, zählt es trotzdem.",
+    "beispiel": "mañana",
+    "mehr": "a08"
+   }
+  ]
  },
  "kapitel": [
   {
@@ -588,7 +620,7 @@
      ],
      "dialog": [
       {
-       "sprecher": "Camarera",
+       "sprecher": "Mesera",
        "es": "Buenas tardes. ¿Qué desea?",
        "de": "Guten Tag. Was möchten Sie?"
       },
@@ -598,7 +630,7 @@
        "de": "Hallo. Haben Sie die Speisekarte?"
       },
       {
-       "sprecher": "Camarera",
+       "sprecher": "Mesera",
        "es": "Hoy tenemos pollo guisado y pescado frito.",
        "de": "Heute haben wir geschmortes Hähnchen und frittierten Fisch."
       },
@@ -608,7 +640,7 @@
        "de": "Ich hätte gern das Hähnchen."
       },
       {
-       "sprecher": "Camarera",
+       "sprecher": "Mesera",
        "es": "¿Y para tomar?",
        "de": "Und zu trinken?"
       },
@@ -689,6 +721,7 @@
       "w111",
       "w115",
       "w116",
+      "w278",
       "w117",
       "w118",
       "w119",
@@ -702,7 +735,7 @@
        "de": "Entschuldigung, die Rechnung, bitte."
       },
       {
-       "sprecher": "Camarero",
+       "sprecher": "Mesero",
        "es": "Enseguida.",
        "de": "Sofort."
       },
@@ -712,7 +745,7 @@
        "de": "Ist das Trinkgeld inbegriffen?"
       },
       {
-       "sprecher": "Camarero",
+       "sprecher": "Mesero",
        "es": "Sí, el diez por ciento está incluido.",
        "de": "Ja, die zehn Prozent sind inbegriffen."
       },
@@ -722,7 +755,7 @@
        "de": "Danke. Morgen essen wir wieder hier."
       },
       {
-       "sprecher": "Camarero",
+       "sprecher": "Mesero",
        "es": "¡Con gusto! Los esperamos.",
        "de": "Gern! Wir erwarten Sie."
       }
@@ -740,7 +773,7 @@
    "id": "k05",
    "titel": "Einkaufen und Geld",
    "beschreibung": "Im Laden und auf dem Markt, Preise und Geld.",
-   "kultur": "Die kleinen Läden an der Ecke haben fast alles: Wasser, Brot, Eier, Rum, Handyguthaben. Viele liefern sogar nach Hause. Auf Märkten und bei Straßenhändlern kann man freundlich handeln, im Supermarkt nicht. Geldautomaten findet man am sichersten in Banken und Einkaufszentren. Große Scheine (2000 Pesos) sind in kleinen Läden oft schwer zu wechseln.",
+   "kultur": "Die kleinen Läden an der Ecke haben fast alles: Wasser, Brot, Eier, Rum, Handyguthaben. Viele liefern sogar nach Hause. Bei Straßenhändlern und auf dem Markt kann man freundlich nach einem besseren Preis fragen, besonders bei größeren Mengen oder Kunsthandwerk, im Supermarkt nicht. Geldautomaten findet man am sichersten in Banken und Einkaufszentren. Große Scheine (2000 Pesos) sind in kleinen Läden oft schwer zu wechseln.",
    "lektionen": [
     {
      "id": "k05l1",
@@ -955,7 +988,7 @@
       },
       {
        "sprecher": "Señor",
-       "es": "A las tres menos cuarto. Y la próxima, a las cinco.",
+       "es": "A las tres menos cuarto. Y el próximo, a las cinco.",
        "de": "Um Viertel vor drei. Und der nächste um fünf."
       },
       {
@@ -1314,7 +1347,7 @@
       {
        "sprecher": "Guía",
        "es": "Protector solar, agua y una gorra.",
-       "de": "Sonnencreme, Wasser und eine Mütze."
+       "de": "Sonnencreme, Wasser und eine Kappe."
       },
       {
        "sprecher": "Daniel",
@@ -1625,7 +1658,7 @@
        "de": "Entschuldigung, ich habe mein Handy verloren. Haben Sie es gefunden?"
       },
       {
-       "sprecher": "Camarero",
+       "sprecher": "Mesero",
        "es": "¿Cuándo estuvo aquí?",
        "de": "Wann waren Sie hier?"
       },
@@ -1635,7 +1668,7 @@
        "de": "Gestern Abend. Ich habe hier mit einem Freund gegessen."
       },
       {
-       "sprecher": "Camarero",
+       "sprecher": "Mesero",
        "es": "Un momento… ¿Es este?",
        "de": "Moment … Ist es das hier?"
       },
@@ -1667,8 +1700,8 @@
      "dialog": [
       {
        "sprecher": "Luis",
-       "es": "Hablas muy rápido… perdón, hablo muy rápido.",
-       "de": "Du sprichst sehr schnell … Entschuldigung, ich spreche sehr schnell."
+       "es": "Perdón, hablo muy rápido, ¿verdad?",
+       "de": "Entschuldigung, ich spreche sehr schnell, oder?"
       },
       {
        "sprecher": "Daniel",
@@ -1682,8 +1715,8 @@
       },
       {
        "sprecher": "Daniel",
-       "es": "¿Me lo puede escribir? Así lo aprendo.",
-       "de": "Können Sie es mir aufschreiben? Dann lerne ich es."
+       "es": "¿Me lo puedes escribir? Así lo aprendo.",
+       "de": "Kannst du es mir aufschreiben? Dann lerne ich es."
       },
       {
        "sprecher": "Luis",
@@ -2296,7 +2329,7 @@
    "id": "a2k03",
    "titel": "Markt und Küche",
    "beschreibung": "Auf dem Markt einkaufen, zusammen kochen, im Restaurant um etwas bitten.",
-   "kultur": "Auf lokalen Märkten wird nach Gewicht oder Stück verkauft, oft in »libras«. Handeln ist bei Obst und Gemüse unüblich, bei Kunsthandwerk normal. Früchte gibt es je nach Saison: Mangos vor allem im Sommer, Avocados ab etwa Juni. Typisch zu Mittag ist ein Teller mit Reis, Bohnen, Fleisch und Salat. Das Mittagessen ist die Hauptmahlzeit.",
+   "kultur": "Auf lokalen Märkten wird nach Gewicht oder Stück verkauft, oft in »libras«. Obst und Gemüse haben meist feste Preise, bei größeren Mengen gibt es oft einen kleinen Nachlass. Bei Kunsthandwerk ist Handeln normal. Früchte gibt es je nach Saison: Mangos vor allem im Sommer, Avocados ab etwa Juni. Typisch zu Mittag ist ein Teller mit Reis, Bohnen, Fleisch und Salat. Das Mittagessen ist die Hauptmahlzeit.",
    "lektionen": [
     {
      "id": "a2k03l1",
@@ -2468,7 +2501,7 @@
      ],
      "dialog": [
       {
-       "sprecher": "Camarero",
+       "sprecher": "Mesero",
        "es": "¿Les traigo algo de beber?",
        "de": "Darf ich Ihnen etwas zu trinken bringen?"
       },
@@ -2478,7 +2511,7 @@
        "de": "Ja, bringen Sie uns bitte zwei Mangosäfte?"
       },
       {
-       "sprecher": "Camarero",
+       "sprecher": "Mesero",
        "es": "Enseguida.",
        "de": "Sofort."
       },
@@ -2488,7 +2521,7 @@
        "de": "Entschuldigung, die Suppe ist kalt. Können Sie sie mir aufwärmen?"
       },
       {
-       "sprecher": "Camarero",
+       "sprecher": "Mesero",
        "es": "Disculpe. Ahora mismo se la traigo caliente.",
        "de": "Entschuldigen Sie. Ich bringe sie Ihnen gleich heiß."
       },
@@ -2498,7 +2531,7 @@
        "de": "Und meiner Freundin fehlt eine Gabel."
       },
       {
-       "sprecher": "Camarero",
+       "sprecher": "Mesero",
        "es": "Aquí tiene. ¿Les traigo el postre después?",
        "de": "Bitte sehr. Soll ich Ihnen danach den Nachtisch bringen?"
       },
@@ -2592,9 +2625,9 @@
       "la",
       "propina",
       "al",
-      "camarero."
+      "mesero."
      ],
-     "hinweis": "le + al camarero."
+     "hinweis": "le + al mesero."
     }
    ],
    "niveau": "A2"
@@ -6286,7 +6319,7 @@
       },
       {
        "sprecher": "Carmen",
-       "es": "Es buen consejo. Y no te preocupes por la excursión. Vamos la semana que viene.",
+       "es": "Es un buen consejo. Y no te preocupes por la excursión. Vamos la semana que viene.",
        "de": "Guter Rat. Und mach dir keine Sorgen wegen des Ausflugs. Wir fahren nächste Woche."
       },
       {
@@ -7113,8 +7146,8 @@
       },
       {
        "sprecher": "Carmen",
-       "es": "Vale. Le digo que te llame el domingo por la mañana, ¿no?",
-       "de": "Okay. Ich sage ihm, dass er dich am Sonntagmorgen anrufen soll, ja?"
+       "es": "Está bien. Le digo que te llame el domingo por la mañana, ¿no?",
+       "de": "In Ordnung. Ich sage ihm, dass er dich am Sonntagmorgen anrufen soll, ja?"
       },
       {
        "sprecher": "Daniel",
@@ -7172,7 +7205,7 @@
       },
       {
        "sprecher": "Empleado",
-       "es": "Sí: dos fotos, el pasaporte y una fotocopia. Y rellene este formulario.",
+       "es": "Sí: dos fotos, el pasaporte y una fotocopia. Y llene este formulario.",
        "de": "Ja: zwei Fotos, den Pass und eine Kopie. Und füllen Sie dieses Formular aus."
       },
       {
@@ -7749,7 +7782,7 @@
       },
       {
        "sprecher": "Daniel",
-       "es": "Bastante. Mi padre exigía que hiciéramos los deberes antes de jugar.",
+       "es": "Bastante. Mi padre exigía que hiciéramos la tarea antes de jugar.",
        "de": "Ziemlich. Mein Vater verlangte, dass wir die Hausaufgaben vor dem Spielen machten."
       },
       {
@@ -7789,7 +7822,7 @@
       "Querían que fuéramos independientes.",
       "Mi abuela me mimaba."
      ],
-     "notiz": "»hacer los deberes« = Hausaufgaben machen. In Lateinamerika sagt man auch »hacer la tarea«."
+     "notiz": "»hacer la tarea« = Hausaufgaben machen. In Spanien sagt man »hacer los deberes«."
     },
     {
      "id": "b2k01l3",
@@ -8143,7 +8176,7 @@
       },
       {
        "sprecher": "Ana",
-       "es": "¿De verdad? Le tengo un poco de envidia a tu paciencia.",
+       "es": "¿De verdad? Te envidio un poco la paciencia.",
        "de": "Wirklich? Ich beneide dich ein bisschen um deine Geduld."
       },
       {
@@ -8437,7 +8470,7 @@
       },
       {
        "sprecher": "Daniel",
-       "es": "Mira: la empresa de agua dice que no es cierto. Es un bulo.",
+       "es": "Mira: la empresa de agua dice que no es cierto. Es un rumor falso.",
        "de": "Schau: Die Wasserwerke sagen, dass es nicht stimmt. Es ist eine Falschmeldung."
       },
       {
@@ -8447,7 +8480,7 @@
       },
       {
        "sprecher": "Daniel",
-       "es": "Por eso lo que leo en internet siempre lo compruebo en una página fiable.",
+       "es": "Por eso lo que leo en internet siempre lo compruebo en una página confiable.",
        "de": "Darum überprüfe ich, was ich im Internet lese, immer auf einer zuverlässigen Seite."
       }
      ],
@@ -9235,7 +9268,7 @@
      "dialog": [
       {
        "sprecher": "Ana",
-       "es": "¿Sigues enfadado con Luis?",
+       "es": "¿Sigues enojado con Luis?",
        "de": "Bist du noch sauer auf Luis?"
       },
       {
@@ -9353,7 +9386,7 @@
    "abschlusstest": [
     {
      "typ": "luecke",
-     "satz": "Se me ___ (caer) las gafas.",
+     "satz": "Se me ___ (caer) los lentes.",
      "loesung": [
       "cayeron"
      ],
@@ -9832,8 +9865,8 @@
       },
       {
        "sprecher": "Daniel",
-       "es": "Vale. Pero llevemos chubasquero por si acaso.",
-       "de": "Okay. Aber nehmen wir für alle Fälle eine Regenjacke mit."
+       "es": "Está bien. Pero llevemos impermeable por si acaso.",
+       "de": "In Ordnung. Aber nehmen wir für alle Fälle eine Regenjacke mit."
       },
       {
        "sprecher": "Luis",
@@ -9872,7 +9905,7 @@
       "Para colmo, llovió.",
       "Por poco pierdo la cartera."
      ],
-     "notiz": "»el chubasquero« = die Regenjacke. In Lateinamerika auch »el impermeable« oder »la capa de lluvia«."
+     "notiz": "»el impermeable« = die Regenjacke. In Spanien auch »el chubasquero«."
     },
     {
      "id": "b2k08l3",
@@ -9915,7 +9948,7 @@
       },
       {
        "sprecher": "Ana",
-       "es": "Su argumento es interesante, pero es difícil de rebatir que el país necesita ingresos.",
+       "es": "Su argumento es interesante, pero es difícil rebatir que el país necesita ingresos.",
        "de": "Ihr Argument ist interessant, aber es ist schwer zu widerlegen, dass das Land Einnahmen braucht."
       },
       {
@@ -10059,8 +10092,8 @@
       },
       {
        "sprecher": "Guía",
-       "es": "Así es. Una vez terminada la catedral, llegaron muchos colonos.",
-       "de": "So ist es. Nachdem die Kathedrale fertig war, kamen viele Siedler."
+       "es": "Así es. Una vez fundada la ciudad, llegaron muchos colonos.",
+       "de": "So ist es. Nachdem die Stadt gegründet war, kamen viele Siedler."
       },
       {
        "sprecher": "Ana",
@@ -10069,7 +10102,7 @@
       },
       {
        "sprecher": "Guía",
-       "es": "La conquista fue terrible para los taínos. Después llegó la esclavitud, dejando profundas huellas.",
+       "es": "La conquista fue terrible para los taínos. Después llegó la esclavitud, que dejó profundas huellas.",
        "de": "Die Eroberung war schrecklich für die Taínos. Danach kam die Sklaverei, die tiefe Spuren hinterließ."
       },
       {
@@ -10095,11 +10128,11 @@
      ],
      "sprechen": [
       "Santo Domingo fue fundada en 1496.",
-      "Una vez terminada la catedral, …",
+      "Una vez fundada la ciudad, …",
       "Habiendo vivido una dictadura, …",
       "Paseando por aquí, …"
      ],
-     "notiz": "»dejando profundas huellas« steht hier für etwas Gleichzeitiges und ist darum korrekt. Für eine spätere Folge besser »y dejó«."
+     "notiz": "»que dejó profundas huellas«: Für eine Folge nimmt man einen Nebensatz, kein Gerundio (siehe Grammatik)."
     },
     {
      "id": "b2k09l2",
@@ -17190,7 +17223,7 @@
   },
   {
    "id": "w077",
-   "es": "el billete / el boleto",
+   "es": "el boleto / el pasaje",
    "de": "die Fahrkarte",
    "wortart": "nomen",
    "beispiel": {
@@ -17198,7 +17231,7 @@
     "de": "Eine Fahrkarte nach Samaná, bitte."
    },
    "genus": "m",
-   "notiz": "In Lateinamerika eher boleto, in Spanien billete."
+   "notiz": "In Spanien: el billete. »El billete« heißt in Lateinamerika der Geldschein."
   },
   {
    "id": "w078",
@@ -17630,6 +17663,18 @@
    "genus": "f"
   },
   {
+   "id": "w278",
+   "es": "el mesero / la mesera",
+   "de": "der Kellner / die Kellnerin",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El mesero trae la cuenta.",
+    "de": "Der Kellner bringt die Rechnung."
+   },
+   "genus": "m/f",
+   "notiz": "In Spanien: el camarero."
+  },
+  {
    "id": "w117",
    "es": "vegetariano / vegetariana",
    "de": "vegetarisch / Vegetarier",
@@ -17909,7 +17954,7 @@
   {
    "id": "w143",
    "es": "el cambio",
-   "de": "das Wechselgeld",
+   "de": "das Wechselgeld / das Kleingeld",
    "wortart": "nomen",
    "beispiel": {
     "es": "No tengo cambio.",
@@ -18123,7 +18168,8 @@
    "beispiel": {
     "es": "¿Quedamos a las siete?",
     "de": "Treffen wir uns um sieben?"
-   }
+   },
+   "notiz": "In Lateinamerika oft auch: ¿Nos vemos a las …?"
   },
   {
    "id": "w164",
@@ -22000,15 +22046,15 @@
    "id": "a2w244"
   },
   {
-   "es": "las gafas de sol",
+   "es": "los lentes de sol",
    "de": "die Sonnenbrille",
    "wortart": "nomen",
    "beispiel": {
-    "es": "Perdí mis gafas de sol en la playa.",
+    "es": "Perdí mis lentes de sol en la playa.",
     "de": "Ich habe meine Sonnenbrille am Strand verloren."
    },
-   "genus": "f",
-   "notiz": "In Lateinamerika oft: los lentes de sol.",
+   "genus": "m",
+   "notiz": "In Spanien: las gafas de sol.",
    "id": "a2w245"
   },
   {
@@ -24821,7 +24867,7 @@
    "wortart": "wendung",
    "beispiel": {
     "es": "No me di cuenta de la hora.",
-    "de": "Ich habe nicht auf die Uhr geachtet."
+    "de": "Ich habe nicht gemerkt, wie spät es war."
    },
    "id": "b1w031"
   },
@@ -25668,7 +25714,7 @@
    "wortart": "wendung",
    "beispiel": {
     "es": "Necesito que me llames.",
-    "de": "Ich brauche es, dass du mich anrufst."
+    "de": "Du musst mich bitte anrufen."
    },
    "id": "b1w110"
   },
@@ -25894,14 +25940,14 @@
    "id": "b1w131"
   },
   {
-   "es": "enfadarse",
+   "es": "enojarse",
    "de": "sich ärgern / wütend werden",
    "wortart": "verb",
    "beispiel": {
-    "es": "No te enfades conmigo.",
+    "es": "No te enojes conmigo.",
     "de": "Sei nicht sauer auf mich."
    },
-   "notiz": "In Lateinamerika häufig: enojarse.",
+   "notiz": "In Spanien: enfadarse.",
    "id": "b1w132"
   },
   {
@@ -28063,21 +28109,21 @@
    "de": "das Formular",
    "wortart": "nomen",
    "beispiel": {
-    "es": "Rellene este formulario, por favor.",
+    "es": "Llene este formulario, por favor.",
     "de": "Füllen Sie bitte dieses Formular aus."
    },
    "genus": "m",
    "id": "b1w336"
   },
   {
-   "es": "rellenar",
-   "de": "ausfüllen",
+   "es": "llenar",
+   "de": "ausfüllen / füllen",
    "wortart": "verb",
    "beispiel": {
-    "es": "¿Me ayuda a rellenar el formulario?",
+    "es": "¿Me ayuda a llenar el formulario?",
     "de": "Helfen Sie mir, das Formular auszufüllen?"
    },
-   "notiz": "In Lateinamerika auch: llenar.",
+   "notiz": "In Spanien: rellenar.",
    "id": "b1w337"
   },
   {
@@ -28383,7 +28429,7 @@
     "es": "Necesitamos otra rueda.",
     "de": "Wir brauchen noch ein Rad."
    },
-   "notiz": "Nie »un otro«: otro coche.",
+   "notiz": "Nie »un otro«: otro carro.",
    "id": "b1w365"
   },
   {
@@ -29495,8 +29541,8 @@
    "de": "duzen",
    "wortart": "wendung",
    "beispiel": {
-    "es": "Me trata como si fuéramos amigos de toda la vida.",
-    "de": "Er behandelt mich, als wären wir alte Freunde."
+    "es": "Aquí todos se tratan de tú.",
+    "de": "Hier duzen sich alle."
    },
    "notiz": "Siezen: tratar de usted.",
    "id": "b2w074"
@@ -29513,7 +29559,7 @@
   },
   {
    "es": "aparentar",
-   "de": "vorgeben / jünger … wirken",
+   "de": "vorgeben / wirken (Alter)",
    "wortart": "verb",
    "beispiel": {
     "es": "Aparenta menos años de los que tiene.",
@@ -29805,7 +29851,7 @@
    "wortart": "wendung",
    "beispiel": {
     "es": "Llegaría a eso de las diez.",
-    "de": "Er wird gegen zehn angekommen sein."
+    "de": "Er kam wohl gegen zehn an."
    },
    "id": "b2w103"
   },
@@ -29851,15 +29897,15 @@
    "id": "b2w107"
   },
   {
-   "es": "el bulo",
-   "de": "das Gerücht / die Falschmeldung",
+   "es": "el rumor",
+   "de": "das Gerücht",
    "wortart": "nomen",
    "beispiel": {
-    "es": "Ese mensaje es un bulo.",
-    "de": "Diese Nachricht ist eine Falschmeldung."
+    "es": "El rumor resultó falso.",
+    "de": "Das Gerücht erwies sich als falsch."
    },
    "genus": "m",
-   "notiz": "Lateinamerika auch: la noticia falsa, el rumor.",
+   "notiz": "In Spanien für Falschmeldung auch: el bulo.",
    "id": "b2w108"
   },
   {
@@ -29885,14 +29931,14 @@
    "id": "b2w110"
   },
   {
-   "es": "fiable",
+   "es": "confiable",
    "de": "zuverlässig",
    "wortart": "adjektiv",
    "beispiel": {
-    "es": "Esta página no es fiable.",
+    "es": "Esta página no es confiable.",
     "de": "Diese Seite ist nicht zuverlässig."
    },
-   "notiz": "Lateinamerika oft: confiable.",
+   "notiz": "In Spanien: fiable.",
    "id": "b2w111"
   },
   {
@@ -30430,7 +30476,7 @@
     "de": "Die Stadtverwaltung hat die Straße gesperrt."
    },
    "genus": "m",
-   "notiz": "Lateinamerika oft: la alcaldía, el municipio.",
+   "notiz": "In der Dominikanischen Republik üblich; anderswo in Lateinamerika oft: la alcaldía, el municipio.",
    "id": "b2w162"
   },
   {
@@ -30740,14 +30786,14 @@
    "id": "b2w191"
   },
   {
-   "es": "el / la habitante",
-   "de": "der Einwohner / die Einwohnerin",
+   "es": "la densidad de población",
+   "de": "die Bevölkerungsdichte",
    "wortart": "nomen",
    "beispiel": {
-    "es": "La ciudad tiene tres millones de habitantes.",
-    "de": "Die Stadt hat drei Millionen Einwohner."
+    "es": "La capital tiene una densidad de población muy alta.",
+    "de": "Die Hauptstadt hat eine sehr hohe Bevölkerungsdichte."
    },
-   "genus": "m/f",
+   "genus": "f",
    "id": "b2w192"
   },
   {
@@ -31469,15 +31515,14 @@
    "id": "b2w261"
   },
   {
-   "es": "el / la guía",
-   "de": "der Reiseleiter / die Reiseleiterin",
+   "es": "el itinerario",
+   "de": "der Reiseplan / die Route",
    "wortart": "nomen",
    "beispiel": {
-    "es": "La guía nos pidió que fuéramos puntuales.",
-    "de": "Die Reiseleiterin bat uns, pünktlich zu sein."
+    "es": "La guía nos explicó el itinerario.",
+    "de": "Die Reiseleiterin erklärte uns den Reiseplan."
    },
-   "genus": "m/f",
-   "notiz": "la guía = auch der Reiseführer (Buch).",
+   "genus": "m",
    "id": "b2w262"
   },
   {
@@ -31501,12 +31546,12 @@
    "id": "b2w264"
   },
   {
-   "es": "volver a (+ Inf.)",
-   "de": "wieder … / noch einmal …",
+   "es": "a duras penas",
+   "de": "mit Mühe und Not",
    "wortart": "wendung",
    "beispiel": {
-    "es": "Volví a perder el autobús.",
-    "de": "Ich habe wieder den Bus verpasst."
+    "es": "Llegamos a duras penas.",
+    "de": "Wir kamen mit Mühe und Not an."
    },
    "id": "b2w265"
   },
@@ -32661,6 +32706,7 @@
     "de": "Die Mutter schob den Kinderwagen."
    },
    "genus": "m",
+   "notiz": "In Mexiko: la carriola.",
    "id": "b2w375"
   },
   {
@@ -41402,7 +41448,9 @@
      "de": "Ich habe zu Mittag gegessen.",
      "loesung": [
       "Comí.",
-      "Ya comí."
+      "Ya comí.",
+      "Almorcé.",
+      "Ya almorcé."
      ],
      "hinweis": "comer, ich → comí."
     }
@@ -42090,7 +42138,7 @@
     },
     {
      "typ": "luecke",
-     "satz": "La piña está ___ (sehr süß).",
+     "satz": "La piña está ___ (dulce, mit -ísimo).",
      "loesung": [
       "dulcísima"
      ],
@@ -42392,7 +42440,7 @@
      "de": "Bringen Sie mir ein Glas Wasser?"
     },
     {
-     "es": "Le doy la propina al camarero.",
+     "es": "Le doy la propina al mesero.",
      "de": "Ich gebe dem Kellner das Trinkgeld."
     },
     {
@@ -42425,7 +42473,7 @@
     },
     {
      "typ": "luecke",
-     "satz": "El camarero ___ trae el postre. (uns)",
+     "satz": "El mesero ___ trae el postre. (uns)",
      "loesung": [
       "nos"
      ],
@@ -42454,10 +42502,10 @@
     },
     {
      "typ": "auswahl",
-     "frage": "Wo steht »le«? »Ich will ihm helfen.«",
+     "frage": "Wo steht »le«? »Ich will ihm etwas sagen.«",
      "optionen": [
-      "Quiero ayudarle. / Le quiero ayudar.",
-      "Quiero le ayudar."
+      "Quiero decirle algo. / Le quiero decir algo.",
+      "Quiero le decir algo."
      ],
      "richtig": 0,
      "hinweis": "Vor dem konjugierten Verb oder an den Infinitiv gehängt."
@@ -43377,7 +43425,7 @@
    ],
    "typische_fehler": [
     "*Yo encanto la playa* – richtig: **Me encanta la playa.**",
-    "*Me encanta mucho* – *encantar* ist schon stark, *mucho* ist überflüssig."
+    "*Me encanta mucho* ist möglich und wird oft gesagt, aber *encantar* ist schon stark: *Me encanta* reicht."
    ]
   },
   {
@@ -45062,7 +45110,7 @@
    "id": "b1g03",
    "titel": "imperfecto oder indefinido?",
    "kurz": "Bühnenbild und Handlung.",
-   "erklaerung": "Die wichtigste Frage beim Erzählen. Ein Bild hilft: Das **imperfecto** baut die **Bühne** (was war, wie es war, was gerade lief). Das **indefinido** erzählt die **Handlung** (was dann passierte).\n\n| imperfecto | indefinido |\n|---|---|\n| Hintergrund, Beschreibung | einzelne Ereignisse |\n| was gerade lief | was dazwischenkam |\n| Gewohnheit | einmalige Handlung |\n| ohne Ende im Blick | abgeschlossen |\n\nTypischer Satz: ***Estaba** en la ducha cuando **sonó** el teléfono.* – Ich war unter der Dusche (Hintergrund), als das Telefon klingelte (Ereignis).\n\n*Mientras **dormíamos**, **empezó** la tormenta.* – Während wir schliefen, begann das Gewitter.\n\nMit dem Wechsel ändert sich die Bedeutung:\n- *Conocía a Luis.* – Ich kannte Luis. / *Conocí a Luis.* – Ich lernte Luis kennen.\n- *Sabía la verdad.* – Ich wusste die Wahrheit. / *Supe la verdad.* – Ich erfuhr die Wahrheit.\n- *Tenía que ir.* – Ich hätte gehen müssen (offen) / *Tuve que ir.* – Ich musste gehen (und ging).\n\nFaustregel: Kannst du fragen »Und was passierte dann?«, ist es *indefinido*.",
+   "erklaerung": "Die wichtigste Frage beim Erzählen. Ein Bild hilft: Das **imperfecto** baut die **Bühne** (was war, wie es war, was gerade lief). Das **indefinido** erzählt die **Handlung** (was dann passierte).\n\n| imperfecto | indefinido |\n|---|---|\n| Hintergrund, Beschreibung | einzelne Ereignisse |\n| was gerade lief | was dazwischenkam |\n| Gewohnheit | einmalige Handlung |\n| ohne Ende im Blick | abgeschlossen |\n\nTypischer Satz: ***Estaba** en la ducha cuando **sonó** el teléfono.* – Ich war unter der Dusche (Hintergrund), als das Telefon klingelte (Ereignis).\n\n*Mientras **dormíamos**, **empezó** la tormenta.* – Während wir schliefen, begann das Gewitter.\n\nMit dem Wechsel ändert sich die Bedeutung:\n- *Conocía a Luis.* – Ich kannte Luis. / *Conocí a Luis.* – Ich lernte Luis kennen.\n- *Sabía la verdad.* – Ich wusste die Wahrheit. / *Supe la verdad.* – Ich erfuhr die Wahrheit.\n- *Tenía que ir.* – Ich musste gehen (ob ich ging, bleibt offen) / *Tuve que ir.* – Ich musste gehen (und ging).\n\nFaustregel: Kannst du fragen »Und was passierte dann?«, ist es *indefinido*.",
    "beispiele": [
     {
      "es": "Hacía sol cuando llegamos.",
@@ -45212,7 +45260,7 @@
      "loesung": [
       "había"
      ],
-     "hinweis": "es (película) → había.",
+     "hinweis": "la película (3. Person) → había.",
      "de": "Als wir ankamen, hatte der Film schon angefangen."
     },
     {
@@ -49749,7 +49797,7 @@
      "de": "Die Straße hat keine Beleuchtung; folglich ist sie nachts gefährlich."
     },
     {
-     "es": "Es caro; no obstante, merece la pena.",
+     "es": "Es caro; no obstante, vale la pena.",
      "de": "Es ist teuer; dennoch lohnt es sich."
     },
     {
@@ -49878,12 +49926,12 @@
    "uebungen": [
     {
      "typ": "luecke",
-     "satz": "___ más estudio, más aprendo.",
+     "satz": "___ más estudio, más sé.",
      "loesung": [
       "Cuanto"
      ],
      "hinweis": "cuanto más … más.",
-     "de": "Je mehr ich lerne, desto mehr verstehe ich."
+     "de": "Je mehr ich lerne, desto mehr weiß ich."
     },
     {
      "typ": "luecke",
@@ -49977,7 +50025,7 @@
      "de": "Ich habe deinen Geburtstag vergessen. Tut mir leid!"
     },
     {
-     "es": "Se le perdieron las gafas.",
+     "es": "Se le perdieron los lentes.",
      "de": "Ihm ist die Brille abhandengekommen."
     },
     {
@@ -50208,7 +50256,7 @@
    "id": "b2g18",
    "titel": "Kleine Wörter, große Wirkung: acordar – acordarse, quedar – quedarse",
    "kurz": "Verben, die mit se oder Präposition etwas anderes heißen.",
-   "erklaerung": "Viele Verben ändern ihre Bedeutung durch **se** oder eine **Präposition**:\n\n| ohne | mit se / Präposition |\n|---|---|\n| **acordar** – vereinbaren | **acordarse de** – sich erinnern an |\n| **quedar** – sich verabreden; übrig sein; stehen (Kleidung) | **quedarse** – bleiben |\n| **quedar en** – ausmachen | **quedarse con** – behalten |\n| **llevar** – tragen, bringen | **llevarse** – mitnehmen; **llevarse bien** – sich verstehen |\n| **parecer** – scheinen | **parecerse a** – ähneln |\n| **dormir** – schlafen | **dormirse** – einschlafen |\n| **ir** – gehen (zu) | **irse** – weggehen |\n| **negar** – leugnen | **negarse a** – sich weigern |\n| **ocupar** – besetzen | **ocuparse de** – sich kümmern um |\n| **despedir** – entlassen | **despedirse de** – sich verabschieden |\n\n- ***Acordamos** vernos el lunes, pero no **me acordé**.* – Wir haben vereinbart, uns Montag zu sehen, aber ich habe nicht daran gedacht.\n- ***Quedamos** a las ocho. Yo **me quedo** en casa.* – Wir sind um acht verabredet. Ich bleibe zu Hause.",
+   "erklaerung": "Viele Verben ändern ihre Bedeutung durch **se** oder eine **Präposition**:\n\n| ohne | mit se / Präposition |\n|---|---|\n| **acordar** – vereinbaren | **acordarse de** – sich erinnern an |\n| **quedar** – sich verabreden; übrig sein; stehen (Kleidung) | **quedarse** – bleiben |\n| **quedar en** – ausmachen | **quedarse con** – behalten |\n| **llevar** – tragen, bringen | **llevarse** – mitnehmen; **llevarse bien** – sich verstehen |\n| **parecer** – scheinen | **parecerse a** – ähneln |\n| **dormir** – schlafen | **dormirse** – einschlafen |\n| **ir** – gehen (zu) | **irse** – weggehen |\n| **negar** – leugnen | **negarse a** – sich weigern |\n| **ocupar** – besetzen | **ocuparse de** – sich kümmern um |\n| **despedir** – entlassen | **despedirse de** – sich verabschieden |\n\n- ***Acordamos** vernos el lunes, pero no **me acordé**.* – Wir haben vereinbart, uns Montag zu sehen, aber ich habe nicht daran gedacht.\n- ***Quedamos** a las ocho. Yo **me quedo** en casa.* – Wir sind um acht verabredet. Ich bleibe zu Hause. In Lateinamerika sagt man für Verabredungen oft auch: *Nos vemos a las ocho.*",
    "beispiele": [
     {
      "es": "¿Te acuerdas de Carmen?",
@@ -50693,7 +50741,7 @@
    "uebungen": [
     {
      "typ": "luecke",
-     "satz": "Es lógico que la gente ___ (estar) enfadada.",
+     "satz": "Es lógico que la gente ___ (estar) enojada.",
      "loesung": [
       "esté"
      ],
@@ -51468,7 +51516,7 @@
    "id": "b2g29",
    "titel": "Wortbildung: des-, in-, re-, -azo, -ada, -dor",
    "kurz": "Wörter selbst erschließen.",
-   "erklaerung": "Mit wenigen Bausteinen verstehst du viele neue Wörter:\n\n**Vorsilben**\n- **des-** = Gegenteil: *hacer → **des**hacer, conocido → **des**conocido, aparecer → **des**aparecer*\n- **in- / im- / i-** = un-: *cómodo → **in**cómodo, paciente → **im**paciente, legal → **i**legal*\n- **re-** = wieder, neu: *hacer → **re**hacer, leer → **re**leer*\n\n**Nachsilben**\n- **-azo** = Schlag oder etwas Großes: *la puerta → el port**azo** (Türknallen), el codo → el cod**azo** (Ellbogenstoß), el golpe → el golp**azo***\n- **-ada** = Menge oder Handlung: *la cuchara → la cuchar**ada** (Löffel voll), el puño → la puñ**ada***\n- **-dor / -dora** = jemand, der etwas tut, oder Gerät: *soñar → el soña**dor**, trabajar → el trabaja**dor**, lavar → la lava**dora***\n- **-ón** = Vergrößerung oder plötzliche Handlung: *madrugar → el madrug**ón** (sehr frühes Aufstehen), el empuj**ón** (Stoß)*\n- **-ble** = -bar: *imprescindi**ble**, comprensi**ble**, fia**ble***\n\n**-ito, -ita** (B1) verkleinern; **-ote, -azo** vergrößern: *un perr**azo*** (ein riesiger Hund).",
+   "erklaerung": "Mit wenigen Bausteinen verstehst du viele neue Wörter:\n\n**Vorsilben**\n- **des-** = Gegenteil: *hacer → **des**hacer, conocido → **des**conocido, aparecer → **des**aparecer*\n- **in- / im- / i-** = un-: *cómodo → **in**cómodo, paciente → **im**paciente, legal → **i**legal*\n- **re-** = wieder, neu: *hacer → **re**hacer, leer → **re**leer*\n\n**Nachsilben**\n- **-azo** = Schlag oder etwas Großes: *la puerta → el port**azo** (Türknallen), el codo → el cod**azo** (Ellbogenstoß), el golpe → el golp**azo***\n- **-ada** = Menge oder Handlung: *la cuchara → la cuchar**ada** (Löffel voll), mirar → la mir**ada** (Blick)*\n- **-dor / -dora** = jemand, der etwas tut, oder Gerät: *soñar → el soña**dor**, trabajar → el trabaja**dor**, lavar → la lava**dora***\n- **-ón** = Vergrößerung oder plötzliche Handlung: *madrugar → el madrug**ón** (sehr frühes Aufstehen), el empuj**ón** (Stoß)*\n- **-ble** = -bar: *imprescindi**ble**, comprensi**ble**, fia**ble***\n\n**-ito, -ita** (B1) verkleinern; **-ote, -azo** vergrößern: *un perr**azo*** (ein riesiger Hund).",
    "beispiele": [
     {
      "es": "Todavía no he deshecho la maleta.",
@@ -58845,7 +58893,7 @@
     ],
     [
      "Es muy caro. ¿Me hace un descuento?",
-     "Das ist zu teuer. Geben Sie mir einen besseren Preis?"
+     "Das ist sehr teuer. Machen Sie mir einen besseren Preis?"
     ],
     [
      "¿Acepta tarjeta?",
@@ -60032,7 +60080,7 @@
     },
     {
      "typ": "luecke",
-     "satz": "Al camarero ___ dejamos propina.",
+     "satz": "Al mesero ___ dejamos propina.",
      "loesung": [
       "le"
      ],
@@ -61593,7 +61641,7 @@
    "id": "a2b03",
    "nach": "a2g09",
    "muster": "-isch → -ico / -ica",
-   "erklaerung": "Adjektive auf -isch enden oft auf -ico. Die Betonung liegt drei Silben vor dem Ende, darum der Akzent.",
+   "erklaerung": "Adjektive auf -isch enden oft auf -ico. Die Betonung liegt auf der drittletzten Silbe, darum der Akzent.",
    "beispiele": [
     [
      "typisch",
@@ -61804,8 +61852,8 @@
      "la mentalidad"
     ],
     [
-     "Freiheit",
-     "la libertad (Ausnahme)"
+     "Fakultät",
+     "la facultad"
     ]
    ]
   },
@@ -61933,7 +61981,7 @@
     ],
     [
      "unglücklich",
-     "infeliz / desgraciado"
+     "infeliz"
     ],
     [
      "unsicher",
@@ -62359,7 +62407,7 @@
     ],
     [
      "constipado",
-     "heißt verschnupft, erkältet, nicht »verstopft« (verstopft = estreñido)"
+     "heißt in vielen Ländern erkältet, verschnupft, in Teilen Lateinamerikas aber auch »verstopft«. Sicher: resfriado (erkältet), estreñido (verstopft)"
     ]
    ]
   },
@@ -62486,8 +62534,8 @@
      "heißt oft Erziehung oder gutes Benehmen (mala educación = schlechtes Benehmen), nicht nur Bildung"
     ],
     [
-     "simpático",
-     "heißt nett, freundlich, nicht »sympathisch« im Sinne von »mag ich«"
+     "el mapa",
+     "heißt Landkarte, nicht »Mappe« (Mappe = la carpeta)"
     ],
     [
      "la carrera",
@@ -62553,7 +62601,7 @@
     ],
     [
      "eventualmente",
-     "heißt gelegentlich oder zufällig, nicht »eventuell« (= quizás, a lo mejor)"
+     "heißt unter Umständen, möglicherweise; in Lateinamerika oft auch »gelegentlich«. Für »eventuell« im Alltag sagt man meist quizás oder a lo mejor"
     ],
     [
      "la constipación",
@@ -63001,7 +63049,7 @@
      "de": "An der Haltestelle nimmt sie den Bus ins Zentrum."
     },
     {
-     "es": "El billete cuesta treinta pesos.",
+     "es": "El pasaje cuesta treinta pesos.",
      "de": "Die Fahrkarte kostet dreißig Pesos."
     }
    ],
@@ -63027,7 +63075,7 @@
     "repite": "wiederholt (repetir)",
     "entiende": "versteht (entender)",
     "toma": "nimmt (tomar)",
-    "billete": "Fahrkarte",
+    "pasaje": "Fahrpreis, Fahrkarte",
     "cuesta": "kostet (costar)",
     "treinta": "dreißig",
     "pesos": "Pesos",
@@ -63090,7 +63138,7 @@
      "de": "„Ich hätte gern das Tagesgericht und einen Maracujasaft, bitte.“"
     },
     {
-     "es": "La comida es muy rica. No es picante.",
+     "es": "La comida está muy rica. No es picante.",
      "de": "Das Essen ist sehr lecker. Es ist nicht scharf."
     },
     {
@@ -64330,7 +64378,7 @@
          "rueck": "»Para mí« heißt »für mich«. Halten: »Pare aquí«."
         },
         {
-         "es": "Siga todo recto, por favor.",
+         "es": "Siga derecho, por favor.",
          "de": "Fahren Sie bitte geradeaus weiter.",
          "passt": false,
          "rueck": "Damit fährt er weiter, statt anzuhalten."
@@ -64930,8 +64978,8 @@
       {
        "typ": "sie",
        "sprecher": "Recepcionista",
-       "es": "De siete a diez y media, en el restaurante del primer piso.",
-       "de": "Von sieben bis halb elf, im Restaurant im ersten Stock."
+       "es": "De siete a diez y media, en el restaurante junto a la piscina.",
+       "de": "Von sieben bis halb elf, im Restaurant am Pool."
       },
       {
        "typ": "du",
@@ -65314,10 +65362,10 @@
          "rueck": "»Factor« reicht, alle verstehen es."
         },
         {
-         "es": "¿Tiene también gafas de sol?",
+         "es": "¿Tiene también lentes de sol?",
          "de": "Haben Sie auch eine Sonnenbrille?",
          "passt": false,
-         "rueck": "»Gafas de sol« ist eine Sonnenbrille."
+         "rueck": "»Lentes de sol« ist eine Sonnenbrille."
         },
         {
          "es": "¿Tiene también factor quince?",
@@ -76505,13 +76553,6 @@
      "solemos",
      "suelen"
     ],
-    "indefinido": [
-     "solí",
-     "soliste",
-     "solió",
-     "solimos",
-     "solieron"
-    ],
     "imperfecto": [
      "solía",
      "solías",
@@ -76542,7 +76583,7 @@
      "hemos solido",
      "han solido"
     ],
-    "notiz": "Immer mit Infinitiv: Suelo desayunar a las ocho."
+    "notiz": "Immer mit Infinitiv: Suelo desayunar a las ocho. Für die Vergangenheit nimmt man das Imperfecto: Solía desayunar a las ocho."
    },
    {
     "inf": "sostener",
