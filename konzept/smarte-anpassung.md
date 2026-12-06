@@ -11,7 +11,7 @@ Was ich im Kurs gefunden habe:
 - Die Akzent-Regel („Der Akzent ist eine Ausspracheanleitung“) steht nur in der Aussprache-Lektion a02 in der Bibliothek. Im Tagesablauf kommt sie nicht vor.
 - Die Sonderzeichen-Leiste zeigt immer alle neun Zeichen (á é í ó ú ñ ü ¿ ¡), auch wenn die Antwort keins davon braucht.
 - ¿ ¡ werden beim Tippen schon heute nicht geprüft (Satzzeichen sind egal), das weiß Daniel aber nicht.
-- PR 6 (offen) macht fehlende Akzente zu „richtig mit Hinweis“, außer bei bedeutungsändernden Paaren (tú/tu, está/esta, habló/hablo). Das bleibt die Grundlage, dieses Konzept baut darauf auf.
+- PR 6 (offen) enthält eine Zwischenlösung nach Niveau: In A1 zählen fehlende Akzente/ñ still als richtig und die Leiste ist eingeklappt, ab A2 gibt es einen ruhigen Hinweis. Die Prüfung erkennt dort schon die Fehlerart. Dieses Konzept baut darauf auf und ersetzt die starre Grenze „A1/A2“ durch Stufen **je Wort** (4A): Neue Wörter bleiben auch in B1 nachsichtig, sicher gekonnte Wörter dürfen schon in A1 genauer geprüft werden.
 
 ## 2. Was andere Anbieter tun
 
@@ -53,10 +53,10 @@ Die Stufe gilt **pro Wort**, nicht für den ganzen Kurs. Ein Wort, das du schon 
 | Stufe | Wann | Prüfung beim Tippen | Rückmeldung |
 |---|---|---|---|
 | **1 Sehen** | Wort ist neu (bis 2 richtige Abrufe) | Fehlender Akzent oder n statt ñ zählt als richtig. | Kein Hinweiskasten. Die Lösung zeigt den Akzentbuchstaben farbig, Tippen darauf: „Hier wird betont.“ |
-| **2 Bemerken** | ab dem 3. Abruf | Richtig, wie in PR 6. | Eine leise Zeile: „Mit Akzent: está.“ |
+| **2 Bemerken** | ab dem 3. Abruf | Richtig (wie heute ab A2 in PR 6). | Eine leise Zeile: „Mit Akzent: está.“ |
 | **3 Können** | Wort wurde 2-mal mit Akzent richtig getippt | Fehlender Akzent ist „fast richtig“ (FSRS-Vorschlag „Mühsam“, nie „Nicht gewusst“). | „Hier fehlt der Akzent, den du sonst setzt.“ |
 
-- **Bedeutungsändernde Paare** (tú/tu, está/esta, sí/si, habló/hablo …) bleiben wie in PR 6 ab Stufe 2 „fast richtig“, mit Erklärung. In Stufe 1 nur der Hinweis „tu (ohne Akzent) heißt dein“.
+- **Bedeutungsändernde Paare** (tú/tu, está/esta, sí/si, habló/hablo …): in Stufe 1 und 2 richtig mit erklärendem Satz („tu ohne Akzent heißt dein“), erst in Stufe 3 „fast richtig“.
 - **Rückfall:** Fehlt der Akzent in Stufe 3 zweimal hintereinander, geht das Wort leise auf Stufe 2 zurück.
 - **¿ ¡ werden beim Tippen nie verlangt.** Das ist schon so, Daniel erfährt es jetzt aber ausdrücklich. Beim Diktat setzt iOS sie meist selbst.
 - **Das Fehlerprofil „Akzente und ñ“** zählt erst ab Stufe 2, damit es am Anfang nicht voll mit Dingen ist, die noch gar nicht verlangt waren.
@@ -68,7 +68,7 @@ Die Stufe gilt **pro Wort**, nicht für den ganzen Kurs. Ein Wort, das du schon 
 - Wenn das erste Wort Stufe 3 erreicht: einmal „Ab jetzt achte ich bei Wörtern, die du sicher kannst, auch auf den Akzent.“
 
 **Die Sonderzeichen-Leiste passt sich an:**
-- Bei Wörtern in Stufe 1 und 2 zeigt sie **nur die Zeichen, die in der Lösung vorkommen**. Braucht die Antwort keins, erscheint keine Leiste. Das ist bewusst eine kleine Hilfe.
+- Statt des Aufklappers aus PR 6: Bei Wörtern in Stufe 1 und 2 zeigt sie **nur die Zeichen, die in der Lösung vorkommen**. Braucht die Antwort keins, erscheint keine Leiste. Das ist bewusst eine kleine Hilfe.
 - Ab Stufe 3 zeigt sie immer dieselben sechs Zeichen (á é í ó ú ñ), damit sie nichts mehr verrät. ü erscheint nur, wenn die Lösung es braucht.
 - ¿ ¡ stehen nicht mehr in der Leiste beim Abfragen, weil sie nie verlangt sind. Bei „Meine Sätze“ und anderen freien Eingaben bleibt die volle Leiste.
 - Nach der fünften Benutzung einmal der Tipp: „Es geht auch auf der iPhone-Tastatur: Buchstaben gedrückt halten, z. B. n für ñ.“
