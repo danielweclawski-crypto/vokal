@@ -146,8 +146,9 @@ GRAMMATIK = [
        L("¿Tú ___ de aquí?", "eres", "Zu tú gehört eres.", de="Bist du von hier?")],
       typische_fehler=["*¿Usted eres…?* – falsch. Zu usted gehört die 3. Person: *¿Usted es…?*",
                        "Immer *yo* vor das Verb zu setzen klingt hölzern. Nur zur Betonung verwenden."]),
-    G("g02", "ser – wer und was man ist", "Herkunft, Name, Beruf, Nationalität.",
-      "**ser** heißt »sein« – aber nur für das, was jemand oder etwas *ist*: Name, Herkunft, Nationalität, Beruf, Eigenschaft.\n\n"
+    G("g02", "»sein« (ser): wer und was man ist", "ser heißt »sein«. Für Name, Herkunft, Beruf, Nationalität.",
+      "*ser* ist die **Grundform** (Infinitiv), so wie das Wort im Wörterbuch steht – genau wie im Deutschen »sein«. Im Satz verändert sich das Verb je nach Person, so wie aus »sein« »ich bin« und »du bist« wird: *soy, eres, es* …\n\n"
+      "Man benutzt **ser** für das, was jemand oder etwas *ist*: Name, Herkunft, Nationalität, Beruf, Eigenschaft.\n\n"
       "| | |\n|---|---|\n| yo **soy** | ich bin |\n| tú **eres** | du bist |\n| él / ella / usted **es** | er / sie / Sie ist/sind |\n| nosotros **somos** | wir sind |\n| ellos / ustedes **son** | sie / Sie (Mehrzahl) sind |\n\n"
       "Herkunft: **ser de** + Ort. *Soy de Alemania.* (wörtlich: Ich bin aus Deutschland.)\n\n"
       "Für Ort und Zustand gibt es ein zweites »sein«: **estar**. Das kommt in Kapitel 2.",
@@ -159,7 +160,7 @@ GRAMMATIK = [
        U("Ich bin Deutscher.", ["Soy alemán.", "Yo soy alemán."], "Nationalität → ser. Kleingeschrieben: alemán."),
        B("Woher kommen Sie?", ["¿De", "dónde", "es", "usted?"], "Die Präposition de steht am Satzanfang, vor dónde.")],
       typische_fehler=["*¿Dónde eres?* heißt »Wo bist du (deinem Wesen nach)?« – Herkunft fragt man mit **¿De dónde eres?**"]),
-    G("g03", "Artikel und Geschlecht", "el, la, un, una – und woran man das Geschlecht erkennt.",
+    G("g03", "Artikel und Geschlecht", "der, die, ein, eine (el, la, un, una) – und woran man das Geschlecht erkennt.",
       "Jedes Nomen ist **männlich** oder **weiblich** (ein Neutrum wie »das« gibt es nicht).\n\n"
       "| | bestimmt | unbestimmt |\n|---|---|---|\n| männlich | **el** taxi | **un** taxi |\n| weiblich | **la** playa | **una** playa |\n\n"
       "Faustregeln:\n- Endung **-o** → meist männlich: *el pueblo*\n- Endung **-a** → meist weiblich: *la maleta*\n- Endung **-ción** → weiblich: *la habitación*\n\n"
@@ -172,8 +173,8 @@ GRAMMATIK = [
        L("Necesito ___ taxi.", "un", "taxi ist männlich → un.", de="Ich brauche ein Taxi."),
        A("Welcher Artikel gehört zu »habitación«?", ["el", "la"], 1, "Wörter auf -ción sind weiblich.")],
       typische_fehler=["Das deutsche Geschlecht übertragen: *el playa* statt **la playa**."]),
-    G("g04", "estar – wo und wie es einem geht", "Ort und Zustand.",
-      "**estar** ist das zweite »sein«. Man benutzt es für:\n- **Ort**: wo etwas oder jemand ist – *Estoy en el hotel.*\n- **Zustand**: wie es jemandem gerade geht – *Estoy cansado.*\n\n"
+    G("g04", "Das zweite »sein« (estar): wo und wie es einem geht", "estar heißt auch »sein«: für Ort und Zustand.",
+      "**estar** ist das zweite »sein« im Spanischen. Man benutzt es für:\n- **Ort**: wo etwas oder jemand ist – *Estoy en el hotel.*\n- **Zustand**: wie es jemandem gerade geht – *Estoy cansado.*\n\n"
       "| | |\n|---|---|\n| yo **estoy** | ich bin |\n| tú **estás** | du bist |\n| él / ella / usted **está** | er / sie / Sie ist/sind |\n| nosotros **estamos** | wir sind |\n| ellos / ustedes **están** | sie / Sie sind |\n\n"
       "Eselsbrücke: **estar** wie »**St**andort« und »Zu**st**and«.\n\n"
       "Vergleich: *Soy alemán* (Herkunft, ser) – *Estoy en Alemania* (Ort, estar).",
@@ -185,7 +186,7 @@ GRAMMATIK = [
        A("Ich bin Deutscher.", ["Soy alemán.", "Estoy alemán."], 0, "Nationalität gehört zum Wesen → ser."),
        A("Das Hotel ist am Strand.", ["El hotel es en la playa.", "El hotel está en la playa."], 1, "Ort → estar.")],
       typische_fehler=["*Soy en el hotel* – für Orte immer **estar**."]),
-    G("g05", "hay – es gibt", "Fragen, ob es etwas gibt.",
+    G("g05", "»es gibt« (hay)", "Fragen, ob es etwas gibt.",
       "**hay** heißt »es gibt« und ändert sich nie – egal ob eins oder viele.\n\n"
       "- *Hay un problema.* – Es gibt ein Problem.\n- *Hay dos maletas.* – Es gibt zwei Koffer.\n- *¿Hay wifi?* – Gibt es WLAN?\n\n"
       "Unterschied zu **estar**: Mit **hay** fragst du, *ob* es etwas gibt. Mit **estar** fragst du, *wo* ein bestimmtes Ding ist.\n"
@@ -215,8 +216,8 @@ GRAMMATIK = [
        L("Son ___ (15) minutos.", "quince", "15 = quince", de="Es sind fünfzehn Minuten."),
        L("Necesito ___ (1) taxi.", "un", "uno vor männlichem Nomen → un."),
        A("Welche Zahl ist »doce«?", ["2", "12", "20"], 1, "doce = 12, dos = 2, veinte = 20.")]),
-    G("g08", "Verben auf -ar im Präsens", "Das Grundmuster der meisten Verben.",
-      "Die meisten spanischen Verben enden auf **-ar** und folgen einem festen Muster. Man nimmt **-ar** weg und hängt die Endung an:\n\n"
+    G("g08", "Verben auf -ar in der Gegenwart (Präsens)", "Das Grundmuster der meisten Verben.",
+      "Die meisten spanischen Verben enden in der Grundform (Infinitiv, z. B. *hablar* = sprechen) auf **-ar** und folgen einem festen Muster. Man nimmt **-ar** weg und hängt die Endung an:\n\n"
       "| hablar (sprechen) | |\n|---|---|\n| habl**o** | ich spreche |\n| habl**as** | du sprichst |\n| habl**a** | er / sie / Sie spricht/sprechen |\n| habl**amos** | wir sprechen |\n| habl**an** | sie / Sie sprechen |\n\n"
       "Genauso: *tomar, buscar, llegar, parar, necesitar, llamar* …\n\n"
       "Die Endung verrät die Person, deshalb fällt *yo, tú* usw. meist weg: *Hablo español* = Ich spreche Spanisch.\n\n"
@@ -228,8 +229,8 @@ GRAMMATIK = [
        L("Nosotros ___ (tomar) un taxi.", "tomamos", "wir → -amos", de="Wir nehmen ein Taxi."),
        L("¿Ustedes ___ (hablar) inglés?", "hablan", "ustedes → -an", de="Sprecht ihr / Sprechen Sie Englisch?"),
        B("Ich suche den Strand.", ["Busco", "la", "playa."], "yo fällt weg, die Endung -o zeigt »ich«.")]),
-    G("g09", "ir – gehen und fahren", "Wohin man geht: ir a.",
-      "**ir** ist unregelmäßig und sehr wichtig:\n\n"
+    G("g09", "»gehen, fahren« (ir)", "Wohin man geht: ir a = gehen nach / zu.",
+      "**ir** heißt »gehen« oder »fahren«. Es ist unregelmäßig und sehr wichtig:\n\n"
       "| | |\n|---|---|\n| **voy** | ich gehe/fahre |\n| **vas** | du gehst |\n| **va** | er / sie / Sie geht |\n| **vamos** | wir gehen |\n| **van** | sie / Sie gehen |\n\n"
       "Das Ziel kommt mit **a**: *Voy a Santo Domingo.*\n\n"
       "**a + el** verschmilzt zu **al**: *Voy al hotel* (nicht *a el hotel*). Bei *la* passiert nichts: *Voy a la playa.*\n\n"

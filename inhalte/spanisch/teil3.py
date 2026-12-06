@@ -124,7 +124,7 @@ WOERTER = [
 ]
 
 GRAMMATIK = [
-    G("g20", "mi, tu, su – Besitz", "mein, dein, sein.",
+    G("g20", "mein, dein, sein (mi, tu, su)", "Sagen, wem etwas gehört.",
       "| | Einzahl | Mehrzahl |\n|---|---|---|\n| mein | **mi** hermano | **mis** hermanos |\n| dein | **tu** hermana | **tus** hermanas |\n| sein / ihr / Ihr | **su** casa | **sus** casas |\n| unser | **nuestro / nuestra** | **nuestros / nuestras** |\n\n"
       "*mi, tu, su* richten sich nur nach der **Zahl** des Besitzes, nicht nach dem Besitzer: *mis maletas* = meine Koffer.\n\n"
       "**su** ist mehrdeutig (sein, ihr, Ihr). Wird es unklar, sagt man *la maleta de él / de ella / de usted*.",
@@ -144,7 +144,7 @@ GRAMMATIK = [
        L("Los hoteles son ___ (nuevo).", "nuevos", "männlich, Mehrzahl → nuevos.", de="Die Hotels sind neu."),
        L("Mis hermanas son muy ___ (simpático).", "simpáticas", "weiblich, Mehrzahl → simpáticas.", de="Meine Schwestern sind sehr nett."),
        U("Wie schön!", ["¡Qué bonito!", "¡Qué bonita!"], "Ausruf mit qué + Adjektiv.")]),
-    G("g21", "Wetter mit hacer", "Wie ist das Wetter?",
+    G("g21", "Das Wetter (mit hacer = machen)", "Wie ist das Wetter?",
       "Für das Wetter benutzt Spanisch meist **hace** (von *hacer*, machen):\n\n"
       "- *Hace calor.* – Es ist heiß.\n- *Hace sol.* – Die Sonne scheint.\n- *Hace viento.* – Es ist windig.\n- *Hace buen tiempo.* – Das Wetter ist schön.\n\n"
       "Für Regen gibt es ein eigenes Verb: *Llueve.* – Es regnet. *Va a llover.* – Es wird regnen.\n\n"
@@ -155,7 +155,7 @@ GRAMMATIK = [
        L("En la tarde ___ (regnen).", "llueve", "Regen → llueve.", de="Am Nachmittag regnet es."),
        U("Das Wetter ist schön.", ["Hace buen tiempo."], "hacer + buen tiempo.")],
       typische_fehler=["*Estoy caliente* heißt nicht »mir ist heiß«, sondern hat eine sexuelle Bedeutung. Richtig: **Tengo calor.**"]),
-    G("g22", "Reflexive Verben", "me baño, me levanto.",
+    G("g22", "Verben mit »sich« (reflexive Verben)", "me baño = ich bade (mich), me levanto = ich stehe auf.",
       "Manche Verben haben ein **se** am Ende der Grundform: *bañarse* (baden), *levantarse* (aufstehen), *llamarse* (heißen).\n\n"
       "Das *se* wandert vor das Verb und passt sich der Person an:\n\n"
       "| bañarse | |\n|---|---|\n| **me** baño | ich bade |\n| **te** bañas | du badest |\n| **se** baña | er / sie / Sie badet |\n| **nos** bañamos | wir baden |\n| **se** bañan | sie / Sie baden |\n\n"
@@ -165,7 +165,7 @@ GRAMMATIK = [
        L("¿___ bañas en el mar? (du)", "Te", "du → te.", de="Badest du im Meer?"),
        L("Nosotros ___ bañamos en la cascada.", "nos", "wir → nos.", de="Wir baden am Wasserfall."),
        L("¿Cómo ___ llama tu amiga?", "se", "sie → se.", de="Wie heißt deine Freundin?")]),
-    G("g23", "tener que – müssen", "Sagen, was man tun muss.",
+    G("g23", "»müssen« (tener que)", "Sagen, was man tun muss.",
       "**tener que** + Grundform = müssen.\n\n"
       "- *Tengo que comprar protector solar.* – Ich muss Sonnencreme kaufen.\n- *¿Tienes que trabajar mañana?* – Musst du morgen arbeiten?\n\n"
       "Allgemein (»man muss«): **hay que** + Grundform. *Hay que llegar temprano.* – Man muss früh da sein.",
@@ -174,7 +174,7 @@ GRAMMATIK = [
        L("¿Tienes ___ trabajar hoy?", "que", "tener que + Infinitiv.", de="Musst du heute arbeiten?"),
        A("Man muss Eintritt bezahlen.", ["Hay que pagar la entrada.", "Tiene que pagar la entrada."], 0, "Allgemein »man muss« → hay que."),
        U("Wir müssen um sechs aufstehen.", ["Tenemos que levantarnos a las seis."], "tenemos que + levantarnos (Pronomen hängt am Infinitiv).")]),
-    G("g24", "estar + -ando/-iendo: gerade dabei sein", "Was passiert gerade?",
+    G("g24", "Gerade dabei sein (estar + -ando/-iendo)", "Was passiert gerade?",
       "Für »gerade dabei sein« nimmt man **estar** + Verlaufsform:\n\n"
       "- -ar → **-ando**: *hablar → hablando*\n- -er / -ir → **-iendo**: *comer → comiendo*, *escribir → escribiendo*\n\n"
       "*Estoy comiendo.* – Ich esse gerade. *¿Qué estás haciendo?* – Was machst du gerade?\n\n"
@@ -184,8 +184,8 @@ GRAMMATIK = [
        L("Ella está ___ (bailar).", "bailando", "-ar → -ando.", de="Sie tanzt gerade."),
        L("¿Qué ___ haciendo? (du)", "estás", "du → estás.", de="Was machst du gerade?"),
        A("Ich trinke jeden Tag Kaffee.", ["Estoy bebiendo café todos los días.", "Bebo café todos los días."], 1, "Gewohnheit → einfaches Präsens.")]),
-    G("g25", "doler – wenn etwas wehtut", "Me duele la cabeza.",
-      "**doler** funktioniert wie *gustar*: Spanisch sagt »mir tut der Kopf weh«.\n\n"
+    G("g25", "Wenn etwas wehtut (doler)", "Me duele la cabeza = mir tut der Kopf weh.",
+      "**doler** heißt »wehtun« und funktioniert wie *gustar*: Spanisch sagt »mir tut der Kopf weh«.\n\n"
       "- ein Körperteil → **duele**: *Me duele la cabeza.*\n- mehrere → **duelen**: *Me duelen los pies.*\n\n"
       "Vor dem Körperteil steht der **Artikel**, nicht »mein«: *Me duele **la** cabeza* (nicht *mi cabeza*).\n\n"
       "Andere Beschwerden mit **tener**: *Tengo fiebre* (Fieber), *Tengo diarrea* (Durchfall), *Tengo tos* (Husten).",
@@ -204,7 +204,7 @@ GRAMMATIK = [
        L("___ aquí, por favor. (esperar)", "Espere", "-ar → -e.", de="Warten Sie bitte hier."),
        L("___ la dirección, por favor. (escribir)", "Escriba", "-ir → -a.", de="Schreiben Sie bitte die Adresse auf."),
        A("Was heißt »Siga derecho«?", ["Gehen Sie geradeaus weiter.", "Bleiben Sie stehen."], 0, "siga = gehen Sie weiter.")]),
-    G("g27", "Vergangenheit: was passiert ist", "Erste Formen des pretérito indefinido.",
+    G("g27", "Vergangenheit: was passiert ist", "Die ersten Formen der Vergangenheit (pretérito indefinido).",
       "Für abgeschlossene Ereignisse (gestern, letzte Woche) benutzt man das **pretérito indefinido**. Für den Anfang reichen die *ich*-Formen:\n\n"
       "| | -ar | -er / -ir |\n|---|---|---|\n| ich | lleg**é**, olvid**é**, pagu**é** | perd**í**, com**í**, escrib**í** |\n| er / sie / Sie | lleg**ó** | perdi**ó** |\n\n"
       "Wichtige unregelmäßige Formen: **fui** (ich ging / war), **tuve** (ich hatte), **hice** (ich machte).\n\n"
@@ -216,7 +216,7 @@ GRAMMATIK = [
        L("___ (olvidar, ich) la llave en la habitación.", "Olvidé", "-ar, ich → -é.", de="Ich habe den Schlüssel im Zimmer vergessen."),
        A("Gestern war ich am Strand.", ["Ayer voy a la playa.", "Ayer fui a la playa."], 1, "ir in der Vergangenheit → fui."),
        U("Ich habe zu Mittag gegessen.", ["Comí.", "Ya comí.", "Almorcé.", "Ya almorcé."], "comer, ich → comí.")]),
-    G("g28", "lo, la – »es« und »ihn«", "Objekte ersetzen.",
+    G("g28", "»ihn«, »sie«, »es« (lo, la)", "Objekte ersetzen.",
       "Um ein Nomen nicht zu wiederholen, ersetzt man es durch **lo** (männlich) oder **la** (weiblich), Mehrzahl **los / las**. Sie stehen **vor** dem Verb:\n\n"
       "- *¿Tienes la llave? – Sí, **la** tengo.* – Ja, ich habe ihn.\n- *¿Dónde está mi teléfono? No **lo** encuentro.* – Ich finde es nicht.\n\n"
       "Bei Grundform oder *-ando* darf es auch hinten dranhängen: *¿Me **lo** puede escribir?* = *¿Puede escribír**melo**?*\n\n"

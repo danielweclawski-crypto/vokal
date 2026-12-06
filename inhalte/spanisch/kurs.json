@@ -603,7 +603,7 @@
    "lektionen": [
     {
      "id": "k04l1",
-     "titel": "Im Comedor bestellen",
+     "titel": "Im einfachen Lokal bestellen",
      "grammatik": "g11",
      "woerter": [
       "w093",
@@ -39639,9 +39639,9 @@
   },
   {
    "id": "g02",
-   "titel": "ser – wer und was man ist",
-   "kurz": "Herkunft, Name, Beruf, Nationalität.",
-   "erklaerung": "**ser** heißt »sein« – aber nur für das, was jemand oder etwas *ist*: Name, Herkunft, Nationalität, Beruf, Eigenschaft.\n\n| | |\n|---|---|\n| yo **soy** | ich bin |\n| tú **eres** | du bist |\n| él / ella / usted **es** | er / sie / Sie ist/sind |\n| nosotros **somos** | wir sind |\n| ellos / ustedes **son** | sie / Sie (Mehrzahl) sind |\n\nHerkunft: **ser de** + Ort. *Soy de Alemania.* (wörtlich: Ich bin aus Deutschland.)\n\nFür Ort und Zustand gibt es ein zweites »sein«: **estar**. Das kommt in Kapitel 2.",
+   "titel": "»sein« (ser): wer und was man ist",
+   "kurz": "ser heißt »sein«. Für Name, Herkunft, Beruf, Nationalität.",
+   "erklaerung": "*ser* ist die **Grundform** (Infinitiv), so wie das Wort im Wörterbuch steht – genau wie im Deutschen »sein«. Im Satz verändert sich das Verb je nach Person, so wie aus »sein« »ich bin« und »du bist« wird: *soy, eres, es* …\n\nMan benutzt **ser** für das, was jemand oder etwas *ist*: Name, Herkunft, Nationalität, Beruf, Eigenschaft.\n\n| | |\n|---|---|\n| yo **soy** | ich bin |\n| tú **eres** | du bist |\n| él / ella / usted **es** | er / sie / Sie ist/sind |\n| nosotros **somos** | wir sind |\n| ellos / ustedes **son** | sie / Sie (Mehrzahl) sind |\n\nHerkunft: **ser de** + Ort. *Soy de Alemania.* (wörtlich: Ich bin aus Deutschland.)\n\nFür Ort und Zustand gibt es ein zweites »sein«: **estar**. Das kommt in Kapitel 2.",
    "beispiele": [
     {
      "es": "Soy Daniel.",
@@ -39733,7 +39733,7 @@
   {
    "id": "g03",
    "titel": "Artikel und Geschlecht",
-   "kurz": "el, la, un, una – und woran man das Geschlecht erkennt.",
+   "kurz": "der, die, ein, eine (el, la, un, una) – und woran man das Geschlecht erkennt.",
    "erklaerung": "Jedes Nomen ist **männlich** oder **weiblich** (ein Neutrum wie »das« gibt es nicht).\n\n| | bestimmt | unbestimmt |\n|---|---|---|\n| männlich | **el** taxi | **un** taxi |\n| weiblich | **la** playa | **una** playa |\n\nFaustregeln:\n- Endung **-o** → meist männlich: *el pueblo*\n- Endung **-a** → meist weiblich: *la maleta*\n- Endung **-ción** → weiblich: *la habitación*\n\nDas Geschlecht im Deutschen hilft nicht: *der Strand* = **la** playa, *die Straße* = **la** calle, *das Zimmer* = **la** habitación. Darum lernst du jedes Nomen mit Artikel.\n\nAusnahmen merkst du dir einzeln, z. B. *el día* (der Tag) oder *la mano* (die Hand).",
    "beispiele": [
     {
@@ -39815,9 +39815,9 @@
   },
   {
    "id": "g04",
-   "titel": "estar – wo und wie es einem geht",
-   "kurz": "Ort und Zustand.",
-   "erklaerung": "**estar** ist das zweite »sein«. Man benutzt es für:\n- **Ort**: wo etwas oder jemand ist – *Estoy en el hotel.*\n- **Zustand**: wie es jemandem gerade geht – *Estoy cansado.*\n\n| | |\n|---|---|\n| yo **estoy** | ich bin |\n| tú **estás** | du bist |\n| él / ella / usted **está** | er / sie / Sie ist/sind |\n| nosotros **estamos** | wir sind |\n| ellos / ustedes **están** | sie / Sie sind |\n\nEselsbrücke: **estar** wie »**St**andort« und »Zu**st**and«.\n\nVergleich: *Soy alemán* (Herkunft, ser) – *Estoy en Alemania* (Ort, estar).",
+   "titel": "Das zweite »sein« (estar): wo und wie es einem geht",
+   "kurz": "estar heißt auch »sein«: für Ort und Zustand.",
+   "erklaerung": "**estar** ist das zweite »sein« im Spanischen. Man benutzt es für:\n- **Ort**: wo etwas oder jemand ist – *Estoy en el hotel.*\n- **Zustand**: wie es jemandem gerade geht – *Estoy cansado.*\n\n| | |\n|---|---|\n| yo **estoy** | ich bin |\n| tú **estás** | du bist |\n| él / ella / usted **está** | er / sie / Sie ist/sind |\n| nosotros **estamos** | wir sind |\n| ellos / ustedes **están** | sie / Sie sind |\n\nEselsbrücke: **estar** wie »**St**andort« und »Zu**st**and«.\n\nVergleich: *Soy alemán* (Herkunft, ser) – *Estoy en Alemania* (Ort, estar).",
    "beispiele": [
     {
      "es": "Estoy en el aeropuerto.",
@@ -39909,7 +39909,7 @@
   },
   {
    "id": "g05",
-   "titel": "hay – es gibt",
+   "titel": "»es gibt« (hay)",
    "kurz": "Fragen, ob es etwas gibt.",
    "erklaerung": "**hay** heißt »es gibt« und ändert sich nie – egal ob eins oder viele.\n\n- *Hay un problema.* – Es gibt ein Problem.\n- *Hay dos maletas.* – Es gibt zwei Koffer.\n- *¿Hay wifi?* – Gibt es WLAN?\n\nUnterschied zu **estar**: Mit **hay** fragst du, *ob* es etwas gibt. Mit **estar** fragst du, *wo* ein bestimmtes Ding ist.\n- *¿Hay un baño aquí?* – Gibt es hier eine Toilette?\n- *¿Dónde está el baño?* – Wo ist die Toilette?\n\nNach **hay** steht kein *el/la*, sondern *un/una* oder gar kein Artikel.",
    "beispiele": [
@@ -40103,9 +40103,9 @@
   },
   {
    "id": "g08",
-   "titel": "Verben auf -ar im Präsens",
+   "titel": "Verben auf -ar in der Gegenwart (Präsens)",
    "kurz": "Das Grundmuster der meisten Verben.",
-   "erklaerung": "Die meisten spanischen Verben enden auf **-ar** und folgen einem festen Muster. Man nimmt **-ar** weg und hängt die Endung an:\n\n| hablar (sprechen) | |\n|---|---|\n| habl**o** | ich spreche |\n| habl**as** | du sprichst |\n| habl**a** | er / sie / Sie spricht/sprechen |\n| habl**amos** | wir sprechen |\n| habl**an** | sie / Sie sprechen |\n\nGenauso: *tomar, buscar, llegar, parar, necesitar, llamar* …\n\nDie Endung verrät die Person, deshalb fällt *yo, tú* usw. meist weg: *Hablo español* = Ich spreche Spanisch.\n\nHinweis: In Lateinamerika (auch in der Dominikanischen Republik) gibt es keine eigene »ihr«-Form im Alltag. Für »ihr« sagt man **ustedes** mit der *-an*-Form.",
+   "erklaerung": "Die meisten spanischen Verben enden in der Grundform (Infinitiv, z. B. *hablar* = sprechen) auf **-ar** und folgen einem festen Muster. Man nimmt **-ar** weg und hängt die Endung an:\n\n| hablar (sprechen) | |\n|---|---|\n| habl**o** | ich spreche |\n| habl**as** | du sprichst |\n| habl**a** | er / sie / Sie spricht/sprechen |\n| habl**amos** | wir sprechen |\n| habl**an** | sie / Sie sprechen |\n\nGenauso: *tomar, buscar, llegar, parar, necesitar, llamar* …\n\nDie Endung verrät die Person, deshalb fällt *yo, tú* usw. meist weg: *Hablo español* = Ich spreche Spanisch.\n\nHinweis: In Lateinamerika (auch in der Dominikanischen Republik) gibt es keine eigene »ihr«-Form im Alltag. Für »ihr« sagt man **ustedes** mit der *-an*-Form.",
    "beispiele": [
     {
      "es": "Hablo un poco de español.",
@@ -40188,9 +40188,9 @@
   },
   {
    "id": "g09",
-   "titel": "ir – gehen und fahren",
-   "kurz": "Wohin man geht: ir a.",
-   "erklaerung": "**ir** ist unregelmäßig und sehr wichtig:\n\n| | |\n|---|---|\n| **voy** | ich gehe/fahre |\n| **vas** | du gehst |\n| **va** | er / sie / Sie geht |\n| **vamos** | wir gehen |\n| **van** | sie / Sie gehen |\n\nDas Ziel kommt mit **a**: *Voy a Santo Domingo.*\n\n**a + el** verschmilzt zu **al**: *Voy al hotel* (nicht *a el hotel*). Bei *la* passiert nichts: *Voy a la playa.*\n\nSpanisch unterscheidet nicht zwischen »gehen« und »fahren« – beides ist **ir**.",
+   "titel": "»gehen, fahren« (ir)",
+   "kurz": "Wohin man geht: ir a = gehen nach / zu.",
+   "erklaerung": "**ir** heißt »gehen« oder »fahren«. Es ist unregelmäßig und sehr wichtig:\n\n| | |\n|---|---|\n| **voy** | ich gehe/fahre |\n| **vas** | du gehst |\n| **va** | er / sie / Sie geht |\n| **vamos** | wir gehen |\n| **van** | sie / Sie gehen |\n\nDas Ziel kommt mit **a**: *Voy a Santo Domingo.*\n\n**a + el** verschmilzt zu **al**: *Voy al hotel* (nicht *a el hotel*). Bei *la* passiert nichts: *Voy a la playa.*\n\nSpanisch unterscheidet nicht zwischen »gehen« und »fahren« – beides ist **ir**.",
    "beispiele": [
     {
      "es": "Voy a la playa.",
@@ -40325,7 +40325,7 @@
   },
   {
    "id": "g11",
-   "titel": "querer und tener",
+   "titel": "»wollen« und »haben« (querer, tener)",
    "kurz": "Wünsche äußern und sagen, was man hat.",
    "erklaerung": "Zwei unregelmäßige Verben, die du ständig brauchst:\n\n| querer (wollen, möchten) | tener (haben) |\n|---|---|\n| qu**ie**ro | ten**go** |\n| qu**ie**res | t**ie**nes |\n| qu**ie**re | t**ie**ne |\n| queremos | tenemos |\n| qu**ie**ren | t**ie**nen |\n\nBei beiden wird aus **e** ein **ie**, aber nur in den betonten Formen (nicht bei *wir*).\n\n**Höflich bestellen:** *Quiero…* ist in der Dominikanischen Republik ganz normal. Noch höflicher ist **quisiera** (ich hätte gern). Sehr üblich ist auch einfach: *Un café, por favor.*",
    "beispiele": [
@@ -40393,8 +40393,8 @@
   },
   {
    "id": "g12",
-   "titel": "gustar – was man mag",
-   "kurz": "Me gusta, me gustan: anders gedacht als im Deutschen.",
+   "titel": "Was man mag (gustar = gefallen)",
+   "kurz": "Me gusta = mir gefällt. Anders gedacht als im Deutschen.",
    "erklaerung": "Spanisch sagt nicht »ich mag Kaffee«, sondern »**mir gefällt** Kaffee«: *Me gusta el café.*\n\nDeshalb richtet sich das Verb nach dem, was gefällt:\n- eine Sache → **gusta**: *Me gusta el café.*\n- mehrere Sachen → **gustan**: *Me gustan los plátanos.*\n- eine Tätigkeit → **gusta**: *Me gusta bailar.*\n\nWem es gefällt, zeigt das kleine Wort davor:\n| | |\n|---|---|\n| **me** gusta | mir gefällt |\n| **te** gusta | dir gefällt |\n| **le** gusta | ihm / ihr / Ihnen gefällt |\n| **nos** gusta | uns gefällt |\n| **les** gusta | ihnen / Ihnen (Mz.) gefällt |\n\nVerneinung: *No me gusta.*",
    "beispiele": [
     {
@@ -40486,7 +40486,7 @@
   {
    "id": "g13",
    "titel": "Verben auf -er und -ir",
-   "kurz": "comer, beber, vivir: die anderen zwei Muster.",
+   "kurz": "essen, trinken, wohnen (comer, beber, vivir): die anderen zwei Muster.",
    "erklaerung": "Neben **-ar** gibt es Verben auf **-er** und **-ir**. Sie funktionieren genauso, nur mit **e** statt **a**:\n\n| comer (essen) | vivir (wohnen) |\n|---|---|\n| com**o** | viv**o** |\n| com**es** | viv**es** |\n| com**e** | viv**e** |\n| com**emos** | viv**imos** |\n| com**en** | viv**en** |\n\n-er und -ir unterscheiden sich im Präsens nur bei **wir**: *comemos*, aber *vivimos*.",
    "beispiele": [
     {
@@ -40636,7 +40636,7 @@
   },
   {
    "id": "g15",
-   "titel": "este, ese – dieses und das da",
+   "titel": "»dieser« und »der da« (este, ese)",
    "kurz": "Auf Dinge zeigen.",
    "erklaerung": "| | nah bei mir | etwas weiter weg |\n|---|---|---|\n| männlich | **este** sombrero | **ese** sombrero |\n| weiblich | **esta** camiseta | **esa** camiseta |\n| Mehrzahl m. | **estos** | **esos** |\n| Mehrzahl w. | **estas** | **esas** |\n\nBeim Einkaufen reicht oft das Zeigen plus *este* oder *ese*: *¿Cuánto cuesta ese?* – Was kostet der da?\n\nFür eine ganze Situation oder Sache ohne Nomen: **esto** (das hier), **eso** (das da). *¿Qué es esto?*",
    "beispiele": [
@@ -40766,8 +40766,8 @@
   },
   {
    "id": "g17",
-   "titel": "ir a + Infinitiv: die nahe Zukunft",
-   "kurz": "Pläne machen.",
+   "titel": "Bald etwas tun: ir a + Grundform",
+   "kurz": "Pläne machen: voy a comer = ich werde essen.",
    "erklaerung": "Die einfachste Art, über die Zukunft zu sprechen: **ir** + **a** + Grundform.\n\n- *Voy a comer.* – Ich werde essen. / Ich esse gleich.\n- *¿Vas a venir?* – Kommst du?\n- *Mañana vamos a bailar.* – Morgen gehen wir tanzen.\n\nWie im Deutschen »Ich werde …« oder »Ich gehe gleich …«. Im Alltag reicht diese Form für fast alle Pläne.",
    "beispiele": [
     {
@@ -40847,7 +40847,7 @@
   },
   {
    "id": "g18",
-   "titel": "poder – können",
+   "titel": "»können« (poder)",
    "kurz": "Fragen, ob etwas geht.",
    "erklaerung": "**poder** (können) ändert **o → ue** in den betonten Formen:\n\n| | |\n|---|---|\n| p**ue**do | ich kann |\n| p**ue**des | du kannst |\n| p**ue**de | er / sie / Sie kann/können |\n| podemos | wir können |\n| p**ue**den | sie / Sie können |\n\nDanach steht die Grundform: *¿Puedo pagar con tarjeta?*\n\n**¿Puede …, por favor?** ist die höflichste einfache Bitte: *¿Puede repetir, por favor?*",
    "beispiele": [
@@ -40905,8 +40905,8 @@
   },
   {
    "id": "g20",
-   "titel": "mi, tu, su – Besitz",
-   "kurz": "mein, dein, sein.",
+   "titel": "mein, dein, sein (mi, tu, su)",
+   "kurz": "Sagen, wem etwas gehört.",
    "erklaerung": "| | Einzahl | Mehrzahl |\n|---|---|---|\n| mein | **mi** hermano | **mis** hermanos |\n| dein | **tu** hermana | **tus** hermanas |\n| sein / ihr / Ihr | **su** casa | **sus** casas |\n| unser | **nuestro / nuestra** | **nuestros / nuestras** |\n\n*mi, tu, su* richten sich nur nach der **Zahl** des Besitzes, nicht nach dem Besitzer: *mis maletas* = meine Koffer.\n\n**su** ist mehrdeutig (sein, ihr, Ihr). Wird es unklar, sagt man *la maleta de él / de ella / de usted*.",
    "beispiele": [
     {
@@ -41022,7 +41022,7 @@
   },
   {
    "id": "g21",
-   "titel": "Wetter mit hacer",
+   "titel": "Das Wetter (mit hacer = machen)",
    "kurz": "Wie ist das Wetter?",
    "erklaerung": "Für das Wetter benutzt Spanisch meist **hace** (von *hacer*, machen):\n\n- *Hace calor.* – Es ist heiß.\n- *Hace sol.* – Die Sonne scheint.\n- *Hace viento.* – Es ist windig.\n- *Hace buen tiempo.* – Das Wetter ist schön.\n\nFür Regen gibt es ein eigenes Verb: *Llueve.* – Es regnet. *Va a llover.* – Es wird regnen.\n\nWenn **dir** heiß ist, sagt man nicht *estoy caliente* (das ist zweideutig!), sondern **Tengo calor.**",
    "beispiele": [
@@ -41091,8 +41091,8 @@
   },
   {
    "id": "g22",
-   "titel": "Reflexive Verben",
-   "kurz": "me baño, me levanto.",
+   "titel": "Verben mit »sich« (reflexive Verben)",
+   "kurz": "me baño = ich bade (mich), me levanto = ich stehe auf.",
    "erklaerung": "Manche Verben haben ein **se** am Ende der Grundform: *bañarse* (baden), *levantarse* (aufstehen), *llamarse* (heißen).\n\nDas *se* wandert vor das Verb und passt sich der Person an:\n\n| bañarse | |\n|---|---|\n| **me** baño | ich bade |\n| **te** bañas | du badest |\n| **se** baña | er / sie / Sie badet |\n| **nos** bañamos | wir baden |\n| **se** bañan | sie / Sie baden |\n\nDu kennst das schon: *Me llamo Daniel* = wörtlich »Ich nenne mich Daniel«.",
    "beispiele": [
     {
@@ -41149,7 +41149,7 @@
   },
   {
    "id": "g23",
-   "titel": "tener que – müssen",
+   "titel": "»müssen« (tener que)",
    "kurz": "Sagen, was man tun muss.",
    "erklaerung": "**tener que** + Grundform = müssen.\n\n- *Tengo que comprar protector solar.* – Ich muss Sonnencreme kaufen.\n- *¿Tienes que trabajar mañana?* – Musst du morgen arbeiten?\n\nAllgemein (»man muss«): **hay que** + Grundform. *Hay que llegar temprano.* – Man muss früh da sein.",
    "beispiele": [
@@ -41203,7 +41203,7 @@
   },
   {
    "id": "g24",
-   "titel": "estar + -ando/-iendo: gerade dabei sein",
+   "titel": "Gerade dabei sein (estar + -ando/-iendo)",
    "kurz": "Was passiert gerade?",
    "erklaerung": "Für »gerade dabei sein« nimmt man **estar** + Verlaufsform:\n\n- -ar → **-ando**: *hablar → hablando*\n- -er / -ir → **-iendo**: *comer → comiendo*, *escribir → escribiendo*\n\n*Estoy comiendo.* – Ich esse gerade. *¿Qué estás haciendo?* – Was machst du gerade?\n\nDie Form wird nur für das benutzt, was **jetzt gerade** passiert, nicht für Gewohnheiten.",
    "beispiele": [
@@ -41262,9 +41262,9 @@
   },
   {
    "id": "g25",
-   "titel": "doler – wenn etwas wehtut",
-   "kurz": "Me duele la cabeza.",
-   "erklaerung": "**doler** funktioniert wie *gustar*: Spanisch sagt »mir tut der Kopf weh«.\n\n- ein Körperteil → **duele**: *Me duele la cabeza.*\n- mehrere → **duelen**: *Me duelen los pies.*\n\nVor dem Körperteil steht der **Artikel**, nicht »mein«: *Me duele **la** cabeza* (nicht *mi cabeza*).\n\nAndere Beschwerden mit **tener**: *Tengo fiebre* (Fieber), *Tengo diarrea* (Durchfall), *Tengo tos* (Husten).",
+   "titel": "Wenn etwas wehtut (doler)",
+   "kurz": "Me duele la cabeza = mir tut der Kopf weh.",
+   "erklaerung": "**doler** heißt »wehtun« und funktioniert wie *gustar*: Spanisch sagt »mir tut der Kopf weh«.\n\n- ein Körperteil → **duele**: *Me duele la cabeza.*\n- mehrere → **duelen**: *Me duelen los pies.*\n\nVor dem Körperteil steht der **Artikel**, nicht »mein«: *Me duele **la** cabeza* (nicht *mi cabeza*).\n\nAndere Beschwerden mit **tener**: *Tengo fiebre* (Fieber), *Tengo diarrea* (Durchfall), *Tengo tos* (Husten).",
    "beispiele": [
     {
      "es": "Me duele el estómago.",
@@ -41389,7 +41389,7 @@
   {
    "id": "g27",
    "titel": "Vergangenheit: was passiert ist",
-   "kurz": "Erste Formen des pretérito indefinido.",
+   "kurz": "Die ersten Formen der Vergangenheit (pretérito indefinido).",
    "erklaerung": "Für abgeschlossene Ereignisse (gestern, letzte Woche) benutzt man das **pretérito indefinido**. Für den Anfang reichen die *ich*-Formen:\n\n| | -ar | -er / -ir |\n|---|---|---|\n| ich | lleg**é**, olvid**é**, pagu**é** | perd**í**, com**í**, escrib**í** |\n| er / sie / Sie | lleg**ó** | perdi**ó** |\n\nWichtige unregelmäßige Formen: **fui** (ich ging / war), **tuve** (ich hatte), **hice** (ich machte).\n\nAchtung Betonung: *llego* (ich komme an) – *llegó* (er kam an). Der Akzent ändert die Bedeutung!\n\nWo man im Deutschen »ich habe … verloren« sagt, nimmt man in Lateinamerika fast immer diese Form: *Perdí mi teléfono.*",
    "beispiele": [
     {
@@ -41466,7 +41466,7 @@
   },
   {
    "id": "g28",
-   "titel": "lo, la – »es« und »ihn«",
+   "titel": "»ihn«, »sie«, »es« (lo, la)",
    "kurz": "Objekte ersetzen.",
    "erklaerung": "Um ein Nomen nicht zu wiederholen, ersetzt man es durch **lo** (männlich) oder **la** (weiblich), Mehrzahl **los / las**. Sie stehen **vor** dem Verb:\n\n- *¿Tienes la llave? – Sí, **la** tengo.* – Ja, ich habe ihn.\n- *¿Dónde está mi teléfono? No **lo** encuentro.* – Ich finde es nicht.\n\nBei Grundform oder *-ando* darf es auch hinten dranhängen: *¿Me **lo** puede escribir?* = *¿Puede escribír**melo**?*\n\n**me** (mir/mich) funktioniert genauso: *¿Me ayuda?* – Helfen Sie mir?",
    "beispiele": [
@@ -59671,7 +59671,7 @@
  "mischrunden": [
   {
    "id": "m01",
-   "titel": "ser oder estar?",
+   "titel": "Zweimal »sein«: ser oder estar?",
    "nach": [
     "g02",
     "g04"
@@ -59745,7 +59745,7 @@
   },
   {
    "id": "m02",
-   "titel": "ser, estar oder hay?",
+   "titel": "»sein« oder »es gibt«: ser, estar, hay?",
    "nach": [
     "g02",
     "g04",
@@ -59793,7 +59793,7 @@
   },
   {
    "id": "m03",
-   "titel": "tener oder estar?",
+   "titel": "»haben« oder »sein«: tener oder estar?",
    "nach": [
     "g04",
     "g11",
@@ -59850,7 +59850,7 @@
   },
   {
    "id": "m04",
-   "titel": "gustar oder querer?",
+   "titel": "»mögen« oder »wollen«: gustar oder querer?",
    "nach": [
     "g11",
     "g12"

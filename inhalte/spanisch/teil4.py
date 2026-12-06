@@ -25,7 +25,7 @@ DENKFRAGEN = {
 
 # B2: gemischte Runden für leicht verwechselbare Dinge. Erscheinen, sobald alle genannten Themen gelernt sind.
 MISCHRUNDEN = [
-    {"id": "m01", "titel": "ser oder estar?", "nach": ["g02", "g04"],
+    {"id": "m01", "titel": "Zweimal »sein«: ser oder estar?", "nach": ["g02", "g04"],
      "erkennen": "ser: was jemand oder etwas IST (Herkunft, Name, Beruf, Eigenschaft). estar: WO etwas ist und WIE es gerade ist.",
      "uebungen": [
         L("Carmen ___ dominicana.", "es", "Nationalität → ser.", de="Carmen ist Dominikanerin."),
@@ -36,7 +36,7 @@ MISCHRUNDEN = [
         L("Nosotros ___ amigos.", "somos", "Beziehung, dauerhaft → ser.", de="Wir sind Freunde."),
         L("Ella ___ muy cansada.", "está", "Zustand → estar.", de="Sie ist sehr müde."),
      ]},
-    {"id": "m02", "titel": "ser, estar oder hay?", "nach": ["g02", "g04", "g05"],
+    {"id": "m02", "titel": "»sein« oder »es gibt«: ser, estar, hay?", "nach": ["g02", "g04", "g05"],
      "erkennen": "hay: OB es etwas gibt. estar: WO ein bestimmtes Ding ist. ser: was etwas IST.",
      "uebungen": [
         L("¿___ un cajero por aquí?", "Hay", "Ob es einen gibt → hay.", de="Gibt es hier einen Geldautomaten?"),
@@ -44,7 +44,7 @@ MISCHRUNDEN = [
         L("El cajero ___ nuevo.", "es", "Eigenschaft → ser.", de="Der Geldautomat ist neu."),
         L("En el hotel ___ dos piscinas.", "hay", "Es gibt zwei → hay (auch bei Mehrzahl).", de="Im Hotel gibt es zwei Pools."),
      ]},
-    {"id": "m03", "titel": "tener oder estar?", "nach": ["g04", "g11", "g21"],
+    {"id": "m03", "titel": "»haben« oder »sein«: tener oder estar?", "nach": ["g04", "g11", "g21"],
      "erkennen": "Hunger, Durst, Hitze, Kälte, Angst und Alter HAT man (tener). Müde, krank, glücklich IST man (estar).",
      "uebungen": [
         L("___ hambre. (ich)", "Tengo", "Hunger hat man → tener.", de="Ich habe Hunger."),
@@ -53,7 +53,7 @@ MISCHRUNDEN = [
         L("Tengo cuarenta ___.", "años", "Alter mit tener + años.", de="Ich bin vierzig Jahre alt."),
         L("Mi amigo ___ enfermo.", "está", "Krank ist man → estar.", de="Mein Freund ist krank."),
      ]},
-    {"id": "m04", "titel": "gustar oder querer?", "nach": ["g11", "g12"],
+    {"id": "m04", "titel": "»mögen« oder »wollen«: gustar oder querer?", "nach": ["g11", "g12"],
      "erkennen": "gustar: was man generell MAG (»mir gefällt«). querer: was man jetzt WILL oder bestellt.",
      "uebungen": [
         L("Me ___ la bachata.", "gusta", "Generell mögen → gustar.", de="Ich mag Bachata."),
