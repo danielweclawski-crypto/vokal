@@ -23,7 +23,7 @@ for i,l in enumerate(lekt):
 def spanisch(u):
     t=[]
     if u["typ"]=="luecke": t.append(re.sub(r"\(.*?\)","",u["satz"]))
-    if u["typ"]=="auswahl": t+= [o for o in u["optionen"] if re.search(r"[¿¡]|^[a-zA-Z ]+$",o)]
+    if u["typ"]=="auswahl" and "»" not in u["frage"]: t+= [o for o in u["optionen"] if re.search(r"[¿¡]|^[a-zA-Z ]+$",o)]
     if u["typ"] in ("uebersetzen","bauen"):
         lo=u.get("loesung")
         if isinstance(lo,list): t+=[x for x in lo if isinstance(x,str)]
@@ -39,8 +39,9 @@ for i,l in enumerate(lekt):
         kn|=set(tok(g["erklaerung"]))
         for b in g["beispiele"]: kn|=set(tok(b["es"]))
         for u in g["uebungen"]:
+            k5={x[:5] for x in kn if len(x)>=5}
             for t in sorted(set(x for s in spanisch(u) for x in tok(s))):
-                if t in kn: continue
+                if t in kn or (len(t)>=5 and t[:5] in k5): continue   # bekannt oder gebeugte Form eines bekannten Worts
                 cand=[(j,w) for j,w in wl.get(t,[]) if j>i and w not in plan]
                 if cand:
                     j,w=min(cand); plan[w]=(lekt[j]["id"],l["id"],t); kn|=wtok(w)

@@ -278,7 +278,7 @@ KAPITEL = [
                      ("Farmacéutica", "Tome una pastilla cada ocho horas. Y esta crema para la quemadura.", "Nehmen Sie alle acht Stunden eine Tablette. Und diese Creme für den Sonnenbrand."),
                      ("Daniel", "Gracias. ¿Tiene también repelente?", "Danke. Haben Sie auch Mückenspray?")),
          "sprechen": ["Me duele la cabeza.", "Tengo fiebre.", "¿Tiene repelente?"]},
-        {"id": "k09l2", "titel": "Hilfe holen", "grammatik": "g26", "woerter": ["w222","w227","w228","w229","w230","w231","w232","w233"],
+        {"id": "k09l2", "titel": "Hilfe holen", "grammatik": "g26", "woerter": ["w222","w227","w228","w229","w230","w231","w232","w233","w282"],
          "dialog": D(("Daniel", "¡Ayuda! ¿Me puede ayudar? Es una emergencia.", "Hilfe! Können Sie mir helfen? Es ist ein Notfall."), ("Señora", "¿Qué pasó?", "Was ist passiert?"),
                      ("Daniel", "Mi amigo está muy enfermo. Necesitamos un médico.", "Mein Freund ist sehr krank. Wir brauchen einen Arzt."),
                      ("Señora", "Espere aquí. Voy a llamar al 911.", "Warten Sie hier. Ich rufe den Notruf an."),

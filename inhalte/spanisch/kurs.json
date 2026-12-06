@@ -314,7 +314,9 @@
       "w054",
       "w055",
       "w056",
-      "w060"
+      "w060",
+      "w280",
+      "w281"
      ],
      "dialog": [
       {
@@ -619,7 +621,8 @@
       "w265",
       "w103",
       "w105",
-      "w143"
+      "w143",
+      "w279"
      ],
      "dialog": [
       {
@@ -1489,7 +1492,8 @@
       "w230",
       "w231",
       "w232",
-      "w233"
+      "w233",
+      "w282"
      ],
      "dialog": [
       {
@@ -2061,7 +2065,9 @@
       "a2w056",
       "a2w057",
       "a2w058",
-      "a2w059"
+      "a2w059",
+      "a2w078",
+      "a2w079"
      ],
      "dialog": [
       {
@@ -2186,8 +2192,6 @@
      "grammatik": "a2g06",
      "woerter": [
       "a2w077",
-      "a2w078",
-      "a2w079",
       "a2w080",
       "a2w081",
       "a2w082",
@@ -2728,7 +2732,8 @@
       "a2w170",
       "a2w171",
       "a2w172",
-      "a2w173"
+      "a2w173",
+      "a2w334"
      ],
      "dialog": [
       {
@@ -3024,7 +3029,10 @@
       "a2w217",
       "a2w218",
       "a2w219",
-      "a2w220"
+      "a2w220",
+      "a2w298",
+      "a2w398",
+      "a2w409"
      ],
      "dialog": [
       {
@@ -3554,11 +3562,11 @@
       "a2w295",
       "a2w296",
       "a2w297",
-      "a2w298",
       "a2w299",
       "a2w300",
       "a2w301",
-      "a2w302"
+      "a2w302",
+      "a2w362"
      ],
      "dialog": [
       {
@@ -3695,8 +3703,7 @@
       "a2w330",
       "a2w331",
       "a2w332",
-      "a2w333",
-      "a2w334"
+      "a2w333"
      ],
      "dialog": [
       {
@@ -3922,7 +3929,6 @@
       "a2w359",
       "a2w360",
       "a2w361",
-      "a2w362",
       "a2w363",
       "a2w364",
       "a2w365"
@@ -4217,7 +4223,6 @@
      "titel": "Handy und Internet",
      "grammatik": "a2g26",
      "woerter": [
-      "a2w398",
       "a2w399",
       "a2w400",
       "a2w401",
@@ -4228,7 +4233,6 @@
       "a2w406",
       "a2w407",
       "a2w408",
-      "a2w409",
       "a2w410",
       "a2w411",
       "a2w412",
@@ -4732,7 +4736,8 @@
       "b1w011",
       "b1w012",
       "b1w013",
-      "b1w014"
+      "b1w014",
+      "b1w022"
      ],
      "dialog": [
       {
@@ -4801,7 +4806,6 @@
       "b1w019",
       "b1w020",
       "b1w021",
-      "b1w022",
       "b1w023",
       "b1w024",
       "b1w025",
@@ -6208,7 +6212,8 @@
       "b1w205",
       "b1w206",
       "b1w207",
-      "b1w208"
+      "b1w208",
+      "b1w212"
      ],
      "dialog": [
       {
@@ -6273,7 +6278,6 @@
       "b1w209",
       "b1w210",
       "b1w211",
-      "b1w212",
       "b1w213",
       "b1w214",
       "b1w215",
@@ -8298,7 +8302,8 @@
       "b2w089",
       "b2w090",
       "b2w091",
-      "b2w092"
+      "b2w092",
+      "b2w177"
      ],
      "dialog": [
       {
@@ -8960,7 +8965,6 @@
       "b2w174",
       "b2w175",
       "b2w176",
-      "b2w177",
       "b2w178",
       "b2w179",
       "b2w180",
@@ -11315,7 +11319,8 @@
       "c1w089",
       "c1w090",
       "c1w091",
-      "c1w092"
+      "c1w092",
+      "c1w121"
      ],
      "dialog": [
       {
@@ -11598,7 +11603,6 @@
       "c1w118",
       "c1w119",
       "c1w120",
-      "c1w121",
       "c1w122",
       "c1w123",
       "c1w124",
@@ -17673,6 +17677,50 @@
    },
    "genus": "m/f",
    "notiz": "In Spanien: el camarero."
+  },
+  {
+   "id": "w279",
+   "es": "la mesa",
+   "de": "der Tisch",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Tiene una mesa para dos?",
+    "de": "Haben Sie einen Tisch für zwei?"
+   },
+   "genus": "f"
+  },
+  {
+   "id": "w280",
+   "es": "el número",
+   "de": "die Nummer / die Zahl",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Cuál es su número de habitación?",
+    "de": "Wie ist Ihre Zimmernummer?"
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w281",
+   "es": "el minuto",
+   "de": "die Minute",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El taxi llega en cinco minutos.",
+    "de": "Das Taxi kommt in fünf Minuten."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "w282",
+   "es": "la dirección",
+   "de": "die Adresse",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Me escribe la dirección, por favor?",
+    "de": "Schreiben Sie mir bitte die Adresse auf?"
+   },
+   "genus": "f"
   },
   {
    "id": "w117",

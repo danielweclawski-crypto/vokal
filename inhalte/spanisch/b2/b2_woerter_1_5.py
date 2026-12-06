@@ -188,7 +188,7 @@ WOERTER = woerter("""
 5.2 | de modo que | sodass / also | konjunktion | Llovió mucho, de modo que la calle se inundó. | Es regnete viel, sodass die Straße überflutet wurde.
 5.2 | no obstante | dennoch / jedoch | wendung | Es caro; no obstante, vale la pena. | Es ist teuer; dennoch lohnt es sich. | Gehoben, wie sin embargo.
 5.2 | inundarse | überschwemmt werden | verb | El barrio se inunda cada vez que llueve. | Das Viertel wird jedes Mal überschwemmt, wenn es regnet.
-5.2 | la inundación | die Überschwemmung | nomen f | Hubo inundaciones en la capital. | In der Hauptstadt gab es Überschwemmungen.
+3.1 | la inundación | die Überschwemmung | nomen f | Hubo inundaciones en la capital. | In der Hauptstadt gab es Überschwemmungen.
 5.2 | el alcantarillado | die Kanalisation | nomen m | El alcantarillado es muy viejo. | Die Kanalisation ist sehr alt.
 5.2 | el bache | das Schlagloch | nomen m | Esta calle está llena de baches. | Diese Straße ist voller Schlaglöcher.
 5.2 | la acera | der Bürgersteig | nomen f | No hay acera, de modo que caminamos por la calle. | Es gibt keinen Bürgersteig, also gehen wir auf der Straße.
