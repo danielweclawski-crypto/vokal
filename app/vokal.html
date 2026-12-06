@@ -54,7 +54,13 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area
 button,input,select{font:inherit;color:inherit}
 button{touch-action:manipulation}
 #app{max-width:620px;margin:0 auto;padding:20px 20px calc(110px + env(safe-area-inset-bottom))}
-.einblenden{animation:ein .4s cubic-bezier(.22,.8,.24,1) both}
+#app{position:relative}
+.wechsel>:not(.geist){animation:rein .22s cubic-bezier(.22,.8,.24,1) .06s both}
+.wechsel.kopf-bleibt>.kopf{animation:none}
+.geist{position:fixed;z-index:0;padding:inherit;pointer-events:none;animation:aus .15s ease-out both}
+.kopf-bleibt>.geist>.kopf{visibility:hidden}
+@keyframes rein{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes aus{from{opacity:1}to{opacity:0}}
 @keyframes ein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes weich{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 @keyframes hoch{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
@@ -515,32 +521,110 @@ document.addEventListener("click", e => {
   Promise.resolve(sprich(b.dataset.sprich, !!b.dataset.langsam)).finally(() => b.classList.remove("spielt"));
 });
 
-/* ---------- Antworten prüfen ---------- */
-const ohneAkzent = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
-const norm = s => String(s).toLowerCase().replace(/[¿?¡!.,;:…"«»()]/g, " ").replace(/\s+/g, " ").trim();
+/* ---------- Antworten prüfen ----------
+   Tolerant bei Form (Groß/klein, Satzzeichen, Leerzeichen, Trennzeichen und Reihenfolge von Alternativen,
+   Hinweise in Klammern), streng beim Inhalt (falsches Wort, falsche Verbform bleiben falsch).
+   Fehlende Akzente oder ñ gelten als richtig, mit ruhigem Hinweis auf die Schreibweise. Ausnahme: Wörter,
+   bei denen der Akzent die Bedeutung ändert (tú/tu, está/esta, habló/hablo …), und die Akzent-Übung selbst. */
+const ohneAkzent = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC");
+const norm = s => String(s).normalize("NFC").toLowerCase().replace(/[¿?¡!.,;:…"«»“”„‚‘’'()\-–—]/g, " ").replace(/\s+/g, " ").trim();
 function abstand(a, b){
   const m = a.length, n = b.length, d = Array.from({length:m+1}, (_,i) => [i, ...Array(n).fill(0)]);
   for (let j = 1; j <= n; j++) d[0][j] = j;
   for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
   return d[m][n];
 }
-function varianten(loesung){
+const ARTIKEL = { el:["m","b"], la:["f","b"], los:["m","b"], las:["f","b"], un:["m","u"], una:["f","u"], unos:["m","u"], unas:["f","u"] };
+const ART_RE = /^(el|la|los|las|un|una|unos|unas)\s+/i;
+// Wörter, bei denen der Akzent ein anderes Wort macht
+const AKZENT_BEDEUTUNG = new Set(["él","tú","mí","sí","sé","té","dé","más","aún","está","estás","esté","estén","ésta","éste","éstas","éstos"]);
+// Endbetonte Wörter, deren Form ohne Akzent kein anderes Wort ist
+const AKZENT_HARMLOS = new Set(["café","bebé","puré","canapé","chalé","josé","dominó","buró","allá","acá","sofá","jamás","además","también"]);
+const bedeutungsAkzent = w => AKZENT_BEDEUTUNG.has(w) || (!AKZENT_HARMLOS.has(w) && w.length >= 4 && /[áéó]$/.test(w));   // habló/hablo, hablé/hable, hablará/hablara
+const akzentAendertBedeutung = (soll) => soll.split(" ").some(bedeutungsAkzent);
+const bereinigt = l => String(l).replace(/\([^)]*\)/g, " ").replace(/…|\.\.\./g, "").replace(/\s+/g, " ").replace(/\s+([?!.,])/g, "$1").trim();
+function variantenRoh(loesung){
   const o = new Set();
-  for (const l of [].concat(loesung)) {
-    o.add(l);
-    if (l.includes(" / ")) l.split(" / ").forEach(x => o.add(x));
-    const ohneArt = l.replace(/^(el|la|los|las|un|una)\s+/i, ""); o.add(ohneArt);
-    // Imperfecto de subjuntivo: die -se-Form gilt genauso (hubiera = hubiese, pasaras = pasases)
-    for (const x of [l, ohneArt]) { const se = x.replace(/([a-záéíóúñ]{2,}(?:ie|ué|ue|a|á|ié))r(a|as|amos|ais|an)\b/gi, (m, st, end) => m.length >= 6 ? st + "s" + (end === "amos" ? "emos" : end === "ais" ? "eis" : end.replace(/^a/, "e")) : m); if (se !== x) o.add(se); const fu = x.replace(/\bfu(?:é)?(era|eras|éramos|erais|eran)\b/gi, (m, e) => "fu" + e.replace("era","ese").replace("éra","ése")); if (fu !== x) o.add(fu); }
+  for (const l0 of [].concat(loesung)) {
+    for (const l of new Set([l0, bereinigt(l0)])) {
+      if (!l) continue;
+      o.add(l);
+      if (l.includes("/")) l.split(/\s*\/\s*/).forEach(x => { if (x) { o.add(x); o.add(x.replace(ART_RE, "")); } });
+      const ohneArt = l.replace(ART_RE, ""); o.add(ohneArt);
+      // Imperfecto de subjuntivo: die -se-Form gilt genauso (hubiera = hubiese, pasaras = pasases)
+      for (const x of [l, ohneArt]) { const se = x.replace(/([a-záéíóúñ]{2,}(?:ie|ué|ue|a|á|ié))r(a|as|amos|ais|an)\b/gi, (m, st, end) => m.length >= 6 ? st + "s" + (end === "amos" ? "emos" : end === "ais" ? "eis" : end.replace(/^a/, "e")) : m); if (se !== x) o.add(se); const fu = x.replace(/\bfu(?:é)?(era|eras|éramos|erais|eran)\b/gi, (m, e) => "fu" + e.replace("era","ese").replace("éra","ése")); if (fu !== x) o.add(fu); }
+    }
   }
-  return [...o].map(norm).filter(Boolean);
+  return [...o].map(r => ({ roh: bereinigt(r), n: norm(r) })).filter(x => x.n);
 }
-function pruefe(eingabe, loesung){
-  const e = norm(eingabe); if (!e) return { stufe:"fehl" };
-  const v = varianten(loesung);
-  if (v.includes(e)) return { stufe:"gut" };
-  if (v.some(x => ohneAkzent(x) === ohneAkzent(e))) return { stufe:"fast", grund:"Achte auf die Akzente und auf ñ." };
-  if (v.some(x => x.length > 4 && abstand(ohneAkzent(x), ohneAkzent(e)) <= 1)) return { stufe:"fast", grund:"Fast richtig, ein Buchstabe stimmt nicht." };
+function varianten(loesung){ return variantenRoh(loesung).map(x => x.n); }
+// Ein Teil der Antwort gegen eine Liste von Varianten: gut, akzent (nur Akzente fehlen/zu viel) oder nichts
+function treffer(e, V){
+  const exakt = V.find(x => x.n === e); if (exakt) return { art:"gut", v:exakt };
+  const ak = V.find(x => ohneAkzent(x.n) === ohneAkzent(e)); if (ak) return { art:"akzent", v:ak };
+  return null;
+}
+function tippfehler(soll, ist){
+  const a = soll.split(" "), b = ist.split(" ");
+  if (a.length !== b.length) return false;
+  const diff = a.map((w, i) => [w, b[i]]).filter(([x, y]) => x !== y);
+  if (diff.length !== 1) return false;
+  const [x, y] = diff[0];
+  if (x.length < 5 || abstand(x, y) !== 1) return false;
+  let p = 0; while (p < x.length && x[p] === y[p]) p++;
+  return p < x.length - 4;
+}
+function pruefe(eingabe, loesung, opt = {}){
+  const e = norm(eingabe);
+  // Lösungen, die nur aus Satzzeichen bestehen (Anrede mit Doppelpunkt): direkt vergleichen
+  if (!e) return [].concat(loesung).some(l => !norm(l) && l.trim() === String(eingabe).trim()) ? { stufe:"gut" } : { stufe:"fehl" };
+  const V = variantenRoh(loesung);
+  const erste = bereinigt([].concat(loesung)[0] || "");
+  const akzentErgebnis = (soll, korrekt) => {
+    const ist = e.split(" "), woerter = [...new Set(soll.split(" ").filter(w => w !== ohneAkzent(w) && !ist.includes(w)))];
+    const genau = woerter.length ? woerter.join(", ") : "";
+    if (opt.akzentStreng) return { stufe:"fast", grund:"Achte auf die Akzente und auf ñ.", korrekt };
+    if (akzentAendertBedeutung(soll)) return { stufe:"fast", grund:`Hier ändert der Akzent die Bedeutung, darum zählt er: ${soll.split(" ").filter(bedeutungsAkzent).join(", ")}.`, korrekt };
+    return { stufe:"gut", akzent:true, grund: genau ? `Achte noch auf die Schreibweise: ${genau}.` : "Achte noch auf die Akzente.", korrekt };
+  };
+  // 1. Ganze Antwort
+  let t = treffer(e, V);
+  // 2. Mehrere Alternativen in beliebiger Reihenfolge und mit beliebigem Trenner (/ , ; o oder y und)
+  if (!t && [].concat(loesung).some(l => l.includes("/"))) {
+    const teile = String(eingabe).split(/[\/,;]|\s+(?:o|u|oder|bzw\.?|und|y)\s+/i).map(norm).filter(Boolean);
+    if (teile.length >= 2) {
+      const tr = teile.map(x => treffer(x, V));
+      if (tr.every(Boolean) && new Set(tr.map(x => x.v.n)).size === tr.length) {
+        const ak = tr.filter(x => x.art === "akzent");
+        if (!ak.length) return { stufe:"gut", korrekt: erste };
+        return akzentErgebnis(ak.map(x => x.v.n).join(" "), erste);
+      }
+    }
+  }
+  if (t && t.art === "gut") {
+    // Ohne Artikel geantwortet, obwohl das Wort einen hat: richtig, mit Erinnerung an den Artikel
+    if (ART_RE.test(erste) && !ART_RE.test(e) && !erste.includes("/") && norm(erste.replace(ART_RE, "")) === e)
+      return { stufe:"gut", grund:`Merk dir das Wort mit Artikel: „${erste}“`, korrekt: erste };
+    return { stufe:"gut", korrekt: t.v.roh };
+  }
+  if (t && t.art === "akzent") return akzentErgebnis(t.v.n, t.v.roh);
+  // 3. Nur der Artikel stimmt nicht (bei kurzen Wortgruppen)
+  const ea = e.match(ART_RE);
+  if (ea) {
+    for (const v of V) {
+      const va = v.n.match(ART_RE); if (!va || v.n.split(" ").length > 4) continue;
+      const restE = e.slice(ea[0].length), restV = v.n.slice(va[0].length);
+      if (ohneAkzent(restE) !== ohneAkzent(restV) || ea[1] === va[1]) continue;
+      const [gE, dE] = ARTIKEL[ea[1]], [gV, dV] = ARTIKEL[va[1]];
+      const grund = gE === gV ? `Das Wort stimmt. Hier steht der ${dV === "b" ? "bestimmte" : "unbestimmte"} Artikel: „${v.roh}“`
+        : `Das Wort stimmt, nur der Artikel nicht: ${restV} ist ${gV === "m" ? "männlich" : "weiblich"}, also „${v.roh}“`;
+      return { stufe:"fast", grund, korrekt: v.roh };
+    }
+  }
+  // 4. Ein Tippfehler mitten in einem längeren Wort. Änderungen an der Endung (alemán/alemana, habla/hablas,
+  //    hablamos/hablemos) sind Grammatik und bleiben falsch.
+  const tipp = V.find(x => tippfehler(ohneAkzent(x.n), ohneAkzent(e)));
+  if (tipp) return { stufe:"fast", grund:"Fast richtig, ein Buchstabe stimmt nicht.", korrekt: tipp.roh };
   return { stufe:"fehl" };
 }
 
@@ -590,13 +674,47 @@ function zeige(){
   try { document.documentElement.dataset.niveau = S.einstellungen.onboarding ? aktuellesNiveau() : "A1"; } catch(_){}
   document.querySelectorAll(".blatt").forEach(x => x.remove());
   if ($("#mitlesen")) { sprechLauf++; window.speechSynthesis?.cancel(); mitlesen(null); }
-  if (!ansichtHalten) window.scrollTo(0,0);
+  if (!ansichtHalten) { merkeLage(); window.scrollTo(0,0); }
   if (!S.einstellungen.onboarding) return onboarding();
   if (Sitzung.aktiv) { leiste(false); return Sitzung.zeigen(); }
   leiste(true);
   ({ heute:seiteHeute, bibliothek:seiteBibliothek, fortschritt:seiteFortschritt, einstellungen:seiteEinstellungen })[ansicht]();
 }
-const app = (html) => { const a = $("#app"); a.classList.remove("einblenden"); a.innerHTML = html; if (ansichtHalten) return; void a.offsetWidth; a.classList.add("einblenden"); };
+/* Weicher Wechsel: Der alte Inhalt bleibt kurz als „Geist“ an seiner sichtbaren Stelle liegen und blendet aus,
+   der neue blendet sanft ein. Der neue Inhalt steht sofort im DOM, damit die Aufrufer gleich ihre Knöpfe verdrahten
+   können. Der Sitzungskopf bleibt stehen, der Fortschrittsbalken gleitet zum neuen Stand.
+   Bei „Bewegung reduzieren“ wird ohne Animation gewechselt. */
+const ruhigeBewegung = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+let geistLage = null;
+const merkeLage = () => { const a = $("#app"); if (a) { const r = a.getBoundingClientRect(); geistLage = { top:r.top, left:r.left, width:r.width }; } };
+const app = (html) => {
+  const a = $("#app");
+  a.querySelectorAll(".geist").forEach(x => x.remove());
+  const lage = geistLage; geistLage = null;
+  a.classList.remove("wechsel", "kopf-bleibt");
+  if (ansichtHalten || ruhigeBewegung() || !a.firstElementChild) {
+    a.innerHTML = html;
+    if (!ansichtHalten && !ruhigeBewegung()) { void a.offsetWidth; a.classList.add("wechsel"); }
+    return;
+  }
+  const r = lage || (() => { const b = a.getBoundingClientRect(); return { top:b.top, left:b.left, width:b.width }; })();
+  const altBalken = a.querySelector(".kopf .fortschritt-balken i")?.style.width;
+  const geist = document.createElement("div");
+  geist.className = "geist"; geist.setAttribute("aria-hidden", "true");
+  Object.assign(geist.style, { top: r.top + "px", left: r.left + "px", width: r.width + "px" });
+  while (a.firstChild) geist.appendChild(a.firstChild);
+  geist.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
+  a.innerHTML = html;
+  const neuBalken = a.querySelector(".kopf .fortschritt-balken i");
+  if (altBalken != null && neuBalken) {
+    a.classList.add("kopf-bleibt");
+    const ziel = neuBalken.style.width;
+    if (ziel !== altBalken) { neuBalken.style.width = altBalken; void neuBalken.offsetWidth; neuBalken.style.width = ziel; }
+  }
+  a.appendChild(geist);
+  void a.offsetWidth; a.classList.add("wechsel");
+  setTimeout(() => geist.remove(), 220);
+};
 const istStandalone = () => window.navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 
 /* ---------- Planung eines Tages ---------- */
@@ -953,11 +1071,11 @@ function schrittKarte(s, kopf){
   tastenAn("#ein"); $("#ein").focus();
   const pruefen = (wert) => {
     const r = wert == null ? { stufe:"fehl" } : pruefe(wert, w.es);
-    if (r.stufe === "fast" && /Akzent/.test(r.grund || "")) fehlerMerken("akzent", w.id, false);
+    if (r.akzent || (r.stufe === "fast" && /Akzent/.test(r.grund || ""))) fehlerMerken("akzent", w.id, false);
     else if (r.stufe === "gut") fehlerMerken("akzent", w.id, true);
     const vorschlag = { gut:3, fast:2, fehl:1 }[r.stufe];
     const kopfzeile = { gut:"Richtig.", fast:"Fast richtig.", fehl:"Noch nicht." }[r.stufe];
-    app(kopf + `<div class="rueck ${r.stufe}">${kopfzeile} ${esc(r.grund||"")}${wert && r.stufe!=="gut" ? `<br>Deine Antwort: <b>${esc(wert)}</b>` : ""}</div><div class="karte">${wortRueckseite(w)}</div>` + bewertenLeiste(vorschlag) + hinweis("bewerten"));
+    app(kopf + `<div class="rueck ${r.stufe}">${kopfzeile} ${esc(r.grund||"")}${wert && (r.stufe!=="gut" || r.akzent) ? `<br>Deine Antwort: <b>${esc(wert)}</b>` : ""}</div><div class="karte">${wortRueckseite(w)}</div>` + bewertenLeiste(vorschlag) + hinweis("bewerten"));
     sprich(w.es);
     document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => nachBewertung(s, +b.dataset.g));
   };
@@ -1054,23 +1172,23 @@ function schrittUebung(s, kopf){
   html += `<div id="aus"></div>`;
   app(html);
   $("#erkl-lesen")?.addEventListener("click", () => erklaerungBlatt(g));
-  const fertig = (stufe, antwort) => {
+  const fertig = (stufe, antwort, r = {}) => {
     document.querySelectorAll("#pruef,#weiss-nicht").forEach(x => x.remove());
     const satz = loesungText(u);
     const lk = $("#luecke");
     if (lk) {
       lk.className = "luecke " + stufe;
       const richtig = u.loesung[0];
-      lk.innerHTML = stufe === "gut" ? esc(antwort.trim() || richtig)
+      lk.innerHTML = stufe === "gut" ? esc(r.akzent ? r.korrekt || richtig : antwort.trim() || richtig)
         : (antwort.trim() && norm(antwort) !== norm(richtig) ? `<s>${esc(antwort.trim())}</s> ` : "") + esc(richtig);
     }
-    $("#aus").innerHTML = `<div class="rueck ${stufe}">${{gut:"Richtig.",fast:"Fast richtig.",fehl:"Noch nicht."}[stufe]}
-      ${stufe!=="gut" && antwort ? `<br>Deine Antwort: <b>${esc(antwort)}</b>` : ""}<br>Lösung: <b>${esc(satz)}</b>${u.typ === "luecke" && u.loesung.length > 1 ? `<br>Auch richtig: <b>${u.loesung.slice(1).map(esc).join(", ")}</b>` : ""}<br>${esc(u.hinweis)}</div>
+    $("#aus").innerHTML = `<div class="rueck ${stufe}">${{gut:"Richtig.",fast:"Fast richtig.",fehl:"Noch nicht."}[stufe]} ${esc(r.grund || "")}
+      ${(stufe!=="gut" || r.akzent) && antwort ? `<br>Deine Antwort: <b>${esc(antwort)}</b>` : ""}<br>Lösung: <b>${esc(satz)}</b>${u.typ === "luecke" && u.loesung.length > 1 ? `<br>Auch richtig: <b>${u.loesung.slice(1).map(esc).join(", ")}</b>` : ""}<br>${esc(u.hinweis)}</div>
       ${lautKnopf(satz)}<button class="knopf" id="ok">Weiter</button>`;
     sprich(satz);
     $("#ok").onclick = () => {
       const gut = stufe !== "fehl";
-      if (s.fehlerRef) fehlerMerken(s.fehlerRef.art, s.fehlerRef.ref, s.fehlerRef.art === "akzent" ? stufe === "gut" : gut);
+      if (s.fehlerRef) fehlerMerken(s.fehlerRef.art, s.fehlerRef.ref, s.fehlerRef.art === "akzent" ? stufe === "gut" && !r.akzent : gut);
       else if (s.test?.art === "wort") fehlerMerken("wort", s.test.ref, gut);
       else if (g.id && index().g[g.id]) fehlerMerken("grammatik", g.id, gut);
       if (s.test) { Sitzung.testErgebnis.push({ ...s.test, ok: stufe !== "fehl" }); return Sitzung.weiter(); }
@@ -1098,7 +1216,7 @@ function schrittUebung(s, kopf){
     const lk = $("#luecke");
     if (lk) ein.addEventListener("input", () => { if (!lk.classList.contains("gut") && !lk.classList.contains("fast") && !lk.classList.contains("fehl")) lk.textContent = ein.value; });
     const loes = u.loesung;
-    $("#pruef").onclick = () => { const r = pruefe(ein.value, loes); fertig(r.stufe, ein.value); };
+    $("#pruef").onclick = () => { const r = pruefe(ein.value, loes, { akzentStreng: s.fehlerRef?.art === "akzent" }); fertig(r.stufe, ein.value, r); };
     ein.addEventListener("keydown", e => { if (e.key === "Enter") $("#pruef")?.click(); });
     $("#weiss-nicht").onclick = () => fertig("fehl", "");
   }
