@@ -90,7 +90,7 @@ STOLPERFALLEN = [
         ["Soy cansado", "→ Estoy cansado. Zustand braucht estar."],
         ["Soy cuarenta años", "→ Tengo cuarenta años. Alter mit tener."],
         ["Yo gusto el café", "→ Me gusta el café. Wörtlich: Mir gefällt der Kaffee."],
-        ["Veo mi hermana", "→ Veo a mi hermana. Vor Personen als Objekt steht a."],
+        ["Veo mi hermana", "→ Veo a mi hermana. Wenn man eine bestimmte Person sieht oder trifft, steht a davor."],
         ["No veo nadie", "→ No veo a nadie. Die doppelte Verneinung ist im Spanischen richtig."],
         ["el playa, la problema", "→ la playa, el problema. Das Geschlecht passt nicht immer zur Endung."],
         ["Estoy caliente", "→ Tengo calor. »Estoy caliente« hat eine sexuelle Bedeutung."],

@@ -235,7 +235,7 @@
    "id": "k02",
    "titel": "Ankommen",
    "beschreibung": "Flughafen, Taxi, Hotel: die ersten Stunden im Land.",
-   "kultur": "Taxis am Flughafen haben meist feste Preise, die an einer Tafel aushängen. Frag trotzdem vor dem Einsteigen: »¿Cuánto cuesta al hotel?« Viele Preise im Tourismus werden in US-Dollar genannt, im Alltag zahlt man in Pesos (RD$). Klimaanlage heißt umgangssprachlich oft einfach »el aire«.",
+   "kultur": "Taxis am Flughafen haben meist feste Preise, die an einer Tafel aushängen. Frag trotzdem vor dem Einsteigen: »¿Cuánto cuesta al hotel?« (Was kostet es bis zum Hotel?) Viele Preise im Tourismus werden in US-Dollar genannt, im Alltag zahlt man in Pesos (RD$). Die Klimaanlage (»el aire acondicionado«) heißt umgangssprachlich oft einfach »el aire«.",
    "lektionen": [
     {
      "id": "k02l1",
@@ -599,7 +599,7 @@
    "id": "k04",
    "titel": "Essen und Trinken",
    "beschreibung": "Bestellen, dominikanisch essen, bezahlen.",
-   "kultur": "Mittags ist die Hauptmahlzeit, oft Reis, Bohnen, Fleisch und Salat. In vielen Restaurants sind 18 % Steuer und 10 % Service schon auf der Rechnung (»ley« oder »servicio«). Ein kleines Extra-Trinkgeld für gute Bedienung ist trotzdem üblich. Leitungswasser trinkt man nicht, man bestellt »agua de botella«.",
+   "kultur": "Mittags ist die Hauptmahlzeit, oft Reis, Bohnen, Fleisch und Salat. In vielen Restaurants sind 18 % Steuer und 10 % Service schon auf der Rechnung (als »ley« und »servicio« aufgeführt). Ein kleines Extra-Trinkgeld für gute Bedienung ist trotzdem üblich. Leitungswasser trinkt man nicht, man bestellt »agua de botella« (Wasser aus der Flasche).",
    "lektionen": [
     {
      "id": "k04l1",
@@ -1274,7 +1274,7 @@
    "id": "k08",
    "titel": "Strand und Freizeit",
    "beschreibung": "Am Strand, Ausflüge, Musik und Ausgehen.",
-   "kultur": "Alle Strände sind in der Dominikanischen Republik öffentlich, auch vor großen Hotels. Am Wochenende fahren Familien mit Musik, Essen und Kühlbox an den Strand oder Fluss. In der Bucht von Samaná kann man von etwa Januar bis März Buckelwale beobachten. Merengue und Bachata sind dominikanische Musikstile, man hört sie überall: im Colmado, im Bus, auf der Straße.",
+   "kultur": "Alle Strände sind in der Dominikanischen Republik öffentlich, auch vor großen Hotels. Am Wochenende fahren Familien mit Musik, Essen und Kühlbox an den Strand oder Fluss. In der Bucht von Samaná kann man von etwa Januar bis März Buckelwale beobachten. Merengue und Bachata sind dominikanische Musikstile, man hört sie überall: im Colmado (kleiner Eckladen), im Bus, auf der Straße.",
    "lektionen": [
     {
      "id": "k08l1",
@@ -1588,7 +1588,7 @@
    "id": "k10",
    "titel": "Probleme lösen",
    "beschreibung": "Etwas funktioniert nicht, etwas ist weg, Missverständnisse.",
-   "kultur": "Freundlichkeit und Geduld lösen in der Dominikanischen Republik fast jedes Problem schneller als Beschwerden. Ein »Perdón, tengo un problema« mit einem Lächeln wirkt Wunder. Stromausfälle (»Se fue la luz«) gehören in manchen Gegenden zum Alltag. Viele Hotels und Häuser haben Generatoren oder Inverter.",
+   "kultur": "Freundlichkeit und Geduld lösen in der Dominikanischen Republik fast jedes Problem schneller als Beschwerden. Ein »Perdón, tengo un problema« (Entschuldigung, ich habe ein Problem) mit einem Lächeln wirkt Wunder. Stromausfälle (»Se fue la luz« = der Strom ist weg) gehören in manchen Gegenden zum Alltag. Viele Hotels und Häuser haben Generatoren oder Inverter (Batteriespeicher).",
    "lektionen": [
     {
      "id": "k10l1",
@@ -16582,7 +16582,7 @@
     "es": "¿Usted es el señor Pérez?",
     "de": "Sind Sie Herr Pérez?"
    },
-   "notiz": "Verb steht in der 3. Person, wie bei »er/sie«."
+   "notiz": "Das Verb hat dieselbe Form wie bei »er/sie«: usted es."
   },
   {
    "id": "w018",
@@ -16593,7 +16593,7 @@
     "es": "Soy alemán.",
     "de": "Ich bin Deutscher."
    },
-   "notiz": "Unregelmäßig: soy, eres, es, somos, son."
+   "notiz": "Die Formen folgen keinem festen Muster (unregelmäßig): soy, eres, es, somos, son."
   },
   {
    "id": "w019",
@@ -16897,7 +16897,7 @@
     "de": "Gibt es kaltes Wasser?"
    },
    "genus": "f",
-   "notiz": "Weiblich, steht aber mit »el«, weil es mit betontem a beginnt: el agua fría."
+   "notiz": "Weiblich, steht aber mit »el«, weil es mit einem betonten a beginnt: el agua fría."
   },
   {
    "id": "w047",
@@ -16948,7 +16948,7 @@
     "es": "Tengo dos maletas.",
     "de": "Ich habe zwei Koffer."
    },
-   "notiz": "uno wird vor männlichen Nomen zu un: un taxi."
+   "notiz": "uno wird vor männlichen Hauptwörtern zu un: un taxi."
   },
   {
    "id": "w052",
@@ -17242,7 +17242,7 @@
     "es": "Tomo el autobús todos los días.",
     "de": "Ich nehme jeden Tag den Bus."
    },
-   "notiz": "Regelmäßig auf -ar."
+   "notiz": "Regelmäßig auf -ar: folgt dem Standardmuster (siehe Grammatik)."
   },
   {
    "id": "w079",
@@ -18544,7 +18544,7 @@
     "es": "¿Nos bañamos?",
     "de": "Gehen wir baden?"
    },
-   "notiz": "Reflexiv: me baño, te bañas, se baña …"
+   "notiz": "Verb mit »sich«: me baño (ich bade mich), te bañas, se baña …"
   },
   {
    "id": "w199",
@@ -18632,7 +18632,7 @@
     "es": "Tengo que comprar agua.",
     "de": "Ich muss Wasser kaufen."
    },
-   "notiz": "tener que + Infinitiv."
+   "notiz": "tener que + Grundform."
   },
   {
    "id": "w207",
@@ -18643,7 +18643,7 @@
     "es": "Mañana me levanto a las seis.",
     "de": "Morgen stehe ich um sechs auf."
    },
-   "notiz": "Reflexiv."
+   "notiz": "Verb mit »sich«: me levanto = ich stehe auf (wörtlich: ich erhebe mich)."
   },
   {
    "id": "w208",
@@ -19144,7 +19144,7 @@
     "es": "La comida es muy buena.",
     "de": "Das Essen ist sehr gut."
    },
-   "notiz": "Vor einem männlichen Nomen wird bueno zu buen: un buen día."
+   "notiz": "Vor einem männlichen Hauptwort wird bueno zu buen: un buen día."
   },
   {
    "id": "w272",
@@ -19155,7 +19155,7 @@
     "es": "Hoy hace mal tiempo.",
     "de": "Heute ist schlechtes Wetter."
    },
-   "notiz": "Vor einem männlichen Nomen wird malo zu mal: mal tiempo."
+   "notiz": "Vor einem männlichen Hauptwort wird malo zu mal: mal tiempo."
   },
   {
    "id": "w273",
@@ -19187,7 +19187,7 @@
     "es": "¿Qué es esto?",
     "de": "Was ist das?"
    },
-   "notiz": "Für eine Sache, deren Namen man nicht kennt. Kein Nomen danach."
+   "notiz": "Für eine Sache, deren Namen man nicht kennt. Kein Hauptwort danach."
   },
   {
    "id": "w276",
@@ -39715,7 +39715,7 @@
       "es",
       "usted?"
      ],
-     "hinweis": "Die Präposition de steht am Satzanfang, vor dónde."
+     "hinweis": "Das Wörtchen de (»von, aus«) steht am Satzanfang, vor dónde."
     }
    ],
    "typische_fehler": [
@@ -39734,7 +39734,7 @@
    "id": "g03",
    "titel": "Artikel und Geschlecht",
    "kurz": "der, die, ein, eine (el, la, un, una) – und woran man das Geschlecht erkennt.",
-   "erklaerung": "Jedes Nomen ist **männlich** oder **weiblich** (ein Neutrum wie »das« gibt es nicht).\n\n| | bestimmt (der, die) | unbestimmt (ein, eine) |\n|---|---|---|\n| männlich | **el** taxi | **un** taxi |\n| weiblich | **la** playa | **una** playa |\n\nFaustregeln:\n- Endung **-o** → meist männlich: *el pueblo* (das Dorf)\n- Endung **-a** → meist weiblich: *la maleta* (der Koffer)\n- Endung **-ción** → weiblich: *la habitación* (das Zimmer)\n\nDas Geschlecht im Deutschen hilft nicht: *der Strand* = **la** playa, *die Straße* = **la** calle, *das Zimmer* = **la** habitación. Darum lernst du jedes Nomen mit Artikel.\n\nAusnahmen merkst du dir einzeln, z. B. *el día* (der Tag) oder *la mano* (die Hand).",
+   "erklaerung": "Jedes Nomen (Hauptwort, z. B. »Koffer«) ist **männlich** oder **weiblich** (ein Neutrum wie »das« gibt es nicht).\n\n| | bestimmt (der, die) | unbestimmt (ein, eine) |\n|---|---|---|\n| männlich | **el** taxi | **un** taxi |\n| weiblich | **la** playa | **una** playa |\n\nFaustregeln:\n- Endung **-o** → meist männlich: *el pueblo* (das Dorf)\n- Endung **-a** → meist weiblich: *la maleta* (der Koffer)\n- Endung **-ción** → weiblich: *la habitación* (das Zimmer)\n\nDas Geschlecht im Deutschen hilft nicht: *der Strand* = **la** playa, *die Straße* = **la** calle, *das Zimmer* = **la** habitación. Darum lernst du jedes Nomen mit Artikel.\n\nAusnahmen merkst du dir einzeln, z. B. *el día* (der Tag) oder *la mano* (die Hand).",
    "beispiele": [
     {
      "es": "el aeropuerto",
@@ -39981,7 +39981,7 @@
    "id": "g06",
    "titel": "Mehrzahl",
    "kurz": "Wie aus einem Koffer zwei werden.",
-   "erklaerung": "- Endet das Wort auf **Vokal** → **-s**: *maleta → maletas*\n- Endet es auf **Konsonant** → **-es**: *hotel → hoteles*, *habitación → habitaciones* (Akzent fällt weg)\n\nDie Artikel werden mit angepasst: **el → los**, **la → las**, **un → unos**, **una → unas**.\n\nAdjektive passen sich ebenfalls an: *las maletas grandes* (die großen Koffer), *los hoteles pequeños* (die kleinen Hotels).",
+   "erklaerung": "- Endet das Wort auf einen **Vokal** (a, e, i, o, u) → **-s**: *maleta → maletas*\n- Endet es auf einen **Konsonanten** (alle anderen Buchstaben, z. B. l, n, r) → **-es**: *hotel → hoteles*, *habitación → habitaciones* (Akzent fällt weg)\n\nDie Artikel werden mit angepasst: **el → los**, **la → las**, **un → unos**, **una → unas**.\n\nAdjektive passen sich ebenfalls an: *las maletas grandes* (die großen Koffer), *los hoteles pequeños* (die kleinen Hotels).",
    "beispiele": [
     {
      "es": "las maletas",
@@ -40752,7 +40752,7 @@
       "El sábado hay una fiesta.",
       "El sábado hay fiesta."
      ],
-     "hinweis": "Wochentag mit el, ohne Präposition."
+     "hinweis": "Beim Wochentag steht el davor, aber kein Wörtchen wie »am« oder »in«."
     }
    ],
    "denkfrage": {
@@ -40808,7 +40808,7 @@
      "loesung": [
       "a"
      ],
-     "hinweis": "ir + a + Infinitiv.",
+     "hinweis": "ir + a + Grundform.",
      "de": "Wir gehen tanzen."
     },
     {
@@ -40899,7 +40899,7 @@
       "¿Puede ayudarme?",
       "¿Me puede ayudar?"
      ],
-     "hinweis": "usted → puede + Infinitiv."
+     "hinweis": "usted → puede + Grundform."
     }
    ]
   },
@@ -41178,7 +41178,7 @@
      "loesung": [
       "que"
      ],
-     "hinweis": "tener que + Infinitiv.",
+     "hinweis": "tener que + Grundform.",
      "de": "Musst du heute arbeiten?"
     },
     {
@@ -41197,7 +41197,7 @@
      "loesung": [
       "Tenemos que levantarnos a las seis."
      ],
-     "hinweis": "tenemos que + levantarnos (Pronomen hängt am Infinitiv)."
+     "hinweis": "tenemos que + levantarnos (das kleine Wort nos hängt hinten an der Grundform an)."
     }
    ]
   },
@@ -41306,7 +41306,7 @@
       "Me duele el estómago."
      ],
      "richtig": 1,
-     "hinweis": "Bei Körperteilen Artikel statt Possessiv."
+     "hinweis": "Bei Körperteilen steht der Artikel (el, la), nicht »mein« (mi)."
     },
     {
      "typ": "luecke",
@@ -41467,7 +41467,7 @@
   {
    "id": "g28",
    "titel": "»ihn«, »sie«, »es« (lo, la)",
-   "kurz": "Objekte ersetzen.",
+   "kurz": "Ein schon genanntes Wort ersetzen.",
    "erklaerung": "Um ein Nomen nicht zu wiederholen, ersetzt man es durch **lo** (männlich) oder **la** (weiblich), Mehrzahl **los / las**. Sie stehen **vor** dem Verb:\n\n- *¿Tienes la llave? – Sí, **la** tengo.* (*la llave* = der Schlüssel) – Ja, ich habe ihn.\n- *¿Dónde está mi teléfono? No **lo** encuentro.* – Ich finde es nicht.\n\nBei Grundform oder *-ando* darf es auch hinten dranhängen: *¿Me **lo** puede escribir?* = *¿Puede escribír**melo**?*\n\n**me** (mir/mich) funktioniert genauso: *¿Me ayuda?* – Helfen Sie mir?",
    "beispiele": [
     {
@@ -41519,7 +41519,7 @@
       "No encuentro lo."
      ],
      "richtig": 0,
-     "hinweis": "Vor dem konjugierten Verb."
+     "hinweis": "lo steht vor dem Verb, nicht dahinter."
     }
    ]
   },
@@ -62337,7 +62337,7 @@
     ],
     [
      "Veo mi hermana",
-     "→ Veo a mi hermana. Vor Personen als Objekt steht a."
+     "→ Veo a mi hermana. Wenn man eine bestimmte Person sieht oder trifft, steht a davor."
     ],
     [
      "No veo nadie",
