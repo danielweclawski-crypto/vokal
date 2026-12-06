@@ -213,4 +213,7 @@ WOERTER = woerter("""
 10.3 | andar | gehen / unterwegs sein | verb | Ando buscando un hostal barato. | Ich bin auf der Suche nach einem günstigen Hostel. | Vergangenheit: anduve.
 10.3 | el acento | der Akzent | nomen m | Cada país tiene su acento. | Jedes Land hat seinen Akzent.
 10.3 | la diferencia | der Unterschied | nomen f | Hay pocas diferencias entre los países. | Es gibt wenige Unterschiede zwischen den Ländern.
+8.1 | el sitio | der Platz / die Stelle | nomen m | ¿Hay sitio para tres personas? | Gibt es Platz für drei Personen?
+2.2 | el terremoto | das Erdbeben | nomen m | El terremoto destruyó varias casas. | Das Erdbeben zerstörte mehrere Häuser.
+2.2 | la oposición | die Opposition | nomen f | La oposición criticó la ley. | Die Opposition kritisierte das Gesetz.
 """)

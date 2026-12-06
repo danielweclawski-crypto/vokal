@@ -162,4 +162,12 @@ WOERTER = woerter("""
 10.3 | desenvolverse | zurechtkommen | verb | Se desenvuelve bien en cualquier situación. | Er kommt in jeder Situation gut zurecht. | me desenvuelvo.
 10.3 | el dominio del idioma | die Sprachbeherrschung | wendung | Su dominio del idioma es impresionante. | Seine Sprachbeherrschung ist beeindruckend.
 10.3 | la naturalidad | die Natürlichkeit | nomen f | Habla con total naturalidad. | Er spricht ganz natürlich.
+2.1 | el evento | die Veranstaltung | nomen m | Se canceló el evento por la lluvia. | Die Veranstaltung wurde wegen des Regens abgesagt.
+2.1 | el visado | das Visum | nomen m | Necesito renovar mi visado. | Ich muss mein Visum erneuern.
+3.1 | la caridad | die Barmherzigkeit / die Almosen | nomen f | No pedimos caridad, sino justicia. | Wir bitten nicht um Almosen, sondern um Gerechtigkeit.
+4.1 | la sesión | die Sitzung | nomen f | Se levantó la sesión a las ocho. | Die Sitzung wurde um acht Uhr geschlossen.
+10.1 | el producto | das Produkt | nomen m | Los dos productos cumplen la norma. | Beide Produkte erfüllen die Norm.
+10.1 | el récord | der Rekord | nomen m | Batió dos récords mundiales. | Er brach zwei Weltrekorde.
+10.1 | europeo / europea | europäisch | adjektiv | Cumplen los estándares europeos. | Sie erfüllen die europäischen Standards.
+10.1 | mundial | weltweit / Welt- | adjektiv | Es un récord mundial. | Es ist ein Weltrekord.
 """)
