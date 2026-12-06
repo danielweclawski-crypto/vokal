@@ -1135,10 +1135,14 @@ function schrittKarte(s, kopf){
     app(kopf + hinweis("problem") + `<div class="karte"><p class="dom" style="color:var(--fehl)">PROBLEMWORT</p>${wortRueckseite(w)}</div><button class="knopf" id="ok">Jetzt abfragen</button>`);
     $("#ok").onclick = () => { s.problemGezeigt = true; Sitzung.zeigen(); }; sprich(w.es); return;
   }
-  if (k.richtung === "e" || S.einstellungen.eingabe === "aufdecken" && k.richtung === "a") {
+  // „Heute nur aufdecken“: ein Link auf der Abrufkarte statt einer Einstellung, gilt bis Mitternacht
+  const nurAufdecken = S.aufdeckenTag === heute();
+  if (k.richtung === "e" || nurAufdecken && k.richtung === "a") {
     const vorn = k.richtung === "e" ? `<p class="oben">Was bedeutet</p><p class="es">${esc(w.es)}</p>${lautKnoepfe(w.es)}` : `<p class="oben">Auf Spanisch</p><p class="es">${esc(w.de)}</p><p class="leise klein">Wie heißt das auf Spanisch?</p>${merkVorn(w)}`;
-    app(kopf + hinweis(k.richtung === "e" ? "erkennen" : "abrufen") + `<div class="karte wort-vorn">${vorn}</div><button class="knopf" id="auf">Aufdecken</button>`);
+    app(kopf + hinweis(k.richtung === "e" ? "erkennen" : "abrufen") + `<div class="karte wort-vorn">${vorn}</div><button class="knopf" id="auf">Aufdecken</button>`
+      + (k.richtung === "a" ? `<button class="knopf text" id="tippen-wieder">Wieder eintippen</button>` : ""));
     if (k.richtung === "e") sprich(w.es);
+    $("#tippen-wieder")?.addEventListener("click", () => { delete S.aufdeckenTag; speichern(); Sitzung.zeigen(); });
     $("#auf").onclick = () => {
       app(kopf + `<div class="karte">${wortRueckseite(w)}</div><p class="leise klein">Wie gut wusstest du es?</p>` + bewertenLeiste(0) + hinweis("bewerten"));
       if (k.richtung === "a") sprich(w.es);
@@ -1149,8 +1153,10 @@ function schrittKarte(s, kopf){
   // Abrufen mit Tippen
   app(kopf + hinweis("abrufen") + `<div class="karte"><p class="es-m">${esc(w.de)}</p>${w.genus ? `<p class="leise klein">mit Artikel</p>` : ""}${merkVorn(w)}</div>
     <input class="eingabe" id="ein" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="es" placeholder="Auf Spanisch …">
-    ${tasten(w.es)}<button class="knopf" id="pruef">Prüfen</button><button class="knopf text" id="weiss-nicht">Weiß ich nicht</button>`);
+    ${tasten(w.es)}<button class="knopf" id="pruef">Prüfen</button><button class="knopf text" id="weiss-nicht">Weiß ich nicht</button>
+    <button class="knopf text klein" id="nur-aufdecken" style="margin-top:0">Heute nur aufdecken, ohne Tippen</button>`);
   tastenAn("#ein"); $("#ein").focus();
+  $("#nur-aufdecken").onclick = () => { S.aufdeckenTag = heute(); speichern(); Sitzung.zeigen(); };
   const pruefen = (wert) => {
     const r = wert == null ? { stufe:"fehl" } : pruefe(wert, w.es);
     const neu3 = r.stufe !== "fehl" && akzentLernen(wert, r.korrekt || w.es);
@@ -2489,8 +2495,6 @@ function seiteEinstellungen(){
   app(`<h1>Einstellungen</h1>
     <div class="karte"><h3>Lernzeit pro Tag</h3><div class="wahlreihe">${[5,10,20,30].map(m => `<button class="wahl ${e.minuten===m?"an":""}" data-min="${m}">${m} Min.</button>`).join("")}</div>
       <p class="klein leise">Bestimmt, wie viel Vokal für einen Tag plant (${NEU_PRO_TAG[e.minuten]} neue Wörter). Ist die Zeit um, bietet Vokal dir an der nächsten passenden Stelle an aufzuhören. Weitermachen darfst du immer, es gibt keine Strafe und keinen Zähler.</p></div>
-    <div class="karte"><h3>Abfragen auf Spanisch</h3><div class="wahlreihe"><button class="wahl ${e.eingabe==="tippen"?"an":""}" data-ein="tippen">Eintippen</button><button class="wahl ${e.eingabe==="aufdecken"?"an":""}" data-ein="aufdecken">Nur aufdecken</button></div>
-      <p class="klein leise">Eintippen trainiert das Gedächtnis stärker. Aufdecken ist praktisch unterwegs.</p></div>
     <div class="karte"><h3>Stimme</h3>${st.length ? `<select class="eingabe" id="stimme"><option value="">Automatisch (lateinamerikanisch bevorzugt)</option>${st.map(v => `<option value="${esc(v.voiceURI)}" ${e.stimme===v.voiceURI?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select>` : `<p class="leise">Keine spanische Stimme gefunden.</p>`}
       <p class="klein leise">Gerade aktiv: ${esc(stimme()?.name || "keine")} ${stimme() ? "("+esc(stimme().lang)+")" : ""}</p><button class="knopf zwei" data-sprich="Hola, ¿cómo estás? Bienvenido a la República Dominicana.">Probe hören</button></div>
     <div class="karte"><h3>Langsames Vorlesen</h3><p class="klein leise">So klingt der Knopf „Langsam“.</p><div class="wahlreihe">
@@ -2521,7 +2525,6 @@ function seiteEinstellungen(){
   document.querySelectorAll("[data-min]").forEach(b => b.onclick = () => { e.minuten = +b.dataset.min; speichern(); aktualisieren(); });
   document.querySelectorAll("[data-rspaket]").forEach(b => b.onclick = () => { const id = b.dataset.rspaket, l = e.rollenspiele = e.rollenspiele || []; const i = l.indexOf(id); if (i >= 0) l.splice(i,1); else l.push(id); speichern(); aktualisieren(); });
   document.querySelectorAll("[data-dialekt]").forEach(b => b.onclick = () => { const id = b.dataset.dialekt, l = e.dialekte = e.dialekte || []; const i = l.indexOf(id); if (i >= 0) l.splice(i,1); else l.push(id); speichern(); aktualisieren(); });
-  document.querySelectorAll("[data-ein]").forEach(b => b.onclick = () => { e.eingabe = b.dataset.ein; speichern(); aktualisieren(); });
   document.querySelectorAll("[data-langsam-stufe]").forEach(b => b.onclick = () => { e.langsam = b.dataset.langsamStufe; speichern(); aktualisieren(); });
   $("#stimme")?.addEventListener("change", ev => { e.stimme = ev.target.value; speichern(); aktualisieren(); });
   /* Das Datumsfeld wird nie neu gezeichnet: iOS setzt beim Öffnen des leeren Pickers sofort das heutige Datum,

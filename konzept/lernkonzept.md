@@ -36,7 +36,7 @@ Spanisch (mit Artikel, z. B. *la guagua*), Deutsch, Beispielsatz mit Übersetzun
 
 ### Zwei Richtungen
 - **Erkennen** (Spanisch → Deutsch): Karte aufdecken, selbst bewerten.
-- **Abrufen** (Deutsch → Spanisch): Antwort eintippen, mit Tasten für á é í ó ú ñ ¿ ¡. Kleine Fehler wie ein fehlender Akzent zählen als „fast richtig“ mit Hinweis. Wer unterwegs nicht tippen will, kann in den Einstellungen auf „aufdecken“ umstellen.
+- **Abrufen** (Deutsch → Spanisch): Antwort eintippen, mit Tasten für á é í ó ú ñ ¿ ¡. Kleine Fehler wie ein fehlender Akzent zählen als „fast richtig“ mit Hinweis. Wer unterwegs nicht tippen will, tippt auf der Karte „Heute nur aufdecken“ (gilt bis Mitternacht, seit 2026-12-06 statt einer Einstellung).
 - Abrufen wird erst freigeschaltet, wenn du ein Wort zweimal sicher erkannt hast. So überfordert die schwerere Richtung nicht am Anfang.
 
 ### Wann eine Karte wiederkommt
@@ -355,3 +355,5 @@ Grundlage: [smarte-anpassung.md](smarte-anpassung.md), Teil 4A und 4E. Ersetzt d
 - **Diktat (Hörverstehen):** Akzente zählen nie gegen die Antwort; Wörter ab Stufe 2 sind unterstrichen.
 - **Sonderzeichen-Leiste:** zeigt beim Abfragen nur die Zeichen, die in der Lösung vorkommen, und fehlt, wenn keins nötig ist. Sind alle Akzentwörter der Lösung sicher (Stufe 3), zeigt sie immer á é í ó ú ñ, damit sie nichts verrät. Beim Diktat diese sechs Zeichen, bei eigenen Sätzen die volle Leiste mit ¿ ¡. Nach der fünften Benutzung einmal der Tipp „Buchstaben gedrückt halten“. Der Aufklapper aus der Zwischenlösung ist weg.
 - **Erstkontakt:** Kurze Kästen genau dann, wenn ein Zeichen zum ersten Mal auf dem Bildschirm steht: ¿, Akzentstrich (mit „Mehr dazu“ → Aussprache „Betonung und Akzent“), ¡, ñ (→ Aussprache „ñ“). Höchstens einer pro Schritt und keiner neben einem anderen Hinweis. Die Einträge stehen in den Kursdaten (meta.erstkontakt in baue_kurs.py), jede Sprache kann eigene haben. Alle sind unter Bibliothek › Hilfe nachlesbar.
+
+- **„Nur aufdecken“** ist keine Einstellung mehr (Daniel 2026-12-06: keine weiteren Schalter). Auf jeder Abrufkarte steht leise „Heute nur aufdecken, ohne Tippen“; das gilt bis Mitternacht, „Wieder eintippen“ hebt es auf.
