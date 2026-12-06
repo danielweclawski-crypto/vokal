@@ -287,7 +287,7 @@ KAPITEL = [
                      ("Daniel", "Gracias. Perdón, ¿dónde está la salida?", "Danke. Entschuldigung, wo ist der Ausgang?"),
                      ("Beamter", "Está a la derecha.", "Rechts.")),
          "sprechen": ["Aquí está mi pasaporte.", "¿Dónde está la salida?", "Estoy de vacaciones."]},
-        {"id": "k02l2", "titel": "Mit dem Taxi zum Hotel", "grammatik": "g07", "woerter": ["w036","w051","w052","w053","w054","w055","w056","w060"],
+        {"id": "k02l2", "titel": "Mit dem Taxi zum Hotel", "grammatik": "g07", "woerter": ["w036","w051","w052","w053","w054","w055","w056","w060","w280","w281"],
          "dialog": D(("Daniel", "Buenas. Necesito un taxi al hotel Playa Bonita.", "Hallo. Ich brauche ein Taxi zum Hotel Playa Bonita."),
                      ("Taxista", "Claro. Está un poco lejos.", "Klar. Das ist ein bisschen weit."), ("Daniel", "¿Cuánto cuesta?", "Wie viel kostet es?"),
                      ("Taxista", "Cuarenta dólares.", "Vierzig Dollar."), ("Daniel", "¿Y en pesos?", "Und in Pesos?"),
