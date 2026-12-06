@@ -203,4 +203,8 @@ WOERTER = woerter("""
 10.3 | cordialmente | herzlich (Briefschluss) | adverb | Cordialmente, Ana | Herzliche Grüße, Ana
 10.3 | lamentar informarle | bedauerlicherweise mitteilen | wendung | Lamentamos informarle que el vuelo ha sido cancelado. | Leider müssen wir Ihnen mitteilen, dass der Flug gestrichen wurde.
 10.3 | el / la destinatario / destinataria | der Empfänger / die Empfängerin | nomen m/f | Escriba el nombre del destinatario. | Schreiben Sie den Namen des Empfängers.
+9.3 | el tesoro | der Schatz | nomen m | Buscaron el tesoro durante años. | Sie suchten jahrelang nach dem Schatz.
+9.3 | el espíritu | der Geist | nomen m | Cuenta la leyenda que en el lago vive un espíritu. | Der Legende nach lebt ein Geist im See.
+8.3 | el desorden | die Unordnung | nomen m | Al abrir la puerta, vi el desorden. | Als ich die Tür öffnete, sah ich die Unordnung.
+5.2 | el timbre | die Klingel | nomen m | Llamé al timbre, pero nadie abrió. | Ich klingelte, aber niemand öffnete.
 """)

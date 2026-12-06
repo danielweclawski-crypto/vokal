@@ -179,4 +179,7 @@ WOERTER = woerter("""
 10.3 | de cara a | im Hinblick auf | wendung | De cara a las elecciones, todos prometen. | Im Hinblick auf die Wahlen versprechen alle etwas.
 10.3 | con respecto a | bezüglich | wendung | Con respecto a su pregunta, … | Bezüglich Ihrer Frage …
 10.3 | so pena de | bei Strafe von | wendung | Hay que pagar antes del lunes, so pena de recargo. | Man muss vor Montag zahlen, sonst gibt es einen Zuschlag. | Sehr formell.
+3.3 | la prisión | das Gefängnis | nomen f | El autor del robo está en prisión. | Der Täter sitzt im Gefängnis.
+4.3 | enfadado / enfadada | verärgert | adjektiv | No está enfadado, solo triste. | Er ist nicht verärgert, nur traurig.
+4.1 | la fauna | die Tierwelt | nomen f | Se creó el parque para proteger la fauna. | Der Park wurde zum Schutz der Tierwelt angelegt.
 """)

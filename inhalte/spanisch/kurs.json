@@ -5103,7 +5103,9 @@
       "b1w068",
       "b1w069",
       "b1w070",
-      "b1w071"
+      "b1w071",
+      "b1w398",
+      "b1w399"
      ],
      "dialog": [
       {
@@ -6820,7 +6822,8 @@
       "b1w290",
       "b1w291",
       "b1w292",
-      "b1w293"
+      "b1w293",
+      "b1w397"
      ],
      "dialog": [
       {
@@ -8972,7 +8975,8 @@
       "b2w182",
       "b2w183",
       "b2w184",
-      "b2w185"
+      "b2w185",
+      "b2w393"
      ],
      "dialog": [
       {
@@ -9927,7 +9931,8 @@
       "b2w310",
       "b2w311",
       "b2w312",
-      "b2w313"
+      "b2w313",
+      "b2w392"
      ],
      "dialog": [
       {
@@ -10229,7 +10234,9 @@
       "b2w349",
       "b2w350",
       "b2w351",
-      "b2w352"
+      "b2w352",
+      "b2w390",
+      "b2w391"
      ],
      "dialog": [
       {
@@ -11387,7 +11394,8 @@
       "c1w101",
       "c1w102",
       "c1w103",
-      "c1w104"
+      "c1w104",
+      "c1w341"
      ],
      "dialog": [
       {
@@ -11543,7 +11551,8 @@
       "c1w113",
       "c1w114",
       "c1w115",
-      "c1w116"
+      "c1w116",
+      "c1w343"
      ],
      "dialog": [
       {
@@ -11675,7 +11684,8 @@
       "c1w136",
       "c1w137",
       "c1w138",
-      "c1w139"
+      "c1w139",
+      "c1w342"
      ],
      "dialog": [
       {
@@ -13873,7 +13883,9 @@
       "c2w037",
       "c2w038",
       "c2w039",
-      "c2w040"
+      "c2w040",
+      "c2w301",
+      "c2w302"
      ],
      "dialog": [
       {
@@ -14156,7 +14168,8 @@
       "c2w067",
       "c2w068",
       "c2w069",
-      "c2w070"
+      "c2w070",
+      "c2w303"
      ],
      "dialog": [
       {
@@ -14438,7 +14451,8 @@
       "c2w097",
       "c2w098",
       "c2w099",
-      "c2w100"
+      "c2w100",
+      "c2w304"
      ],
      "dialog": [
       {
@@ -16143,7 +16157,11 @@
       "c2w277",
       "c2w278",
       "c2w279",
-      "c2w280"
+      "c2w280",
+      "c2w305",
+      "c2w306",
+      "c2w307",
+      "c2w308"
      ],
      "dialog": [
       {
@@ -28813,6 +28831,39 @@
    "id": "b1w396"
   },
   {
+   "es": "el sitio",
+   "de": "der Platz / die Stelle",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Hay sitio para tres personas?",
+    "de": "Gibt es Platz für drei Personen?"
+   },
+   "genus": "m",
+   "id": "b1w397"
+  },
+  {
+   "es": "el terremoto",
+   "de": "das Erdbeben",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El terremoto destruyó varias casas.",
+    "de": "Das Erdbeben zerstörte mehrere Häuser."
+   },
+   "genus": "m",
+   "id": "b1w398"
+  },
+  {
+   "es": "la oposición",
+   "de": "die Opposition",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "La oposición criticó la ley.",
+    "de": "Die Opposition kritisierte das Gesetz."
+   },
+   "genus": "f",
+   "id": "b1w399"
+  },
+  {
    "es": "el logro",
    "de": "die Leistung / der Erfolg",
    "wortart": "nomen",
@@ -32902,6 +32953,50 @@
    "id": "b2w389"
   },
   {
+   "es": "el tesoro",
+   "de": "der Schatz",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Buscaron el tesoro durante años.",
+    "de": "Sie suchten jahrelang nach dem Schatz."
+   },
+   "genus": "m",
+   "id": "b2w390"
+  },
+  {
+   "es": "el espíritu",
+   "de": "der Geist",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Cuenta la leyenda que en el lago vive un espíritu.",
+    "de": "Der Legende nach lebt ein Geist im See."
+   },
+   "genus": "m",
+   "id": "b2w391"
+  },
+  {
+   "es": "el desorden",
+   "de": "die Unordnung",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Al abrir la puerta, vi el desorden.",
+    "de": "Als ich die Tür öffnete, sah ich die Unordnung."
+   },
+   "genus": "m",
+   "id": "b2w392"
+  },
+  {
+   "es": "el timbre",
+   "de": "die Klingel",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Llamé al timbre, pero nadie abrió.",
+    "de": "Ich klingelte, aber niemand öffnete."
+   },
+   "genus": "m",
+   "id": "b2w393"
+  },
+  {
    "es": "la lengua materna",
    "de": "die Muttersprache",
    "wortart": "wendung",
@@ -36441,6 +36536,38 @@
    "id": "c1w340"
   },
   {
+   "es": "la prisión",
+   "de": "das Gefängnis",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El autor del robo está en prisión.",
+    "de": "Der Täter sitzt im Gefängnis."
+   },
+   "genus": "f",
+   "id": "c1w341"
+  },
+  {
+   "es": "enfadado / enfadada",
+   "de": "verärgert",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "No está enfadado, solo triste.",
+    "de": "Er ist nicht verärgert, nur traurig."
+   },
+   "id": "c1w342"
+  },
+  {
+   "es": "la fauna",
+   "de": "die Tierwelt",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Se creó el parque para proteger la fauna.",
+    "de": "Der Park wurde zum Schutz der Tierwelt angelegt."
+   },
+   "genus": "f",
+   "id": "c1w343"
+  },
+  {
    "es": "la insinuación",
    "de": "die Andeutung",
    "wortart": "nomen",
@@ -39610,6 +39737,92 @@
    },
    "genus": "f",
    "id": "c2w300"
+  },
+  {
+   "es": "el evento",
+   "de": "die Veranstaltung",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Se canceló el evento por la lluvia.",
+    "de": "Die Veranstaltung wurde wegen des Regens abgesagt."
+   },
+   "genus": "m",
+   "id": "c2w301"
+  },
+  {
+   "es": "el visado",
+   "de": "das Visum",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Necesito renovar mi visado.",
+    "de": "Ich muss mein Visum erneuern."
+   },
+   "genus": "m",
+   "id": "c2w302"
+  },
+  {
+   "es": "la caridad",
+   "de": "die Barmherzigkeit / die Almosen",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "No pedimos caridad, sino justicia.",
+    "de": "Wir bitten nicht um Almosen, sondern um Gerechtigkeit."
+   },
+   "genus": "f",
+   "id": "c2w303"
+  },
+  {
+   "es": "la sesión",
+   "de": "die Sitzung",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Se levantó la sesión a las ocho.",
+    "de": "Die Sitzung wurde um acht Uhr geschlossen."
+   },
+   "genus": "f",
+   "id": "c2w304"
+  },
+  {
+   "es": "el producto",
+   "de": "das Produkt",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Los dos productos cumplen la norma.",
+    "de": "Beide Produkte erfüllen die Norm."
+   },
+   "genus": "m",
+   "id": "c2w305"
+  },
+  {
+   "es": "el récord",
+   "de": "der Rekord",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Batió dos récords mundiales.",
+    "de": "Er brach zwei Weltrekorde."
+   },
+   "genus": "m",
+   "id": "c2w306"
+  },
+  {
+   "es": "europeo / europea",
+   "de": "europäisch",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "Cumplen los estándares europeos.",
+    "de": "Sie erfüllen die europäischen Standards."
+   },
+   "id": "c2w307"
+  },
+  {
+   "es": "mundial",
+   "de": "weltweit / Welt-",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "Es un récord mundial.",
+    "de": "Es ist ein Weltrekord."
+   },
+   "id": "c2w308"
   }
  ],
  "grammatik": [
