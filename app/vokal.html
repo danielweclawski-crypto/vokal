@@ -118,6 +118,7 @@ p{margin:0 0 .9em}
 .luecke s{color:var(--fehl);opacity:.8;font-size:.85em}
 .eingabe:focus{border-color:var(--ak);box-shadow:0 0 0 4px var(--ak2)}
 .tasten{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.hilfe-zeile{letter-spacing:.22em;margin:.6em 0 0;color:var(--tx2)}
 .akz{color:var(--warm);font-weight:600;text-decoration:underline dotted;text-underline-offset:3px}
 .erstkontakt .es-m{display:inline}
 .tasten button{min-width:44px;min-height:44px;padding:8px 10px;border-radius:var(--r-mini);border:0;background:var(--fl);box-shadow:var(--schatten);font-size:1.1rem;font-family:var(--serif)}
@@ -630,11 +631,11 @@ function pruefe(eingabe, loesung, opt = {}){
     if (opt.akzentStreng) return { stufe:"fast", akzentFehler:true, grund:"Achte auf die Akzente und auf ñ.", korrekt };
     const stufe = modus === "still" ? 1 : modus === "hinweis" ? 2 : modus === "genau" ? 3 : woerter.length ? Math.max(...woerter.map(akzentStufe)) : 2;
     const paare = bedeutung.map(akzentPaarText).join("; ");
-    if (stufe === 1) return { stufe:"gut", akzentStill:true, akzentStufe:1, korrekt,
+    if (stufe === 1) return { stufe:"gut", art:"akzent", akzentStill:true, akzentStufe:1, korrekt,
       grund: bedeutung.length ? `Übrigens: ${paare}.` : "" };
-    if (stufe === 2) return { stufe:"gut", akzent:true, akzentStufe:2, korrekt,
+    if (stufe === 2) return { stufe:"gut", art:"akzent", akzent:true, akzentStufe:2, korrekt,
       grund: genau ? `Mit Akzent: ${genau}.${bedeutung.length ? ` (${paare}.)` : ""}` : "Achte noch auf die Schreibweise." };
-    return { stufe:"fast", akzentFehler:true, akzentStufe:3, korrekt,
+    return { stufe:"fast", art:"akzent", akzentFehler:true, akzentStufe:3, korrekt,
       grund: bedeutung.length ? `Hier ändert der Akzent die Bedeutung: ${paare}.` : `Hier fehlt der Akzent, den du sonst setzt: ${genau}.` };
   };
   // 1. Ganze Antwort
@@ -654,7 +655,7 @@ function pruefe(eingabe, loesung, opt = {}){
   if (t && t.art === "gut") {
     // Ohne Artikel geantwortet, obwohl das Wort einen hat: richtig, mit Erinnerung an den Artikel
     if (ART_RE.test(erste) && !ART_RE.test(e) && !erste.includes("/") && norm(erste.replace(ART_RE, "")) === e)
-      return { stufe:"gut", grund:`Merk dir das Wort mit Artikel: „${erste}“`, korrekt: erste };
+      return { stufe:"gut", art:"artikelFehlt", grund:`Merk dir das Wort mit Artikel: „${erste}“`, korrekt: erste };
     return { stufe:"gut", korrekt: t.v.roh };
   }
   if (t && t.art === "akzent") return akzentErgebnis(t.v.n, t.v.roh);
@@ -668,13 +669,13 @@ function pruefe(eingabe, loesung, opt = {}){
       const [gE, dE] = ARTIKEL[ea[1]], [gV, dV] = ARTIKEL[va[1]];
       const grund = gE === gV ? `Das Wort stimmt. Hier steht der ${dV === "b" ? "bestimmte" : "unbestimmte"} Artikel: „${v.roh}“`
         : `Das Wort stimmt, nur der Artikel nicht: ${restV} ist ${gV === "m" ? "männlich" : "weiblich"}, also „${v.roh}“`;
-      return { stufe:"fast", grund, korrekt: v.roh };
+      return { stufe:"fast", art:"artikel", grund, korrekt: v.roh };
     }
   }
   // 4. Ein Tippfehler mitten in einem längeren Wort. Änderungen an der Endung (alemán/alemana, habla/hablas,
   //    hablamos/hablemos) sind Grammatik und bleiben falsch.
   const tipp = V.find(x => tippfehler(ohneAkzent(x.n), ohneAkzent(e)));
-  if (tipp) return { stufe:"fast", grund:"Fast richtig, ein Buchstabe stimmt nicht.", korrekt: tipp.roh };
+  if (tipp) return { stufe:"fast", art:"tipp", grund:"Fast richtig, ein Buchstabe stimmt nicht.", korrekt: tipp.roh };
   return { stufe:"fehl" };
 }
 
@@ -1082,8 +1083,31 @@ function fehlerUebenSchritte(eintraege){
 }
 function fehlerUeben(eintraege){ const sch = fehlerUebenSchritte(eintraege); if (sch.length) Sitzung.start([...sch, { typ:"abschluss" }], ansicht); }
 
+/* Muster-Auge (4F): Fehlerarten einer Sitzung zählen. Kommt dieselbe Art dreimal vor (bei einem Grammatikthema
+   zweimal), bietet der Abschluss eine kurze Runde nur dazu an, mit Erklärung vorab. Tippfehler zählen nicht. */
+function musterMerken(art, ref){
+  if (!Sitzung.aktiv || !Sitzung.stat || !art) return;
+  const m = Sitzung.stat.muster || (Sitzung.stat.muster = {}), e = m[art] || (m[art] = { n:0, refs:[] });
+  e.n++; if (ref != null && !e.refs.includes(ref)) e.refs.push(ref);
+}
+function musterAngebot(){
+  if (Sitzung.stat?.keinMuster) return null;
+  const m = Sitzung.stat?.muster || {}, ix = index();
+  const g = Object.entries(m).filter(([a, e]) => a.startsWith("g:") && e.n >= 2 && ix.g[a.slice(2)]).sort((a, b) => b[1].n - a[1].n)[0];
+  if (g) { const gid = g[0].slice(2); return { text:`Bei „${ix.g[gid].titel}“ hat es heute ${g[1].n}-mal gehakt.`, schritte: fehlerUebenSchritte([{ art:"grammatik", ref:gid }]) }; }
+  const art = (m.artikel?.n || 0) + (m.artikelFehlt?.n || 0) >= 3 ? "artikel" : (m.akzent?.n || 0) >= 3 ? "akzent" : null;
+  if (!art) return null;
+  const refs = [...new Set([...(m[art]?.refs || []), ...(art === "artikel" ? m.artikelFehlt?.refs || [] : [])])].filter(id => ix.w[id]).slice(0, 6);
+  if (!refs.length) return null;
+  const schritte = [];
+  const artG = (K().grammatik || []).find(x => /Artikel/.test(x.titel) && ix.g[x.id]);
+  if (art === "artikel" && artG) schritte.push({ typ:"erklaerung", gid:artG.id });
+  schritte.push(...fehlerUebenSchritte(refs.map(ref => ({ art: art === "akzent" ? "akzent" : "wort", ref }))));
+  return { text: art === "artikel" ? "Heute hat öfter der Artikel gefehlt oder nicht gepasst (el/la)." : "Heute haben öfter Akzente gefehlt, bei Wörtern, die du eigentlich schon mit Akzent kannst.", schritte };
+}
 function nachBewertung(s, g){
   if (s.id.startsWith("w:")) fehlerMerken("wort", s.id.split(":")[1], g >= 2);
+  if (s.id.endsWith(":a")) { const h = KS().haengt || (KS().haengt = {}); if (g === 1) h[s.id] = (h[s.id] || 0) + 1; else delete h[s.id]; }
   const c = bewerte(s.id, g);
   if (s.erstmals) { KS().eingefuehrt[s.id.split(":")[1]] = 1; }
   Sitzung.stat.wdh++; if (g >= 3) Sitzung.stat.richtig++;
@@ -1150,11 +1174,21 @@ function schrittKarte(s, kopf){
     };
     return;
   }
+  // Hängt ein Wort (zweimal hintereinander nicht gewusst), kommt es einmal als Auswahl aus drei (4B)
+  const ks = KS();
+  if (k.richtung === "a" && !w.eigen && (ks.haengt?.[s.id] || 0) >= 2 && !s.wieder) return schrittAuswahlKarte(s, kopf, w);
   // Abrufen mit Tippen
-  app(kopf + hinweis("abrufen") + `<div class="karte"><p class="es-m">${esc(w.de)}</p>${w.genus ? `<p class="leise klein">mit Artikel</p>` : ""}${merkVorn(w)}</div>
+  app(kopf + hinweis("abrufen") + `<div class="karte"><p class="es-m">${esc(w.de)}</p>${w.genus ? `<p class="leise klein">mit Artikel</p>` : ""}${merkVorn(w)}<p class="es-m hilfe-zeile" id="hilfe-zeile" hidden></p></div>
     <input class="eingabe" id="ein" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="es" placeholder="Auf Spanisch …">
-    ${tasten(w.es)}<button class="knopf" id="pruef">Prüfen</button><button class="knopf text" id="weiss-nicht">Weiß ich nicht</button>
+    ${tasten(w.es)}<button class="knopf" id="pruef">Prüfen</button><div class="reihe"><button class="knopf zwei" id="hilfe-knopf">Kleine Hilfe</button><button class="knopf text" id="weiss-nicht">Weiß ich nicht</button></div>
     <button class="knopf text klein" id="nur-aufdecken" style="margin-top:0">Heute nur aufdecken, ohne Tippen</button>`);
+  let hilfe = 0;
+  $("#hilfe-knopf").onclick = () => {
+    hilfe++;
+    if (hilfe >= 3) return pruefen(null);
+    const z = $("#hilfe-zeile"); z.hidden = false; z.textContent = hilfeMaske(w.es, hilfe);
+    $("#hilfe-knopf").textContent = hilfe === 1 ? "Mehr Hilfe" : "Lösung zeigen"; $("#ein").focus();
+  };
   tastenAn("#ein"); $("#ein").focus();
   $("#nur-aufdecken").onclick = () => { S.aufdeckenTag = heute(); speichern(); Sitzung.zeigen(); };
   const pruefen = (wert) => {
@@ -1163,8 +1197,11 @@ function schrittKarte(s, kopf){
     if (r.akzentFehler || r.akzentStufe === 2) fehlerMerken("akzent", w.id, false);
     else if (r.stufe === "gut") fehlerMerken("akzent", w.id, true);
     if (neu3) r.grund = ((r.grund || "") + " " + AKZENT_STUFE3_TEXT).trim();
-    const vorschlag = { gut:3, fast:2, fehl:1 }[r.stufe];
+    if (r.art && r.art !== "tipp" && (r.art !== "akzent" || r.akzentStufe === 3)) musterMerken(r.art, w.id);
+    // Mit Hilfe gewusst zählt als „Mühsam“ (4B)
+    const vorschlag = r.stufe === "gut" && hilfe ? 2 : { gut:3, fast:2, fehl:1 }[r.stufe];
     const kopfzeile = { gut:"Richtig.", fast:"Fast richtig.", fehl:"Noch nicht." }[r.stufe];
+    if (r.stufe === "gut" && hilfe) r.grund = ((r.grund || "") + " Mit Hilfe gewusst, darum schlägt Vokal „Mühsam“ vor.").trim();
     app(kopf + `<div class="rueck ${r.stufe}">${kopfzeile} ${esc(r.grund||"")}${wert && (r.stufe!=="gut" || r.akzent) && !r.akzentStill ? `<br>Deine Antwort: <b>${esc(wert)}</b>` : ""}</div><div class="karte">${wortRueckseite(w, r.akzentStill)}</div>` + bewertenLeiste(vorschlag) + hinweis("bewerten"));
     sprich(w.es);
     document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => nachBewertung(s, +b.dataset.g));
@@ -1173,6 +1210,31 @@ function schrittKarte(s, kopf){
   $("#pruef").onclick = () => pruefen(eingabe.value);
   eingabe.addEventListener("keydown", e => { if (e.key === "Enter") pruefen(eingabe.value); });
   $("#weiss-nicht").onclick = () => pruefen(null);
+}
+/* Hilfe-Leiter beim Tippen (4B): 1. Artikel, erster Buchstabe und Länge, 2. jeder zweite Buchstabe, 3. Lösung. */
+function hilfeMaske(loesung, stufe){
+  const t = bereinigt(String(loesung).split(" / ")[0]);
+  const art = (t.match(ART_RE) || [""])[0], rest = t.slice(art.length);
+  let i = 0;
+  return art + rest.replace(/[^\s¿?¡!.,]/g, z => { const n = i++; return n === 0 || (stufe >= 2 && n % 2 === 0) ? z : "_"; });
+}
+function schrittAuswahlKarte(s, kopf, w){
+  const ix = index(), ks = KS();
+  const art = x => (x.es.match(ART_RE) || [""])[0] ? 1 : 0;
+  const pool = mischen(Object.keys(ks.eingefuehrt || {}).map(id => ix.w[id]).filter(x => x && x.id !== w.id && art(x) === art(w) && x.es !== w.es));
+  const andere = (pool.length >= 2 ? pool : mischen(E().woerter.filter(x => x.id !== w.id && art(x) === art(w)))).slice(0, 2);
+  const optionen = mischen([w.es, ...andere.map(x => x.es)]);
+  ks.haengt[s.id] = 0; speichern();
+  app(kopf + `<p class="oben">Auf Spanisch</p><div class="karte"><p class="es-m">${esc(w.de)}</p><p class="leise klein">Dieses Wort hat zuletzt zweimal gehakt. Heute einmal zur Auswahl, beim nächsten Mal wieder getippt.</p></div>`
+    + optionen.map((o, i) => `<button class="wahl" data-o="${i}">${esc(o)}</button>`).join("") + `<div id="aus"></div>`);
+  document.querySelectorAll("[data-o]").forEach(b => b.onclick = () => {
+    const ok = optionen[+b.dataset.o] === w.es;
+    document.querySelectorAll("[data-o]").forEach(x => { x.disabled = true; if (optionen[+x.dataset.o] === w.es) x.classList.add("richtig"); });
+    if (!ok) b.classList.add("falsch");
+    $("#aus").innerHTML = `<div class="karte">${wortRueckseite(w)}</div>` + bewertenLeiste(ok ? 2 : 1);
+    sprich(w.es);
+    document.querySelectorAll("[data-g]").forEach(x => x.onclick = () => nachBewertung(s, +x.dataset.g));
+  });
 }
 /* Sonderzeichen-Leiste (4A): Beim Abfragen zeigt sie nur die Zeichen, die in der Lösung vorkommen; braucht die
    Antwort keins, gibt es keine Leiste. Sind alle Akzentwörter der Lösung schon sicher (Stufe 3), zeigt sie immer
@@ -1330,6 +1392,7 @@ function schrittUebung(s, kopf){
     $("#pruef").onclick = () => {
       const r = pruefe(ein.value, loes, { akzentStreng: s.fehlerRef?.art === "akzent" });
       if (r.stufe !== "fehl" && akzentLernen(ein.value, r.korrekt || bereinigt([].concat(loes)[0] || ""))) r.grund = ((r.grund || "") + " " + AKZENT_STUFE3_TEXT).trim();
+      if (r.stufe === "fehl" && g.id && index().g[g.id] && !s.test) musterMerken("g:" + g.id);
       fertig(r.stufe, ein.value, r);
     };
     ein.addEventListener("keydown", e => { if (e.key === "Enter") $("#pruef")?.click(); });
@@ -2051,9 +2114,12 @@ function schrittAbschluss(s, kopf){
   if (st.wdh) teile.push(`${st.wdh} Abfragen, davon ${st.richtig} sicher gewusst`);
   st.grammatik.forEach(g => teile.push(`Grammatik: ${ix.g[g].titel}`));
   st.lektionen.forEach(l => teile.push(`Lektion abgeschlossen: ${ix.l[l].titel}`));
+  const angebot = Sitzung.zurueck === "heute" ? musterAngebot() : null;
   app(`<h1>Für heute</h1><div class="karte">${teile.length ? teile.map(t => `<div class="zeile">${esc(t)}</div>`).join("") : "<p>Danke fürs Üben.</p>"}</div>
+    ${angebot ? `<div class="karte"><p class="oben">Kurz nachschärfen?</p><p class="klein" style="margin:.2em 0 .8em">${esc(angebot.text)} Magst du dazu noch eine kurze Runde machen? Etwa zwei Minuten, ohne Einfluss auf die Wiederholungen.</p><button class="knopf zwei" id="muster">Ja, kurz üben</button></div>` : ""}
     <p class="leise">Bis morgen fällig: ${morgen} Karten.</p><button class="knopf" id="ok">Fertig</button>`);
   $("#ok").onclick = () => Sitzung.ende();
+  $("#muster")?.addEventListener("click", () => { Sitzung.zeitBuchen(); Sitzung.start([...angebot.schritte, { typ:"abschluss" }], "heute"); Sitzung.stat.keinMuster = true; });
 }
 
 /* ---------- Bibliothek ---------- */
