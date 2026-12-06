@@ -383,3 +383,10 @@ Anlass: Daniel las „ser – wer und was man ist“ und wusste nicht, was *ser*
 - **Grundform erklärt:** Beim ersten Verb (g02) erklärt Vokal, was die Grundform (Infinitiv) ist und dass sich das Verb im Satz nach der Person ändert. Bei den -ar-Verben (g08) wird daran erinnert.
 - **Lektionstitel** enthalten keine unerklärten spanischen Wörter („Im einfachen Lokal bestellen“ statt „Im Comedor bestellen“).
 - Gilt für alle künftigen Inhalte; A2–C2 dürfen spanische Fachbegriffe voraussetzen, die in A1 eingeführt wurden.
+
+## 50. „Weiter“ beim Sprechen erst nach einem Versuch (2026-12-06, Daniels Frage)
+
+Daniel konnte in der Sprechübung „Weiter“ tippen, ohne etwas gesprochen zu haben. Das war aus Abschnitt 15 so übrig geblieben (nichts erzwingen), passt aber nicht zur automatischen Rückmeldung aus Abschnitt 19.
+
+- **„Weiter“ ist erst aktiv, wenn das Feld Text enthält** (diktiert oder getippt). Ein Versuch genügt, er muss nicht richtig sein.
+- **„Diesmal überspringen“** (kleiner Link darunter) geht immer, ohne Wertung und ohne Eintrag im Fehlerprofil. So hängt niemand fest, wenn das Diktat nicht klappt.
