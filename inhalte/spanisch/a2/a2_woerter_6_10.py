@@ -67,7 +67,7 @@ WOERTER = woerter("""
 7.1 | el árbol | der Baum | nomen m | Descansamos debajo de un árbol. | Wir haben uns unter einem Baum ausgeruht.
 7.1 | la flor | die Blume / die Blüte | nomen f | El jardín tiene flores de muchos colores. | Der Garten hat Blumen in vielen Farben.
 7.1 | el pájaro | der Vogel | nomen m | Por la mañana se oyen muchos pájaros. | Morgens hört man viele Vögel.
-7.1 | la tortuga | die Schildkröte | nomen f | Vimos tortugas en la playa. | Wir haben Schildkröten am Strand gesehen.
+5.2 | la tortuga | die Schildkröte | nomen f | Vimos tortugas en la playa. | Wir haben Schildkröten am Strand gesehen.
 7.1 | la naturaleza | die Natur | nomen f | Me encanta estar en la naturaleza. | Ich bin sehr gern in der Natur.
 7.1 | pedir | bitten / bestellen / verlangen | verb | Pedí un mapa en la entrada. | Ich habe am Eingang um eine Karte gebeten. | Stammwechsel e→i: pido. Vergangenheit: pidió.
 7.1 | dormir | schlafen | verb | Anoche dormí muy mal. | Letzte Nacht habe ich sehr schlecht geschlafen. | Stammwechsel o→ue: duermo. Vergangenheit: durmió.
@@ -103,7 +103,7 @@ WOERTER = woerter("""
 7.3 | el mapa | die (Land-)Karte | nomen m | ¿Me da un mapa del parque? | Geben Sie mir eine Karte des Parks? | Männlich trotz -a.
 7.3 | el barco | das Boot / das Schiff | nomen m | Fuimos a la isla en barco. | Wir sind mit dem Boot zur Insel gefahren.
 7.3 | el chaleco salvavidas | die Schwimmweste | nomen m | En el barco hay que llevar chaleco salvavidas. | Im Boot muss man eine Schwimmweste tragen.
-7.3 | el museo | das Museum | nomen m | El museo está en la plaza principal. | Das Museum liegt am Hauptplatz.
+4.2 | el museo | das Museum | nomen m | El museo está en la plaza principal. | Das Museum liegt am Hauptplatz.
 
 # Kapitel 8: Alltag und Arbeit
 8.1 | despertarse | aufwachen | verb | Me despierto a las seis. | Ich wache um sechs auf. | Stammwechsel e→ie: me despierto.
@@ -133,7 +133,7 @@ WOERTER = woerter("""
 8.2 | leer | lesen | verb | Me gusta leer antes de dormir. | Ich lese gern vor dem Schlafen.
 8.2 | el libro | das Buch | nomen m | Estoy leyendo un libro en español. | Ich lese gerade ein Buch auf Spanisch.
 8.2 | ver | sehen / anschauen | verb | ¿Ves la playa desde tu habitación? | Siehst du den Strand von deinem Zimmer aus? | Unregelmäßig: veo. ver la tele = fernsehen.
-8.2 | la película | der Film | nomen f | Anoche vimos una película mexicana. | Gestern Abend haben wir einen mexikanischen Film gesehen.
+7.1 | la película | der Film | nomen f | Anoche vimos una película mexicana. | Gestern Abend haben wir einen mexikanischen Film gesehen.
 8.2 | la serie | die Serie | nomen f | Veo series en español con subtítulos. | Ich schaue Serien auf Spanisch mit Untertiteln.
 8.2 | el tiempo libre | die Freizeit | nomen m | ¿Qué haces en tu tiempo libre? | Was machst du in deiner Freizeit?
 8.2 | el cine | das Kino | nomen m | El cine está en el centro comercial. | Das Kino ist im Einkaufszentrum.
@@ -171,7 +171,7 @@ WOERTER = woerter("""
 9.1 | para | für / um zu / nach (Ziel) | praeposition | Este dinero es para el taxi. | Dieses Geld ist für das Taxi.
 9.1 | enviar | schicken / senden | verb | Quiero enviar dinero a Alemania. | Ich möchte Geld nach Deutschland schicken. | ich schicke: envío (mit Akzent).
 9.1 | el correo | die Post | nomen m | ¿Dónde está la oficina de correos? | Wo ist das Postamt?
-9.2 | el celular | das Handy | nomen m | Se me olvidó el celular en el taxi. | Ich habe das Handy im Taxi vergessen. | In Spanien: el móvil.
+5.2 | el celular | das Handy | nomen m | Se me olvidó el celular en el taxi. | Ich habe das Handy im Taxi vergessen. | In Spanien: el móvil.
 9.2 | el cargador | das Ladegerät | nomen m | ¿Me prestas tu cargador? | Leihst du mir dein Ladegerät?
 9.2 | cargar | (auf)laden | verb | Tengo que cargar el celular. | Ich muss das Handy aufladen.
 9.2 | la batería | der Akku / die Batterie | nomen f | Me queda poca batería. | Mein Akku ist fast leer.
@@ -182,7 +182,7 @@ WOERTER = woerter("""
 9.2 | la contraseña | das Passwort | nomen f | ¿Cuál es la contraseña del wifi? | Wie lautet das WLAN-Passwort? | In Lateinamerika auch: la clave.
 9.2 | la señal | das Signal / der Empfang | nomen f | Aquí no hay señal. | Hier gibt es keinen Empfang.
 9.2 | descargar | herunterladen | verb | Si descargas el mapa, funciona sin internet. | Wenn du die Karte herunterlädst, funktioniert sie ohne Internet.
-9.2 | el mensaje | die Nachricht | nomen m | Te escribo un mensaje cuando llegue. | Ich schreibe dir eine Nachricht, wenn ich ankomme. | Die Form llegue lernst du in B1.
+5.2 | el mensaje | die Nachricht | nomen m | Te escribo un mensaje cuando llegue. | Ich schreibe dir eine Nachricht, wenn ich ankomme. | Die Form llegue lernst du in B1.
 9.2 | mandar | schicken | verb | Mándame la dirección por mensaje. | Schick mir die Adresse per Nachricht.
 9.2 | la aplicación | die App | nomen f | Pedimos el taxi con una aplicación. | Wir bestellen das Taxi per App. | Kurz: la app.
 9.2 | funcionar | funktionieren | verb | Si el wifi no funciona, llama a la recepción. | Wenn das WLAN nicht geht, ruf die Rezeption an.

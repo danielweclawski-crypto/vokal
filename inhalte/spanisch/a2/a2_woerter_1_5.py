@@ -83,8 +83,8 @@ WOERTER = woerter("""
 2.2 | la ventana | das Fenster | nomen f | ¿Puedo abrir la ventana? | Darf ich das Fenster öffnen?
 2.2 | la puerta | die Tür | nomen f | La puerta del balcón no cierra. | Die Balkontür schließt nicht.
 2.3 | el vecino / la vecina | der Nachbar / die Nachbarin | nomen m/f | Nuestra vecina es muy amable. | Unsere Nachbarin ist sehr freundlich.
-2.3 | el ruido | der Lärm / das Geräusch | nomen m | Por la noche hay mucho ruido en la calle. | Nachts ist auf der Straße viel Lärm.
-2.3 | el barrio | das Viertel / die Gegend | nomen m | Es el barrio más tranquilo de la ciudad. | Es ist das ruhigste Viertel der Stadt.
+2.1 | el ruido | der Lärm / das Geräusch | nomen m | Por la noche hay mucho ruido en la calle. | Nachts ist auf der Straße viel Lärm.
+2.1 | el barrio | das Viertel / die Gegend | nomen m | Es el barrio más tranquilo de la ciudad. | Es ist das ruhigste Viertel der Stadt.
 2.3 | la esquina | die (Straßen-)Ecke | nomen f | Hay una tienda en la esquina. | An der Ecke gibt es einen Laden.
 2.3 | el supermercado | der Supermarkt | nomen m | El supermercado más cercano está a dos cuadras. | Der nächste Supermarkt ist zwei Blocks entfernt.
 2.3 | la panadería | die Bäckerei | nomen f | La panadería abre a las seis. | Die Bäckerei öffnet um sechs.

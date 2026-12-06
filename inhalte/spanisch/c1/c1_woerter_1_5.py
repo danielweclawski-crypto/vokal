@@ -130,7 +130,7 @@ WOERTER = woerter("""
 4.2 | de tal modo que | derart, dass | wendung | Subió el mar de tal modo que inundó la costa. | Das Meer stieg derart, dass es die Küste überflutete.
 4.2 | el nivel del mar | der Meeresspiegel | wendung | Sube el nivel del mar. | Der Meeresspiegel steigt.
 4.2 | el calentamiento global | die Erderwärmung | wendung | El calentamiento global afecta al Caribe. | Die Erderwärmung trifft die Karibik.
-4.2 | el ciclón | der Wirbelsturm | nomen m | El ciclón fue tan fuerte que destruyó el puerto. | Der Wirbelsturm war so stark, dass er den Hafen zerstörte. | In der Karibik oft für Hurrikan.
+3.2 | el ciclón | der Wirbelsturm | nomen m | El ciclón fue tan fuerte que destruyó el puerto. | Der Wirbelsturm war so stark, dass er den Hafen zerstörte. | In der Karibik oft für Hurrikan.
 4.2 | la temporada ciclónica | die Hurrikansaison | wendung | La temporada ciclónica va de junio a noviembre. | Die Hurrikansaison geht von Juni bis November.
 4.2 | el sargazo | das Sargassum (Seetang) | nomen m | El sargazo llegó a las playas del este. | Das Sargassum hat die Strände im Osten erreicht.
 4.2 | las emisiones | die Emissionen | nomen f | Hay que reducir las emisiones. | Man muss die Emissionen verringern.

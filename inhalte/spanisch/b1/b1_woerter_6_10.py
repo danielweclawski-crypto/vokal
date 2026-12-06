@@ -20,7 +20,7 @@ WOERTER = woerter("""
 6.2 | la salud mental | die seelische Gesundheit | nomen f | La salud mental es tan importante como la física. | Seelische Gesundheit ist genauso wichtig wie körperliche.
 6.2 | la dieta | die Ernährung / die Diät | nomen f | Tengo una dieta bastante sana. | Ich ernähre mich ziemlich gesund.
 6.2 | sano / sana | gesund | adjektiv | Come más sano. | Iss gesünder.
-6.2 | la grasa | das Fett | nomen f | Esta comida tiene mucha grasa. | Dieses Essen ist sehr fettig.
+6.1 | la grasa | das Fett | nomen f | Esta comida tiene mucha grasa. | Dieses Essen ist sehr fettig.
 6.2 | el azúcar moreno | der braune Zucker | nomen m | Prefiero el azúcar moreno. | Ich nehme lieber braunen Zucker.
 6.2 | dejar | lassen / verlassen / aufgeben | verb | Déjalo, no es importante. | Lass es, es ist nicht wichtig.
 6.2 | el ejercicio | die Bewegung / die Übung | nomen m | Haz ejercicio todos los días. | Beweg dich jeden Tag.

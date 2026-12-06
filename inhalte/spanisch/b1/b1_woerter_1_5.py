@@ -25,7 +25,7 @@ WOERTER = woerter("""
 1.2 | la costumbre | die Gewohnheit / der Brauch | nomen f | Es una costumbre muy antigua. | Das ist ein sehr alter Brauch.
 1.2 | acostumbrarse a | sich gewöhnen an | wendung | Ya me acostumbré al calor. | Ich habe mich schon an die Hitze gewöhnt.
 1.2 | la carta | der Brief | nomen f | Antes escribíamos cartas. | Früher haben wir Briefe geschrieben. | Im Restaurant auch: die Speisekarte.
-1.2 | la televisión | das Fernsehen / der Fernseher | nomen f | Solo había un canal de televisión. | Es gab nur einen Fernsehsender. | Kurz: la tele.
+1.1 | la televisión | das Fernsehen / der Fernseher | nomen f | Solo había un canal de televisión. | Es gab nur einen Fernsehsender. | Kurz: la tele.
 1.2 | la radio | das Radio | nomen f | Mi padre escuchaba la radio cada mañana. | Mein Vater hörte jeden Morgen Radio. | Weiblich trotz -o (kurz für la radiodifusión).
 1.2 | escuchar | (zu)hören | verb | Escuchábamos música en la cocina. | Wir hörten in der Küche Musik. | oír = hören (wahrnehmen), escuchar = zuhören.
 1.2 | la tecnología | die Technik / die Technologie | nomen f | La tecnología ha cambiado nuestra vida. | Die Technik hat unser Leben verändert.
