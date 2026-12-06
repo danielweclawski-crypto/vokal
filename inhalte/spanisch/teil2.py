@@ -103,8 +103,8 @@ GRAMMATIK = [
     G("g11", "»wollen« und »haben« (querer, tener)", "Wünsche äußern und sagen, was man hat.",
       "Zwei unregelmäßige Verben, die du ständig brauchst:\n\n"
       "| querer (wollen, möchten) | tener (haben) |\n|---|---|\n| qu**ie**ro | ten**go** |\n| qu**ie**res | t**ie**nes |\n| qu**ie**re | t**ie**ne |\n| queremos | tenemos |\n| qu**ie**ren | t**ie**nen |\n\n"
-      "Bei beiden wird aus **e** ein **ie**, aber nur in den betonten Formen (nicht bei *wir*).\n\n"
-      "**Höflich bestellen:** *Quiero…* ist in der Dominikanischen Republik ganz normal. Noch höflicher ist **quisiera** (ich hätte gern). Sehr üblich ist auch einfach: *Un café, por favor.*",
+      "Bei beiden wird aus **e** ein **ie** – aber nicht bei *wir* (*queremos*, *tenemos*).\n\n"
+      "**Höflich bestellen:** *Quiero…* ist in der Dominikanischen Republik ganz normal. Noch höflicher ist **quisiera** (ich hätte gern). Sehr üblich ist auch einfach: *Un café, por favor.* (Einen Kaffee, bitte.)",
       [("Quiero un jugo.", "Ich möchte einen Saft."), ("¿Tiene agua fría?", "Haben Sie kaltes Wasser?"), ("Quisiera la cuenta.", "Ich hätte gern die Rechnung.")],
       [L("Yo ___ (querer) arroz con pollo.", "quiero", "querer: e → ie, ich → quiero.", de="Ich möchte Reis mit Hähnchen."),
        L("¿Usted ___ (tener) mesa para dos?", "tiene", "tener: usted → tiene.", de="Haben Sie einen Tisch für zwei?"),
@@ -113,7 +113,7 @@ GRAMMATIK = [
        A("Welche Form ist besonders höflich?", ["quiero", "quisiera"], 1, "quisiera = ich hätte gern.")]),
     G("g12", "Was man mag (gustar = gefallen)", "Me gusta = mir gefällt. Anders gedacht als im Deutschen.",
       "Spanisch sagt nicht »ich mag Kaffee«, sondern »**mir gefällt** Kaffee«: *Me gusta el café.*\n\n"
-      "Deshalb richtet sich das Verb nach dem, was gefällt:\n- eine Sache → **gusta**: *Me gusta el café.*\n- mehrere Sachen → **gustan**: *Me gustan los plátanos.*\n- eine Tätigkeit → **gusta**: *Me gusta bailar.*\n\n"
+      "Deshalb richtet sich das Verb nach dem, was gefällt:\n- eine Sache → **gusta**: *Me gusta el café.*\n- mehrere Sachen → **gustan**: *Me gustan los plátanos.* (Ich mag Kochbananen.)\n- eine Tätigkeit → **gusta**: *Me gusta bailar.* (Ich tanze gern.)\n\n"
       "Wem es gefällt, zeigt das kleine Wort davor:\n| | |\n|---|---|\n| **me** gusta | mir gefällt |\n| **te** gusta | dir gefällt |\n| **le** gusta | ihm / ihr / Ihnen gefällt |\n| **nos** gusta | uns gefällt |\n| **les** gusta | ihnen / Ihnen (Mz.) gefällt |\n\n"
       "Verneinung: *No me gusta.*",
       [("Me gusta el café.", "Ich mag Kaffee."), ("Me gustan las playas.", "Ich mag die Strände."), ("¿Te gusta bailar?", "Tanzt du gern?")],
@@ -148,9 +148,9 @@ GRAMMATIK = [
        A("Was ist »setecientos«?", ["70", "700", "7000"], 1, "-cientos = Hunderter."),
        A("Wie sagt man 150?", ["cien cincuenta", "ciento cincuenta"], 1, "Über 100 → ciento.")]),
     G("g15", "»dieser« und »der da« (este, ese)", "Auf Dinge zeigen.",
-      "| | nah bei mir | etwas weiter weg |\n|---|---|---|\n| männlich | **este** sombrero | **ese** sombrero |\n| weiblich | **esta** camiseta | **esa** camiseta |\n| Mehrzahl m. | **estos** | **esos** |\n| Mehrzahl w. | **estas** | **esas** |\n\n"
-      "Beim Einkaufen reicht oft das Zeigen plus *este* oder *ese*: *¿Cuánto cuesta ese?* – Was kostet der da?\n\n"
-      "Für eine ganze Situation oder Sache ohne Nomen: **esto** (das hier), **eso** (das da). *¿Qué es esto?*",
+      "| | nah bei mir | etwas weiter weg |\n|---|---|---|\n| männlich | **este** sombrero | **ese** sombrero |\n| weiblich | **esta** camiseta | **esa** camiseta |\n| Mehrzahl (männlich) | **estos** | **esos** |\n| Mehrzahl (weiblich) | **estas** | **esas** |\n\n"
+      "Zur Tabelle: *sombrero* = Hut, *camiseta* = T-Shirt. Beim Einkaufen reicht oft das Zeigen plus *este* oder *ese*: *¿Cuánto cuesta ese?* – Was kostet der da?\n\n"
+      "Für eine ganze Situation oder Sache ohne Nomen: **esto** (das hier), **eso** (das da). *¿Qué es esto?* (Was ist das?)",
       [("Quiero esta camiseta.", "Ich möchte dieses T-Shirt."), ("¿Cuánto cuesta ese?", "Was kostet der da?"), ("¿Qué es esto?", "Was ist das?")],
       [L("Quiero ___ sombrero. (diesen hier)", "este", "männlich, nah → este."),
        L("¿Cuánto cuesta ___ camiseta? (die da)", "esa", "weiblich, weiter weg → esa."),
@@ -160,7 +160,7 @@ GRAMMATIK = [
       "**Wie spät ist es?** – *¿Qué hora es?*\n- 1 Uhr: *Es **la** una.* (Einzahl)\n- ab 2 Uhr: *Son **las** dos, son las tres …*\n\n"
       "**Minuten:** *y cuarto* (Viertel nach), *y media* (halb – Achtung: *las dos y media* = 2:30, also »halb drei«!), *menos cuarto* (Viertel vor), *y diez* (zehn nach).\n\n"
       "**Um wie viel Uhr?** – mit **a**: *a las ocho* (um acht), *a la una* (um eins).\n\n"
-      "**Wochentage** sind männlich und klein: *el lunes* (am Montag), *los lunes* (montags). Ohne »am«: *El sábado hay fiesta.*",
+      "**Wochentage** sind männlich und klein: *el lunes* (am Montag), *los lunes* (montags). Ohne »am«: *El sábado hay fiesta.* (Am Samstag gibt es eine Party.)",
       [("Son las ocho y media.", "Es ist halb neun."), ("El autobús sale a las tres.", "Der Bus fährt um drei."), ("El domingo vamos a la playa.", "Am Sonntag gehen wir an den Strand.")],
       [L("___ la una.", "Es", "Ein Uhr → Einzahl: Es la una."),
        L("___ las cinco.", "Son", "Ab zwei → Mehrzahl: Son las …"),
@@ -178,10 +178,10 @@ GRAMMATIK = [
        U("Ich werde Fisch essen.", ["Voy a comer pescado.", "Yo voy a comer pescado."], "voy a + comer."),
        B("Was machst du am Wochenende?", ["¿Qué", "vas", "a", "hacer", "el", "fin", "de", "semana?"], "ir a + hacer.")]),
     G("g18", "»können« (poder)", "Fragen, ob etwas geht.",
-      "**poder** (können) ändert **o → ue** in den betonten Formen:\n\n"
+      "**poder** (können) ändert **o → ue** – außer bei *wir*:\n\n"
       "| | |\n|---|---|\n| p**ue**do | ich kann |\n| p**ue**des | du kannst |\n| p**ue**de | er / sie / Sie kann/können |\n| podemos | wir können |\n| p**ue**den | sie / Sie können |\n\n"
-      "Danach steht die Grundform: *¿Puedo pagar con tarjeta?*\n\n"
-      "**¿Puede …, por favor?** ist die höflichste einfache Bitte: *¿Puede repetir, por favor?*",
+      "Danach steht die Grundform: *¿Puedo pagar con tarjeta?* (Kann ich mit Karte zahlen?)\n\n"
+      "**¿Puede …, por favor?** ist die höflichste einfache Bitte: *¿Puede repetir, por favor?* (Können Sie das bitte wiederholen?)",
       [("¿Puedo pagar con tarjeta?", "Kann ich mit Karte zahlen?"), ("No puedo hoy.", "Heute kann ich nicht."), ("¿Puede hablar más despacio?", "Können Sie langsamer sprechen?")],
       [L("¿___ pagar en dólares? (ich)", "Puedo", "ich → puedo.", de="Kann ich in Dollar zahlen?"),
        L("¿___ venir mañana? (du)", "Puedes", "du → puedes.", de="Kannst du morgen kommen?"),

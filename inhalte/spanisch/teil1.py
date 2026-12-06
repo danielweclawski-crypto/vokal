@@ -162,8 +162,8 @@ GRAMMATIK = [
       typische_fehler=["*¿Dónde eres?* heißt »Wo bist du (deinem Wesen nach)?« – Herkunft fragt man mit **¿De dónde eres?**"]),
     G("g03", "Artikel und Geschlecht", "der, die, ein, eine (el, la, un, una) – und woran man das Geschlecht erkennt.",
       "Jedes Nomen ist **männlich** oder **weiblich** (ein Neutrum wie »das« gibt es nicht).\n\n"
-      "| | bestimmt | unbestimmt |\n|---|---|---|\n| männlich | **el** taxi | **un** taxi |\n| weiblich | **la** playa | **una** playa |\n\n"
-      "Faustregeln:\n- Endung **-o** → meist männlich: *el pueblo*\n- Endung **-a** → meist weiblich: *la maleta*\n- Endung **-ción** → weiblich: *la habitación*\n\n"
+      "| | bestimmt (der, die) | unbestimmt (ein, eine) |\n|---|---|---|\n| männlich | **el** taxi | **un** taxi |\n| weiblich | **la** playa | **una** playa |\n\n"
+      "Faustregeln:\n- Endung **-o** → meist männlich: *el pueblo* (das Dorf)\n- Endung **-a** → meist weiblich: *la maleta* (der Koffer)\n- Endung **-ción** → weiblich: *la habitación* (das Zimmer)\n\n"
       "Das Geschlecht im Deutschen hilft nicht: *der Strand* = **la** playa, *die Straße* = **la** calle, *das Zimmer* = **la** habitación. Darum lernst du jedes Nomen mit Artikel.\n\n"
       "Ausnahmen merkst du dir einzeln, z. B. *el día* (der Tag) oder *la mano* (die Hand).",
       [("el aeropuerto", "der Flughafen"), ("la maleta", "der Koffer"), ("un taxi", "ein Taxi"), ("una habitación", "ein Zimmer")],
@@ -174,10 +174,10 @@ GRAMMATIK = [
        A("Welcher Artikel gehört zu »habitación«?", ["el", "la"], 1, "Wörter auf -ción sind weiblich.")],
       typische_fehler=["Das deutsche Geschlecht übertragen: *el playa* statt **la playa**."]),
     G("g04", "Das zweite »sein« (estar): wo und wie es einem geht", "estar heißt auch »sein«: für Ort und Zustand.",
-      "**estar** ist das zweite »sein« im Spanischen. Man benutzt es für:\n- **Ort**: wo etwas oder jemand ist – *Estoy en el hotel.*\n- **Zustand**: wie es jemandem gerade geht – *Estoy cansado.*\n\n"
+      "**estar** ist das zweite »sein« im Spanischen. Man benutzt es für:\n- **Ort**: wo etwas oder jemand ist – *Estoy en el hotel.* (Ich bin im Hotel.)\n- **Zustand**: wie es jemandem gerade geht – *Estoy cansado.* (Ich bin müde.)\n\n"
       "| | |\n|---|---|\n| yo **estoy** | ich bin |\n| tú **estás** | du bist |\n| él / ella / usted **está** | er / sie / Sie ist/sind |\n| nosotros **estamos** | wir sind |\n| ellos / ustedes **están** | sie / Sie sind |\n\n"
       "Eselsbrücke: **estar** wie »**St**andort« und »Zu**st**and«.\n\n"
-      "Vergleich: *Soy alemán* (Herkunft, ser) – *Estoy en Alemania* (Ort, estar).",
+      "Vergleich: *Soy alemán* (Ich bin Deutscher – Herkunft, ser) – *Estoy en Alemania* (Ich bin in Deutschland – Ort, estar).",
       [("Estoy en el aeropuerto.", "Ich bin am Flughafen."), ("¿Cómo estás?", "Wie geht's dir?"), ("El hotel está cerca.", "Das Hotel ist in der Nähe."), ("Estamos cansados.", "Wir sind müde.")],
       [L("Yo ___ en el hotel.", "estoy", "Ort → estar, ich → estoy.", de="Ich bin im Hotel."),
        L("¿Dónde ___ el baño?", "está", "Ort → estar, das Bad (es) → está.", de="Wo ist die Toilette?"),
@@ -201,7 +201,7 @@ GRAMMATIK = [
     G("g06", "Mehrzahl", "Wie aus einem Koffer zwei werden.",
       "- Endet das Wort auf **Vokal** → **-s**: *maleta → maletas*\n- Endet es auf **Konsonant** → **-es**: *hotel → hoteles*, *habitación → habitaciones* (Akzent fällt weg)\n\n"
       "Die Artikel werden mit angepasst: **el → los**, **la → las**, **un → unos**, **una → unas**.\n\n"
-      "Adjektive passen sich ebenfalls an: *las maletas grandes*, *los hoteles pequeños*.",
+      "Adjektive passen sich ebenfalls an: *las maletas grandes* (die großen Koffer), *los hoteles pequeños* (die kleinen Hotels).",
       [("las maletas", "die Koffer"), ("los hoteles", "die Hotels"), ("dos habitaciones", "zwei Zimmer")],
       [L("Tengo dos ___.", "maletas", "Vokal am Ende → -s.", de="Ich habe zwei Koffer."),
        L("Hay muchos ___ en la playa.", "hoteles", "Konsonant am Ende → -es.", de="Es gibt viele Hotels am Strand."),
@@ -210,7 +210,7 @@ GRAMMATIK = [
     G("g07", "Zahlen 1 bis 20", "Zählen, Zimmernummern, Preise.",
       "1 uno · 2 dos · 3 tres · 4 cuatro · 5 cinco · 6 seis · 7 siete · 8 ocho · 9 nueve · 10 diez\n\n"
       "11 once · 12 doce · 13 trece · 14 catorce · 15 quince · 16 dieciséis · 17 diecisiete · 18 dieciocho · 19 diecinueve · 20 veinte\n\n"
-      "**uno** wird vor männlichen Nomen zu **un**, vor weiblichen zu **una**: *un taxi*, *una noche*.",
+      "**uno** wird vor männlichen Nomen zu **un**, vor weiblichen zu **una**: *un taxi* (ein Taxi), *una noche* (eine Nacht).",
       [("Tengo dos maletas.", "Ich habe zwei Koffer."), ("La habitación doce.", "Zimmer zwölf."), ("Una noche, por favor.", "Eine Nacht, bitte.")],
       [L("Habitación número ___ (8).", "ocho", "8 = ocho"),
        L("Son ___ (15) minutos.", "quince", "15 = quince", de="Es sind fünfzehn Minuten."),
@@ -219,9 +219,9 @@ GRAMMATIK = [
     G("g08", "Verben auf -ar in der Gegenwart (Präsens)", "Das Grundmuster der meisten Verben.",
       "Die meisten spanischen Verben enden in der Grundform (Infinitiv, z. B. *hablar* = sprechen) auf **-ar** und folgen einem festen Muster. Man nimmt **-ar** weg und hängt die Endung an:\n\n"
       "| hablar (sprechen) | |\n|---|---|\n| habl**o** | ich spreche |\n| habl**as** | du sprichst |\n| habl**a** | er / sie / Sie spricht/sprechen |\n| habl**amos** | wir sprechen |\n| habl**an** | sie / Sie sprechen |\n\n"
-      "Genauso: *tomar, buscar, llegar, parar, necesitar, llamar* …\n\n"
+      "Genauso: *tomar* (nehmen), *buscar* (suchen), *llegar* (ankommen), *parar* (anhalten), *necesitar* (brauchen), *llamar* (rufen, anrufen) …\n\n"
       "Die Endung verrät die Person, deshalb fällt *yo, tú* usw. meist weg: *Hablo español* = Ich spreche Spanisch.\n\n"
-      "Hinweis: In Lateinamerika (auch in der Dominikanischen Republik) gibt es keine eigene »ihr«-Form im Alltag. Für »ihr« sagt man **ustedes** mit der *-an*-Form.",
+      "Hinweis: In Lateinamerika (auch in der Dominikanischen Republik) gibt es keine eigene »ihr«-Form im Alltag. Für »ihr« sagt man **ustedes** (das höfliche »Sie« für mehrere Personen) mit der *-an*-Form.",
       [("Hablo un poco de español.", "Ich spreche ein bisschen Spanisch."), ("¿Tomas el autobús?", "Nimmst du den Bus?"), ("Llegamos a las ocho.", "Wir kommen um acht an.")],
       [L("Yo ___ (hablar) un poco de español.", "hablo", "ich → -o", de="Ich spreche ein bisschen Spanisch."),
        L("¿Tú ___ (buscar) la parada?", "buscas", "du → -as", de="Suchst du die Haltestelle?"),
@@ -233,7 +233,7 @@ GRAMMATIK = [
       "**ir** heißt »gehen« oder »fahren«. Es ist unregelmäßig und sehr wichtig:\n\n"
       "| | |\n|---|---|\n| **voy** | ich gehe/fahre |\n| **vas** | du gehst |\n| **va** | er / sie / Sie geht |\n| **vamos** | wir gehen |\n| **van** | sie / Sie gehen |\n\n"
       "Das Ziel kommt mit **a**: *Voy a Santo Domingo.*\n\n"
-      "**a + el** verschmilzt zu **al**: *Voy al hotel* (nicht *a el hotel*). Bei *la* passiert nichts: *Voy a la playa.*\n\n"
+      "**a + el** verschmilzt zu **al**: *Voy al hotel* (Ich gehe zum Hotel; nicht *a el hotel*). Bei *la* passiert nichts: *Voy a la playa.*\n\n"
       "Spanisch unterscheidet nicht zwischen »gehen« und »fahren« – beides ist **ir**.",
       [("Voy a la playa.", "Ich gehe an den Strand."), ("¿Vas al centro?", "Fährst du ins Zentrum?"), ("¡Vamos!", "Los geht's!")],
       [L("Yo ___ al aeropuerto.", "voy", "ich → voy", de="Ich fahre zum Flughafen."),
@@ -245,7 +245,7 @@ GRAMMATIK = [
     G("g10", "Fragen stellen", "Fragewörter und die umgedrehten Zeichen.",
       "Spanische Fragen beginnen mit **¿** und enden mit **?** – so siehst du beim Vorlesen sofort, dass eine Frage kommt.\n\n"
       "Fragewörter tragen immer einen Akzent:\n- **¿Qué?** – Was?\n- **¿Dónde?** – Wo? / **¿Adónde?** – Wohin? / **¿De dónde?** – Woher?\n- **¿Cuándo?** – Wann?\n- **¿Cuánto?** – Wie viel?\n- **¿Cómo?** – Wie?\n- **¿Quién?** – Wer?\n\n"
-      "Ja/Nein-Fragen bilden sich oft nur durch die **Satzmelodie**: *Hablas español.* (Aussage) – *¿Hablas español?* (Frage, Stimme geht am Ende hoch).",
+      "Ja/Nein-Fragen bilden sich oft nur durch die **Satzmelodie**: *Hablas español.* (Du sprichst Spanisch – Aussage) – *¿Hablas español?* (Sprichst du Spanisch? – Frage, Stimme geht am Ende hoch).",
       [("¿Dónde está la parada?", "Wo ist die Haltestelle?"), ("¿Cuándo sale el autobús?", "Wann fährt der Bus?"), ("¿Hablas inglés?", "Sprichst du Englisch?")],
       [L("¿___ cuesta el boleto?", "Cuánto", "Preis → wie viel → cuánto.", de="Wie viel kostet die Fahrkarte?"),
        L("¿___ está el hotel?", "Dónde", "Ort → wo → dónde.", de="Wo ist das Hotel?"),

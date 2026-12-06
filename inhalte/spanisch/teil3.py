@@ -126,8 +126,8 @@ WOERTER = [
 GRAMMATIK = [
     G("g20", "mein, dein, sein (mi, tu, su)", "Sagen, wem etwas gehört.",
       "| | Einzahl | Mehrzahl |\n|---|---|---|\n| mein | **mi** hermano | **mis** hermanos |\n| dein | **tu** hermana | **tus** hermanas |\n| sein / ihr / Ihr | **su** casa | **sus** casas |\n| unser | **nuestro / nuestra** | **nuestros / nuestras** |\n\n"
-      "*mi, tu, su* richten sich nur nach der **Zahl** des Besitzes, nicht nach dem Besitzer: *mis maletas* = meine Koffer.\n\n"
-      "**su** ist mehrdeutig (sein, ihr, Ihr). Wird es unklar, sagt man *la maleta de él / de ella / de usted*.",
+      "*mi, tu, su* richten sich nur nach der **Zahl** des Besitzes, nicht nach dem Besitzer: *mis maletas* = meine Koffer. Zur Tabelle: *hermano* = Bruder, *hermana* = Schwester, *casa* = Haus.\n\n"
+      "**su** ist mehrdeutig (sein, ihr, Ihr). Wird es unklar, sagt man *la maleta de él / de ella / de usted* (der Koffer von ihm / von ihr / von Ihnen).",
       [("Mi hermana vive en Berlín.", "Meine Schwester wohnt in Berlin."), ("¿Cómo se llama tu novia?", "Wie heißt deine Freundin?"), ("Sus hijos son muy simpáticos.", "Ihre Kinder sind sehr nett.")],
       [L("___ hermanos viven en Alemania. (meine)", "Mis", "Mehrzahl → mis.", de="Meine Geschwister wohnen in Deutschland."),
        L("¿Cómo se llama ___ madre? (deine)", "tu", "Einzahl → tu (ohne Akzent).", de="Wie heißt deine Mutter?"),
@@ -135,8 +135,8 @@ GRAMMATIK = [
        A("Welche Form ist »dein«?", ["tu", "tú"], 0, "tu = dein, tú = du.")]),
     G("g19", "Adjektive anpassen", "Das Adjektiv folgt dem Nomen.",
       "Adjektive stehen meist **hinter** dem Nomen und passen sich in Geschlecht und Zahl an:\n\n"
-      "- *un sombrero caro* – *una camiseta cara*\n- *los sombreros caros* – *las camisetas caras*\n\n"
-      "Adjektive auf **-e** (wie *grande*) oder auf Konsonant ändern sich nur in der Mehrzahl: *una casa grande – dos casas grandes*.\n\n"
+      "- *un sombrero caro* (ein teurer Hut) – *una camiseta cara* (ein teures T-Shirt)\n- *los sombreros caros* – *las camisetas caras*\n\n"
+      "Adjektive auf **-e** (wie *grande*) oder auf Konsonant ändern sich nur in der Mehrzahl: *una casa grande* (ein großes Haus) – *dos casas grandes* (zwei große Häuser).\n\n"
       "Steigerung mit **más** (mehr) und **menos** (weniger): *más barato* = billiger, *menos caro* = weniger teuer.\n\n"
       "Ausruf mit **qué**: *¡Qué bonito!* – Wie schön!",
       [("una playa bonita", "ein schöner Strand"), ("los pueblos tranquilos", "die ruhigen Dörfer"), ("¡Qué simpática es tu amiga!", "Wie nett deine Freundin ist!")],
@@ -176,7 +176,7 @@ GRAMMATIK = [
        U("Wir müssen um sechs aufstehen.", ["Tenemos que levantarnos a las seis."], "tenemos que + levantarnos (Pronomen hängt am Infinitiv).")]),
     G("g24", "Gerade dabei sein (estar + -ando/-iendo)", "Was passiert gerade?",
       "Für »gerade dabei sein« nimmt man **estar** + Verlaufsform:\n\n"
-      "- -ar → **-ando**: *hablar → hablando*\n- -er / -ir → **-iendo**: *comer → comiendo*, *escribir → escribiendo*\n\n"
+      "- -ar → **-ando**: *hablar → hablando* (sprechen → sprechend)\n- -er / -ir → **-iendo**: *comer → comiendo* (essen), *escribir → escribiendo* (schreiben)\n\n"
       "*Estoy comiendo.* – Ich esse gerade. *¿Qué estás haciendo?* – Was machst du gerade?\n\n"
       "Die Form wird nur für das benutzt, was **jetzt gerade** passiert, nicht für Gewohnheiten.",
       [("Estoy bailando.", "Ich tanze gerade."), ("¿Qué estás haciendo?", "Was machst du gerade?"), ("Está lloviendo.", "Es regnet gerade.")],
@@ -186,7 +186,7 @@ GRAMMATIK = [
        A("Ich trinke jeden Tag Kaffee.", ["Estoy bebiendo café todos los días.", "Bebo café todos los días."], 1, "Gewohnheit → einfaches Präsens.")]),
     G("g25", "Wenn etwas wehtut (doler)", "Me duele la cabeza = mir tut der Kopf weh.",
       "**doler** heißt »wehtun« und funktioniert wie *gustar*: Spanisch sagt »mir tut der Kopf weh«.\n\n"
-      "- ein Körperteil → **duele**: *Me duele la cabeza.*\n- mehrere → **duelen**: *Me duelen los pies.*\n\n"
+      "- ein Körperteil → **duele**: *Me duele la cabeza.*\n- mehrere → **duelen**: *Me duelen los pies.* (Mir tun die Füße weh.)\n\n"
       "Vor dem Körperteil steht der **Artikel**, nicht »mein«: *Me duele **la** cabeza* (nicht *mi cabeza*).\n\n"
       "Andere Beschwerden mit **tener**: *Tengo fiebre* (Fieber), *Tengo diarrea* (Durchfall), *Tengo tos* (Husten).",
       [("Me duele el estómago.", "Ich habe Magenschmerzen."), ("Me duelen los pies.", "Mir tun die Füße weh."), ("Tengo fiebre.", "Ich habe Fieber.")],
@@ -198,7 +198,7 @@ GRAMMATIK = [
       "In Notfällen und bei Wegbeschreibungen hörst du die **usted-Befehlsform**. Bei *-ar*-Verben endet sie auf **-e**, bei *-er/-ir* auf **-a** (die Vokale tauschen):\n\n"
       "- *llamar → **llame*** – Rufen Sie!\n- *tomar → **tome*** – Nehmen Sie!\n- *esperar → **espere*** – Warten Sie!\n- *escribir → **escriba*** – Schreiben Sie!\n\n"
       "Unregelmäßig und häufig: **siga** (gehen Sie weiter), **venga** (kommen Sie), **vaya** (gehen Sie).\n\n"
-      "Selbst bittest du am einfachsten mit **¿Puede …?** – *¿Puede llamar a un médico?*",
+      "Selbst bittest du am einfachsten mit **¿Puede …?** – *¿Puede llamar a un médico?* (Können Sie einen Arzt rufen?)",
       [("Llame a la policía.", "Rufen Sie die Polizei."), ("Tome una pastilla.", "Nehmen Sie eine Tablette."), ("Espere aquí, por favor.", "Warten Sie bitte hier.")],
       [L("___ a un médico, por favor. (llamar)", "Llame", "-ar → -e.", de="Rufen Sie bitte einen Arzt."),
        L("___ aquí, por favor. (esperar)", "Espere", "-ar → -e.", de="Warten Sie bitte hier."),
@@ -207,9 +207,9 @@ GRAMMATIK = [
     G("g27", "Vergangenheit: was passiert ist", "Die ersten Formen der Vergangenheit (pretérito indefinido).",
       "Für abgeschlossene Ereignisse (gestern, letzte Woche) benutzt man das **pretérito indefinido**. Für den Anfang reichen die *ich*-Formen:\n\n"
       "| | -ar | -er / -ir |\n|---|---|---|\n| ich | lleg**é**, olvid**é**, pagu**é** | perd**í**, com**í**, escrib**í** |\n| er / sie / Sie | lleg**ó** | perdi**ó** |\n\n"
-      "Wichtige unregelmäßige Formen: **fui** (ich ging / war), **tuve** (ich hatte), **hice** (ich machte).\n\n"
+      "Die Verben: *llegar* (ankommen), *olvidar* (vergessen), *pagar* (bezahlen), *perder* (verlieren), *comer* (essen), *escribir* (schreiben).\n\nWichtige unregelmäßige Formen: **fui** (ich ging / war), **tuve** (ich hatte), **hice** (ich machte).\n\n"
       "Achtung Betonung: *llego* (ich komme an) – *llegó* (er kam an). Der Akzent ändert die Bedeutung!\n\n"
-      "Wo man im Deutschen »ich habe … verloren« sagt, nimmt man in Lateinamerika fast immer diese Form: *Perdí mi teléfono.*",
+      "Wo man im Deutschen »ich habe … verloren« sagt, nimmt man in Lateinamerika fast immer diese Form: *Perdí mi teléfono.* (Ich habe mein Handy verloren.)",
       [("Ayer llegué a Santo Domingo.", "Gestern bin ich in Santo Domingo angekommen."), ("Perdí mi cartera.", "Ich habe meine Brieftasche verloren."), ("Ayer fui a la playa.", "Gestern war ich am Strand.")],
       [L("Ayer ___ (llegar, ich) al hotel.", "llegué", "-ar, ich → -é (mit u: llegué).", de="Gestern kam ich im Hotel an."),
        L("___ (perder, ich) mi teléfono.", "Perdí", "-er, ich → -í.", de="Ich habe mein Handy verloren."),
@@ -218,7 +218,7 @@ GRAMMATIK = [
        U("Ich habe zu Mittag gegessen.", ["Comí.", "Ya comí.", "Almorcé.", "Ya almorcé."], "comer, ich → comí.")]),
     G("g28", "»ihn«, »sie«, »es« (lo, la)", "Objekte ersetzen.",
       "Um ein Nomen nicht zu wiederholen, ersetzt man es durch **lo** (männlich) oder **la** (weiblich), Mehrzahl **los / las**. Sie stehen **vor** dem Verb:\n\n"
-      "- *¿Tienes la llave? – Sí, **la** tengo.* – Ja, ich habe ihn.\n- *¿Dónde está mi teléfono? No **lo** encuentro.* – Ich finde es nicht.\n\n"
+      "- *¿Tienes la llave? – Sí, **la** tengo.* (*la llave* = der Schlüssel) – Ja, ich habe ihn.\n- *¿Dónde está mi teléfono? No **lo** encuentro.* – Ich finde es nicht.\n\n"
       "Bei Grundform oder *-ando* darf es auch hinten dranhängen: *¿Me **lo** puede escribir?* = *¿Puede escribír**melo**?*\n\n"
       "**me** (mir/mich) funktioniert genauso: *¿Me ayuda?* – Helfen Sie mir?",
       [("No lo encuentro.", "Ich finde es nicht."), ("¿La tiene usted?", "Haben Sie sie?"), ("¿Me lo puede explicar?", "Können Sie es mir erklären?")],
