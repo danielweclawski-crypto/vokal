@@ -5,7 +5,23 @@ kurs = {
     "meta": {"id": "es", "name": "Spanisch", "sprache": "es",
              "stimmen": ["es-MX", "es-US", "es-419", "es-ES"],
              "sonderzeichen": ["á", "é", "í", "ó", "ú", "ñ", "ü", "¿", "¡"],
-             "version": 1},
+             "version": 1,
+             # Erstkontakt: erklärt ein Zeichen oder einen Begriff, sobald er zum ersten Mal auf dem Bildschirm steht
+             # (muster = regulärer Ausdruck über den spanischen Text). Reihenfolge = Vorrang.
+             "erstkontakt": [
+                 {"id": "frage", "muster": "¿", "titel": "Das umgedrehte Fragezeichen ¿",
+                  "text": "Spanische Fragen beginnen mit ¿ und enden mit ?. So sieht man schon am Anfang, dass eine Frage kommt, und hebt beim Lesen die Stimme. Beim Tippen musst du ¿ nie setzen.",
+                  "beispiel": "¿Cómo está usted?"},
+                 {"id": "akzent", "muster": "[áéíóú]", "titel": "Der Strich über dem Vokal",
+                  "text": "Der Akzentstrich zeigt, welche Silbe betont wird: ca-FÉ, a-QUÍ. Bei neuen Wörtern zählt er beim Tippen noch nicht, du sollst ihn erst einmal sehen. Bei Wörtern, die du sicher kannst, achtet Vokal später darauf.",
+                  "beispiel": "café", "mehr": "a02"},
+                 {"id": "ausruf", "muster": "¡", "titel": "Das umgedrehte Ausrufezeichen ¡",
+                  "text": "Wie bei Fragen: ¡ steht am Anfang, ! am Ende. Tippen musst du ¡ nie.",
+                  "beispiel": "¡Buen viaje!"},
+                 {"id": "enye", "muster": "ñ", "titel": "Der Buchstabe ñ",
+                  "text": "ñ ist ein eigener Buchstabe und klingt wie nj in Champagner. Tippst du bei neuen Wörtern n statt ñ, zählt es trotzdem.",
+                  "beispiel": "mañana", "mehr": "a08"},
+             ]},
     "kapitel": [], "woerter": [], "grammatik": [], "aussprache": [], "spickzettel": [],
     "mischrunden": [], "bruecken": [], "stolperfallen": [],
 }
