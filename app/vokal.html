@@ -805,9 +805,20 @@ const istStandalone = () => window.navigator.standalone === true || matchMedia("
 
 /* ---------- Planung eines Tages ---------- */
 const NEU_PRO_TAG = { 5:4, 10:7, 20:10, 30:14 };
-const TEILE = ["dialog","grammatik","woerter","sprechen"];
+const TEILE = ["dialog","woerter","grammatik","sprechen"];
 function lektionsTeile(lid){ const l = index().l[lid]; return TEILE.filter(t => t !== "grammatik" || l.grammatik); }
+/* Seit der neuen Reihenfolge (Wörter vor Grammatik) stehen einige Wörter früher im Kurs. Ist eine Lektion schon fertig, aber ein
+   Wort darin noch nicht eingeführt, wird nur der Teil „Neue Wörter“ wieder geöffnet. Alles andere im Fortschritt bleibt. */
+function lektionenNachziehen(){
+  const ks = KS(), ix = index(); let geaendert = false;
+  for (const lid of ix.reihe) {
+    const st = ks.lektionen[lid]; if (!st || st.eingestuft || !st.teile?.woerter) continue;
+    if ((ix.l[lid].woerter || []).some(w => !ks.eingefuehrt[w])) { delete st.teile.woerter; delete st.fertig; geaendert = true; }
+  }
+  if (geaendert) speichern();
+}
 function naechsteLektion(){
+  lektionenNachziehen();
   const ks = KS();
   const offen = lid => { const st = ks.lektionen[lid]; return !st || !st.fertig; };
   const nv = aktuellesNiveau(), reihe = index().reihe.filter(l => index().niv[l] === nv), basisFertig = reihe.filter(l => !index().lk[l].dialekt && !offen(l)).length;
