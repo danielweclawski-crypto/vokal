@@ -36,7 +36,7 @@ Spanisch (mit Artikel, z. B. *la guagua*), Deutsch, Beispielsatz mit Übersetzun
 
 ### Zwei Richtungen
 - **Erkennen** (Spanisch → Deutsch): Karte aufdecken, selbst bewerten.
-- **Abrufen** (Deutsch → Spanisch): Antwort eintippen, mit Tasten für á é í ó ú ñ ¿ ¡. Kleine Fehler wie ein fehlender Akzent zählen als „fast richtig“ mit Hinweis. Wer unterwegs nicht tippen will, kann in den Einstellungen auf „aufdecken“ umstellen.
+- **Abrufen** (Deutsch → Spanisch): Antwort eintippen, mit Tasten für á é í ó ú ñ ¿ ¡. Kleine Fehler wie ein fehlender Akzent zählen als „fast richtig“ mit Hinweis. Wer unterwegs nicht tippen will, tippt auf der Karte „Heute nur aufdecken“ (gilt bis Mitternacht, seit 2026-12-06 statt einer Einstellung).
 - Abrufen wird erst freigeschaltet, wenn du ein Wort zweimal sicher erkannt hast. So überfordert die schwerere Richtung nicht am Anfang.
 
 ### Wann eine Karte wiederkommt
@@ -344,3 +344,16 @@ Alle Wörter, Dialoge, Grammatikerklärungen, Übungslösungen, Geschichten, Rol
 - Alle Treffer waren erklärbar: Eigennamen, Formen mit angehängten Pronomen und Akzent (dúchese, Tómatelo), Regionalwörter und Voseo in den Dialektstellen, Fachwörter, Anglizismen, gewollte Fehlerbeispiele. Einziger echter Befund: Die Verbtabelle zeigte für *soler* ein Indefinido (solí, soliste …), das praktisch nicht gebraucht wird. Es ist jetzt ausgeblendet, mit Hinweis auf *solía*.
 - Zusätzlich per Suchmuster geprüft: Akzentpaare, die ein Wörterbuch nicht findet (qué/que, está/esta, tú/tu, él/el, sí/si, sé/se, más/mas, mí/mi), und fehlende ¿ ¡. Keine Fehler gefunden.
 - Grenze: Ein Wörterbuch erkennt keine falsche Grammatik und kein falsches, aber existierendes Wort. Dafür bleibt die Durchsicht von Hand (Abschnitt 44).
+
+## 46. Akzente je Wort und Erstkontakt (2026-12-06, von Daniel freigegeben)
+
+Grundlage: [smarte-anpassung.md](smarte-anpassung.md), Teil 4A und 4E. Ersetzt die Zwischenlösung „A1 still, ab A2 Hinweis“.
+
+- **Stufen je Wort** statt nach Niveau. Vokal merkt sich für jedes Wort mit Akzent oder ñ, wie oft es in einer getippten Lösung vorkam und wie oft Daniel es selbst richtig geschrieben hat. Stufe 1 (die ersten zwei Male): fehlender Akzent zählt still als richtig, die Lösung zeigt den Akzentbuchstaben farbig. Stufe 2 (ab dem dritten Mal): richtig mit „Mit Akzent: está.“ Stufe 3 (zweimal selbst richtig geschrieben): „Fast richtig“. Zwei Fehler hintereinander in Stufe 3 → zurück auf Stufe 2. Beim ersten Wort in Stufe 3 einmal der Satz, dass Vokal jetzt bei sicheren Wörtern auf den Akzent achtet.
+- Bedeutungsändernde Akzente (tú/tu, está/esta, habló/hablo …) bekommen in Stufe 1 und 2 einen erklärenden Satz („tu ohne Akzent heißt dein“), zählen aber erst in Stufe 3.
+- ¿ und ¡ muss man nie tippen. Die Akzent-Übung aus dem Fehlerprofil prüft weiter streng. Ins Fehlerprofil „Akzente und ñ“ kommen Wörter ab Stufe 2.
+- **Diktat (Hörverstehen):** Akzente zählen nie gegen die Antwort; Wörter ab Stufe 2 sind unterstrichen.
+- **Sonderzeichen-Leiste:** zeigt beim Abfragen nur die Zeichen, die in der Lösung vorkommen, und fehlt, wenn keins nötig ist. Sind alle Akzentwörter der Lösung sicher (Stufe 3), zeigt sie immer á é í ó ú ñ, damit sie nichts verrät. Beim Diktat diese sechs Zeichen, bei eigenen Sätzen die volle Leiste mit ¿ ¡. Nach der fünften Benutzung einmal der Tipp „Buchstaben gedrückt halten“. Der Aufklapper aus der Zwischenlösung ist weg.
+- **Erstkontakt:** Kurze Kästen genau dann, wenn ein Zeichen zum ersten Mal auf dem Bildschirm steht: ¿, Akzentstrich (mit „Mehr dazu“ → Aussprache „Betonung und Akzent“), ¡, ñ (→ Aussprache „ñ“). Höchstens einer pro Schritt und keiner neben einem anderen Hinweis. Die Einträge stehen in den Kursdaten (meta.erstkontakt in baue_kurs.py), jede Sprache kann eigene haben. Alle sind unter Bibliothek › Hilfe nachlesbar.
+
+- **„Nur aufdecken“** ist keine Einstellung mehr (Daniel 2026-12-06: keine weiteren Schalter). Auf jeder Abrufkarte steht leise „Heute nur aufdecken, ohne Tippen“; das gilt bis Mitternacht, „Wieder eintippen“ hebt es auf.
