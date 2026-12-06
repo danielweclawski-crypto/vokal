@@ -1556,14 +1556,17 @@ function schrittSprechen(s, kopf){
      <div class="kasten"><b>Worauf du achten kannst</b>${hinweise.map(x => `<p class="klein" style="margin:.4em 0 0">${x}</p>`).join("")}</div>
      <div class="kasten"><b>So geht's</b><p class="klein" style="margin:.4em 0 0">1. Tippe auf „Sprechen“, die Tastatur öffnet sich.<br>2. Steht sie nicht auf Español, tippe auf die Globus-Taste unten links.<br>3. Tippe auf das Mikrofon der Tastatur und sprich den Satz.<br>4. Vokal zeigt dir sofort, welche Wörter das iPhone verstanden hat.</p></div>
      <div id="sp"></div>
-     <div class="reihe"><button class="knopf zwei" id="nochmal">Nochmal hören</button><button class="knopf" id="weiter">Weiter</button></div>`);
+     <div class="reihe"><button class="knopf zwei" id="nochmal">Nochmal hören</button><button class="knopf" id="weiter" disabled>Weiter</button></div>
+     <p class="klein leise" style="text-align:center;margin:.6em 0 0"><a href="#" id="ueberspringen">Diesmal überspringen</a></p>`);
   sprich(s.text);
   let letzte = null;
-  diktatPruefer($("#sp"), s.text, b => letzte = b);
+  diktatPruefer($("#sp"), s.text, b => { letzte = b; $("#weiter").disabled = false; });
   $("#nochmal").onclick = () => sprich(s.text);
   $("#weiter").onclick = () => { document.activeElement?.blur();
     if (letzte) fehlerMerken("sprechen", s.text, letzte.woerter.every(w => w.status === "ok"));
     Sitzung.weiter(); };
+  // Wer das Diktat nicht nutzen kann oder will, bleibt nie hängen: ohne Versuch, ohne Wertung.
+  $("#ueberspringen").onclick = e => { e.preventDefault(); document.activeElement?.blur(); Sitzung.weiter(); };
 }
 
 /* ---------- Hörverstehen ---------- */
@@ -2766,7 +2769,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) text
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "06.12.2026 (4c3a50a8)";
+const APP_VERSION = "06.12.2026 (3d0134fe)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
