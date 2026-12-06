@@ -374,3 +374,12 @@ Grundlage: [smarte-anpassung.md](smarte-anpassung.md), Teil 4C, 4D und 4G. Keine
 - **Erklärungstiefe je Grammatikthema:** erster Fehler → nur der kurze Hinweis. Zweiter Fehler im selben Thema innerhalb von 7 Tagen → Kasten „Noch einmal ausführlicher“ mit Kurzfassung, zwei Beispielen, einem typischen Fehler und „Ganze Erklärung lesen“. Ab der sechsten richtigen Antwort in Folge bleibt der Hinweis bei richtigen Antworten weg, bis wieder ein Fehler kommt. Gespeichert in ks.themen.
 - **Tempo aus der Trefferquote:** Vokal zählt, wie oft junge Karten (unter 7 Tage alt, erste Bewertung ausgenommen) gewusst wurden (ab „Mühsam“), über die letzten drei Lerntage vor heute, ab 10 Abfragen. Unter 70 %: ein Drittel weniger neue Wörter (mindestens 2) und einmal am Tag eine Festigungsrunde mit bis zu 4 Wörtern, die in den letzten 3 Tagen gehakt haben (frei, ohne FSRS). Über 92 %: zwei neue Wörter mehr, höchstens 14. Heute zeigt dann einen ruhigen Satz ohne Zahlen. Die Lernzeit-Einstellung bleibt die Grundlage.
 - **Fortschritt › „So passt sich Vokal gerade an“:** nur zum Lesen. Akzente (wie viele Wörter schon genau geprüft werden), Tempo mit Trefferquote, Themen mit ausführlicher Erklärung, Wörter mit Auswahl beim nächsten Mal, ob heute nur aufgedeckt wird.
+
+## 49. Überschriften ohne unbekannte Wörter (2026-12-06, Daniels Hinweis)
+
+Anlass: Daniel las „ser – wer und was man ist“ und wusste nicht, was *ser* bedeutet.
+
+- **Deutsch zuerst:** Grammatik-Überschriften und Kurztexte beginnen mit der deutschen Bedeutung, das spanische Wort folgt in Klammern: „»sein« (ser): wer und was man ist“. Neue spanische Wörter stehen nie allein am Anfang.
+- **Grundform erklärt:** Beim ersten Verb (g02) erklärt Vokal, was die Grundform (Infinitiv) ist und dass sich das Verb im Satz nach der Person ändert. Bei den -ar-Verben (g08) wird daran erinnert.
+- **Lektionstitel** enthalten keine unerklärten spanischen Wörter („Im einfachen Lokal bestellen“ statt „Im Comedor bestellen“).
+- Gilt für alle künftigen Inhalte; A2–C2 dürfen spanische Fachbegriffe voraussetzen, die in A1 eingeführt wurden.

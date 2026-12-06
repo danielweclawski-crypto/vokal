@@ -100,7 +100,7 @@ WOERTER = [
 ]
 
 GRAMMATIK = [
-    G("g11", "querer und tener", "Wünsche äußern und sagen, was man hat.",
+    G("g11", "»wollen« und »haben« (querer, tener)", "Wünsche äußern und sagen, was man hat.",
       "Zwei unregelmäßige Verben, die du ständig brauchst:\n\n"
       "| querer (wollen, möchten) | tener (haben) |\n|---|---|\n| qu**ie**ro | ten**go** |\n| qu**ie**res | t**ie**nes |\n| qu**ie**re | t**ie**ne |\n| queremos | tenemos |\n| qu**ie**ren | t**ie**nen |\n\n"
       "Bei beiden wird aus **e** ein **ie**, aber nur in den betonten Formen (nicht bei *wir*).\n\n"
@@ -111,7 +111,7 @@ GRAMMATIK = [
        L("Nosotros ___ (querer) dos cervezas.", "queremos", "Bei »wir« kein ie: queremos.", de="Wir möchten zwei Bier."),
        L("Yo no ___ (tener) cambio.", "tengo", "tener: ich → tengo.", de="Ich habe kein Kleingeld."),
        A("Welche Form ist besonders höflich?", ["quiero", "quisiera"], 1, "quisiera = ich hätte gern.")]),
-    G("g12", "gustar – was man mag", "Me gusta, me gustan: anders gedacht als im Deutschen.",
+    G("g12", "Was man mag (gustar = gefallen)", "Me gusta = mir gefällt. Anders gedacht als im Deutschen.",
       "Spanisch sagt nicht »ich mag Kaffee«, sondern »**mir gefällt** Kaffee«: *Me gusta el café.*\n\n"
       "Deshalb richtet sich das Verb nach dem, was gefällt:\n- eine Sache → **gusta**: *Me gusta el café.*\n- mehrere Sachen → **gustan**: *Me gustan los plátanos.*\n- eine Tätigkeit → **gusta**: *Me gusta bailar.*\n\n"
       "Wem es gefällt, zeigt das kleine Wort davor:\n| | |\n|---|---|\n| **me** gusta | mir gefällt |\n| **te** gusta | dir gefällt |\n| **le** gusta | ihm / ihr / Ihnen gefällt |\n| **nos** gusta | uns gefällt |\n| **les** gusta | ihnen / Ihnen (Mz.) gefällt |\n\n"
@@ -124,7 +124,7 @@ GRAMMATIK = [
        A("Ich tanze gern.", ["Me gusta bailar.", "Me gustan bailar.", "Yo gusto bailar."], 0, "Tätigkeit → gusta (Einzahl)."),
        B("Magst du Bier?", ["¿Te", "gusta", "la", "cerveza?"], "Wem? te. Was? la cerveza (eine Sache → gusta).")],
       typische_fehler=["*Yo gusto el café* – heißt »Ich gefalle dem Kaffee«. Richtig: **Me gusta el café.**", "*Me gusta los plátanos* – bei Mehrzahl **gustan**."]),
-    G("g13", "Verben auf -er und -ir", "comer, beber, vivir: die anderen zwei Muster.",
+    G("g13", "Verben auf -er und -ir", "essen, trinken, wohnen (comer, beber, vivir): die anderen zwei Muster.",
       "Neben **-ar** gibt es Verben auf **-er** und **-ir**. Sie funktionieren genauso, nur mit **e** statt **a**:\n\n"
       "| comer (essen) | vivir (wohnen) |\n|---|---|\n| com**o** | viv**o** |\n| com**es** | viv**es** |\n| com**e** | viv**e** |\n| com**emos** | viv**imos** |\n| com**en** | viv**en** |\n\n"
       "-er und -ir unterscheiden sich im Präsens nur bei **wir**: *comemos*, aber *vivimos*.",
@@ -147,7 +147,7 @@ GRAMMATIK = [
        L("500 = ___", "quinientos", "500 ist unregelmäßig: quinientos."),
        A("Was ist »setecientos«?", ["70", "700", "7000"], 1, "-cientos = Hunderter."),
        A("Wie sagt man 150?", ["cien cincuenta", "ciento cincuenta"], 1, "Über 100 → ciento.")]),
-    G("g15", "este, ese – dieses und das da", "Auf Dinge zeigen.",
+    G("g15", "»dieser« und »der da« (este, ese)", "Auf Dinge zeigen.",
       "| | nah bei mir | etwas weiter weg |\n|---|---|---|\n| männlich | **este** sombrero | **ese** sombrero |\n| weiblich | **esta** camiseta | **esa** camiseta |\n| Mehrzahl m. | **estos** | **esos** |\n| Mehrzahl w. | **estas** | **esas** |\n\n"
       "Beim Einkaufen reicht oft das Zeigen plus *este* oder *ese*: *¿Cuánto cuesta ese?* – Was kostet der da?\n\n"
       "Für eine ganze Situation oder Sache ohne Nomen: **esto** (das hier), **eso** (das da). *¿Qué es esto?*",
@@ -167,7 +167,7 @@ GRAMMATIK = [
        L("Llegamos ___ las nueve.", "a", "Um … Uhr → a las."),
        A("Was bedeutet »las tres y media«?", ["3:30", "2:30"], 0, "y media = halbe Stunde NACH der genannten Stunde."),
        U("Am Samstag gibt es eine Party.", ["El sábado hay una fiesta.", "El sábado hay fiesta."], "Wochentag mit el, ohne Präposition.")]),
-    G("g17", "ir a + Infinitiv: die nahe Zukunft", "Pläne machen.",
+    G("g17", "Bald etwas tun: ir a + Grundform", "Pläne machen: voy a comer = ich werde essen.",
       "Die einfachste Art, über die Zukunft zu sprechen: **ir** + **a** + Grundform.\n\n"
       "- *Voy a comer.* – Ich werde essen. / Ich esse gleich.\n- *¿Vas a venir?* – Kommst du?\n- *Mañana vamos a bailar.* – Morgen gehen wir tanzen.\n\n"
       "Wie im Deutschen »Ich werde …« oder »Ich gehe gleich …«. Im Alltag reicht diese Form für fast alle Pläne.",
@@ -177,7 +177,7 @@ GRAMMATIK = [
        L("Vamos ___ bailar.", "a", "ir + a + Infinitiv.", de="Wir gehen tanzen."),
        U("Ich werde Fisch essen.", ["Voy a comer pescado.", "Yo voy a comer pescado."], "voy a + comer."),
        B("Was machst du am Wochenende?", ["¿Qué", "vas", "a", "hacer", "el", "fin", "de", "semana?"], "ir a + hacer.")]),
-    G("g18", "poder – können", "Fragen, ob etwas geht.",
+    G("g18", "»können« (poder)", "Fragen, ob etwas geht.",
       "**poder** (können) ändert **o → ue** in den betonten Formen:\n\n"
       "| | |\n|---|---|\n| p**ue**do | ich kann |\n| p**ue**des | du kannst |\n| p**ue**de | er / sie / Sie kann/können |\n| podemos | wir können |\n| p**ue**den | sie / Sie können |\n\n"
       "Danach steht die Grundform: *¿Puedo pagar con tarjeta?*\n\n"
@@ -193,7 +193,7 @@ KAPITEL = [
     {"id": "k04", "titel": "Essen und Trinken", "beschreibung": "Bestellen, dominikanisch essen, bezahlen.",
      "kultur": "Mittags ist die Hauptmahlzeit, oft Reis, Bohnen, Fleisch und Salat. In vielen Restaurants sind 18 % Steuer und 10 % Service schon auf der Rechnung (»ley« oder »servicio«). Ein kleines Extra-Trinkgeld für gute Bedienung ist trotzdem üblich. Leitungswasser trinkt man nicht, man bestellt »agua de botella«.",
      "lektionen": [
-        {"id": "k04l1", "titel": "Im Comedor bestellen", "grammatik": "g11", "woerter": ["w093","w094","w095","w096","w097","w098","w099","w100","w101","w102","w265"],
+        {"id": "k04l1", "titel": "Im einfachen Lokal bestellen", "grammatik": "g11", "woerter": ["w093","w094","w095","w096","w097","w098","w099","w100","w101","w102","w265"],
          "dialog": D(("Mesera", "Buenas tardes. ¿Qué desea?", "Guten Tag. Was möchten Sie?"), ("Daniel", "Buenas. ¿Tiene el menú, por favor?", "Hallo. Haben Sie die Speisekarte?"),
                      ("Mesera", "Hoy tenemos pollo guisado y pescado frito.", "Heute haben wir geschmortes Hähnchen und frittierten Fisch."),
                      ("Daniel", "Quisiera el pollo, por favor.", "Ich hätte gern das Hähnchen."), ("Mesera", "¿Y para tomar?", "Und zu trinken?"),
