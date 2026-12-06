@@ -357,3 +357,20 @@ Grundlage: [smarte-anpassung.md](smarte-anpassung.md), Teil 4A und 4E. Ersetzt d
 - **Erstkontakt:** Kurze Kästen genau dann, wenn ein Zeichen zum ersten Mal auf dem Bildschirm steht: ¿, Akzentstrich (mit „Mehr dazu“ → Aussprache „Betonung und Akzent“), ¡, ñ (→ Aussprache „ñ“). Höchstens einer pro Schritt und keiner neben einem anderen Hinweis. Die Einträge stehen in den Kursdaten (meta.erstkontakt in baue_kurs.py), jede Sprache kann eigene haben. Alle sind unter Bibliothek › Hilfe nachlesbar.
 
 - **„Nur aufdecken“** ist keine Einstellung mehr (Daniel 2026-12-06: keine weiteren Schalter). Auf jeder Abrufkarte steht leise „Heute nur aufdecken, ohne Tippen“; das gilt bis Mitternacht, „Wieder eintippen“ hebt es auf.
+
+## 47. Hilfe-Leiter, hängende Wörter, Muster-Runde (2026-12-06, von Daniel freigegeben)
+
+Grundlage: [smarte-anpassung.md](smarte-anpassung.md), Teil 4B und 4F. Keine neue Einstellung.
+
+- **Kleine Hilfe beim Tippen** (Abrufkarten): 1. Artikel, erster Buchstabe und Länge (`el s____`), 2. jeder zweite Buchstabe (`el s_ñ_r`), 3. Lösung (wie „Weiß ich nicht“). Mit Hilfe richtig → Vorschlag „Mühsam“.
+- **Hängende Wörter:** Zweimal hintereinander „Nicht gewusst“ beim Abrufen → beim nächsten Mal einmal Auswahl aus drei (gleiche Wortart mit/ohne Artikel, bevorzugt schon eingeführte Wörter). Richtig gewählt → „Mühsam“, sonst „Nicht gewusst“. Danach wieder getippt.
+- **Fehlerart:** Die Prüfung meldet die Art (Akzent, Artikel, Artikel fehlt, Tippfehler). Vorschläge wie im Konzept: Satzzeichen/¿¡ Gewusst, Akzent nach Stufe, Tippfehler und falscher Artikel Mühsam, fehlender Artikel Gewusst, Endung oder anderes Wort Nicht gewusst.
+- **Muster-Runde:** Kommt in einer Tagessitzung dreimal der Artikel (falsch oder fehlend) oder dreimal ein fehlender Akzent bei einem sicheren Wort (Stufe 3) vor, oder zweimal ein Fehler im selben Grammatikthema, bietet der Abschluss „Kurz nachschärfen?“ an: eine kurze freie Runde mit Erklärung vorab (Artikel: Grammatik „Artikel und Geschlecht“), ohne Einfluss auf FSRS. Höchstens ein Angebot pro Sitzung, Tippfehler zählen nicht.
+
+## 48. Erklärungstiefe, Tempo, Anzeige der Anpassung (2026-12-06, von Daniel freigegeben)
+
+Grundlage: [smarte-anpassung.md](smarte-anpassung.md), Teil 4C, 4D und 4G. Keine neue Einstellung.
+
+- **Erklärungstiefe je Grammatikthema:** erster Fehler → nur der kurze Hinweis. Zweiter Fehler im selben Thema innerhalb von 7 Tagen → Kasten „Noch einmal ausführlicher“ mit Kurzfassung, zwei Beispielen, einem typischen Fehler und „Ganze Erklärung lesen“. Ab der sechsten richtigen Antwort in Folge bleibt der Hinweis bei richtigen Antworten weg, bis wieder ein Fehler kommt. Gespeichert in ks.themen.
+- **Tempo aus der Trefferquote:** Vokal zählt, wie oft junge Karten (unter 7 Tage alt, erste Bewertung ausgenommen) gewusst wurden (ab „Mühsam“), über die letzten drei Lerntage vor heute, ab 10 Abfragen. Unter 70 %: ein Drittel weniger neue Wörter (mindestens 2) und einmal am Tag eine Festigungsrunde mit bis zu 4 Wörtern, die in den letzten 3 Tagen gehakt haben (frei, ohne FSRS). Über 92 %: zwei neue Wörter mehr, höchstens 14. Heute zeigt dann einen ruhigen Satz ohne Zahlen. Die Lernzeit-Einstellung bleibt die Grundlage.
+- **Fortschritt › „So passt sich Vokal gerade an“:** nur zum Lesen. Akzente (wie viele Wörter schon genau geprüft werden), Tempo mit Trefferquote, Themen mit ausführlicher Erklärung, Wörter mit Auswahl beim nächsten Mal, ob heute nur aufgedeckt wird.
