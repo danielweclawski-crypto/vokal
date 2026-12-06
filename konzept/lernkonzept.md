@@ -390,3 +390,11 @@ Daniel konnte in der Sprechübung „Weiter“ tippen, ohne etwas gesprochen zu 
 
 - **„Weiter“ ist erst aktiv, wenn das Feld Text enthält** (diktiert oder getippt). Ein Versuch genügt, er muss nicht richtig sein.
 - **„Diesmal überspringen“** (kleiner Link darunter) geht immer, ohne Wertung und ohne Eintrag im Fehlerprofil. So hängt niemand fest, wenn das Diktat nicht klappt.
+
+## 51. Getipptes zählt nicht als gesprochen (2026-12-06, Daniels Hinweis)
+
+Das Diktat läuft über ein normales Textfeld, also lässt sich dort auch tippen. Daniel: Wer sprechen soll, darf nicht tippen können.
+
+- **Faustregel:** Beim Tippen kommt jedes Zeichen einzeln (Eingabeart insertText, ein Zeichen) oder wird gelöscht. Diktat, Einfügen und Wortvorschläge der Tastatur liefern mehrere Zeichen auf einmal. Waren alle Eingaben seit „Sprechen“ einzelne Zeichen, zeigt Vokal ruhig „Das war getippt. Sprich den Satz bitte“, wertet nicht Wort für Wort aus, und „Weiter“ bleibt gesperrt (der Link „Diesmal überspringen“ bleibt).
+- **Im Zweifel gesprochen:** Jede Eingabe mit mehreren Zeichen auf einmal zählt als Diktat. Das lässt sich umgehen (Einfügen, Wortvorschläge). Sicher erkennen kann die Web-App Diktat nicht, iOS-Safari meldet das nicht eindeutig.
+- **Geprüft:** nur in der Emulation (einzelne Tasten vs. Textblock). Wie iOS im Home-Bildschirm-Modus die Diktat-Ereignisse tatsächlich liefert, muss am iPhone bestätigt werden.

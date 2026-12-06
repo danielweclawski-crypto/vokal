@@ -1534,17 +1534,28 @@ function diktatPruefer(box, ziel, beiErgebnis){
     <details class="klein leise diktat-hilfe"><summary>Kein Mikrofon auf der Tastatur?</summary>
       <p>Dann ist die Diktierfunktion aus. Schalte sie ein unter Einstellungen → Allgemein → Tastatur → Diktierfunktion. Fehlt die spanische Tastatur, füge sie dort unter „Tastaturen“ hinzu. Bis dahin kannst du einfach laut mitsprechen, die Übung klappt auch so.</p></details>`;
   const feld = box.querySelector("textarea"), erg = box.querySelector(".diktat-ergebnis");
+  // Faustregel gegen Tippen: Beim Tippen kommt jedes Zeichen einzeln (insertText, ein Zeichen) oder wird gelöscht.
+  // Diktat, Einfügen und Wortvorschläge liefern mehrere Zeichen auf einmal. Im Zweifel zählt es als gesprochen.
+  let nurEinzeln = true;
+  feld.addEventListener("input", e => {
+    const einzel = (e.inputType === "insertText" && typeof e.data === "string" && e.data.length === 1) || e.inputType === "deleteContentBackward";
+    if (!einzel) nurEinzeln = false;
+  });
   const auswerten = () => {
     const text = feld.value;
     box.querySelector("[data-diktat-reihe]").hidden = !text.trim();
     if (!text.trim()) { erg.innerHTML = ""; return; }
+    if (nurEinzeln) {   // nur einzelne Zeichen bisher: noch nicht auswerten, ab zwei Zeichen ruhiger Hinweis
+      erg.innerHTML = text.trim().length >= 2 ? `<p class="klein">Das war getippt. Sprich den Satz bitte: Tippe auf „Nochmal sprechen“ und dann auf das Mikrofon der Tastatur.</p>` : "";
+      return;
+    }
     const b = sprechBewerten(ziel, text);
     erg.innerHTML = `<div class="sw-reihe">${b.woerter.map(w => `<span class="sw ${w.status}">${esc(w.wort)}${w.status === "fast" ? `<small>gehört: ${esc(w.gehoert)}</small>` : w.status === "fehlt" ? "<small>nicht gehört</small>" : ""}</span>`).join("")}</div>
       <p class="klein">${esc(sprechRueckmeldung(b))}</p>`;
     beiErgebnis?.(b);
   };
   feld.addEventListener("input", auswerten);
-  const start = () => { window.speechSynthesis?.cancel(); feld.value = ""; auswerten(); feld.focus(); };   // focus im Tipp öffnet auf iOS die Tastatur
+  const start = () => { window.speechSynthesis?.cancel(); feld.value = ""; nurEinzeln = true; auswerten(); feld.focus(); };   // focus im Tipp öffnet auf iOS die Tastatur
   box.querySelector("[data-diktat-start]").onclick = start;
   box.querySelector("[data-diktat-neu]").onclick = start;
 }
@@ -2769,7 +2780,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) text
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "06.12.2026 (3d0134fe)";
+const APP_VERSION = "06.12.2026 (99943778)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
