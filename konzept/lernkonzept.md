@@ -398,3 +398,11 @@ Das Diktat läuft über ein normales Textfeld, also lässt sich dort auch tippen
 - **Faustregel:** Beim Tippen kommt jedes Zeichen einzeln (Eingabeart insertText, ein Zeichen) oder wird gelöscht. Diktat, Einfügen und Wortvorschläge der Tastatur liefern mehrere Zeichen auf einmal. Waren alle Eingaben seit „Sprechen“ einzelne Zeichen, zeigt Vokal ruhig „Das war getippt. Sprich den Satz bitte“, wertet nicht Wort für Wort aus, und „Weiter“ bleibt gesperrt (der Link „Diesmal überspringen“ bleibt).
 - **Im Zweifel gesprochen:** Jede Eingabe mit mehreren Zeichen auf einmal zählt als Diktat. Das lässt sich umgehen (Einfügen, Wortvorschläge). Sicher erkennen kann die Web-App Diktat nicht, iOS-Safari meldet das nicht eindeutig.
 - **Geprüft:** nur in der Emulation (einzelne Tasten vs. Textblock). Wie iOS im Home-Bildschirm-Modus die Diktat-Ereignisse tatsächlich liefert, muss am iPhone bestätigt werden.
+
+## 52. Hören und Zahlen nur mit bekanntem Stoff (2026-12-06, Daniels Rückmeldung)
+
+Anlass: Daniel sollte Zahlen heraushören, ohne je Zahlen in Vokal gelernt zu haben, und bei Hörsätzen kamen Wörter vor, die er nie gesehen hatte. So bleibt nur Raten.
+
+- **Zahlen, Preise, Uhrzeit nach Lernstand:** Zahlen 1–20 erst, wenn das Thema „Zahlen 1 bis 20“ (g07) gelesen wurde. Größere Zahlen (bis 1999) und Preise erst nach „Zahlen bis 1000“ (g14). Uhrzeit erst nach „Uhrzeit und Wochentage“ (g16), vorher nur volle, Viertel- und halbe Stunden sowie zehn nach/vor. Vorher gibt es diese Hörübungen nicht, weder in der Tageseinheit noch in der Bibliothek (dort stehen die Knöpfe ausgegraut mit Hinweis, wann sie frei werden). Keine neue Einstellung.
+- **Hörverstehen und Abschreiben:** Ein Satz kommt nur vor, wenn jedes seiner Wörter schon gezeigt wurde: eingeführte Wörter samt ihren Beispielsätzen, Zahlwörter nach der Zahlen-Grammatik. Reicht der Stoff noch nicht (weniger als vier passende Sätze), entfällt die Übung ganz.
+- **Offen:** Die Übungen eines Grammatikthemas kommen vor den Wörtern der Lektion und nennen darum Wörter, die noch nicht eingeführt sind (fast jede zweite Übung). Fast alle haben aber die deutsche Übersetzung dabei. Reihenfolge Wörter vor Grammatik wäre ein größerer Umbau und wird nur auf Wunsch angegangen.

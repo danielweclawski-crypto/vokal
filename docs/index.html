@@ -1016,7 +1016,7 @@ function baueSitzung(p){
   if (schritte.length) { const M = S.einstellungen.minuten; schritte.push(...hoerSchritte(M <= 5 ? 1 : M <= 10 ? 2 : 3));
     // Zahlen, Preise, Uhrzeit: etwa jeden dritten Tag zwei kurze Aufgaben, sobald die ersten Lektionen geschafft sind
     const ks = KS(), fertig = Object.values(ks.lektionen).filter(l => l.fertig).length;
-    if (fertig >= 2 && (!ks.zahlen || (new Date(heute()) - new Date(ks.zahlen)) / TAG >= 3)) schritte.push(...zahlSchritte(M <= 5 ? 1 : 2)); }
+    if ((!ks.zahlen || (new Date(heute()) - new Date(ks.zahlen)) / TAG >= 3)) schritte.push(...zahlSchritte(M <= 5 ? 1 : 2)); }
   schritte.push({ typ:"abschluss" });
   return schritte;
 }
@@ -1582,10 +1582,21 @@ function schrittSprechen(s, kopf){
 
 /* ---------- Hörverstehen ---------- */
 /* Sätze, die du schon kennst: Dialogzeilen aus Lektionen mit erledigtem Dialog und Beispielsätze eingeführter Wörter. */
+/* Hören und Abschreiben prüfen nur, was schon gelernt wurde: Jedes Wort eines Satzes muss vorher gezeigt worden sein
+   (eingeführte Wörter samt ihren Beispielsätzen, Zahlen nach der Zahlen-Grammatik). Sonst bliebe nur Raten. */
+function tokensVon(t){ return ((t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z]+/g)) || []; }
+function bekannteTokens(){
+  const ks = KS(), ix = index(), T = new Set(), fr = zahlFreigabe();
+  for (const wid of Object.keys(ks.eingefuehrt)) { const w = ix.w[wid]; if (!w) continue; tokensVon(w.es).forEach(x => T.add(x)); if (w.beispiel) tokensVon(w.beispiel.es).forEach(x => T.add(x)); }
+  if (fr.zahl) ZW_EINER.slice(0, 21).forEach(z => tokensVon(z).forEach(x => T.add(x)));
+  if (fr.gross) [...ZW_EINER, ...Object.values(ZW_ZEHNER), ...Object.values(ZW_HUNDERT), "y", "cien", "mil"].forEach(z => tokensVon(z).forEach(x => T.add(x)));
+  return T;
+}
 function hoerPool(){
-  const ks = KS(), ix = index(), pool = new Map();
-  for (const lid of ix.reihe) { if (!ks.lektionen[lid]?.teile?.dialog) continue; for (const z of ix.l[lid].dialog) pool.set(z.es, z.de); }
-  for (const wid of Object.keys(ks.eingefuehrt)) { const w = ix.w[wid]; if (w?.beispiel) pool.set(w.beispiel.es, w.beispiel.de); }
+  const ks = KS(), ix = index(), pool = new Map(), T = bekannteTokens();
+  const ok = es => { const t = tokensVon(es); return t.length > 0 && t.every(x => T.has(x)); };
+  for (const lid of ix.reihe) { if (!ks.lektionen[lid]?.teile?.dialog) continue; for (const z of ix.l[lid].dialog) if (ok(z.es)) pool.set(z.es, z.de); }
+  for (const wid of Object.keys(ks.eingefuehrt)) { const w = ix.w[wid]; if (w?.beispiel && ok(w.beispiel.es)) pool.set(w.beispiel.es, w.beispiel.de); }
   return [...pool].map(([es, de]) => ({ es, de }));
 }
 function hoerSchritte(anzahl){
@@ -1672,16 +1683,22 @@ function uhrzeitWort(h, m){
   return `${st} ${menos ? "menos" : "y"} ${min}.`;
 }
 const zufall = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+/* Freischaltung nach Lernstand: Zahlen 1–20 nach dem Thema „Zahlen 1 bis 20“, größere Zahlen und Preise nach „Zahlen bis 1000“,
+   Uhrzeit nach „Uhrzeit und Wochentage“. Vorher gibt es diese Hörübungen nicht. */
+function zahlFreigabe(){ const g = KS().grammatik || {}; return { zahl: !!g.g07?.gesehen, gross: !!g.g14?.gesehen, uhr: !!g.g16?.gesehen && !!g.g07?.gesehen }; }
+function zahlArtenFrei(){ const f = zahlFreigabe(); return { zahl: f.zahl, preis: f.zahl && f.gross, uhr: f.uhr }; }
 function zahlAufgabe(art){
-  if (art === "uhr") { const h = zufall(1, 12), m = [0,5,10,15,20,25,30,35,40,45,50,55][zufall(0, 11)];
+  const fr = zahlFreigabe();
+  if (art === "uhr") { const h = zufall(1, 12), erlaubt = fr.gross ? [0,5,10,15,20,25,30,35,40,45,50,55] : [0,10,15,30,45,50], m = erlaubt[zufall(0, erlaubt.length - 1)];
     return { art, h, m, es: uhrzeitWort(h, m), loesung: `${h}:${String(m).padStart(2,"0")}` }; }
   if (art === "preis") { const n = [zufall(2, 20) * 5, zufall(3, 30) * 10, zufall(1, 19) * 50, zufall(1, 9) * 100 + zufall(0, 1) * 50, zufall(1, 5) * 1000 + zufall(0, 9) * 100][zufall(0, 4)];
     return { art, n, es: `${n === 1 ? "un peso" : zahlVorNomen(n) + " pesos"}`, loesung: String(n) }; }
-  const n = [zufall(0, 15), zufall(16, 30), zufall(31, 99), zufall(100, 999), zufall(1000, 2030)][zufall(0, 4)];
+  const n = fr.gross ? [zufall(1, 20), zufall(21, 99), zufall(100, 999), zufall(1000, 1999)][zufall(0, 3)] : zufall(1, 20);
   return { art:"zahl", n, es: zahlWort(n), loesung: String(n) };
 }
 function zahlSchritte(anzahl, art){
-  const arten = art ? [art] : ["zahl","preis","uhr"];
+  const frei = zahlArtenFrei(), arten = (art ? [art] : ["zahl","preis","uhr"]).filter(a => frei[a]);
+  if (!arten.length) return [];
   return [...Array(anzahl)].map((_, i) => ({ typ:"zahl", ...zahlAufgabe(arten[i % arten.length]) }));
 }
 // Eingabe nur in Ziffern: Uhrzeit als 3:30, 3.30, 3 30 oder 330, Stunde 13–24 wird auf 1–12 umgerechnet
@@ -2431,10 +2448,12 @@ function seiteBibliothek(){
     return geschichteBinden(g); }
   if (u === "zahlen") {
     app(zurueck + `<h1>Zahlen, Preise, Uhrzeit</h1><p class="leise">Die App liest vor, du tippst in Ziffern. Jede Runde hat 10 Aufgaben.</p>
-      <div class="karte"><button class="liste-knopf" data-zart="zahl">Zahlen <span class="leise klein">von 0 bis 2030</span></button>
-      <button class="liste-knopf" data-zart="preis">Preise <span class="leise klein">in Pesos</span></button>
-      <button class="liste-knopf" data-zart="uhr">Uhrzeit <span class="leise klein">Es la una, son las tres y media</span></button>
-      <button class="liste-knopf" data-zart="">Alles gemischt</button></div>
+      <div class="karte">${(() => { const f = zahlArtenFrei(), gr = zahlFreigabe().gross;
+        const b = (a, t, frei, info, sperre) => frei ? `<button class="liste-knopf" data-zart="${a}">${t} <span class="leise klein">${info}</span></button>` : `<button class="liste-knopf" disabled style="opacity:.5">${t} <span class="leise klein">${sperre}</span></button>`;
+        return b("zahl", "Zahlen", f.zahl, gr ? "von 1 bis 1999" : "von 1 bis 20", "frei nach dem Thema „Zahlen 1 bis 20“")
+          + b("preis", "Preise", f.preis, "in Pesos", "frei nach dem Thema „Zahlen bis 1000“")
+          + b("uhr", "Uhrzeit", f.uhr, "Es la una, son las tres y media", "frei nach dem Thema „Uhrzeit und Wochentage“")
+          + (f.zahl ? `<button class="liste-knopf" data-zart="">Alles gemischt</button>` : ""); })()}</div>
       <div class="kasten klein"><b>Zum Nachschlagen</b><p style="margin:.4em 0 0">Zehner enden auf -enta (cuarenta, cincuenta), Hunderter auf -ientos (doscientos, trescientos). Ausnahmen: quinientos (500), setecientos (700), novecientos (900). 100 heißt cien, ab 101 ciento: ciento veinte. Uhrzeit: „Es la una“, aber „Son las dos“. Nach halb zählt man rückwärts: „Son las cuatro menos cuarto“ = 3:45.</p></div>`);
     binden();
     document.querySelectorAll("[data-zart]").forEach(b => b.onclick = () => Sitzung.start([...zahlSchritte(10, b.dataset.zart || null), { typ:"abschluss" }], "bibliothek"));
@@ -2780,7 +2799,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) text
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "06.12.2026 (99943778)";
+const APP_VERSION = "06.12.2026 (e0c8aef2)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
