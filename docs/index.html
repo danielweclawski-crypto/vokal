@@ -118,6 +118,8 @@ p{margin:0 0 .9em}
 .luecke s{color:var(--fehl);opacity:.8;font-size:.85em}
 .eingabe:focus{border-color:var(--ak);box-shadow:0 0 0 4px var(--ak2)}
 .tasten{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tasten-klapp{margin:6px 0 4px}.tasten-klapp>summary{display:inline-block;list-style:none;cursor:pointer;color:var(--tx3);font-size:.85rem;padding:8px 2px;min-height:36px}
+.tasten-klapp>summary::-webkit-details-marker{display:none}.tasten-klapp[open]>summary{color:var(--tx2)}
 .tasten button{min-width:44px;min-height:44px;padding:8px 10px;border-radius:var(--r-mini);border:0;background:var(--fl);box-shadow:var(--schatten);font-size:1.1rem;font-family:var(--serif)}
 .rueck{border-radius:var(--r-klein);padding:14px 16px;margin:12px 0;line-height:1.5}
 .rueck.gut{background:var(--gut-bg);box-shadow:inset 3px 0 0 var(--gut)} .rueck.fast{background:var(--fast-bg);box-shadow:inset 3px 0 0 var(--fast)} .rueck.fehl{background:var(--fehl-bg);box-shadow:inset 3px 0 0 var(--fehl)}
@@ -574,7 +576,17 @@ function tippfehler(soll, ist){
   let p = 0; while (p < x.length && x[p] === y[p]) p++;
   return p < x.length - 4;
 }
+/* Wie genau Akzente und ñ zählen (¿ und ¡ muss man nie tippen):
+   still   (A1): nie bemängelt, Vokal zeigt die richtige Schreibweise nur stillschweigend
+   hinweis (ab A2): richtig, mit ruhigem Hinweis
+   genau   (nur in der Akzent-Übung aus dem Fehlerprofil): fehlende Akzente sind „Fast richtig“
+   Ein feineres System ohne Einstellungsschalter folgt nach eigener Recherche. */
+function akzentModus(){
+  let nv = "A1"; try { nv = aktuellesNiveau(); } catch(_){}
+  return nv === "A1" ? "still" : "hinweis";
+}
 function pruefe(eingabe, loesung, opt = {}){
+  const modus = opt.akzentStreng ? "genau" : opt.modus || akzentModus();
   const e = norm(eingabe);
   // Lösungen, die nur aus Satzzeichen bestehen (Anrede mit Doppelpunkt): direkt vergleichen
   if (!e) return [].concat(loesung).some(l => !norm(l) && l.trim() === String(eingabe).trim()) ? { stufe:"gut" } : { stufe:"fehl" };
@@ -583,9 +595,13 @@ function pruefe(eingabe, loesung, opt = {}){
   const akzentErgebnis = (soll, korrekt) => {
     const ist = e.split(" "), woerter = [...new Set(soll.split(" ").filter(w => w !== ohneAkzent(w) && !ist.includes(w)))];
     const genau = woerter.length ? woerter.join(", ") : "";
-    if (opt.akzentStreng) return { stufe:"fast", grund:"Achte auf die Akzente und auf ñ.", korrekt };
-    if (akzentAendertBedeutung(soll)) return { stufe:"fast", grund:`Hier ändert der Akzent die Bedeutung, darum zählt er: ${soll.split(" ").filter(bedeutungsAkzent).join(", ")}.`, korrekt };
-    return { stufe:"gut", akzent:true, grund: genau ? `Achte noch auf die Schreibweise: ${genau}.` : "Achte noch auf die Akzente.", korrekt };
+    const bedeutung = soll.split(" ").filter(bedeutungsAkzent);
+    if (modus === "still") return { stufe:"gut", akzentStill:true, korrekt };
+    if (modus === "hinweis") return { stufe:"gut", akzent:true, korrekt,
+      grund: bedeutung.length ? `Achte noch auf den Akzent bei ${bedeutung.join(", ")}. Er unterscheidet hier die Bedeutung.` : genau ? `Achte noch auf die Schreibweise: ${genau}.` : "Achte noch auf die Akzente." };
+    if (opt.akzentStreng) return { stufe:"fast", akzentFehler:true, grund:"Achte auf die Akzente und auf ñ.", korrekt };
+    if (bedeutung.length) return { stufe:"fast", akzentFehler:true, grund:`Hier ändert der Akzent die Bedeutung, darum zählt er: ${bedeutung.join(", ")}.`, korrekt };
+    return { stufe:"fast", akzentFehler:true, grund: genau ? `Achte auf die Schreibweise: ${genau}.` : "Achte auf die Akzente.", korrekt };
   };
   // 1. Ganze Antwort
   let t = treffer(e, V);
@@ -635,7 +651,9 @@ const HINWEISE = {
   rollenspiel:"Im Rollenspiel gibt es keine Bewertung. Passt eine Antwort nicht, erklärt Vokal kurz, warum, und du wählst einfach noch einmal. Die passende Antwort kannst du danach laut sagen.",
   mitspielen:"Beim Mitspielen sprichst du deine Rolle laut. Die App nimmt nichts auf und bewertet nichts. Es geht darum, die Sätze einmal selbst im Gespräch zu sagen.",
   erkennen:"Das ist eine Erkennen-Karte. Überleg dir die Bedeutung, dann deck auf und sag ehrlich, wie gut du es wusstest. Die App plant danach, wann die Karte wiederkommt.",
-  abrufen:"Jetzt in die andere Richtung: Du schreibst das spanische Wort selbst. Die Tasten über dem Feld helfen bei á, ñ und ¿. Die App schlägt eine Bewertung vor, du kannst sie ändern.",
+  get abrufen(){ return "Jetzt in die andere Richtung: Du schreibst das spanische Wort selbst. " + (akzentModus() === "still"
+    ? "Akzente wie á, das ñ und die Zeichen ¿ ¡ musst du am Anfang nicht tippen. Vokal zählt deine Antwort trotzdem und zeigt dir die richtige Schreibweise. "
+    : "Sonderzeichen wie á und ñ findest du unter dem Feld. ") + "Die App schlägt eine Bewertung vor, du kannst sie ändern."; },
   bewerten:"Nicht gewusst: kommt heute noch einmal. Mühsam: kommt bald wieder. Gewusst: normaler Abstand. Leicht: längerer Abstand.",
   dialog:"Hör dir den Dialog an und lies mit. Du musst noch nicht alles verstehen. Die neuen Wörter lernst du gleich.",
   denkfrage:"Kurz raten, bevor die Erklärung kommt. Das wird nicht bewertet. Raten hilft dem Gedächtnis, auch wenn es falsch ist.",
@@ -1071,11 +1089,11 @@ function schrittKarte(s, kopf){
   tastenAn("#ein"); $("#ein").focus();
   const pruefen = (wert) => {
     const r = wert == null ? { stufe:"fehl" } : pruefe(wert, w.es);
-    if (r.akzent || (r.stufe === "fast" && /Akzent/.test(r.grund || ""))) fehlerMerken("akzent", w.id, false);
+    if (r.akzentFehler) fehlerMerken("akzent", w.id, false);
     else if (r.stufe === "gut") fehlerMerken("akzent", w.id, true);
     const vorschlag = { gut:3, fast:2, fehl:1 }[r.stufe];
     const kopfzeile = { gut:"Richtig.", fast:"Fast richtig.", fehl:"Noch nicht." }[r.stufe];
-    app(kopf + `<div class="rueck ${r.stufe}">${kopfzeile} ${esc(r.grund||"")}${wert && (r.stufe!=="gut" || r.akzent) ? `<br>Deine Antwort: <b>${esc(wert)}</b>` : ""}</div><div class="karte">${wortRueckseite(w)}</div>` + bewertenLeiste(vorschlag) + hinweis("bewerten"));
+    app(kopf + `<div class="rueck ${r.stufe}">${kopfzeile} ${esc(r.grund||"")}${wert && (r.stufe!=="gut" || r.akzent) && !r.akzentStill ? `<br>Deine Antwort: <b>${esc(wert)}</b>` : ""}</div><div class="karte">${wortRueckseite(w)}</div>` + bewertenLeiste(vorschlag) + hinweis("bewerten"));
     sprich(w.es);
     document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => nachBewertung(s, +b.dataset.g));
   };
@@ -1084,8 +1102,17 @@ function schrittKarte(s, kopf){
   eingabe.addEventListener("keydown", e => { if (e.key === "Enter") pruefen(eingabe.value); });
   $("#weiss-nicht").onclick = () => pruefen(null);
 }
-function tasten(){ return `<div class="tasten">${K().meta.sonderzeichen.map(z => `<button type="button" data-z="${z}">${z}</button>`).join("")}</div>`; }
+// In A1 ist die Sonderzeichen-Leiste eingeklappt (Akzente zählen dort nicht). Wer sie aufklappt, behält sie offen.
+function tasten(){
+  const leiste = `<div class="tasten">${K().meta.sonderzeichen.map(z => `<button type="button" data-z="${z}">${z}</button>`).join("")}</div>`;
+  if (akzentModus() !== "still") return leiste;
+  return `<details class="tasten-klapp"${S.einstellungen.tastenOffen ? " open" : ""}><summary>á ñ ¿ Sonderzeichen</summary>${leiste}</details>`;
+}
 function tastenAn(sel){
+  document.querySelectorAll(".tasten-klapp").forEach(d => {
+    d.querySelector("summary").addEventListener("pointerdown", e => e.preventDefault());   // Tastatur bleibt offen
+    d.addEventListener("toggle", () => { S.einstellungen.tastenOffen = d.open; speichern(); });
+  });
   document.querySelectorAll("[data-z]").forEach(b => b.addEventListener("pointerdown", e => {
     e.preventDefault(); const f = $(sel); const a = f.selectionStart ?? f.value.length, z = f.selectionEnd ?? a;
     f.value = f.value.slice(0,a) + b.dataset.z + f.value.slice(z); f.setSelectionRange(a+1, a+1); f.focus();
@@ -1179,7 +1206,7 @@ function schrittUebung(s, kopf){
     if (lk) {
       lk.className = "luecke " + stufe;
       const richtig = u.loesung[0];
-      lk.innerHTML = stufe === "gut" ? esc(r.akzent ? r.korrekt || richtig : antwort.trim() || richtig)
+      lk.innerHTML = stufe === "gut" ? esc(r.akzent || r.akzentStill ? r.korrekt || richtig : antwort.trim() || richtig)
         : (antwort.trim() && norm(antwort) !== norm(richtig) ? `<s>${esc(antwort.trim())}</s> ` : "") + esc(richtig);
     }
     $("#aus").innerHTML = `<div class="rueck ${stufe}">${{gut:"Richtig.",fast:"Fast richtig.",fehl:"Noch nicht."}[stufe]} ${esc(r.grund || "")}
@@ -1188,7 +1215,7 @@ function schrittUebung(s, kopf){
     sprich(satz);
     $("#ok").onclick = () => {
       const gut = stufe !== "fehl";
-      if (s.fehlerRef) fehlerMerken(s.fehlerRef.art, s.fehlerRef.ref, s.fehlerRef.art === "akzent" ? stufe === "gut" && !r.akzent : gut);
+      if (s.fehlerRef) fehlerMerken(s.fehlerRef.art, s.fehlerRef.ref, s.fehlerRef.art === "akzent" ? stufe === "gut" && !r.akzent && !r.akzentStill : gut);
       else if (s.test?.art === "wort") fehlerMerken("wort", s.test.ref, gut);
       else if (g.id && index().g[g.id]) fehlerMerken("grammatik", g.id, gut);
       if (s.test) { Sitzung.testErgebnis.push({ ...s.test, ok: stufe !== "fehl" }); return Sitzung.weiter(); }
@@ -1396,12 +1423,12 @@ function diktatVergleich(soll, ist){
   const rest = istW.slice(); let gut = 0, fast = 0;
   const html = sollW.map(x => {
     let i = rest.indexOf(x); if (i >= 0) { rest.splice(i, 1); gut++; return `<span style="color:var(--gut)">${esc(x)}</span>`; }
-    i = rest.findIndex(y => ohneAkzent(y) === ohneAkzent(x)); if (i >= 0) { rest.splice(i, 1); fast++; return `<span style="color:var(--fast);text-decoration:underline">${esc(x)}</span>`; }
+    i = rest.findIndex(y => ohneAkzent(y) === ohneAkzent(x)); if (i >= 0) { rest.splice(i, 1); fast++; return akzentModus() === "still" ? `<span style="color:var(--gut)">${esc(x)}</span>` : `<span style="color:var(--fast);text-decoration:underline">${esc(x)}</span>`; }
     return `<s style="color:var(--fehl)">${esc(x)}</s>`;
   }).join(" ");
-  const fehlt = sollW.length - gut - fast;
-  const stufe = fehlt === 0 && rest.length === 0 ? (fast ? "fast" : "gut") : (fehlt <= 1 && sollW.length > 3 ? "fast" : "fehl");
-  const text = fast && !fehlt ? "Nur bei den Akzenten hakt es noch." : fehlt === 1 ? `1 von ${sollW.length} Wörtern fehlt oder ist anders.` : fehlt ? `${fehlt} von ${sollW.length} Wörtern fehlen oder sind anders.` : "";
+  const fehlt = sollW.length - gut - fast, modus = akzentModus();
+  const stufe = fehlt === 0 && rest.length === 0 ? (fast && modus === "genau" ? "fast" : "gut") : (fehlt <= 1 && sollW.length > 3 ? "fast" : "fehl");
+  const text = fast && !fehlt ? (modus === "still" ? "" : modus === "hinweis" ? "Achte noch auf die Akzente bei den unterstrichenen Wörtern." : "Nur bei den Akzenten hakt es noch.") : fehlt === 1 ? `1 von ${sollW.length} Wörtern fehlt oder ist anders.` : fehlt ? `${fehlt} von ${sollW.length} Wörtern fehlen oder sind anders.` : "";
   return { stufe, html, text };
 }
 
@@ -2521,7 +2548,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) text
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "06.12.2026 (51efb1ae)";
+const APP_VERSION = "06.12.2026 (740d67b6)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
