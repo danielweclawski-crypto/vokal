@@ -166,7 +166,7 @@ GRAMMATIK = [
        L("___ las cinco.", "Son", "Ab zwei → Mehrzahl: Son las …"),
        L("Llegamos ___ las nueve.", "a", "Um … Uhr → a las."),
        A("Was bedeutet »las tres y media«?", ["3:30", "2:30"], 0, "y media = halbe Stunde NACH der genannten Stunde."),
-       U("Am Samstag gibt es eine Party.", ["El sábado hay una fiesta.", "El sábado hay fiesta."], "Wochentag mit el, ohne Präposition.")]),
+       U("Am Samstag gibt es eine Party.", ["El sábado hay una fiesta.", "El sábado hay fiesta."], "Beim Wochentag steht el davor, aber kein Wörtchen wie »am« oder »in«.")]),
     G("g17", "Bald etwas tun: ir a + Grundform", "Pläne machen: voy a comer = ich werde essen.",
       "Die einfachste Art, über die Zukunft zu sprechen: **ir** + **a** + Grundform.\n\n"
       "- *Voy a comer.* – Ich werde essen. / Ich esse gleich.\n- *¿Vas a venir?* – Kommst du?\n- *Mañana vamos a bailar.* – Morgen gehen wir tanzen.\n\n"
@@ -174,7 +174,7 @@ GRAMMATIK = [
       [("Voy a llamar a Carmen.", "Ich werde Carmen anrufen."), ("¿Qué vas a hacer mañana?", "Was machst du morgen?"), ("Vamos a ir a Samaná.", "Wir fahren nach Samaná.")],
       [L("Mañana ___ a comprar un sombrero. (ich)", "voy", "ich → voy a …", de="Morgen kaufe ich einen Hut."),
        L("¿___ a venir a la fiesta? (du)", "Vas", "du → vas a …", de="Kommst du zur Party?"),
-       L("Vamos ___ bailar.", "a", "ir + a + Infinitiv.", de="Wir gehen tanzen."),
+       L("Vamos ___ bailar.", "a", "ir + a + Grundform.", de="Wir gehen tanzen."),
        U("Ich werde Fisch essen.", ["Voy a comer pescado.", "Yo voy a comer pescado."], "voy a + comer."),
        B("Was machst du am Wochenende?", ["¿Qué", "vas", "a", "hacer", "el", "fin", "de", "semana?"], "ir a + hacer.")]),
     G("g18", "»können« (poder)", "Fragen, ob etwas geht.",
@@ -186,12 +186,12 @@ GRAMMATIK = [
       [L("¿___ pagar en dólares? (ich)", "Puedo", "ich → puedo.", de="Kann ich in Dollar zahlen?"),
        L("¿___ venir mañana? (du)", "Puedes", "du → puedes.", de="Kannst du morgen kommen?"),
        L("Nosotros no ___ ir.", "podemos", "Bei »wir« kein ue.", de="Wir können nicht gehen."),
-       U("Können Sie mir helfen?", ["¿Puede ayudarme?", "¿Me puede ayudar?"], "usted → puede + Infinitiv.")]),
+       U("Können Sie mir helfen?", ["¿Puede ayudarme?", "¿Me puede ayudar?"], "usted → puede + Grundform.")]),
 ]
 
 KAPITEL = [
     {"id": "k04", "titel": "Essen und Trinken", "beschreibung": "Bestellen, dominikanisch essen, bezahlen.",
-     "kultur": "Mittags ist die Hauptmahlzeit, oft Reis, Bohnen, Fleisch und Salat. In vielen Restaurants sind 18 % Steuer und 10 % Service schon auf der Rechnung (»ley« oder »servicio«). Ein kleines Extra-Trinkgeld für gute Bedienung ist trotzdem üblich. Leitungswasser trinkt man nicht, man bestellt »agua de botella«.",
+     "kultur": "Mittags ist die Hauptmahlzeit, oft Reis, Bohnen, Fleisch und Salat. In vielen Restaurants sind 18 % Steuer und 10 % Service schon auf der Rechnung (als »ley« und »servicio« aufgeführt). Ein kleines Extra-Trinkgeld für gute Bedienung ist trotzdem üblich. Leitungswasser trinkt man nicht, man bestellt »agua de botella« (Wasser aus der Flasche).",
      "lektionen": [
         {"id": "k04l1", "titel": "Im einfachen Lokal bestellen", "grammatik": "g11", "woerter": ["w093","w094","w095","w096","w097","w098","w099","w100","w101","w102","w265"],
          "dialog": D(("Mesera", "Buenas tardes. ¿Qué desea?", "Guten Tag. Was möchten Sie?"), ("Daniel", "Buenas. ¿Tiene el menú, por favor?", "Hallo. Haben Sie die Speisekarte?"),

@@ -33,7 +33,7 @@ WOERTER = [
 
     # Kapitel 8: Strand und Freizeit
     W("w197", "el mar", "das Meer", "nomen", "El mar está muy tranquilo hoy.", "Das Meer ist heute sehr ruhig.", genus="m"),
-    W("w198", "bañarse", "baden / schwimmen gehen", "verb", "¿Nos bañamos?", "Gehen wir baden?", notiz="Reflexiv: me baño, te bañas, se baña …"),
+    W("w198", "bañarse", "baden / schwimmen gehen", "verb", "¿Nos bañamos?", "Gehen wir baden?", notiz="Verb mit »sich«: me baño (ich bade mich), te bañas, se baña …"),
     W("w199", "nadar", "schwimmen", "verb", "No nado muy bien.", "Ich schwimme nicht sehr gut."),
     W("w200", "la sombrilla", "der Sonnenschirm", "nomen", "¿Cuánto cuesta alquilar una sombrilla?", "Was kostet es, einen Sonnenschirm zu mieten?", genus="f"),
     W("w201", "alquilar", "mieten", "verb", "Quiero alquilar una silla.", "Ich möchte einen Stuhl mieten."),
@@ -42,8 +42,8 @@ WOERTER = [
     W("w204", "las ballenas", "die Wale", "nomen", "En Samaná se ven ballenas en invierno.", "In Samaná sieht man im Winter Wale.", genus="f",
       notiz="Buckelwale in der Bucht von Samaná, etwa Januar bis März."),
     W("w205", "la cascada", "der Wasserfall", "nomen", "Vamos a la cascada.", "Wir gehen zum Wasserfall.", genus="f", notiz="In der DR oft: el salto."),
-    W("w206", "tener que", "müssen", "wendung", "Tengo que comprar agua.", "Ich muss Wasser kaufen.", notiz="tener que + Infinitiv."),
-    W("w207", "levantarse", "aufstehen", "verb", "Mañana me levanto a las seis.", "Morgen stehe ich um sechs auf.", notiz="Reflexiv."),
+    W("w206", "tener que", "müssen", "wendung", "Tengo que comprar agua.", "Ich muss Wasser kaufen.", notiz="tener que + Grundform."),
+    W("w207", "levantarse", "aufstehen", "verb", "Mañana me levanto a las seis.", "Morgen stehe ich um sechs auf.", notiz="Verb mit »sich«: me levanto = ich stehe auf (wörtlich: ich erhebe mich)."),
     W("w208", "la música", "die Musik", "nomen", "La música está muy alta.", "Die Musik ist sehr laut.", genus="f"),
     W("w209", "el merengue", "der Merengue", "nomen", "El merengue es de la República Dominicana.", "Merengue kommt aus der Dominikanischen Republik.", genus="m"),
     W("w210", "la bachata", "die Bachata", "nomen", "Me gusta la bachata.", "Ich mag Bachata.", genus="f"),
@@ -93,11 +93,11 @@ WOERTER = [
     W("w268", "¿cuál?", "welcher / welche / welches?", "fragewort", "¿Cuál es tu hotel?", "Welches ist dein Hotel?"),
     W("w269", "el hombre", "der Mann", "nomen", "El hombre de la recepción es muy amable.", "Der Mann an der Rezeption ist sehr freundlich.", genus="m"),
     W("w270", "la mujer", "die Frau", "nomen", "La mujer trabaja en el banco.", "Die Frau arbeitet in der Bank.", genus="f", notiz="la mujer heißt auch »die Ehefrau«."),
-    W("w271", "bueno / buena", "gut", "adjektiv", "La comida es muy buena.", "Das Essen ist sehr gut.", notiz="Vor einem männlichen Nomen wird bueno zu buen: un buen día."),
-    W("w272", "malo / mala", "schlecht", "adjektiv", "Hoy hace mal tiempo.", "Heute ist schlechtes Wetter.", notiz="Vor einem männlichen Nomen wird malo zu mal: mal tiempo."),
+    W("w271", "bueno / buena", "gut", "adjektiv", "La comida es muy buena.", "Das Essen ist sehr gut.", notiz="Vor einem männlichen Hauptwort wird bueno zu buen: un buen día."),
+    W("w272", "malo / mala", "schlecht", "adjektiv", "Hoy hace mal tiempo.", "Heute ist schlechtes Wetter.", notiz="Vor einem männlichen Hauptwort wird malo zu mal: mal tiempo."),
     W("w273", "mucho / mucha", "viel", "adjektiv", "Hay mucha gente en la playa.", "Am Strand sind viele Leute.", notiz="Passt sich an: mucho dinero, mucha agua, muchos turistas. Als »sehr viel« beim Verb unverändert: Trabajo mucho."),
     W("w274", "allí", "dort", "adverb", "La parada está allí.", "Die Haltestelle ist dort."),
-    W("w275", "esto", "das (hier)", "pronomen", "¿Qué es esto?", "Was ist das?", notiz="Für eine Sache, deren Namen man nicht kennt. Kein Nomen danach."),
+    W("w275", "esto", "das (hier)", "pronomen", "¿Qué es esto?", "Was ist das?", notiz="Für eine Sache, deren Namen man nicht kennt. Kein Hauptwort danach."),
     W("w276", "eso", "das (da)", "pronomen", "Eso es muy caro.", "Das ist sehr teuer."),
     W("w277", "nuestro / nuestra", "unser / unsere", "pronomen", "Nuestra casa está cerca.", "Unser Haus ist in der Nähe.", notiz="Passt sich an die Sache an, nicht an den Besitzer: nuestros amigos, nuestras maletas."),
 
@@ -171,9 +171,9 @@ GRAMMATIK = [
       "Allgemein (»man muss«): **hay que** + Grundform. *Hay que llegar temprano.* – Man muss früh da sein.",
       [("Tengo que levantarme temprano.", "Ich muss früh aufstehen."), ("Hay que pagar en efectivo.", "Man muss bar bezahlen.")],
       [L("___ que comprar agua. (ich)", "Tengo", "ich → tengo que.", de="Ich muss Wasser kaufen."),
-       L("¿Tienes ___ trabajar hoy?", "que", "tener que + Infinitiv.", de="Musst du heute arbeiten?"),
+       L("¿Tienes ___ trabajar hoy?", "que", "tener que + Grundform.", de="Musst du heute arbeiten?"),
        A("Man muss Eintritt bezahlen.", ["Hay que pagar la entrada.", "Tiene que pagar la entrada."], 0, "Allgemein »man muss« → hay que."),
-       U("Wir müssen um sechs aufstehen.", ["Tenemos que levantarnos a las seis."], "tenemos que + levantarnos (Pronomen hängt am Infinitiv).")]),
+       U("Wir müssen um sechs aufstehen.", ["Tenemos que levantarnos a las seis."], "tenemos que + levantarnos (das kleine Wort nos hängt hinten an der Grundform an).")]),
     G("g24", "Gerade dabei sein (estar + -ando/-iendo)", "Was passiert gerade?",
       "Für »gerade dabei sein« nimmt man **estar** + Verlaufsform:\n\n"
       "- -ar → **-ando**: *hablar → hablando* (sprechen → sprechend)\n- -er / -ir → **-iendo**: *comer → comiendo* (essen), *escribir → escribiendo* (schreiben)\n\n"
@@ -192,7 +192,7 @@ GRAMMATIK = [
       [("Me duele el estómago.", "Ich habe Magenschmerzen."), ("Me duelen los pies.", "Mir tun die Füße weh."), ("Tengo fiebre.", "Ich habe Fieber.")],
       [L("Me ___ la cabeza.", "duele", "ein Körperteil → duele.", de="Ich habe Kopfschmerzen."),
        L("Me ___ los pies.", "duelen", "mehrere → duelen.", de="Mir tun die Füße weh."),
-       A("Mein Magen tut weh.", ["Me duele mi estómago.", "Me duele el estómago."], 1, "Bei Körperteilen Artikel statt Possessiv."),
+       A("Mein Magen tut weh.", ["Me duele mi estómago.", "Me duele el estómago."], 1, "Bei Körperteilen steht der Artikel (el, la), nicht »mein« (mi)."),
        L("___ fiebre. (ich)", "Tengo", "Fieber → tener.", de="Ich habe Fieber.")]),
     G("g26", "Höfliche Aufforderungen", "Bitten und Anweisungen mit usted.",
       "In Notfällen und bei Wegbeschreibungen hörst du die **usted-Befehlsform**. Bei *-ar*-Verben endet sie auf **-e**, bei *-er/-ir* auf **-a** (die Vokale tauschen):\n\n"
@@ -216,7 +216,7 @@ GRAMMATIK = [
        L("___ (olvidar, ich) la llave en la habitación.", "Olvidé", "-ar, ich → -é.", de="Ich habe den Schlüssel im Zimmer vergessen."),
        A("Gestern war ich am Strand.", ["Ayer voy a la playa.", "Ayer fui a la playa."], 1, "ir in der Vergangenheit → fui."),
        U("Ich habe zu Mittag gegessen.", ["Comí.", "Ya comí.", "Almorcé.", "Ya almorcé."], "comer, ich → comí.")]),
-    G("g28", "»ihn«, »sie«, »es« (lo, la)", "Objekte ersetzen.",
+    G("g28", "»ihn«, »sie«, »es« (lo, la)", "Ein schon genanntes Wort ersetzen.",
       "Um ein Nomen nicht zu wiederholen, ersetzt man es durch **lo** (männlich) oder **la** (weiblich), Mehrzahl **los / las**. Sie stehen **vor** dem Verb:\n\n"
       "- *¿Tienes la llave? – Sí, **la** tengo.* (*la llave* = der Schlüssel) – Ja, ich habe ihn.\n- *¿Dónde está mi teléfono? No **lo** encuentro.* – Ich finde es nicht.\n\n"
       "Bei Grundform oder *-ando* darf es auch hinten dranhängen: *¿Me **lo** puede escribir?* = *¿Puede escribír**melo**?*\n\n"
@@ -225,7 +225,7 @@ GRAMMATIK = [
       [L("¿El pasaporte? No ___ encuentro.", "lo", "el pasaporte (männlich) → lo.", de="Den Pass? Ich finde ihn nicht."),
        L("¿La llave? Sí, ___ tengo.", "la", "la llave (weiblich) → la.", de="Den Schlüssel? Ja, ich habe ihn."),
        L("¿Las maletas? ___ tengo aquí.", "Las", "las maletas → las.", de="Die Koffer? Ich habe sie hier."),
-       A("Wo steht lo?", ["No lo encuentro.", "No encuentro lo."], 0, "Vor dem konjugierten Verb.")]),
+       A("Wo steht lo?", ["No lo encuentro.", "No encuentro lo."], 0, "lo steht vor dem Verb, nicht dahinter.")]),
 ]
 
 KAPITEL = [
@@ -250,7 +250,7 @@ KAPITEL = [
          "sprechen": ["Hace mucho calor.", "Tengo calor.", "¿Va a llover?"]},
      ]},
     {"id": "k08", "titel": "Strand und Freizeit", "beschreibung": "Am Strand, Ausflüge, Musik und Ausgehen.",
-     "kultur": "Alle Strände sind in der Dominikanischen Republik öffentlich, auch vor großen Hotels. Am Wochenende fahren Familien mit Musik, Essen und Kühlbox an den Strand oder Fluss. In der Bucht von Samaná kann man von etwa Januar bis März Buckelwale beobachten. Merengue und Bachata sind dominikanische Musikstile, man hört sie überall: im Colmado, im Bus, auf der Straße.",
+     "kultur": "Alle Strände sind in der Dominikanischen Republik öffentlich, auch vor großen Hotels. Am Wochenende fahren Familien mit Musik, Essen und Kühlbox an den Strand oder Fluss. In der Bucht von Samaná kann man von etwa Januar bis März Buckelwale beobachten. Merengue und Bachata sind dominikanische Musikstile, man hört sie überall: im Colmado (kleiner Eckladen), im Bus, auf der Straße.",
      "lektionen": [
         {"id": "k08l1", "titel": "Am Strand", "grammatik": "g22", "woerter": ["w197","w198","w199","w200","w201","w202","w207"],
          "dialog": D(("Vendedor", "¿Una sombrilla y dos sillas? Quinientos pesos todo el día.", "Ein Sonnenschirm und zwei Stühle? Fünfhundert Pesos für den ganzen Tag."),
@@ -294,7 +294,7 @@ KAPITEL = [
          "sprechen": ["Tengo calor.", "Tengo sed.", "¿El agua es potable?", "Vamos a la sombra."]},
      ]},
     {"id": "k10", "titel": "Probleme lösen", "beschreibung": "Etwas funktioniert nicht, etwas ist weg, Missverständnisse.",
-     "kultur": "Freundlichkeit und Geduld lösen in der Dominikanischen Republik fast jedes Problem schneller als Beschwerden. Ein »Perdón, tengo un problema« mit einem Lächeln wirkt Wunder. Stromausfälle (»Se fue la luz«) gehören in manchen Gegenden zum Alltag. Viele Hotels und Häuser haben Generatoren oder Inverter.",
+     "kultur": "Freundlichkeit und Geduld lösen in der Dominikanischen Republik fast jedes Problem schneller als Beschwerden. Ein »Perdón, tengo un problema« (Entschuldigung, ich habe ein Problem) mit einem Lächeln wirkt Wunder. Stromausfälle (»Se fue la luz« = der Strom ist weg) gehören in manchen Gegenden zum Alltag. Viele Hotels und Häuser haben Generatoren oder Inverter (Batteriespeicher).",
      "lektionen": [
         {"id": "k10l1", "titel": "Etwas funktioniert nicht", "grammatik": "g28", "woerter": ["w235","w236","w237","w238","w245","w242"],
          "dialog": D(("Daniel", "Perdón, tengo un problema con la habitación.", "Entschuldigung, ich habe ein Problem mit dem Zimmer."), ("Recepción", "Dígame.", "Sagen Sie."),

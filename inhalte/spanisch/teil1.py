@@ -27,8 +27,8 @@ WOERTER = [
     W("w014", "mucho gusto", "freut mich", "wendung", "Me llamo Carmen. – Mucho gusto.", "Ich heiße Carmen. – Freut mich."),
     W("w015", "yo", "ich", "pronomen", "Yo soy Daniel.", "Ich bin Daniel.", notiz="Wird meist weggelassen, weil die Verbform schon zeigt, wer gemeint ist."),
     W("w016", "tú", "du", "pronomen", "¿Tú eres de aquí?", "Bist du von hier?", notiz="Mit Akzent: tú = du. Ohne Akzent: tu = dein."),
-    W("w017", "usted", "Sie (eine Person)", "pronomen", "¿Usted es el señor Pérez?", "Sind Sie Herr Pérez?", notiz="Verb steht in der 3. Person, wie bei »er/sie«."),
-    W("w018", "ser", "sein (Wesen, Herkunft, Beruf)", "verb", "Soy alemán.", "Ich bin Deutscher.", notiz="Unregelmäßig: soy, eres, es, somos, son."),
+    W("w017", "usted", "Sie (eine Person)", "pronomen", "¿Usted es el señor Pérez?", "Sind Sie Herr Pérez?", notiz="Das Verb hat dieselbe Form wie bei »er/sie«: usted es."),
+    W("w018", "ser", "sein (Wesen, Herkunft, Beruf)", "verb", "Soy alemán.", "Ich bin Deutscher.", notiz="Die Formen folgen keinem festen Muster (unregelmäßig): soy, eres, es, somos, son."),
     W("w019", "de", "aus / von", "praeposition", "Soy de Alemania.", "Ich komme aus Deutschland."),
     W("w020", "¿De dónde eres?", "Woher kommst du?", "wendung", "¿De dónde eres? – Soy de Berlín.", "Woher kommst du? – Aus Berlin."),
     W("w021", "Alemania", "Deutschland", "nomen", "Vivo en Alemania.", "Ich wohne in Deutschland.", genus="f"),
@@ -59,12 +59,12 @@ WOERTER = [
     W("w044", "el baño", "die Toilette / das Bad", "nomen", "Perdón, ¿dónde está el baño?", "Entschuldigung, wo ist die Toilette?", genus="m"),
     W("w045", "hay", "es gibt / gibt es", "verb", "¿Hay wifi en el hotel?", "Gibt es WLAN im Hotel?", notiz="Unveränderlich, gilt für Einzahl und Mehrzahl."),
     W("w046", "el agua", "das Wasser", "nomen", "¿Hay agua fría?", "Gibt es kaltes Wasser?", genus="f",
-      notiz="Weiblich, steht aber mit »el«, weil es mit betontem a beginnt: el agua fría."),
+      notiz="Weiblich, steht aber mit »el«, weil es mit einem betonten a beginnt: el agua fría."),
     W("w047", "cansado / cansada", "müde", "adjektiv", "Estoy muy cansado del viaje.", "Ich bin sehr müde von der Reise."),
     W("w048", "muy", "sehr", "adverb", "El viaje es muy largo.", "Die Reise ist sehr lang."),
     W("w049", "grande", "groß", "adjektiv", "La maleta es grande.", "Der Koffer ist groß."),
     W("w050", "pequeño / pequeña", "klein", "adjektiv", "La habitación es pequeña.", "Das Zimmer ist klein."),
-    W("w051", "uno, dos, tres", "eins, zwei, drei", "zahl", "Tengo dos maletas.", "Ich habe zwei Koffer.", notiz="uno wird vor männlichen Nomen zu un: un taxi."),
+    W("w051", "uno, dos, tres", "eins, zwei, drei", "zahl", "Tengo dos maletas.", "Ich habe zwei Koffer.", notiz="uno wird vor männlichen Hauptwörtern zu un: un taxi."),
     W("w052", "cuatro, cinco, seis", "vier, fünf, sechs", "zahl", "Son cinco personas.", "Es sind fünf Personen."),
     W("w053", "siete, ocho, nueve, diez", "sieben, acht, neun, zehn", "zahl", "La habitación ocho, por favor.", "Zimmer acht, bitte."),
     W("w054", "¿Cuánto cuesta?", "Wie viel kostet das?", "wendung", "¿Cuánto cuesta el taxi al hotel?", "Wie viel kostet das Taxi zum Hotel?"),
@@ -96,7 +96,7 @@ WOERTER = [
     W("w075", "el centro", "das Zentrum", "nomen", "El hotel está en el centro.", "Das Hotel ist im Zentrum.", genus="m"),
     W("w076", "la parada", "die Haltestelle", "nomen", "¿Dónde está la parada del autobús?", "Wo ist die Bushaltestelle?", genus="f"),
     W("w077", "el boleto / el pasaje", "die Fahrkarte", "nomen", "Un boleto para Samaná, por favor.", "Eine Fahrkarte nach Samaná, bitte.", genus="m", notiz="In Spanien: el billete. »El billete« heißt in Lateinamerika der Geldschein."),
-    W("w078", "tomar", "nehmen", "verb", "Tomo el autobús todos los días.", "Ich nehme jeden Tag den Bus.", notiz="Regelmäßig auf -ar."),
+    W("w078", "tomar", "nehmen", "verb", "Tomo el autobús todos los días.", "Ich nehme jeden Tag den Bus.", notiz="Regelmäßig auf -ar: folgt dem Standardmuster (siehe Grammatik)."),
     W("w079", "hablar", "sprechen", "verb", "Hablo un poco de español.", "Ich spreche ein bisschen Spanisch.", notiz="Regelmäßig auf -ar: hablo, hablas, habla, hablamos, hablan."),
     W("w080", "un poco", "ein bisschen", "wendung", "Hablo un poco de español.", "Ich spreche ein bisschen Spanisch."),
     W("w081", "un poquito", "ein kleines bisschen", "wendung", "Un poquito de agua, por favor.", "Ein kleines bisschen Wasser, bitte."),
@@ -158,10 +158,10 @@ GRAMMATIK = [
        L("Carmen ___ dominicana.", "es", "eine Person (sie) → es", de="Carmen ist Dominikanerin."),
        L("Nosotros ___ amigos.", "somos", "wir → somos", de="Wir sind Freunde."),
        U("Ich bin Deutscher.", ["Soy alemán.", "Yo soy alemán."], "Nationalität → ser. Kleingeschrieben: alemán."),
-       B("Woher kommen Sie?", ["¿De", "dónde", "es", "usted?"], "Die Präposition de steht am Satzanfang, vor dónde.")],
+       B("Woher kommen Sie?", ["¿De", "dónde", "es", "usted?"], "Das Wörtchen de (»von, aus«) steht am Satzanfang, vor dónde.")],
       typische_fehler=["*¿Dónde eres?* heißt »Wo bist du (deinem Wesen nach)?« – Herkunft fragt man mit **¿De dónde eres?**"]),
     G("g03", "Artikel und Geschlecht", "der, die, ein, eine (el, la, un, una) – und woran man das Geschlecht erkennt.",
-      "Jedes Nomen ist **männlich** oder **weiblich** (ein Neutrum wie »das« gibt es nicht).\n\n"
+      "Jedes Nomen (Hauptwort, z. B. »Koffer«) ist **männlich** oder **weiblich** (ein Neutrum wie »das« gibt es nicht).\n\n"
       "| | bestimmt (der, die) | unbestimmt (ein, eine) |\n|---|---|---|\n| männlich | **el** taxi | **un** taxi |\n| weiblich | **la** playa | **una** playa |\n\n"
       "Faustregeln:\n- Endung **-o** → meist männlich: *el pueblo* (das Dorf)\n- Endung **-a** → meist weiblich: *la maleta* (der Koffer)\n- Endung **-ción** → weiblich: *la habitación* (das Zimmer)\n\n"
       "Das Geschlecht im Deutschen hilft nicht: *der Strand* = **la** playa, *die Straße* = **la** calle, *das Zimmer* = **la** habitación. Darum lernst du jedes Nomen mit Artikel.\n\n"
@@ -199,7 +199,7 @@ GRAMMATIK = [
        U("Es gibt kein Wasser.", ["No hay agua."], "Verneinung: no vor hay.")],
       typische_fehler=["*Hay el hotel* – nach hay kein bestimmter Artikel."]),
     G("g06", "Mehrzahl", "Wie aus einem Koffer zwei werden.",
-      "- Endet das Wort auf **Vokal** → **-s**: *maleta → maletas*\n- Endet es auf **Konsonant** → **-es**: *hotel → hoteles*, *habitación → habitaciones* (Akzent fällt weg)\n\n"
+      "- Endet das Wort auf einen **Vokal** (a, e, i, o, u) → **-s**: *maleta → maletas*\n- Endet es auf einen **Konsonanten** (alle anderen Buchstaben, z. B. l, n, r) → **-es**: *hotel → hoteles*, *habitación → habitaciones* (Akzent fällt weg)\n\n"
       "Die Artikel werden mit angepasst: **el → los**, **la → las**, **un → unos**, **una → unas**.\n\n"
       "Adjektive passen sich ebenfalls an: *las maletas grandes* (die großen Koffer), *los hoteles pequeños* (die kleinen Hotels).",
       [("las maletas", "die Koffer"), ("los hoteles", "die Hotels"), ("dos habitaciones", "zwei Zimmer")],
@@ -278,7 +278,7 @@ KAPITEL = [
          "sprechen": ["Soy de Alemania.", "¿De dónde eres?", "Más despacio, por favor."]},
      ]},
     {"id": "k02", "titel": "Ankommen", "beschreibung": "Flughafen, Taxi, Hotel: die ersten Stunden im Land.",
-     "kultur": "Taxis am Flughafen haben meist feste Preise, die an einer Tafel aushängen. Frag trotzdem vor dem Einsteigen: »¿Cuánto cuesta al hotel?« Viele Preise im Tourismus werden in US-Dollar genannt, im Alltag zahlt man in Pesos (RD$). Klimaanlage heißt umgangssprachlich oft einfach »el aire«.",
+     "kultur": "Taxis am Flughafen haben meist feste Preise, die an einer Tafel aushängen. Frag trotzdem vor dem Einsteigen: »¿Cuánto cuesta al hotel?« (Was kostet es bis zum Hotel?) Viele Preise im Tourismus werden in US-Dollar genannt, im Alltag zahlt man in Pesos (RD$). Die Klimaanlage (»el aire acondicionado«) heißt umgangssprachlich oft einfach »el aire«.",
      "lektionen": [
         {"id": "k02l1", "titel": "Am Flughafen", "grammatik": "g04", "woerter": ["w033","w034","w035","w041","w042","w043","w044","w047","w048","w261","w262","w263"],
          "dialog": D(("Beamter", "Buenas tardes. Su pasaporte, por favor.", "Guten Tag. Ihren Pass, bitte."), ("Daniel", "Aquí está.", "Hier ist er."),
