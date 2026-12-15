@@ -25,6 +25,8 @@
   --schrift:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
   --serif:ui-serif,"New York","Iowan Old Style",Georgia,serif;
   --leiste-bg:rgba(255,253,249,.82);
+  /* Bewegung: drei Dauern, eine Kurve (schnell los, weich aus) */
+  --d-kurz:160ms; --d-mittel:240ms; --d-lang:320ms; --kurve:cubic-bezier(.22,.8,.24,1);
 }
 /* Leiser Farbton je Niveau: nur der Schimmer oben im Hintergrund und die Heute-Karte */
 :root{--niv:var(--bg2)}
@@ -55,10 +57,12 @@ button,input,select{font:inherit;color:inherit}
 button{touch-action:manipulation}
 #app{max-width:620px;margin:0 auto;padding:20px 20px calc(110px + env(safe-area-inset-bottom))}
 #app{position:relative}
-.wechsel>:not(.geist){animation:rein .22s cubic-bezier(.22,.8,.24,1) .06s both}
+.wechsel>*{animation:rein var(--d-mittel) var(--kurve) 90ms both}
+.geist{position:fixed;z-index:4;pointer-events:none;animation:aus 120ms ease-out both;box-sizing:border-box}
+.geist.vt{animation:none}
 .wechsel.kopf-bleibt>.kopf{animation:none}
-.geist{position:fixed;z-index:0;padding:inherit;pointer-events:none;animation:aus .15s ease-out both}
-.kopf-bleibt>.geist>.kopf{visibility:hidden}
+.kopf-bleibt~.geist .kopf{visibility:hidden}
+.vt-wartet{opacity:0}
 @keyframes rein{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @keyframes aus{from{opacity:1}to{opacity:0}}
 @keyframes ein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -275,7 +279,81 @@ details.fs-niv[open] summary::after{transform:rotate(90deg)}
 .wort-vorn{text-align:center;padding:36px 20px 26px}
 .wort-vorn .es{font-size:2.6rem}
 .wort-vorn .laut{margin:4px 3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ---------- Übergänge zwischen Ansichten (View Transitions) ---------- */
+#leiste{view-transition-name:leiste}
+::view-transition-group(*){animation-duration:var(--d-lang);animation-timing-function:var(--kurve)}
+::view-transition-group(hauptkarte){overflow:clip;border-radius:var(--r)}
+::view-transition-old(hauptkarte){animation:vt-aus var(--d-kurz) ease-out both}
+::view-transition-new(hauptkarte){animation:vt-ein var(--d-mittel) ease-in 60ms both}
+::view-transition-old(hauptkarte),::view-transition-new(hauptkarte){height:auto;object-fit:none;object-position:top}
+::view-transition-old(root){animation:vt-aus 120ms ease-out both}
+::view-transition-new(root){animation:vt-ein var(--d-mittel) var(--kurve) 110ms both}
+html[data-uebergang=weiter]::view-transition-old(root){animation:vt-aus-links 130ms ease-in both}
+html[data-uebergang=weiter]::view-transition-new(root){animation:vt-ein-rechts var(--d-lang) var(--kurve) 110ms both}
+html[data-uebergang=tiefer]::view-transition-old(root){animation:vt-aus-links 130ms ease-in both}
+html[data-uebergang=tiefer]::view-transition-new(root){animation:vt-ein-rechts var(--d-lang) var(--kurve) 110ms both}
+html[data-uebergang=zurueck]::view-transition-old(root){animation:vt-aus-rechts 130ms ease-in both}
+html[data-uebergang=zurueck]::view-transition-new(root){animation:vt-ein-links var(--d-lang) var(--kurve) 110ms both}
+html[data-uebergang=rein]::view-transition-old(root){animation:vt-aus-tief 120ms ease-in both}
+html[data-uebergang=rein]::view-transition-new(root){animation:vt-ein-hoch var(--d-lang) var(--kurve) 120ms both}
+html[data-uebergang=raus]::view-transition-old(root){animation:vt-aus-runter 120ms ease-in both}
+html[data-uebergang=raus]::view-transition-new(root){animation:vt-ein-zurueck var(--d-lang) var(--kurve) 120ms both}
+html[data-uebergang=rein]::view-transition-old(leiste){animation:vt-leiste-weg var(--d-mittel) ease-in both}
+html[data-uebergang=raus]::view-transition-new(leiste){animation:vt-leiste-her var(--d-lang) var(--kurve) 80ms both}
+/* Kopf, der neu dazukommt oder verschwindet, folgt dem Inhalt statt vorzulaufen */
+::view-transition-new(kopf):only-child{animation:vt-ein var(--d-mittel) ease-out 120ms both}
+::view-transition-old(kopf):only-child{animation:vt-aus 120ms ease-out both}
+@keyframes vt-aus{to{opacity:0}}
+@keyframes vt-ein{from{opacity:0}}
+@keyframes vt-aus-links{to{opacity:0;transform:translateX(-18px)}}
+@keyframes vt-ein-rechts{from{opacity:0;transform:translateX(22px)}}
+@keyframes vt-aus-rechts{to{opacity:0;transform:translateX(18px)}}
+@keyframes vt-ein-links{from{opacity:0;transform:translateX(-22px)}}
+@keyframes vt-aus-tief{to{opacity:0;transform:scale(.985)}}
+@keyframes vt-ein-hoch{from{opacity:0;transform:translateY(18px)}}
+@keyframes vt-aus-runter{to{opacity:0;transform:translateY(14px)}}
+@keyframes vt-ein-zurueck{from{opacity:0;transform:scale(.985)}}
+@keyframes vt-leiste-weg{to{transform:translateY(100%)}}
+@keyframes vt-leiste-her{from{transform:translateY(100%)}}
+/* Neue Rückmeldung und Bewertung kommen gestaffelt nach der Karte */
+.bewerten button{animation:weich var(--d-mittel) var(--kurve) both}
+.bewerten button:nth-child(2){animation-delay:30ms}.bewerten button:nth-child(3){animation-delay:60ms}.bewerten button:nth-child(4){animation-delay:90ms}
+
+/* ---------- Ruhigeres Design (Stand 2026-12-15) ---------- */
+/* Eine Hauptsache pro Bildschirm: Nebenkarten auf „Heute“ sind flach und leiser */
+.heute-karte~.karte{background:color-mix(in srgb,var(--fl) 55%,transparent);box-shadow:none;border:1px solid var(--li)}
+/* Lektionsdaten als ruhige Textzeile statt drei Pillen */
+.chips{gap:0;margin:6px 0 4px}
+.chip,.chip.ak{background:none;padding:0;border-radius:0;font-size:.9rem;color:var(--tx2)}
+.chip.ak{color:var(--ak-dunkel);font-weight:600}
+.chip+.chip::before{content:"·";margin:0 8px;color:var(--tx3)}
+/* Hinweise: ohne Signalbalken, als leise Notiz */
+.hinweis{background:color-mix(in srgb,var(--fl) 60%,transparent);box-shadow:none;border:1px solid var(--li);padding:12px 14px 8px 44px;font-size:.9rem}
+.hinweis::before{left:13px;top:13px;background:var(--fl2);color:var(--tx2)}
+/* Sitzungskopf: schmaler, ohne Schatten */
+.schliessen{background:var(--fl2);box-shadow:none;width:36px;height:36px}
+.fortschritt-balken{height:5px}
+.fortschritt-balken i{background:var(--ak)}
+/* Dialog: Hörknöpfe klein rechts neben dem Satz statt eigener Zeile darunter */
+.dialog-zeile{display:grid;grid-template-columns:1fr auto auto;column-gap:4px;align-items:center}
+.dialog-zeile>.sprecher{grid-column:1/-1}
+.dialog-zeile>.es-m{grid-column:1;grid-row:2}
+.dialog-zeile>.leise{grid-column:1/-1;grid-row:3}
+.dialog-zeile>.laut{grid-row:2;grid-column:2;margin:0;background:var(--fl2);color:var(--tx2)}
+.dialog-zeile>.laut[data-langsam]{grid-column:3}
+.dialog-zeile>.laut.spielt{background:var(--ak);color:var(--ak-tx)}
+/* Rückmeldung und Lösungskarte bilden eine Einheit */
+.rueck:has(+.karte){margin-bottom:0;border-radius:var(--r) var(--r) 0 0;padding:14px 20px;box-shadow:none}
+.rueck+.karte{border-radius:0 0 var(--r) var(--r);margin-top:0}
+/* Bewertung: flache Knöpfe, der Vorschlag ist ruhig hervorgehoben */
+.bewerten button{box-shadow:none;border:1px solid var(--li);background:var(--fl)}
+.bewerten button.vorschlag{border:1.5px solid var(--ak)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  /* Nur Überblenden, keine Bewegung */
+  ::view-transition-group(*){animation-duration:0s!important}
+  ::view-transition-old(*){animation:vt-aus 120ms ease-out both!important}
+  ::view-transition-new(*){animation:vt-ein 160ms ease-in both!important}}
 </style>
 </head>
 <body>
@@ -766,40 +844,85 @@ function zeige(){
   leiste(true);
   ({ heute:seiteHeute, bibliothek:seiteBibliothek, fortschritt:seiteFortschritt, einstellungen:seiteEinstellungen })[ansicht]();
 }
-/* Weicher Wechsel: Der alte Inhalt bleibt kurz als „Geist“ an seiner sichtbaren Stelle liegen und blendet aus,
-   der neue blendet sanft ein. Der neue Inhalt steht sofort im DOM, damit die Aufrufer gleich ihre Knöpfe verdrahten
-   können. Der Sitzungskopf bleibt stehen, der Fortschrittsbalken gleitet zum neuen Stand.
-   Bei „Bewegung reduzieren“ wird ohne Animation gewechselt. */
+/* Weicher Wechsel (Stand 2026-12-15)
+   Wo der Browser View Transitions kann (iOS/Safari ab 18), fotografiert er den alten und den neuen Zustand und blendet
+   zwischen beiden. Was gleich bleibt, bleibt stehen: der Sitzungskopf und die Tab-Leiste; beim Aufdecken oder Prüfen
+   gleitet die Hauptkarte in ihre neue Größe, statt dass der ganze Bildschirm neu einblendet. Die Richtung hängt von der
+   Art des Wechsels ab (Tab, in eine Lektion hinein, nächster Schritt, innerhalb eines Schritts).
+   Damit die Aufrufer wie bisher sofort ihre Knöpfe verdrahten und das Eingabefeld fokussieren können (sonst öffnet iOS
+   die Tastatur nicht), steht der neue Inhalt sofort im DOM, nur unsichtbar; der alte liegt als „Geist“ darüber, bis der
+   Browser ihn fotografiert hat. Ohne View Transitions: alter Inhalt blendet aus, danach der neue ein.
+   Bei „Bewegung reduzieren“ nur Überblenden, keine Bewegung (so empfiehlt es Apple). */
 const ruhigeBewegung = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-let geistLage = null;
-const merkeLage = () => { const a = $("#app"); if (a) { const r = a.getBoundingClientRect(); geistLage = { top:r.top, left:r.left, width:r.width }; } };
+let geistLage = null, leisteVorher = null, vtGeist = null, letzteLage = { aktiv:false, pos:-1, ansicht:null, unter:null };
+const merkeLage = () => { const a = $("#app"); if (a) { const r = a.getBoundingClientRect(); geistLage = { top:r.top, left:r.left, width:r.width }; }
+  leisteVorher = !$("#leiste")?.hidden; };
+function uebergangsArt(){
+  const jetzt = { aktiv:!!Sitzung.aktiv, pos:Sitzung.pos, ansicht, unter:unterAnsicht };
+  const v = letzteLage; letzteLage = jetzt;
+  if (jetzt.aktiv && !v.aktiv) return "rein";
+  if (!jetzt.aktiv && v.aktiv) return "raus";
+  if (jetzt.aktiv) return jetzt.pos !== v.pos ? "weiter" : "innen";
+  if (jetzt.ansicht !== v.ansicht) return "tab";
+  if (jetzt.unter !== v.unter) return jetzt.unter ? "tiefer" : "zurueck";
+  return "innen";
+}
+function geistBauen(a, lage, mitIds){
+  const r = lage || (() => { const b = a.getBoundingClientRect(); return { top:b.top, left:b.left, width:b.width }; })();
+  const g = document.createElement("div");
+  g.className = "geist"; g.setAttribute("aria-hidden", "true");
+  Object.assign(g.style, { top:r.top + "px", left:r.left + "px", width:r.width + "px", padding:getComputedStyle(a).padding });
+  while (a.firstChild) g.appendChild(a.firstChild);
+  if (!mitIds) g.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
+  return g;
+}
 const app = (html) => {
   const a = $("#app");
-  a.querySelectorAll(".geist").forEach(x => x.remove());
   const lage = geistLage; geistLage = null;
+  const leisteWar = leisteVorher; leisteVorher = null;
+  // Ein zweiter Aufruf, bevor der Browser fotografiert hat (z. B. ein Schritt, der sofort weiterleitet): nur den neuen Inhalt tauschen
+  if (vtGeist) { a.innerHTML = html; return; }
+  const art = uebergangsArt();
+  const altBalken = a.querySelector(".kopf .fortschritt-balken i")?.style.width;
+  const balkenGleiten = () => { const n = a.querySelector(".kopf .fortschritt-balken i"); if (altBalken == null || !n || ruhigeBewegung()) return;
+    const ziel = n.style.width; if (ziel !== altBalken) { n.style.width = altBalken; void n.offsetWidth; n.style.width = ziel; } };
+  document.querySelectorAll("body > .geist").forEach(x => x.remove());
   a.classList.remove("wechsel", "kopf-bleibt");
-  if (ansichtHalten || ruhigeBewegung() || !a.firstElementChild) {
+  if (ansichtHalten || !a.firstElementChild) {
     a.innerHTML = html;
     if (!ansichtHalten && !ruhigeBewegung()) { void a.offsetWidth; a.classList.add("wechsel"); }
     return;
   }
-  const r = lage || (() => { const b = a.getBoundingClientRect(); return { top:b.top, left:b.left, width:b.width }; })();
-  const altBalken = a.querySelector(".kopf .fortschritt-balken i")?.style.width;
-  const geist = document.createElement("div");
-  geist.className = "geist"; geist.setAttribute("aria-hidden", "true");
-  Object.assign(geist.style, { top: r.top + "px", left: r.left + "px", width: r.width + "px" });
-  while (a.firstChild) geist.appendChild(a.firstChild);
-  geist.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
-  a.innerHTML = html;
-  const neuBalken = a.querySelector(".kopf .fortschritt-balken i");
-  if (altBalken != null && neuBalken) {
-    a.classList.add("kopf-bleibt");
-    const ziel = neuBalken.style.width;
-    if (ziel !== altBalken) { neuBalken.style.width = altBalken; void neuBalken.offsetWidth; neuBalken.style.width = ziel; }
+  if (document.startViewTransition) {
+    const geist = vtGeist = geistBauen(a, lage);
+    geist.classList.add("vt");
+    const benenne = (wurzel, an) => {
+      const k = wurzel.querySelector(".kopf"); if (k) k.style.viewTransitionName = an ? "kopf" : "";
+      const h = art === "innen" ? wurzel.querySelector(".karte") : null; if (h) h.style.viewTransitionName = an ? "hauptkarte" : "";
+    };
+    a.innerHTML = html; a.classList.add("vt-wartet");
+    document.body.appendChild(geist); benenne(geist, true);
+    const l = $("#leiste"), leisteJetzt = !l.hidden;
+    if (leisteWar != null && leisteWar !== leisteJetzt) l.hidden = !leisteWar;
+    document.documentElement.dataset.uebergang = art;
+    let vt;
+    try {
+      vt = document.startViewTransition(() => {
+        geist.remove(); vtGeist = null; a.classList.remove("vt-wartet");
+        benenne(a, true); l.hidden = !leisteJetzt; balkenGleiten();
+      });
+    } catch (_) { geist.remove(); vtGeist = null; a.classList.remove("vt-wartet"); l.hidden = !leisteJetzt; return; }
+    vt.finished.finally(() => { benenne(a, false); if (vtGeist === null) delete document.documentElement.dataset.uebergang; });
+    return;
   }
-  a.appendChild(geist);
-  void a.offsetWidth; a.classList.add("wechsel");
-  setTimeout(() => geist.remove(), 220);
+  // Ohne View Transitions: alter Inhalt blendet zuerst aus, dann kommt der neue
+  if (ruhigeBewegung()) { a.innerHTML = html; return; }
+  const geist = geistBauen(a, lage);
+  a.innerHTML = html;
+  document.body.appendChild(geist);
+  if (altBalken != null && a.querySelector(".kopf")) a.classList.add("kopf-bleibt");
+  balkenGleiten(); void a.offsetWidth; a.classList.add("wechsel");
+  setTimeout(() => geist.remove(), 200);
 };
 const istStandalone = () => window.navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 
@@ -1319,7 +1442,7 @@ function schrittDialog(s, kopf){
   const l = index().l[s.lid], kap = index().lk[s.lid];
   app(kopf + hinweis("dialog") + `<p class="oben">${esc(kap.titel)}</p><h2>${esc(l.titel)}</h2>
     <div class="karte">${l.dialog.map((z,i) => `<div class="dialog-zeile"><div class="sprecher">${esc(z.sprecher)}</div><div class="es-m">${esc(z.es)}</div>
-      <div class="leise klein uebers" hidden>${esc(z.de)}</div>${lautKnopf(z.es, false, true)}${lautKnopf(z.es, true)}</div>`).join("")}</div>
+      <div class="leise klein uebers" hidden>${esc(z.de)}</div>${lautKnopf(z.es, false, true)}${lautKnopf(z.es, true, true)}</div>`).join("")}</div>
     <div class="reihe"><button class="knopf zwei" id="alle">Alles abspielen</button><button class="knopf zwei" id="de">Übersetzung zeigen</button></div>
     ${l.notiz ? `<div class="kasten klein">${esc(l.notiz)}</div>` : ""}
     ${kap.kultur ? `<div class="kasten klein">${esc(kap.kultur)}</div>` : ""}
@@ -2810,7 +2933,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) text
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "06.12.2026 (8ea17d37)";
+const APP_VERSION = "15.12.2026 (fa0bdbdb)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
