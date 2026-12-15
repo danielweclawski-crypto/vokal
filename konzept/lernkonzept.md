@@ -365,6 +365,12 @@ Grundlage: [smarte-anpassung.md](smarte-anpassung.md), Teil 4B und 4F. Keine neu
 - **Kleine Hilfe beim Tippen** (Abrufkarten): 1. Artikel, erster Buchstabe und Länge (`el s____`), 2. jeder zweite Buchstabe (`el s_ñ_r`), 3. Lösung (wie „Weiß ich nicht“). Mit Hilfe richtig → Vorschlag „Mühsam“.
 - **Hängende Wörter:** Zweimal hintereinander „Nicht gewusst“ beim Abrufen → beim nächsten Mal einmal Auswahl aus drei (gleiche Wortart mit/ohne Artikel, bevorzugt schon eingeführte Wörter). Richtig gewählt → „Mühsam“, sonst „Nicht gewusst“. Danach wieder getippt.
 - **Fehlerart:** Die Prüfung meldet die Art (Akzent, Artikel, Artikel fehlt, Tippfehler). Vorschläge wie im Konzept: Satzzeichen/¿¡ Gewusst, Akzent nach Stufe, Tippfehler und falscher Artikel Mühsam, fehlender Artikel Gewusst, Endung oder anderes Wort Nicht gewusst.
+- **Fehlerstufen (2026-12-15, Daniels Wunsch):** Nicht jeder Fehler ist gleich hart. Vier Stufen:
+  1. *Richtig* (wie bisher, inkl. Form und Akzent-Stufen).
+  2. *Richtig, nur vertippt*: ein Zeichen falsch, zu viel, zu wenig oder zwei vertauscht (ab 9 Buchstaben auch zwei Zeichen), nicht in der Endung und ohne dass ein anderes bekanntes Wort entsteht. Zählt als gewusst (Vorschlag „Gewusst“, FSRS 3), kein Eintrag im Fehlerprofil oder Muster-Auge; die richtige Schreibweise wird gezeigt.
+  3. *Fast richtig*: Wort gewusst, Endung falsch (amigo/amiga, hablo/habla), falscher Artikel, bedeutungsändernder Akzent, oder in Sätzen ab vier Wörtern genau ein Wort falsch, fehlend oder zu viel. Vorschlag „Mühsam“ (FSRS 2).
+  4. *Noch nicht*: alles andere, FSRS 1. Auch hier erklärt Vokal, wenn erkennbar: „pero ist ein anderes Wort (aber)“ oder in Grammatik-Übungen „Das Wort stimmt, nur die Form nicht“ – dort ist die Endung der Kern der Aufgabe und bleibt darum „Noch nicht“.
+  Keine neuen Schalter, keine Punkte. Code: fehlerStufe/wortFehler in app/vokal.html.
 - **Muster-Runde:** Kommt in einer Tagessitzung dreimal der Artikel (falsch oder fehlend) oder dreimal ein fehlender Akzent bei einem sicheren Wort (Stufe 3) vor, oder zweimal ein Fehler im selben Grammatikthema, bietet der Abschluss „Kurz nachschärfen?“ an: eine kurze freie Runde mit Erklärung vorab (Artikel: Grammatik „Artikel und Geschlecht“), ohne Einfluss auf FSRS. Höchstens ein Angebot pro Sitzung, Tippfehler zählen nicht.
 
 ## 48. Erklärungstiefe, Tempo, Anzeige der Anpassung (2026-12-06, von Daniel freigegeben)
