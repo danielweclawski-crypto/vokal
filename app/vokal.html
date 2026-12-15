@@ -684,12 +684,6 @@ document.addEventListener("click", e => {
    bei denen der Akzent die Bedeutung ändert (tú/tu, está/esta, habló/hablo …), und die Akzent-Übung selbst. */
 const ohneAkzent = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC");
 const norm = s => String(s).normalize("NFC").toLowerCase().replace(/[¿?¡!.,;:…"«»“”„‚‘’'()\-–—]/g, " ").replace(/\s+/g, " ").trim();
-function abstand(a, b){
-  const m = a.length, n = b.length, d = Array.from({length:m+1}, (_,i) => [i, ...Array(n).fill(0)]);
-  for (let j = 1; j <= n; j++) d[0][j] = j;
-  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
-  return d[m][n];
-}
 const ARTIKEL = { el:["m","b"], la:["f","b"], los:["m","b"], las:["f","b"], un:["m","u"], una:["f","u"], unos:["m","u"], unas:["f","u"] };
 const ART_RE = /^(el|la|los|las|un|una|unos|unas)\s+/i;
 // Wörter, bei denen der Akzent ein anderes Wort macht
@@ -720,15 +714,110 @@ function treffer(e, V){
   const ak = V.find(x => ohneAkzent(x.n) === ohneAkzent(e)); if (ak) return { art:"akzent", v:ak };
   return null;
 }
-function tippfehler(soll, ist){
-  const a = soll.split(" "), b = ist.split(" ");
-  if (a.length !== b.length) return false;
-  const diff = a.map((w, i) => [w, b[i]]).filter(([x, y]) => x !== y);
-  if (diff.length !== 1) return false;
-  const [x, y] = diff[0];
-  if (x.length < 5 || abstand(x, y) !== 1) return false;
-  let p = 0; while (p < x.length && x[p] === y[p]) p++;
-  return p < x.length - 4;
+/* Fehlerstufen: wie hart war der Fehler? (Daniel 2026-12-15)
+   richtig     – stimmt (Form, Akzente und ñ wie oben)
+   vertippt    – ein Zeichen daneben, zu viel, zu wenig oder zwei Zeichen vertauscht; in langen Wörtern (ab 9 Buchstaben)
+                 auch zwei. Zählt als gewusst (stufe "gut" mit tipp:true), die richtige Schreibweise wird gezeigt.
+   fast        – Wort gewusst, aber die Endung stimmt nicht (amigo/amiga, hablo/habla), falscher Artikel,
+                 Akzent, der die Bedeutung ändert, oder in längeren Sätzen genau ein Wort falsch, zu viel oder fehlend.
+   noch nicht  – alles andere. Ergibt der Tippfehler ein anderes bekanntes Wort (pero statt perro), ist es kein
+                 Tippfehler, sondern ein anderes Wort. In Grammatik-Übungen ist die Endung der Kern der Aufgabe,
+                 dort bleibt eine falsche Endung „noch nicht“, mit Erklärung. */
+function damerau(a, b){
+  const m = a.length, n = b.length, d = Array.from({length:m+1}, (_,i) => [i, ...Array(n).fill(0)]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+    d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+    if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) d[i][j] = Math.min(d[i][j], d[i-2][j-2]+1);
+  }
+  return d[m][n];
+}
+// Endungen (ohne Akzent): Geschlecht und Zahl, und häufige Verbendungen
+const GENUS_END = new Set(["", "o", "a", "os", "as", "s", "es", "e"]);
+const VERB_END = new Set(("o|as|a|amos|ais|an|es|e|emos|eis|en|imos|is|io|aste|iste|aron|ieron|aba|abas|abamos|aban|ia|ias|iamos|ian|"
+  + "ara|aras|aran|iera|ieras|ieran|ando|iendo|ado|ido|ar|er|ir").split("|"));
+// Bekannte Einzelwörter des Kurses (ohne Artikel und Akzent) → Eintrag, um „anderes Wort“ zu erkennen
+let BEKANNT = null;
+function bekannteWoerter(){
+  const schl = index().kurs;
+  if (BEKANNT && BEKANNT.k === schl) return BEKANNT.m;
+  const m = new Map();
+  for (const w of E().woerter || []) for (const t of bereinigt(w.es).split(/\s*\/\s*/)) {
+    const x = ohneAkzent(norm(t.replace(ART_RE, "")));
+    if (x && !x.includes(" ") && !m.has(x)) m.set(x, { id: w.id, es: t.replace(ART_RE, ""), de: w.de });
+  }
+  BEKANNT = { k: schl, m }; return m;
+}
+// Ein Wort gegen das Sollwort (beide klein, ohne Akzent): art "tipp", "endung", "artikel", "anderes" oder "falsch"
+function wortFehler(soll, ist){
+  if (soll === ist) return null;
+  if (ARTIKEL[soll] && ARTIKEL[ist]) return { art:"artikel" };
+  const d = damerau(soll, ist), bk = bekannteWoerter(), bek = bk.get(ist), bekSoll = bk.get(soll);
+  const anderesWort = bek && (!bekSoll || bek.id !== bekSoll.id);
+  let p = 0; while (p < soll.length && soll[p] === ist[p]) p++;
+  const sS = soll.slice(p), sI = ist.slice(p);
+  // Geschlecht oder Zahl (amigo/amiga, alemán/alemana, ciudad/ciudades). Ist die andere Form ein eigenes Wort
+  // im Kurs (hermano/hermana, caro/cara), sagt Vokal das dazu, es bleibt aber „fast“.
+  if (p >= 3 && sS.length <= 2 && sI.length <= 2 && GENUS_END.has(sS) && GENUS_END.has(sI))
+    return anderesWort ? { art:"anderes", bek, leicht:true } : { art:"endung" };
+  if (anderesWort && d <= 3) return { art:"anderes", bek };
+  // Verbform (hablamos/hablemos, comí/comió)
+  if (p >= 3 && VERB_END.has(sS) && VERB_END.has(sI)) return { art:"endung" };
+  const tausch = d === 1 && soll.length === ist.length && [...soll].filter((z, i) => z !== ist[i]).length === 2;
+  if (d === 1 && (soll.length >= 4 && (p > 0 || soll.length >= 5) || tausch && soll.length >= 3)) return { art:"tipp" };
+  if (d === 2 && soll.length >= 9 && p > 0) return { art:"tipp" };
+  return { art:"falsch" };
+}
+// Feine Einstufung, wenn die Antwort weder richtig noch nur ein Akzentfehler ist
+function fehlerStufe(e, V, opt = {}){
+  const E1 = ohneAkzent(e).split(" "), kandidaten = [];
+  for (const v of V) {
+    const S1 = ohneAkzent(v.n).split(" "), sollRoh = v.n.split(" ");
+    if (S1.length === E1.length) {
+      const diffs = S1.map((w, i) => i).filter(i => S1[i] !== E1[i]);
+      if (!diffs.length) continue;
+      const f = diffs.map(i => ({ i, ...wortFehler(S1[i], E1[i]) }));
+      const n = a => f.filter(x => x.art === a).length;
+      const tippErlaubt = Math.max(1, Math.floor(S1.length / 4));
+      if (n("tipp") === f.length && f.length <= tippErlaubt) { kandidaten.push({ rang:0, v, f, sollRoh }); continue; }
+      let echte = f.filter(x => x.art !== "tipp");
+      // Artikel und Endung des folgenden Worts zusammen sind ein Fehler (el amigo → la amiga)
+      if (echte.length === 2 && echte[0].art === "artikel" && echte[1].art === "endung" && echte[1].i === echte[0].i + 1) echte = [{ ...echte[1], mitArtikel: echte[0].i }];
+      else if (echte.length === 1 && echte[0].art === "artikel") echte = [{ ...echte[0], art:"falsch" }];
+      if (echte.length === 1 && n("tipp") <= 1) {
+        const x = echte[0], rang = x.art === "endung" ? (opt.grammatik ? 2 : 1) : x.leicht || S1.length >= 4 ? 1 : 2;
+        kandidaten.push({ rang, v, f, sollRoh, x });
+      }
+    } else if (Math.abs(S1.length - E1.length) === 1 && Math.min(S1.length, E1.length) >= 3) {
+      const lang = S1.length > E1.length ? S1 : E1, kurz = lang === S1 ? E1 : S1;
+      for (let i = 0; i < lang.length; i++) if (lang.filter((_, j) => j !== i).join(" ") === kurz.join(" ")) {
+        kandidaten.push({ rang:1, v, luecke: { fehlt: lang === S1, wort: lang === S1 ? sollRoh[i] : e.split(" ")[i] } }); break;
+      }
+    }
+  }
+  if (!kandidaten.length) return null;
+  const k = kandidaten.sort((a, b) => a.rang - b.rang)[0];
+  const istW = e.split(" ");
+  if (k.rang === 0) {
+    const paare = k.f.map(x => `${istW[x.i]} → ${k.sollRoh[x.i]}`).join(", ");
+    return { stufe:"gut", art:"tipp", tipp:true, korrekt: k.v.roh, grund:`${paare}. Das zählt als gewusst.` };
+  }
+  if (k.luecke) return { stufe:"fast", art:"satz", korrekt: k.v.roh,
+    grund: k.luecke.fehlt ? `Ein Wort fehlt: ${k.luecke.wort}.` : `Ein Wort ist zu viel: ${k.luecke.wort}.` };
+  const x = k.x, ist = istW[x.i], soll = k.sollRoh[x.i];
+  const dazu = k.f.some(y => y.art === "tipp") ? " Dazu ein kleiner Tippfehler." : "";
+  if (x.art === "endung") {
+    if (k.rang === 2) return { stufe:"fehl", art:"endung", korrekt: k.v.roh,
+      grund:`Das Wort stimmt, nur die Form nicht: ${soll} statt ${ist}. Um diese Form geht es hier.` };
+    const ma = x.mitArtikel != null ? [k.sollRoh[x.mitArtikel] + " ", istW[x.mitArtikel] + " "] : ["", ""];
+    return { stufe:"fast", art:"endung", korrekt: k.v.roh, grund:`Das Wort stimmt, nur die Endung nicht: ${ma[0]}${soll} statt ${ma[1]}${ist}.${dazu}` };
+  }
+  if (x.art === "anderes") {
+    const t = `${ist} ist ein anderes Wort („${x.bek.de}“). Gemeint ist ${soll}.`;
+    return k.rang === 1 ? { stufe:"fast", art:"satz", korrekt: k.v.roh, grund: t + dazu } : { stufe:"fehl", art:"anderes", korrekt: k.v.roh, grund: t };
+  }
+  if (k.rang === 1) return { stufe:"fast", art:"satz", korrekt: k.v.roh, grund:`Der Satz stimmt bis auf ein Wort: ${soll} statt ${ist}.${dazu}` };
+  return null;
 }
 /* Akzente und ñ: Stufen je Wort (konzept/smarte-anpassung.md, 4A). ¿ und ¡ muss man nie tippen.
    Vokal merkt sich für jedes Wort mit Akzent oder ñ (z. B. „está“), wie oft es in einer getippten Lösung vorkam (g)
@@ -825,12 +914,11 @@ function pruefe(eingabe, loesung, opt = {}){
       return { stufe:"fast", art:"artikel", grund, korrekt: v.roh };
     }
   }
-  // 4. Ein Tippfehler mitten in einem längeren Wort. Änderungen an der Endung (alemán/alemana, habla/hablas,
-  //    hablamos/hablemos) sind Grammatik und bleiben falsch.
-  const tipp = V.find(x => tippfehler(ohneAkzent(x.n), ohneAkzent(e)));
-  if (tipp) return { stufe:"fast", art:"tipp", grund:"Fast richtig, ein Buchstabe stimmt nicht.", korrekt: tipp.roh };
-  return { stufe:"fehl" };
+  // 4. Fehlerstufen: vertippt, Endung, ein Wort im Satz (siehe fehlerStufe)
+  return fehlerStufe(e, V, opt) || { stufe:"fehl" };
 }
+
+const kopfText = (stufe, r = {}) => r.tipp ? "Richtig, nur vertippt." : { gut:"Richtig.", fast:"Fast richtig.", fehl:"Noch nicht." }[stufe];
 
 /* ---------- Hinweise beim ersten Auftreten ---------- */
 const HINWEISE = {
@@ -1503,7 +1591,7 @@ function schrittKarte(s, kopf){
     if (r.art && r.art !== "tipp" && (r.art !== "akzent" || r.akzentStufe === 3)) musterMerken(r.art, w.id);
     // Mit Hilfe gewusst zählt als „Mühsam“ (4B)
     const vorschlag = r.stufe === "gut" && hilfe ? 2 : { gut:3, fast:2, fehl:1 }[r.stufe];
-    const kopfzeile = { gut:"Richtig.", fast:"Fast richtig.", fehl:"Noch nicht." }[r.stufe];
+    const kopfzeile = kopfText(r.stufe, r);
     if (r.stufe === "gut" && hilfe) r.grund = ((r.grund || "") + " Mit Hilfe gewusst, darum schlägt Vokal „Mühsam“ vor.").trim();
     app(kopf + `<div class="rueck ${r.stufe}">${kopfzeile} ${esc(r.grund||"")}${wert && (r.stufe!=="gut" || r.akzent) && !r.akzentStill ? `<br>Deine Antwort: <b>${esc(wert)}</b>` : ""}</div><div class="karte">${wortRueckseite(w, r.akzentStill)}</div>` + bewertenLeiste(vorschlag) + hinweis("bewerten"));
     sprich(w.es);
@@ -1673,10 +1761,10 @@ function schrittUebung(s, kopf){
     if (lk) {
       lk.className = "luecke " + stufe;
       const richtig = u.loesung[0];
-      lk.innerHTML = stufe === "gut" ? (r.akzentStill ? akzentMarkiert(r.korrekt || richtig) : esc(r.akzent ? r.korrekt || richtig : antwort.trim() || richtig))
+      lk.innerHTML = stufe === "gut" ? (r.akzentStill ? akzentMarkiert(r.korrekt || richtig) : esc(r.akzent || r.tipp ? r.korrekt || richtig : antwort.trim() || richtig))
         : (antwort.trim() && norm(antwort) !== norm(richtig) ? `<s>${esc(antwort.trim())}</s> ` : "") + esc(richtig);
     }
-    $("#aus").innerHTML = `<div class="rueck ${stufe}">${{gut:"Richtig.",fast:"Fast richtig.",fehl:"Noch nicht."}[stufe]} ${esc(r.grund || "")}
+    $("#aus").innerHTML = `<div class="rueck ${stufe}">${kopfText(stufe, r)} ${esc(r.grund || "")}
       ${(stufe!=="gut" || r.akzent) && antwort ? `<br>Deine Antwort: <b>${esc(antwort)}</b>` : ""}<br>Lösung: <b>${esc(satz)}</b>${u.typ === "luecke" && u.loesung.length > 1 ? `<br>Auch richtig: <b>${u.loesung.slice(1).map(esc).join(", ")}</b>` : ""}${u.hinweis && !(stufe === "gut" && tz.sicher) ? `<br>${esc(u.hinweis)}` : ""}</div>
       ${ausf}${lautKnopf(satz)}<button class="knopf" id="ok">Weiter</button>`;
     $("#erkl-ganz")?.addEventListener("click", () => erklaerungBlatt(g));
@@ -1712,7 +1800,7 @@ function schrittUebung(s, kopf){
     if (lk) ein.addEventListener("input", () => { if (!lk.classList.contains("gut") && !lk.classList.contains("fast") && !lk.classList.contains("fehl")) lk.textContent = ein.value; });
     const loes = u.loesung;
     $("#pruef").onclick = () => {
-      const r = pruefe(ein.value, loes, { akzentStreng: s.fehlerRef?.art === "akzent" });
+      const r = pruefe(ein.value, loes, { akzentStreng: s.fehlerRef?.art === "akzent", grammatik: !!(g.id && index().g[g.id]) && s.fehlerRef?.art !== "wort" });
       if (r.stufe !== "fehl" && akzentLernen(ein.value, r.korrekt || bereinigt([].concat(loes)[0] || ""))) r.grund = ((r.grund || "") + " " + AKZENT_STUFE3_TEXT).trim();
       if (r.stufe === "fehl" && g.id && index().g[g.id] && !s.test) musterMerken("g:" + g.id);
       fertig(r.stufe, ein.value, r);
