@@ -1,6 +1,6 @@
 # Klarerer Aufbau: Tageseinstieg und Lernpfad (Vorschlag 2026-12-15)
 
-Status: **Vorschlag, noch nicht freigegeben.** Anlass: Daniel, 2026-12-15: „Die Logik, wie die App aufgebaut ist, könnte besser sein.“
+Status: **Von Daniel freigegeben 2026-12-15 („Ja, komplett so bauen“), gebaut, siehe lernkonzept.md Abschnitt 54.** Anlass: Daniel, 2026-12-15: „Die Logik, wie die App aufgebaut ist, könnte besser sein.“
 Grundlage: Lesen des Quelltexts (app/vokal.html, seiteHeute, seiteBibliothek, seiteFortschritt, seiteEinstellungen, baueSitzung).
 **Prüfstand:** Alles unten ist aus dem Code abgeleitet. Am iPhone bestätigt: nichts. Emulation: noch nichts gebaut. Ungeprüft: ob die Stellen am Gerät wirklich so wirken, wie der Code vermuten lässt.
 
