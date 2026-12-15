@@ -251,6 +251,8 @@ details.fs-niv[open] summary::after{transform:rotate(90deg)}
 .sw.ok{background:var(--gut-bg);color:var(--gut)}
 .sw.fast{background:var(--fast-bg);color:var(--fast)}
 .sw.fehlt{background:var(--fehl-bg);color:var(--fehl)}
+.laut-hinweis{border-top:1px solid var(--li);padding:10px 0 2px;margin-top:8px}
+.reihe-klein{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
 .diktat-hilfe{margin-top:10px}.diktat-hilfe summary{cursor:pointer}
 /* Heute */
 .datum{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);margin:6px 0 2px}
@@ -1428,7 +1430,7 @@ function kartenInhalt(id){
 /* ---------- Fehlerprofil ----------
    Vokal merkt sich lokal, wo du öfter danebenliegst, getrennt nach Art. Jede richtige Antwort zur selben Stelle
    zählt einen Fehler wieder herunter; ist er bei null, verschwindet die Stelle. Keine Wertung, nur ein Wegweiser. */
-const FEHLERARTEN = { wort:"Wörter", akzent:"Akzente und ñ", grammatik:"Grammatik", hoeren:"Hörverstehen", zahl:"Zahlen, Preise, Uhrzeit", sprechen:"Sätze, die das iPhone nicht verstanden hat" };
+const FEHLERARTEN = { wort:"Wörter", akzent:"Akzente und ñ", grammatik:"Grammatik", hoeren:"Hörverstehen", zahl:"Zahlen, Preise, Uhrzeit", sprechen:"Sätze, die das iPhone nicht verstanden hat", laut:"Laute, die das iPhone bei dir oft anders hört" };
 function fehlerMerken(art, ref, richtig, extra){
   if (!art || ref == null) return;
   const ks = KS(); ks.fehler = ks.fehler || {}; const f = ks.fehler[art] = ks.fehler[art] || {};
@@ -1452,6 +1454,7 @@ function fehlerText(x){
   if (x.art === "wort" || x.art === "akzent") return `${ix.w[x.ref].es} – ${ix.w[x.ref].de}`;
   if (x.art === "grammatik") return ix.g[x.ref].titel;
   if (x.art === "zahl") return { zahl:"Zahlen", preis:"Preise", uhr:"Uhrzeit" }[x.ref] || x.ref;
+  if (x.art === "laut") return (LAUTKLASSEN[x.ref]?.name || x.ref) + (x.bsp ? ` (zuletzt ${x.bsp})` : "");
   return x.ref;
 }
 function fehlerUebenSchritte(eintraege){
@@ -1465,6 +1468,7 @@ function fehlerUebenSchritte(eintraege){
     if (x.art === "hoeren") schritte.push({ typ:"hoeren", art:"diktat", es:x.ref, de:x.de || "" });
     if (x.art === "zahl") schritte.push(...zahlSchritte(5, x.ref));
     if (x.art === "sprechen") schritte.push({ typ:"sprechen", text:x.ref });
+    if (x.art === "laut") (x.saetze || []).forEach(t => schritte.push({ typ:"sprechen", text:t, laut:x.ref }));
   }
   return schritte;
 }
@@ -1832,12 +1836,44 @@ function hoerhinweise(text){
    Die Safari-Spracherkennung ist in Home-Bildschirm-Apps laut Apple nicht vorgesehen (WebKit-Bug 225298).
    Das Diktat der Tastatur funktioniert in jedem Textfeld, offline und auf Spanisch, wenn die Tastatur auf Español steht.
    Vokal vergleicht den diktierten Text Wort für Wort mit dem Zielsatz. Keine Punkte, keine Note. */
-const ZAHLWORT = { "0":"cero","1":"uno","2":"dos","3":"tres","4":"cuatro","5":"cinco","6":"seis","7":"siete","8":"ocho","9":"nueve","10":"diez",
-  "11":"once","12":"doce","13":"trece","14":"catorce","15":"quince","16":"dieciseis","17":"diecisiete","18":"dieciocho","19":"diecinueve","20":"veinte","30":"treinta","100":"cien" };
-const GLEICHWORT = { un:"uno", una:"uno" };   // Diktat schreibt "1" für un/una/uno
+/* Zahlen: Das Diktat schreibt Ziffern („21“, „2:30“, „5 %“). Vokal macht daraus spanische Zahlwörter. */
+const ZAHL_EINER = ["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince",
+  "dieciseis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidos","veintitres","veinticuatro","veinticinco","veintiseis","veintisiete","veintiocho","veintinueve"];
+const ZAHL_ZEHNER = { 3:"treinta", 4:"cuarenta", 5:"cincuenta", 6:"sesenta", 7:"setenta", 8:"ochenta", 9:"noventa" };
+const ZAHL_HUNDERT = { 1:"ciento", 2:"doscientos", 3:"trescientos", 4:"cuatrocientos", 5:"quinientos", 6:"seiscientos", 7:"setecientos", 8:"ochocientos", 9:"novecientos" };
+function zahlInWorte(n){
+  if (n < 30) return ZAHL_EINER[n];
+  if (n < 100) return ZAHL_ZEHNER[Math.floor(n / 10)] + (n % 10 ? " y " + ZAHL_EINER[n % 10] : "");
+  if (n === 100) return "cien";
+  if (n < 1000) return ZAHL_HUNDERT[Math.floor(n / 100)] + (n % 100 ? " " + zahlInWorte(n % 100) : "");
+  if (n < 1000000) { const t = Math.floor(n / 1000); return (t === 1 ? "mil" : zahlInWorte(t) + " mil") + (n % 1000 ? " " + zahlInWorte(n % 1000) : ""); }
+  return String(n);
+}
+function ziffernInWorte(t){
+  return String(t)
+    .replace(/(\d{1,2}):(\d{2})/g, (_, h, m) => { h = +h; m = +m; const hh = zahlInWorte(h === 1 || h === 13 ? 1 : h % 12 || 12);
+      return hh + (m === 0 ? "" : m === 15 ? " y cuarto" : m === 30 ? " y media" : " y " + zahlInWorte(m)); })
+    .replace(/(\d+)\s*%/g, "$1 por ciento")
+    .replace(/[$€]\s*(\d+)/g, "$1")
+    .replace(/(\d)[.\s](?=\d{3}\b)/g, "$1")
+    .replace(/\d+/g, z => " " + zahlInWorte(+z) + " ");
+}
+const GLEICHWORT = { un:"uno", una:"uno", veintiun:"veintiuno", veintiuna:"veintiuno" };   // Diktat schreibt "1" für un/una/uno
 function sprechWoerter(t){
-  return String(t).toLowerCase().normalize("NFC").replace(/[¿?¡!.,;:"“”„«»()\-–—…]/g, " ").split(/\s+/).filter(Boolean)
-    .map(w => { const o = ohneAkzent(ZAHLWORT[w] || w).replace(/ñ/g, "n"); return { roh:w, kern: GLEICHWORT[o] || o }; });
+  return ziffernInWorte(String(t).toLowerCase().normalize("NFC")).replace(/[¿?¡!.,;:"“”„«»()\-–—…]/g, " ").split(/\s+/).filter(Boolean)
+    .map(w => { const o = ohneAkzent(w.replace(/ñ/g, "\u0001")).replace(/\u0001/g, "ñ");
+      const kern = (GLEICHWORT[o.replace(/ñ/g, "n")] || o).replace(/ientas$/, "ientos"); /* quinientas = quinientos */ return { roh:w, kern, laut: lautform(kern) }; });
+}
+/* Lautform nach spanischen Ausspracheregeln (lateinamerikanisch): was gleich klingt, wird gleich geschrieben.
+   R = gerolltes rr, r = einfaches r, x = j-Laut (Bach), N = ñ, C = ch. */
+function lautform(w){
+  let s = w.toLowerCase().replace(/x/g, "ks").replace(/ü/g, "W").replace(/^hi(?=[aeiou])/, "y");
+  s = s.replace(/ch/g, "C").replace(/ll/g, "y").replace(/rr/g, "R").replace(/^r/, "R").replace(/([nls])r/g, "$1R")
+    .replace(/qu(?=[ei])/g, "k").replace(/gu(?=[ei])/g, "g").replace(/gW/g, "gw").replace(/W/g, "u")
+    .replace(/c(?=[ei])/g, "s").replace(/c/g, "k").replace(/z/g, "s")
+    .replace(/g(?=[ei])/g, "x").replace(/j/g, "x").replace(/h/g, "").replace(/v/g, "b")
+    .replace(/ñ/g, "N").replace(/y$/, "i").replace(/^y(?=[^aeiou]|$)/, "i");
+  return s.replace(/(.)\1+/g, "$1");
 }
 function buchstabenAbstand(a, b){
   const d = Array.from({ length:a.length+1 }, (_, i) => [i]);
@@ -1846,51 +1882,179 @@ function buchstabenAbstand(a, b){
     d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
   return d[a.length][b.length];
 }
-function wortAehnlich(a, b){ if (a === b) return "ok"; const n = Math.max(a.length, b.length), d = buchstabenAbstand(a, b); return (n >= 4 && d <= 1) || (n >= 7 && d <= 2) ? "fast" : null; }
-/* Ausrichtung Zielwörter <-> gehörte Wörter wie ein Text-Vergleich, damit fehlende und zusätzliche Wörter richtig landen */
+/* Betonung, die das Diktat über den Akzentstrich verrät: hablo/habló, papa/papá, esta/está. Nur bei längeren Wörtern,
+   denn bei tú/tu, sí/si, él/el klingt beides gleich. */
+const betonteEndung = w => /[áéíóú]$/.test(w);
+function betonungAnders(zRoh, gRoh){
+  const z = zRoh.replace(/[^a-záéíóúüñ]/g, ""), g = gRoh.replace(/[^a-záéíóúüñ]/g, "");
+  return z.length >= 4 && ohneAkzent(z) === ohneAkzent(g) && betonteEndung(z) !== betonteEndung(g);
+}
+function wortAehnlich(z, g){
+  if (z.kern === g.kern || z.laut === g.laut) return z.roh && g.roh && betonungAnders(z.roh, g.roh) ? "fast" : "ok";
+  const n = Math.max(z.laut.length, g.laut.length), d = buchstabenAbstand(z.laut, g.laut);
+  if (n === 2 && d === 1 && z.laut[0] === g.laut[0] && VOKALE.includes(z.laut[1]) && VOKALE.includes(g.laut[1])) return "fast";   // mi/me, tu/to
+  return (n >= 3 && d <= 1) || (n >= 6 && d <= 2) ? "fast" : null;
+}
+/* Welcher Laut war anders? Aus dem Unterschied der Lautformen wird eine Fehlerart. */
+const LAUTKLASSEN = {
+  rr: { name:"Gerolltes rr", tipp:"Das rr rollen: Die Zungenspitze flattert mehrmals hinter den oberen Zähnen. Ein einfaches r macht aus „perro“ (Hund) „pero“ (aber)." },
+  r: { name:"Einfaches r", tipp:"Das einfache r ist nur ein kurzer Zungenschlag, wie „dd“ in „Edda“. Nicht rollen und nicht im Hals sprechen." },
+  ei: { name:"e und i", tipp:"e und i klar trennen: e wie in „Esel“, i wie in „Igel“, beide kurz." },
+  ou: { name:"o und u", tipp:"o und u klar trennen: o wie in „Ofen“, u wie in „Uhr“, beide kurz." },
+  vokal: { name:"Vokale", tipp:"Spanische Vokale sind kurz und klar und klingen immer gleich: a, e, i, o, u. Nicht dehnen, nicht verschlucken." },
+  ends: { name:"s am Wortende", tipp:"Das s am Wortende deutlich sprechen. Oft hängt daran die Mehrzahl oder die Person (tienes, hablamos)." },
+  endung: { name:"Wortendungen", tipp:"Die Endung bis zum Schluss sprechen. Im Spanischen trägt sie Person, Zeit oder Geschlecht." },
+  bp: { name:"b und p", tipp:"b weich und ohne Hauch, p ohne den deutschen Hauch danach." },
+  dt: { name:"d und t", tipp:"t ohne Hauch, d zwischen Vokalen ganz weich, fast wie das englische „th“ in „this“." },
+  gk: { name:"g und k", tipp:"k (c, qu) ohne Hauch, g zwischen Vokalen weich." },
+  nj: { name:"ñ", tipp:"ñ klingt wie „nj“ in „Champignon“, nicht wie ein einfaches n." },
+  j: { name:"j-Laut", tipp:"j und g vor e/i klingen wie „ch“ in „Bach“, gehaucht, aber nicht kratzig." },
+  ch: { name:"ch", tipp:"ch klingt wie „tsch“ in „Tschüss“." },
+  ll: { name:"ll und y", tipp:"ll und y klingen wie das deutsche j in „ja“." },
+  betonung: { name:"Betonung", tipp:"Hier hängt die Bedeutung an der Betonung. Der Akzentstrich zeigt die betonte Silbe: „habló“ (er sprach) hinten, „hablo“ (ich spreche) vorn." },
+  silbe: { name:"Fehlende Silben", tipp:"Langsamer sprechen und jede Silbe aussprechen, auch die unbetonten." },
+  sonst: { name:"Einzelne Laute", tipp:"Hör dir das Wort langsam an und sprich es Laut für Laut nach." }
+};
+const VOKALE = "aeiou";
+function lautUnterschied(zl, gl){
+  // Kleinster Unterschied als Liste von Operationen [soll, ist, position]
+  const a = zl, b = gl, d = Array.from({ length:a.length+1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  const ops = []; let i = a.length, j = b.length;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && d[i][j] === d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)) { if (a[i-1] !== b[j-1]) ops.unshift([a[i-1], b[j-1], i-1]); i--; j--; }
+    else if (i > 0 && d[i][j] === d[i-1][j] + 1) { ops.unshift([a[i-1], "", i-1]); i--; }
+    else { ops.unshift(["", b[j-1], i]); j--; }
+  }
+  return ops;
+}
+function lautKlasse(z, g){
+  if (z.laut === g.laut) return "betonung";
+  const ops = lautUnterschied(z.laut, g.laut), n = z.laut.length;
+  const paar = (x, y, p, q) => (x === p && y === q) || (x === q && y === p);
+  for (const [s, i, pos] of ops) {
+    if (paar(s, i, "R", "r") || (s === "R" && !i) || (s === "r" && !i && pos > 0)) return s === "R" || i === "R" ? "rr" : "r";
+    if (s === "N" || i === "N") return "nj";
+    if (s === "x" || (i === "x" && s)) return "j";
+    if (s === "C" || i === "C") return "ch";
+    if (s === "y" || i === "y") return "ll";
+    if (paar(s, i, "b", "p")) return "bp";
+    if (paar(s, i, "d", "t")) return "dt";
+    if (paar(s, i, "g", "k")) return "gk";
+    if (paar(s, i, "e", "i")) return "ei";
+    if (paar(s, i, "o", "u")) return "ou";
+  }
+  if (ops.some(([s, i, pos]) => s === "s" && !i && pos === n - 1)) return "ends";
+  if (ops.every(([, , pos]) => pos >= n - 2)) return "endung";
+  if (ops.some(([s, i]) => VOKALE.includes(s) && VOKALE.includes(i))) return "vokal";
+  if (ops.length >= 2 && ops.every(([, i]) => !i)) return "silbe";
+  return "sonst";
+}
+/* Ausrichtung Zielwörter <-> gehörte Wörter wie ein Text-Vergleich. Zusätzlich dürfen zwei Wörter zu einem verschmelzen
+   („a la“ ↔ „ala“, „a ver“ ↔ „haber“) oder eins in zwei zerfallen („porque“ ↔ „por que“), wenn es gleich klingt. */
 function sprechBewerten(ziel, gehoert){
   const Z = sprechWoerter(ziel), G = sprechWoerter(gehoert), n = Z.length, m = G.length;
-  const kosten = (z, g) => { const a = wortAehnlich(z.kern, g.kern); return a === "ok" ? 0 : a === "fast" ? 0.6 : 2; };
+  const st = (z, g) => wortAehnlich(z, g);
+  const kosten = (z, g) => { const a = st(z, g); return a === "ok" ? 0 : a === "fast" ? 0.6 : 2; };
+  const gleich2 = (a, b, c) => a.laut + b.laut === c.laut;
   const D = Array.from({ length:n+1 }, () => new Array(m+1).fill(0));
   for (let i = 1; i <= n; i++) D[i][0] = i; for (let j = 1; j <= m; j++) D[0][j] = j * 0.5;
-  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
-    D[i][j] = Math.min(D[i-1][j] + 1, D[i][j-1] + 0.5, D[i-1][j-1] + kosten(Z[i-1], G[j-1]));
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) {
+    let v = Math.min(D[i-1][j] + 1, D[i][j-1] + 0.5, D[i-1][j-1] + kosten(Z[i-1], G[j-1]));
+    if (i >= 2 && gleich2(Z[i-2], Z[i-1], G[j-1])) v = Math.min(v, D[i-2][j-1]);
+    if (j >= 2 && gleich2(G[j-2], G[j-1], Z[i-1])) v = Math.min(v, D[i-1][j-2]);
+    D[i][j] = v;
+  }
   const woerter = new Array(n), extra = [];
   let i = n, j = m;
   while (i > 0 || j > 0) {
-    if (i > 0 && j > 0 && kosten(Z[i-1], G[j-1]) < 2 && D[i][j] === D[i-1][j-1] + kosten(Z[i-1], G[j-1])) {
-      woerter[i-1] = { wort:Z[i-1].roh, status: wortAehnlich(Z[i-1].kern, G[j-1].kern), gehoert:G[j-1].roh }; i--; j--;
+    if (i >= 2 && j >= 1 && gleich2(Z[i-2], Z[i-1], G[j-1]) && D[i][j] === D[i-2][j-1]) {
+      woerter[i-2] = { wort:Z[i-2].roh, status:"ok", gehoert:G[j-1].roh }; woerter[i-1] = { wort:Z[i-1].roh, status:"ok", gehoert:G[j-1].roh }; i -= 2; j--;
+    } else if (i >= 1 && j >= 2 && gleich2(G[j-2], G[j-1], Z[i-1]) && D[i][j] === D[i-1][j-2]) {
+      woerter[i-1] = { wort:Z[i-1].roh, status:"ok", gehoert:G[j-2].roh + " " + G[j-1].roh }; i--; j -= 2;
+    } else if (i > 0 && j > 0 && kosten(Z[i-1], G[j-1]) < 2 && D[i][j] === D[i-1][j-1] + kosten(Z[i-1], G[j-1])) {
+      const s = st(Z[i-1], G[j-1]);
+      woerter[i-1] = { wort:Z[i-1].roh, status:s, gehoert:G[j-1].roh, ...(s === "fast" ? { klasse: lautKlasse(Z[i-1], G[j-1]) } : {}) }; i--; j--;
     } else if (i > 0 && D[i][j] === D[i-1][j] + 1) { woerter[i-1] = { wort:Z[i-1].roh, status:"fehlt" }; i--; }
     else if (j > 0 && D[i][j] === D[i][j-1] + 0.5) { extra.unshift(G[j-1].roh); j--; }
     else { if (i > 0) { woerter[i-1] = { wort:Z[i-1].roh, status:"fehlt" }; i--; } if (j > 0) { extra.unshift(G[j-1].roh); j--; } }
   }
   return { woerter, extra, ok: woerter.filter(w => w.status === "ok").length, gesamt:n };
 }
-const FREMDWORT = new Set("ich und der die das ist nicht wie hallo ja nein guten morgen bitte danke the is and you hello how what are this it".split(" "));
-function sprechRueckmeldung(b){
+const FREMDWORT = new Set(("ich und der die das ist nicht wie hallo ja nein guten morgen bitte danke habe bin heute was wo wer mit auf "
+  + "the is and you hello how what are this it i have my yes no thank please good").split(" "));
+function sprechRueckmeldung(b, vorher){
   const fast = b.woerter.filter(w => w.status === "fast"), fehlt = b.woerter.filter(w => w.status === "fehlt");
-  if (!fast.length && !fehlt.length) return b.extra.length ? `Alle Wörter wurden erkannt. Zusätzlich gehört: ${b.extra.map(w => `„${w}“`).join(", ")}.` : "Das iPhone hat jedes Wort so verstanden, wie es dasteht.";
+  const t = [];
+  // Zweiter Versuch: sagen, was sich gebessert hat
+  if (vorher) {
+    const besser = b.woerter.filter((w, i) => w.status === "ok" && vorher.woerter[i] && vorher.woerter[i].wort === w.wort && vorher.woerter[i].status !== "ok");
+    if (besser.length) t.push(`Jetzt kam ${besser.map(w => `„${w.wort}“`).join(", ")} richtig an.`);
+  }
+  if (!fast.length && !fehlt.length) {
+    t.push(b.extra.length ? `Alle Wörter wurden erkannt. Zusätzlich gehört: ${b.extra.map(w => `„${w}“`).join(", ")}.` : "Das iPhone hat jedes Wort so verstanden, wie es dasteht.");
+    return t.join(" ");
+  }
   if (!b.woerter.some(w => w.status !== "fehlt")) {
     const fremd = b.extra.some(w => FREMDWORT.has(ohneAkzent(w)));
-    return fremd ? "Das klingt, als hätte das iPhone Deutsch oder Englisch erwartet. Steht die Tastatur auf Español? Tippe auf die Globus-Taste unten links, wähle Español und sprich noch einmal."
-                 : "Kein Wort passte zum Satz. Hör ihn dir noch einmal an und sprich ihn langsam und deutlich. Prüfe auch, ob die Tastatur auf Español steht.";
+    t.push(fremd ? "Das klingt, als hätte das iPhone Deutsch oder Englisch erwartet. Steht die Tastatur auf Español? Tippe auf die Globus-Taste unten links, wähle Español und sprich noch einmal."
+                 : "Kein Wort passte zum Satz. Hör ihn dir noch einmal an und sprich ihn langsam und deutlich. Prüfe auch, ob die Tastatur auf Español steht.");
+    return t.join(" ");
   }
-  const t = [];
-  fast.forEach(w => t.push(`„${w.wort}“ kam als „${w.gehoert}“ an. Hör dir das Wort noch einmal an und sprich es deutlicher.`));
   if (fehlt.length) t.push(`Nicht verstanden: ${fehlt.map(w => `„${w.wort}“`).join(", ")}.`);
   if (b.extra.length) t.push(`Zusätzlich gehört: ${b.extra.map(w => `„${w}“`).join(", ")}.`);
+  if (fehlt.length >= 3 && !fast.length) t.push("Sprich den Satz ruhig und ohne Pause zwischen den Wörtern, dann versteht das iPhone ihn leichter.");
   t.push("Spracherkennung irrt sich auch mal. Sprich den Satz ruhig noch einmal.");
   return t.join(" ");
 }
+/* Ein Absatz je unsicherem Wort: was ankam, welcher Laut vermutlich schuld ist, wie man ihn bildet, und ein Knopf zum Nachüben. */
+function lautHinweiseHtml(b){
+  const gesehen = new Set();
+  return b.woerter.filter(w => w.status === "fast").map(w => {
+    const k = LAUTKLASSEN[w.klasse] || LAUTKLASSEN.sonst, wort = w.wort.replace(/[^a-záéíóúüñ]/gi, "");
+    const doppelt = gesehen.has(w.klasse); gesehen.add(w.klasse);
+    return `<div class="laut-hinweis"><p class="klein" style="margin:0"><b>„${esc(wort)}“ kam als „${esc(w.gehoert)}“ an.</b> ${doppelt ? "" : esc(k.tipp)}</p>
+      <div class="reihe-klein">${lautKnopf(wort, true)}<button class="knopf text" data-wortpaar="${esc(wort)}|${esc(w.gehoert)}">Nur dieses Wort üben</button></div>
+      <div class="wortpaar"></div></div>`;
+  }).join("");
+}
+/* Laut-Profil: Welche Laute das iPhone bei dir öfter anders hört. Läuft über das Fehlerprofil (Art „laut“).
+   Ein Wort mit diesem Laut, das danach sauber ankommt, zählt wieder herunter. */
+function lautMerkmale(laut){
+  const m = [];
+  if (/R/.test(laut)) m.push("rr");
+  if (/[aeiou]r[aeiou]/.test(laut)) m.push("r");
+  if (/N/.test(laut)) m.push("nj");
+  if (/x/.test(laut)) m.push("j");
+  if (/C/.test(laut)) m.push("ch");
+  if (/y/.test(laut)) m.push("ll");
+  if (/s$/.test(laut)) m.push("ends");
+  return m;
+}
+function lauteMerken(b, ziel){
+  if (!b) return;
+  const ks = KS(), f = (ks.fehler && ks.fehler.laut) || {};
+  const falsch = new Set(b.woerter.filter(w => w.status === "fast" && w.klasse && w.klasse !== "sonst").map(w => w.klasse));
+  for (const kl of falsch) {
+    const e = f[kl] || {}, saetze = [ziel, ...(e.saetze || []).filter(s => s !== ziel)].slice(0, 3);
+    const w = b.woerter.find(x => x.klasse === kl);
+    fehlerMerken("laut", kl, false, { saetze, bsp: `${w.wort.replace(/[^a-záéíóúüñ]/gi, "")} → ${w.gehoert}` });
+  }
+  const gut = new Set();
+  b.woerter.filter(w => w.status === "ok").forEach(w => sprechWoerter(w.wort).forEach(x => lautMerkmale(x.laut).forEach(m => gut.add(m))));
+  for (const kl of gut) if (!falsch.has(kl) && f[kl]) fehlerMerken("laut", kl, true);
+}
 /* Baut Knopf, Diktatfeld und Ergebnis in ein Element. Wird in der Übung, im Onboarding und in den Einstellungen benutzt. */
 function diktatZiel(satz){ return `<div class="kasten" style="text-align:center"><p class="es-m" style="margin:.1em 0 .3em;font-size:1.35rem">${esc(satz)}</p><div style="display:flex;justify-content:center;gap:6px">${lautKnopf(satz)}${lautKnopf(satz, true)}</div></div>`; }
-function diktatPruefer(box, ziel, beiErgebnis){
+function diktatPruefer(box, ziel, beiErgebnis, klein = false){
   box.innerHTML = `<button class="knopf" data-diktat-start>${ICON.mikro.replace("<svg ","<svg width=\"20\" height=\"20\" ")}Sprechen</button>
     <textarea class="eingabe diktat" lang="es" rows="2" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Hier erscheint, was das iPhone verstanden hat"></textarea>
     <div class="diktat-ergebnis" aria-live="polite"></div>
     <div class="reihe" data-diktat-reihe hidden><button class="knopf zwei" data-diktat-neu>Nochmal sprechen</button></div>
-    <details class="klein leise diktat-hilfe"><summary>Kein Mikrofon auf der Tastatur?</summary>
-      <p>Dann ist die Diktierfunktion aus. Schalte sie ein unter Einstellungen → Allgemein → Tastatur → Diktierfunktion. Fehlt die spanische Tastatur, füge sie dort unter „Tastaturen“ hinzu. Bis dahin kannst du einfach laut mitsprechen, die Übung klappt auch so.</p></details>`;
+    ${klein ? "" : `<details class="klein leise diktat-hilfe"><summary>Kein Mikrofon auf der Tastatur?</summary>
+      <p>Dann ist die Diktierfunktion aus. Schalte sie ein unter Einstellungen → Allgemein → Tastatur → Diktierfunktion. Fehlt die spanische Tastatur, füge sie dort unter „Tastaturen“ hinzu. Bis dahin kannst du einfach laut mitsprechen, die Übung klappt auch so.</p></details>`}`;
   const feld = box.querySelector("textarea"), erg = box.querySelector(".diktat-ergebnis");
   // Faustregel gegen Tippen: Beim Tippen kommt jedes Zeichen einzeln (insertText, ein Zeichen) oder wird gelöscht.
   // Diktat, Einfügen und Wortvorschläge liefern mehrere Zeichen auf einmal. Im Zweifel zählt es als gesprochen.
@@ -1907,19 +2071,30 @@ function diktatPruefer(box, ziel, beiErgebnis){
       erg.innerHTML = text.trim().length >= 2 ? `<p class="klein">Das war getippt. Sprich den Satz bitte: Tippe auf „Nochmal sprechen“ und dann auf das Mikrofon der Tastatur.</p>` : "";
       return;
     }
-    const b = sprechBewerten(ziel, text);
+    const b = sprechBewerten(ziel, text); letztes = b;
     erg.innerHTML = `<div class="sw-reihe">${b.woerter.map(w => `<span class="sw ${w.status}">${esc(w.wort)}${w.status === "fast" ? `<small>gehört: ${esc(w.gehoert)}</small>` : w.status === "fehlt" ? "<small>nicht gehört</small>" : ""}</span>`).join("")}</div>
-      <p class="klein">${esc(sprechRueckmeldung(b))}</p>`;
+      <p class="klein">${esc(sprechRueckmeldung(b, vorher))}</p>${lautHinweiseHtml(b)}`;
     beiErgebnis?.(b);
   };
   feld.addEventListener("input", auswerten);
-  const start = () => { window.speechSynthesis?.cancel(); feld.value = ""; nurEinzeln = true; auswerten(); feld.focus(); };   // focus im Tipp öffnet auf iOS die Tastatur
+  // Wortpaar nachüben: Ziel und Gehörtes nebeneinander anhören, dann nur das eine Wort sprechen.
+  erg.addEventListener("click", e => {
+    const k = e.target.closest("[data-wortpaar]"); if (!k || k.closest(".diktat-ergebnis") !== erg) return;
+    const [wort, gehoert] = k.dataset.wortpaar.split("|"), platz = k.closest(".laut-hinweis").querySelector(".wortpaar");
+    k.parentElement.remove();
+    platz.innerHTML = `<p class="klein" style="margin:.5em 0 .3em">Hör dir beide an, dann sag nur <b>„${esc(wort)}“</b>.</p>
+      <div class="reihe-klein"><span class="es-k">${esc(wort)}</span>${lautKnopf(wort, true)}${ohneAkzent(gehoert) !== ohneAkzent(wort) || gehoert !== wort ? `<span class="leise">gehört: ${esc(gehoert)}</span>${lautKnopf(gehoert, true, true)}` : ""}</div><div></div>`;
+    diktatPruefer(platz.lastElementChild, wort, null, true);
+  });
+  let letztes = null, vorher = null;
+  const start = () => { window.speechSynthesis?.cancel(); if (letztes) vorher = letztes; letztes = null; feld.value = ""; nurEinzeln = true; auswerten(); feld.focus(); };   // focus im Tipp öffnet auf iOS die Tastatur
   box.querySelector("[data-diktat-start]").onclick = start;
   box.querySelector("[data-diktat-neu]").onclick = start;
 }
 
 function schrittSprechen(s, kopf){
   const hinweise = hoerhinweise(s.text);
+  if (s.laut && LAUTKLASSEN[s.laut]) hinweise.unshift(`<b>${esc(LAUTKLASSEN[s.laut].name)}:</b> ${esc(LAUTKLASSEN[s.laut].tipp)}`);
   app(kopf + hinweis("sprechdiktat") +
     `<div class="karte wort-vorn"><p class="oben">Sprechen</p><p class="es" style="font-size:1.9rem">${esc(s.text)}</p>${lautKnoepfe(s.text)}</div>
      <div class="kasten"><b>Worauf du achten kannst</b>${hinweise.map(x => `<p class="klein" style="margin:.4em 0 0">${x}</p>`).join("")}</div>
@@ -1932,7 +2107,7 @@ function schrittSprechen(s, kopf){
   diktatPruefer($("#sp"), s.text, b => { letzte = b; $("#weiter").disabled = false; });
   $("#nochmal").onclick = () => sprich(s.text);
   $("#weiter").onclick = () => { document.activeElement?.blur();
-    if (letzte) fehlerMerken("sprechen", s.text, letzte.woerter.every(w => w.status === "ok"));
+    if (letzte) { fehlerMerken("sprechen", s.text, letzte.woerter.every(w => w.status === "ok")); lauteMerken(letzte, s.text); }
     Sitzung.weiter(); };
   // Wer das Diktat nicht nutzen kann oder will, bleibt nie hängen: ohne Versuch, ohne Wertung.
   $("#ueberspringen").onclick = e => { e.preventDefault(); document.activeElement?.blur(); Sitzung.weiter(); };
@@ -3017,7 +3192,7 @@ function fehlerInnenHtml(liste){
   const arten = Object.keys(FEHLERARTEN).filter(a => liste.some(x => x.art === a));
   return `${arten.map(a => { const l = liste.filter(x => x.art === a);
     return `<div class="fp-art"><div class="zeile0"><b>${FEHLERARTEN[a]}</b>${l.length > 1 ? `<button class="knopf text fp-alle" data-fp-art="${a}">Alle ${l.length} üben</button>` : ""}</div>
-      ${l.slice(0, 3).map(x => `<div class="fp-zeile"><span class="${a === "grammatik" || a === "zahl" ? "" : "es-k"}">${esc(fehlerText(x))}</span><button class="knopf zwei fp-ueben" data-fp="${a}|${encodeURIComponent(x.ref)}">Diese Stelle üben</button></div>`).join("")}
+      ${l.slice(0, 3).map(x => `<div class="fp-zeile"><span class="${a === "grammatik" || a === "zahl" || a === "laut" ? "" : "es-k"}">${esc(fehlerText(x))}</span><button class="knopf zwei fp-ueben" data-fp="${a}|${encodeURIComponent(x.ref)}">Diese Stelle üben</button></div>`).join("")}
       ${l.length > 3 ? `<p class="klein leise" style="margin:4px 0 0">und ${l.length - 3} weitere</p>` : ""}</div>`; }).join("")}`;
 }
 document.addEventListener("click", e => {
