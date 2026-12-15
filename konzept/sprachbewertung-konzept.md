@@ -77,3 +77,15 @@ Vokal nimmt den Satz selbst auf und bewertet jeden Laut gegen den Zielsatz, auf 
 - Am echten iPhone bestätigt: nichts.
 - Nur in Emulation getestet: nichts (reines Konzept).
 - Ungeprüft: alle Leistungsangaben zu Pronunciada (Herstellerangaben), Verhalten im Home-Bildschirm-Modus.
+
+## Nachtrag 15.12.2026: Umsetzung
+
+- **Stufe A** gebaut (PR #18), nur in Emulation getestet.
+- **Stufe B Prüfstück**: `docs/pruefstueck/aussprache/` (live nach Merge unter `/vokal/pruefstueck/aussprache/`).
+  - Kein eigener WebAssembly-Bau nötig: Es gibt das fertige npm-Paket `pronunciada` 1.4.0 (13 MB `.wasm`), liegt neben der Seite.
+  - Modell (52 MB) und Spanisch-Datei (8 MB) kommen beim ersten Mal von Hugging Face und bleiben im Cache Storage.
+  - Ausspracheregeln für die Sätze (Ziel-Laute) werden vorab mit dem Python-Paket erzeugt (`saetze.json`, 14 A1-Sätze).
+  - Aufnahme über Mikrofon mit eigenem Pegel: endet von selbst nach 1,1 s Ruhe.
+  - Achtung: Pronunciada schreibt im Spanischen das gerollte rr als „ɾ“ und das einfache r als „r“ (umgekehrt zur IPA). Gegenprobe: Ein einfaches r, gegen „ɾ“ geprüft, sinkt deutlich (0,2 bis 0,5), die Unterscheidung funktioniert also.
+  - Emulation (Chromium, Laptop-CPU, eingespielte Aufnahme eines Muttersprachlers, 9 s): Laden 3,2 s aus lokaler Datei, Bewerten 1,7 s. Ein vertauschtes Wort („lunar“ statt „lugar“) wird als unsicher erkannt, der falsche Laut (n) benannt.
+  - Grenzwerte (Wort gut ab 0,6, Laut unsicher unter 0,6, Betonung unter 0,4) sind Startwerte und werden mit Daniels Protokoll eingestellt.
