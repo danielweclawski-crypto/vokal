@@ -132,7 +132,7 @@ $('#langsam').onclick = () => sprich(SAETZE[nr].es, 0.5);
    Ein Mikrofon-Strom für die ganze Sitzung (iOS fragt pro App-Start einmal). Pegel misst Vokal selbst:
    Sobald gesprochen wurde und danach 1,1 s Ruhe ist, endet die Aufnahme. Höchstens 15 Sekunden. */
 let strom = null, ctx = null;
-async function aufnehmen(){
+async function aufnehmen(minSek){
   speechSynthesis.cancel();
   if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
   await ctx.resume();
@@ -140,17 +140,17 @@ async function aufnehmen(){
     strom = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
   const quelle = ctx.createMediaStreamSource(strom), proz = ctx.createScriptProcessor(4096, 1, 1), stumm = ctx.createGain(); stumm.gain.value = 0;
   const teile = [], rate = ctx.sampleRate;
-  let ruhe = 0.012, sprach = false, ersteSprache = -1, letzteSprache = 0, dauer = 0, aus = null;
+  let wie = 'knopf', ruhe = 0.012, sprach = false, ersteSprache = -1, letzteSprache = 0, dauer = 0, aus = null;
   const fertig = new Promise(r => aus = r);
   proz.onaudioprocess = e => {
     const d = new Float32Array(e.inputBuffer.getChannelData(0)); teile.push(d);
     let q = 0; for (let i = 0; i < d.length; i++) q += d[i] * d[i]; const rms = Math.sqrt(q / d.length);
     dauer += d.length / rate;
     if (dauer < 0.35) ruhe = Math.max(ruhe, rms * 0.9);
-    const schwelle = Math.max(0.02, ruhe * 2.5);
+    const schwelle = Math.max(0.015, ruhe * 2.2);
     if (rms > schwelle) { if (!sprach) ersteSprache = dauer; sprach = true; letzteSprache = dauer; }
     $('#pegel').style.width = Math.min(100, rms / 0.15 * 100) + '%';
-    if ((sprach && dauer - letzteSprache > 1.1) || dauer > 15) aus();
+    if ((sprach && dauer - letzteSprache > 1.5 && letzteSprache - ersteSprache >= minSek) || dauer > 20) { wie = dauer > 20 ? 'zeit' : 'pause'; aus(); }
   };
   quelle.connect(proz); proz.connect(stumm); stumm.connect(ctx.destination);
   $('#fertig').onclick = () => aus();
@@ -159,9 +159,9 @@ async function aufnehmen(){
   if (!sprach) return { leer: true };
   // auf den gesprochenen Teil zuschneiden, mit etwas Rand
   const alles = new Float32Array(teile.reduce((a, t) => a + t.length, 0)); let at = 0; for (const t of teile) { alles.set(t, at); at += t.length; }
-  const von = Math.max(0, Math.floor((ersteSprache - 0.45) * rate)), bis = Math.min(alles.length, Math.ceil((letzteSprache + 0.45) * rate));
+  const von = Math.max(0, Math.floor((ersteSprache - 0.45) * rate)), bis = Math.min(alles.length, Math.ceil((letzteSprache + 1.0) * rate));
   const buf = ctx.createBuffer(1, bis - von, rate); buf.copyToChannel(alles.subarray(von, bis), 0);
-  return { samples: await to16k(buf), sekunden: (bis - von) / rate };
+  return { samples: await to16k(buf), sekunden: (bis - von) / rate, sprechSek: letzteSprache - ersteSprache, ende: wie };
 }
 
 /* ---------- Auswertung in Worte, ohne Zahlen ----------
@@ -182,11 +182,15 @@ const LAUT = {
   'w': ['das u vor einem Vokal', 'Kurz gleiten lassen, wie in „bueno“, nicht wie ein deutsches w.'],
   'l': ['das l', 'Hell, mit der Zungenspitze hinter den Zähnen.'], 'n': ['das n', 'Deutlich, nicht verschlucken.'], 'm': ['das m', 'Deutlich, nicht verschlucken.'], 'f': ['das f', 'Wie im Deutschen.']
 };
-const GRENZE = { gut: 0.6, da: 0.5, laut: 0.6, betonung: 0.4 };
+const GRENZE = { gut: 0.6, gutUnbekannt: 0.2, da: 0.5, laut: 0.6, betonung: 0.4 };
+/* Silben grob zählen: Vokalgruppen. Daraus die kürzeste sinnvolle Sprechdauer (ca. 0,13 s je Silbe). */
+const silbenZahl = t => (t.toLowerCase().match(/[aeiouáéíóúü]+/g) || []).length;
 function bewerte(r){
+  // Wörter, die die Bewertung nicht im Wörterbuch hat (Warnung „oov:…“), sind nur geschätzt: dort viel nachsichtiger.
+  const unbekannt = new Set((r.warnings || []).filter(x => /^oov:/.test(x)).map(x => x.slice(4).toLowerCase()));
   return r.words.map(w => {
     const fehlt = w.omitted || (w.present_prob ?? 1) < GRENZE.da;
-    const status = fehlt ? 'fehlt' : w.prob >= GRENZE.gut ? 'ok' : 'fast';
+    const status = fehlt ? 'fehlt' : w.prob >= (unbekannt.has(w.text.toLowerCase()) ? GRENZE.gutUnbekannt : GRENZE.gut) ? 'ok' : 'fast';
     const schwach = status === 'fast' ? [...w.phones].filter(p => p.prob < GRENZE.laut).sort((a, b) => a.prob - b.prob).slice(0, 2) : [];
     if (status === 'fast' && !schwach.length && w.phones.length) schwach.push([...w.phones].sort((a, b) => a.prob - b.prob)[0]);
     const betonung = status !== 'fehlt' && w.stress_prob != null && w.stress_prob < GRENZE.betonung;
@@ -218,7 +222,7 @@ $('#sprechen').onclick = async () => {
   $('#sprechen').hidden = true; $('#aufnahme').hidden = false; $('#ergebnis').hidden = true; $('#rueck').hidden = true;
   $('#aufnahme-text').textContent = 'Ich höre zu. Sprich den Satz, ich höre von selbst auf, wenn du fertig bist.';
   let a;
-  try { a = await aufnehmen(); }
+  try { a = await aufnehmen(silbenZahl(SAETZE[nr].es) * 0.13); }
   catch (e) {
     $('#aufnahme').hidden = true; $('#sprechen').hidden = false; laeuft = false;
     $('#ergebnis').hidden = false; $('#ergebnis').innerHTML = `<p class="klein">Das Mikrofon ließ sich nicht öffnen (${esc(e.name || e)}). Erlaube den Zugriff, wenn iOS fragt. Wurde er abgelehnt: App schließen, neu öffnen und beim Nachfragen „Erlauben“ tippen.</p>`;
@@ -235,8 +239,9 @@ $('#sprechen').onclick = async () => {
   try { r = scorer.score(a.samples, SAETZE[nr].ziel); }
   catch (e) { $('#ergebnis').innerHTML = `<p class="klein">Die Auswertung hat nicht geklappt: ${esc(e.message)}</p>`; $('#sprechen').hidden = false; laeuft = false; return; }
   const ms = Math.round(performance.now() - t0), b = bewerte(r);
-  $('#ergebnis').innerHTML = rueckmeldungHtml(b);
-  letzterVersuch = { satz: SAETZE[nr].es, sekunden: +a.sekunden.toFixed(2), rechenMs: ms, homeBildschirm: standalone, satzProb: +r.prob.toFixed(3), warnungen: r.warnings,
+  const kurz = a.sprechSek < silbenZahl(SAETZE[nr].es) * 0.1;
+  $('#ergebnis').innerHTML = (kurz ? '<p class="klein"><b>Die Aufnahme war sehr kurz.</b> Falls sie zu früh aufgehört hat: Sprich gleich nach dem Tippen los und ohne lange Pause mitten im Satz.</p>' : '') + rueckmeldungHtml(b);
+  letzterVersuch = { satz: SAETZE[nr].es, sekunden: +a.sekunden.toFixed(2), sprechSek: +a.sprechSek.toFixed(2), ende: a.ende, rechenMs: ms, homeBildschirm: standalone, satzProb: +r.prob.toFixed(3), warnungen: r.warnings,
     woerter: r.words.map(w => ({ t: w.text, p: +w.prob.toFixed(3), da: +(w.present_prob ?? 1).toFixed(3), bet: w.stress_prob == null ? null : +w.stress_prob.toFixed(3),
       laute: w.phones.map(p => p.ipa + ':' + p.prob.toFixed(2)).join(' ') })), stimmt: null };
   protokoll.versuche.push(letzterVersuch); zeigeTechnik();

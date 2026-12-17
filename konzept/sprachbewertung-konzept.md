@@ -89,3 +89,11 @@ Vokal nimmt den Satz selbst auf und bewertet jeden Laut gegen den Zielsatz, auf 
   - Achtung: Pronunciada schreibt im Spanischen das gerollte rr als „ɾ“ und das einfache r als „r“ (umgekehrt zur IPA). Gegenprobe: Ein einfaches r, gegen „ɾ“ geprüft, sinkt deutlich (0,2 bis 0,5), die Unterscheidung funktioniert also.
   - Emulation (Chromium, Laptop-CPU, eingespielte Aufnahme eines Muttersprachlers, 9 s): Laden 3,2 s aus lokaler Datei, Bewerten 1,7 s. Ein vertauschtes Wort („lunar“ statt „lugar“) wird als unsicher erkannt, der falsche Laut (n) benannt.
   - Grenzwerte (Wort gut ab 0,6, Laut unsicher unter 0,6, Betonung unter 0,4) sind Startwerte und werden mit Daniels Protokoll eingestellt.
+
+## Nachtrag 15.12.2026, erster Test am iPhone (Safari-Tab, iOS 27.2)
+
+- **Am iPhone bestätigt:** Modell lädt (erstes Mal 31 s), Bewertung je Satz 0,26–0,44 s, Mikrofon geht im Safari-Tab. Sauber gesprochene Wörter liegen bei 0,76–1,0, also klar über der Grenze 0,6.
+- „Visité“ mit falscher Betonung erkannt (0,06), von Daniel als „stimmt“ markiert.
+- Zwei Aufnahmen waren auffällig kurz (1,2 s für „Tengo una reserva“, 1,6 s für „Quisiera el pollo, por favor“), Wörter danach „kaum gehört“. Vermutlich endete die Aufnahme zu früh. Geändert: Ende erst nach 1,5 s Ruhe und frühestens nach 0,13 s je Silbe, leisere Schwelle, hinten 1 s Rand statt 0,45 s; Hinweis bei sehr kurzer Aufnahme.
+- Wörter, die Pronunciada nicht im Wörterbuch hat (z. B. „maracuyá“), werden nur geschätzt: dort jetzt Grenze 0,2 statt 0,6.
+- Noch ungeprüft: Home-Bildschirm-Modus.
