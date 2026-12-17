@@ -771,6 +771,8 @@ function wortFehler(soll, ist){
 // Feine Einstufung, wenn die Antwort weder richtig noch nur ein Akzentfehler ist
 function fehlerStufe(e, V, opt = {}){
   const E1 = ohneAkzent(e).split(" "), kandidaten = [];
+  // Der Schrägstrich zwischen Alternativen ist kein Wort, das fehlen kann
+  V = V.map(v => v.n.includes(" / ") ? { ...v, n: v.n.replace(/ \/ /g, " ") } : v);
   for (const v of V) {
     const S1 = ohneAkzent(v.n).split(" "), sollRoh = v.n.split(" ");
     if (S1.length === E1.length) {
@@ -859,6 +861,21 @@ const AKZENT_PAARE = { "tú":"tu ohne Akzent heißt „dein“", "él":"el ohne 
 const akzentPaarText = w => AKZENT_PAARE[w] || `${ohneAkzent(w)} ohne Akzent wäre eine andere Form`;
 // Akzentbuchstaben farbig markieren (Stufe 1: sehen, ohne dass es zählt)
 const akzentMarkiert = t => esc(t).replace(/[áéíóúñü]/gi, z => `<span class="akz">${z}</span>`);
+// Alternativen ohne Trenner hintereinander getippt („el amigo la amiga“): die Wörter so in Stücke teilen,
+// dass jedes Stück eine andere Alternative trifft. Gibt die Treffer zurück oder null.
+function ohneTrenner(e, V){
+  const w = e.split(" ");
+  const such = (ab, bisher) => {
+    if (ab === w.length) return bisher.length >= 2 ? bisher : null;
+    for (let bis = ab + 1; bis <= w.length; bis++) {
+      const t = treffer(w.slice(ab, bis).join(" "), V);
+      if (!t || bisher.some(x => x.v.n === t.v.n)) continue;
+      const r = such(bis, [...bisher, t]); if (r) return r;
+    }
+    return null;
+  };
+  return w.length <= 12 ? such(0, []) : null;
+}
 function pruefe(eingabe, loesung, opt = {}){
   const modus = opt.akzentStreng ? "genau" : opt.modus || "stufe";
   const e = norm(eingabe);
@@ -885,9 +902,10 @@ function pruefe(eingabe, loesung, opt = {}){
   // 2. Mehrere Alternativen in beliebiger Reihenfolge und mit beliebigem Trenner (/ , ; o oder y und)
   if (!t && [].concat(loesung).some(l => l.includes("/"))) {
     const teile = String(eingabe).split(/[\/,;]|\s+(?:o|u|oder|bzw\.?|und|y)\s+/i).map(norm).filter(Boolean);
-    if (teile.length >= 2) {
-      const tr = teile.map(x => treffer(x, V));
-      if (tr.every(Boolean) && new Set(tr.map(x => x.v.n)).size === tr.length) {
+    let tr = teile.length >= 2 ? teile.map(x => treffer(x, V)) : null;
+    if (!tr || !tr.every(Boolean) || new Set(tr.map(x => x.v.n)).size !== tr.length) tr = ohneTrenner(e, V);
+    if (tr) {
+      {
         const ak = tr.filter(x => x.art === "akzent");
         if (!ak.length) return { stufe:"gut", korrekt: erste };
         return akzentErgebnis(ak.map(x => x.v.n).join(" "), erste);
@@ -3378,7 +3396,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) text
 laden();
 if (S.einstellungen.onboarding && S.speicherGeschuetzt !== true) speicherSchuetzen();
 zeige();
-const APP_VERSION = "15.12.2026 (f9d52147)";
+const APP_VERSION = "17.12.2026 (fb9dcc04)";
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   const hatteSteuerung = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js", { updateViaCache:"none" }).then(r => r.update()).catch(() => {});
