@@ -133,7 +133,7 @@ WOERTER = woerter("""
 
 # Kapitel 5: Kunst und Kritik
 5.1 | la galería | die Galerie | nomen f | Inauguraron una galería en la Zona Colonial. | In der Altstadt wurde eine Galerie eröffnet.
-5.1 | de lo más | äußerst | wendung | La exposición es de lo más original. | Die Ausstellung ist äußerst originell.
+5.1 | por demás | überaus / allzu | adverb | Es un tema por demás delicado. | Es ist ein überaus heikles Thema. | Gehoben. de lo más kennst du schon aus C1.
 5.1 | sumamente | äußerst / höchst | adverb | Es un trabajo sumamente delicado. | Es ist eine höchst heikle Arbeit.
 5.1 | harto | sehr (gehoben) / reichlich | adverb | Es un asunto harto complicado. | Das ist eine höchst komplizierte Angelegenheit. | In Lateinamerika auch »viel«: »hay harta gente« (umgangssprachlich).
 5.1 | el lienzo | die Leinwand (Malerei) | nomen m | Pintó sobre un lienzo enorme. | Er malte auf eine riesige Leinwand.

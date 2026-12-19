@@ -1,60 +1,188 @@
-import json,re,unicodedata
-"""Prüft die Lernreihenfolge: Kommt in einer Grammatikübung ein spanisches Wort vor, das bis dahin (Wörter der bisherigen
-Lektionen plus der eigenen Lektion, dazu die Beispiele der Grammatik) nicht eingeführt wurde? Aufruf: python3 werkzeuge/pruefe_reihenfolge.py inhalte/spanisch/kurs.json
-Ausgabe: je Niveau Zahl geprüfter und auffälliger Übungen, dazu die Fundstellen. Nur Hinweise, kein Abbruch."""
-import sys, collections
-k=json.load(open(sys.argv[1] if len(sys.argv)>1 else "inhalte/spanisch/kurs.json"))
-def nrm(t):
-    for e in ("es","s"):
-        if len(t)>4 and t.endswith(e): t=t[:-len(e)]; break
-    return t[:-1]+"o" if len(t)>3 and t[-1] in "ae" else t
-def tok(t):
-    t=unicodedata.normalize("NFD",(t or "").lower()); t="".join(c for c in t if unicodedata.category(c)!="Mn"); return [nrm(x) for x in re.findall(r"[a-z]+",t)]
-W={w["id"]:w for w in k["woerter"]}; G={g["id"]:g for g in k["grammatik"]}
-def wtok(w): 
-    s=set(tok(W[w]["es"]))
-    if W[w].get("beispiel"): s|=set(tok(W[w]["beispiel"]["es"]))
-    return s
-lekt=[dict(l, _niv=c.get("niveau","A1")) for c in k["kapitel"] for l in c["lektionen"]]
-wl={}
-for i,l in enumerate(lekt):
-    for w in l["woerter"]:
-        for t in set(tok(W[w]["es"])): wl.setdefault(t,[]).append((i,w))
-def spanisch(u):
-    t=[]
-    if u["typ"]=="luecke": t.append(re.sub(r"\(.*?\)","",u["satz"]))
-    if u["typ"]=="auswahl" and "»" not in u["frage"]: t+= [o for o in u["optionen"] if re.search(r"[¿¡]|^[a-zA-Z ]+$",o)]
-    if u["typ"] in ("uebersetzen","bauen"):
-        lo=u.get("loesung")
-        if isinstance(lo,list): t+=[x for x in lo if isinstance(x,str)]
-        elif isinstance(lo,str): t.append(lo)
-        if u["typ"]=="bauen": t+=u.get("woerter",[])
-    return t
-known=set(); plan={}; rest=[]; moved_into={}
-for i,l in enumerate(lekt):
-    kn=set(known)
-    for w in l["woerter"]: kn|=wtok(w)
-    g=G.get(l.get("grammatik"))
-    if g:
-        kn|=set(tok(g["erklaerung"]))
-        for b in g["beispiele"]: kn|=set(tok(b["es"]))
-        for u in g["uebungen"]:
-            k5={x[:5] for x in kn if len(x)>=5}
-            for t in sorted(set(x for s in spanisch(u) for x in tok(s))):
-                if t in kn or (len(t)>=5 and t[:5] in k5): continue   # bekannt oder gebeugte Form eines bekannten Worts
-                cand=[(j,w) for j,w in wl.get(t,[]) if j>i and w not in plan]
-                if cand:
-                    j,w=min(cand); plan[w]=(lekt[j]["id"],l["id"],t); kn|=wtok(w)
-                else: rest.append((l["id"],g["id"],u["typ"],t,u.get("satz") or u.get("frage") or u.get("de")))
-    for w in l["woerter"]: known|=wtok(w)
-    for w,(von,nach,t) in plan.items():
-        if nach==l["id"]: known|=wtok(w)
-print("Hinweis: Übungen mit Wörtern, die bis dahin nicht eingeführt wurden (je Niveau):")
-niv={l["id"]:l["_niv"] for l in lekt}
-gesamt=collections.Counter(); auf=collections.Counter()
-for l in lekt:
-    g=G.get(l.get("grammatik"))
-    if g: gesamt[l["_niv"]]+=len(g["uebungen"])
-for r in rest+[(w[1],"-","-",w[2],"verschiebbar") for w in plan.values()]: auf[niv[r[0]]]+=1
-for n in gesamt: print(f"  {n}: {auf[n]} Fundstellen bei {gesamt[n]} Übungen")
-for r in rest[:40]: print("  ",r)
+"""Prüft die Lernreihenfolge nach der Regel vom 19.12.2026 (Daniel):
+Kein Wort und keine Form darf abgefragt werden, bevor sie gezeigt wurde.
+
+Abgefragt ist, was man selbst wissen muss: die Lösung einer Lücke, die richtige Antwort einer Auswahl und die ganze Lösung
+einer Übersetzung. Geprüft werden Grammatik-Übungen, Mischrunden und Kapitel-Abschlusstests.
+
+Als gezeigt gilt, was in der Lektionsreihenfolge (Dialog → Neue Wörter → Grammatik) vorher kam:
+  - Wortkarten (spanisch und Beispielsatz) bis einschließlich der eigenen Lektion,
+  - Dialogzeilen bis einschließlich der eigenen Lektion,
+  - Beispielsätze der Grammatik bis einschließlich des eigenen Themas.
+Steht ein Wort nur in einer Erklärungstabelle (z. B. »11 once · 12 doce …«), zählt das nicht als gelernt.
+Ausnahmen: Verbformen (aus den Verbtabellen), deren Grundform schon gezeigt wurde, oder die die Erklärung selbst zeigt,
+dazu Formen eines gezeigten Worts (Mehrzahl, männlich/weiblich), kleine Funktionswörter und Eigennamen.
+
+Aufruf: python3 werkzeuge/pruefe_reihenfolge.py [inhalte/spanisch/kurs.json] [--alle]
+Ausgabe: je Niveau die Zahl der Fundstellen, dann die Fundstellen. Rückgabewert 1, wenn es Fundstellen gibt."""
+import json, re, sys, unicodedata, collections
+
+pfad = next((a for a in sys.argv[1:] if not a.startswith("--")), "inhalte/spanisch/kurs.json")
+k = json.load(open(pfad, encoding="utf-8"))
+W = {w["id"]: w for w in k["woerter"]}
+G = {g["id"]: g for g in k["grammatik"]}
+
+def ohne_akzent(t):
+    t = unicodedata.normalize("NFD", t)
+    return "".join(c for c in t if unicodedata.category(c) != "Mn" or c == "\u0303")  # ñ bleibt
+def woerter(text, eigennamen=False):
+    """Kleingeschriebene Wörter ohne Klammerinhalt. Mit eigennamen=True auch die groß geschriebenen Wörter mitten im Satz."""
+    text = re.sub(r"\([^)]*\)", " ", str(text or ""))
+    aus, namen = [], set()
+    for satz in re.split(r"[.!?¿¡:;\n«»\"]", text):
+        for i, roh in enumerate(re.findall(r"[A-Za-zÁÉÍÓÚÑÜÄÖáéíóúñüäöß]+", satz)):
+            if i > 0 and roh[0].isupper(): namen.add(roh.lower())
+            aus.append(unicodedata.normalize("NFC", roh.lower()))
+    return (aus, namen) if eigennamen else aus
+
+FUNKTION = set("""el la los las lo un una unos unas al del de a en con sin por para que y e o u ni pero si no sí muy más menos
+me te se nos le les mi mis tu tus su sus yo tú él ella usted nosotros nosotras ellos ellas ustedes ti mí conmigo contigo
+este esta estos estas esto ese esa esos esas eso aquel aquella aquellos aquellas aquello qué quién quiénes cuál cuáles
+cómo dónde adónde cuándo cuánto cuánta cuántos cuántas como donde cuando ya también tampoco""".split())
+
+# Verbformen → Grundform (aus den Verbtabellen)
+FORM = collections.defaultdict(set)
+for v in k.get("verbtabellen", {}).get("verben", []):
+    for zeit, formen in v.items():
+        if isinstance(formen, list) and formen and all(isinstance(x, str) for x in formen) and zeit not in ("art", "abw"):
+            for f in formen:
+                for t in woerter(f): FORM[t].add(v["inf"])
+        elif isinstance(formen, str) and zeit not in ("inf", "de"):
+            for t in woerter(formen): FORM[t].add(v["inf"])
+
+# Eigennamen: im ganzen Kurs groß geschrieben mitten im Satz
+NAMEN = set()
+def namen_sammeln(o):
+    if isinstance(o, dict): [namen_sammeln(v) for v in o.values()]
+    elif isinstance(o, list): [namen_sammeln(v) for v in o]
+    elif isinstance(o, str): NAMEN.update(woerter(o, True)[1])
+namen_sammeln(k["kapitel"]); namen_sammeln(k["grammatik"])
+NAMEN -= FUNKTION
+
+def form_von(t, bekannt):
+    """Ist t eine Form (Mehrzahl, Geschlecht, Verkleinerung) eines bekannten Worts?"""
+    a = ohne_akzent(t)
+    kand = {a}
+    for end, ersatz in (("es", ""), ("s", ""), ("a", "o"), ("as", "o"), ("as", "os"), ("os", "o"), ("o", "a"), ("ces", "z")):
+        if a.endswith(end) and len(a) > len(end) + 2: kand.add(a[: -len(end)] + ersatz)
+    return any(x in bekannt for x in kand)
+
+# Alle spanischen Wörter des Kurses: damit erkennt die Prüfung deutsche Antwortmöglichkeiten
+SPANISCH = set()
+for w in k["woerter"]: SPANISCH.update(woerter(w["es"])); SPANISCH.update(woerter((w.get("beispiel") or {}).get("es", "")))
+for kap in k["kapitel"]:
+    for l in kap["lektionen"]:
+        for z in l.get("dialog", []): SPANISCH.update(woerter(z.get("es", "")))
+SPANISCH.update(FORM)
+DEUTSCH = set("der die das den dem des ist sind war nicht und ich du wir ihr ein eine einen einem jemanden jemand von zu zum auf bei sehr man als sich wurde hat haben wird ging sah gleich beides oder".split())
+def spanisch(o):
+    t = woerter(o)
+    if not t or re.search(r"[äöüß]", o.lower()) or any(x in DEUTSCH for x in t): return False
+    return sum(x in SPANISCH or x in FUNKTION for x in t) / len(t) >= 0.5
+
+KLITIKA = re.compile(r"(?:me|te|se|nos|os|le|les|lo|la|los|las)(?:lo|la|los|las|le|les)?$")
+def stamm_bekannt(t, infinitive):
+    """t ist eine Verbform (auch mit angehängtem Pronomen) eines bekannten Verbs: gleicher Stamm, auch mit e→ie, o→ue, e→i."""
+    a = ohne_akzent(t)
+    kand = {a}
+    m = KLITIKA.search(a)
+    if m and len(a) - len(m.group(0)) >= 3: kand.add(a[: m.start()])
+    for inf in infinitive:
+        st = ohne_akzent(inf)[:-2]
+        if len(st) < 3: continue
+        varianten = {st, st.replace("e", "ie", 1), st.replace("o", "ue", 1), st.replace("e", "i", 1), st.replace("u", "ue", 1),
+                     st[:-1] + "qu" if st.endswith("c") else st, st[:-1] + "gu" if st.endswith("g") else st, st[:-1] + "c" if st.endswith("z") else st}
+        if any(x.startswith(v) for x in kand for v in varianten): return True
+    return False
+GRUNDFORM_VON = collections.defaultdict(set)   # Verbform → Grundformen, auch mit Pronomen dran
+for f, infs in FORM.items(): GRUNDFORM_VON[ohne_akzent(f)] |= infs
+def verb_gezeigt(t, bekannt):
+    """t ist eine Form eines Verbs, von dem schon eine andere Form gezeigt wurde (gusta → haya gustado)."""
+    a = ohne_akzent(t); kand = {a}
+    m = KLITIKA.search(a)
+    if m and len(a) - len(m.group(0)) >= 2: kand.add(a[: m.start()])
+    for x in kand:
+        if x in bekannt: return True
+        for inf in GRUNDFORM_VON.get(x, ()):
+            if ohne_akzent(inf) in bekannt or any(ohne_akzent(f) in bekannt for f, i in FORM.items() if inf in i): return True
+    return False
+def zahlwort(t, bekannt):
+    """Zusammengesetzte Zahlen aus gezeigten Teilen: veintiséis = veinti + seis."""
+    a = ohne_akzent(t)
+    for vor in ("veinti", "dieci"):
+        if a.startswith(vor) and a[len(vor):] in bekannt: return True
+    return False
+def ableitung_bekannt(t, bekannt):
+    """Abgeleitete Formen, um die es im Thema geht: -mente, -ísimo, -ito/-ita, Partizip auf -ado/-ido."""
+    a = ohne_akzent(t)
+    for vor in ("re", "des", "sobre", "in", "im"):
+        if a.startswith(vor) and len(a) - len(vor) >= 4 and (a[len(vor):] in bekannt or form_von(a[len(vor):], bekannt) or verb_gezeigt(a[len(vor):], bekannt)): return True
+    if a + "o" in bekannt or a + "de" in bekannt: return True   # buen → bueno, gran → grande
+    for end, basis in (("amente", "o"), ("mente", ""), ("isimo", "o"), ("isima", "o"), ("isimos", "o"), ("isimas", "o"),
+                       ("isima", "e"), ("isimo", "e"), ("ito", "o"), ("ita", "a"), ("itos", "os"), ("itas", "as"), ("cito", ""), ("cita", "")):
+        if a.endswith(end) and len(a) - len(end) >= 3:
+            b = a[: -len(end)] + basis
+            if b in bekannt or b + "e" in bekannt or form_von(b, bekannt): return True
+    return False
+
+def abgefragt(u):
+    """Liste der Texte, deren Wörter man selbst wissen muss."""
+    if u["typ"] == "luecke": return [u["loesung"][0]] if u.get("loesung") else []
+    if u["typ"] == "auswahl":
+        o = u["optionen"][u["richtig"]]
+        return [o] if spanisch(o) else []
+    if u["typ"] == "uebersetzen": lo = u.get("loesung"); return [lo[0] if isinstance(lo, list) else lo]
+    return []   # Satzbau: die Bausteine stehen auf dem Bildschirm
+
+gezeigt = set()           # Wörter (ohne Akzent), gezeigt als Karte, Dialog oder Beispielsatz
+grundformen = set()       # Infinitive, die schon gezeigt wurden
+erklaert = set()          # Verbformen und Funktionswörter aus Erklärungen
+funde = []
+def lerne(text):
+    for t in woerter(text):
+        gezeigt.add(ohne_akzent(t))
+        if re.search(r"(ar|er|ir|arse|erse|irse)$", t): grundformen.add(t.removesuffix("se"))
+def pruefe(u, wo, niveau, gid):
+    fehlend = []
+    hinweis = set(t for x in re.findall(r"\(([^)]*)\)", u.get("satz", "")) for t in woerter(x))   # z. B. (caminar)
+    infinitive = grundformen | {t for t in hinweis if re.search(r"(ar|er|ir)$", t)}
+    for text in abgefragt(u):
+        for t in woerter(text):
+            a = ohne_akzent(t)
+            if a in gezeigt or t in FUNKTION or t in NAMEN or form_von(t, gezeigt): continue
+            if FORM.get(t) and (FORM[t] & infinitive or t in erklaert): continue
+            basis = gezeigt | {ohne_akzent(x) for x in hinweis} | {ohne_akzent(x) for x in woerter(re.sub(r"_+", " ", u.get("satz", "")))}
+            if t in hinweis or stamm_bekannt(t, infinitive) or ableitung_bekannt(t, basis) or verb_gezeigt(t, basis) or zahlwort(t, gezeigt): continue
+            fehlend.append(t)
+    if fehlend:
+        frage = u.get("satz") or u.get("frage") or u.get("de") or ""
+        funde.append((niveau, wo, gid, sorted(set(fehlend)), frage))
+
+misch = {m["id"]: m for m in k.get("mischrunden", [])}
+fertige_themen = set(); misch_erledigt = set()
+for kap in k["kapitel"]:
+    niv = kap.get("niveau", "A1")
+    for l in kap["lektionen"]:
+        for z in l.get("dialog", []): lerne(z.get("es", ""))
+        for wid in l.get("woerter", []):
+            w = W[wid]; lerne(w["es"]); lerne((w.get("beispiel") or {}).get("es", ""))
+        g = G.get(l.get("grammatik"))
+        if g:
+            for b in g.get("beispiele", []): lerne(b["es"])
+            for t in woerter(g.get("erklaerung", "")):
+                if t in FORM or t in FUNKTION: erklaert.add(t)
+            for i, u in enumerate(g["uebungen"]): pruefe(u, f"{l['id']} Übung {i + 1}", niv, g["id"])
+            fertige_themen.add(g["id"])
+        for mid, m in misch.items():
+            if mid not in misch_erledigt and all(n in fertige_themen for n in m["nach"]):
+                misch_erledigt.add(mid)
+                for i, u in enumerate(m["uebungen"]): pruefe(u, f"Mischrunde {mid} Aufgabe {i + 1} (nach {l['id']})", niv, mid)
+        for s in l.get("sprechen", []): lerne(s)
+    for i, u in enumerate(kap.get("abschlusstest") or []): pruefe(u, f"{kap['id']} Abschlusstest {i + 1}", niv, "test")
+
+zahl = collections.Counter(f[0] for f in funde)
+print("Abgefragt, bevor gezeigt (Regel vom 19.12.2026):")
+for n in ["A1", "A2", "B1", "B2", "C1", "C2"]: print(f"  {n}: {zahl[n]} Fundstellen")
+for f in (funde if "--alle" in sys.argv else funde[:60]):
+    print(f"  {f[0]} {f[1]} [{f[2]}] fehlt: {', '.join(f[3])}  –  {f[4]}")
+if len(funde) > 60 and "--alle" not in sys.argv: print(f"  … und {len(funde) - 60} weitere (--alle zeigt alle)")
+sys.exit(1 if funde else 0)

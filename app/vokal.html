@@ -464,7 +464,17 @@ function laden(){
   catch(e){ S = standardZustand(); }
   S = Object.assign(standardZustand(), S);
   S.einstellungen = Object.assign(standardZustand().einstellungen, S.einstellungen);
-  altePaketeEntfernen();
+  altePaketeEntfernen(); vervollstaendigen();
+}
+/* Ältere oder von Hand gekürzte Stände: fehlende Bereiche ergänzen, damit die App nicht an einem leeren Feld hängen bleibt */
+const KURS_LEER = () => ({ karten:{}, lektionen:{}, grammatik:{}, mischrunden:{}, eingefuehrt:{}, tage:{} });
+function vervollstaendigen(){
+  if (!S.kurse || typeof S.kurse !== "object") S.kurse = {};
+  if (!S.hinweise || typeof S.hinweise !== "object") S.hinweise = {};
+  for (const [id, ks] of Object.entries(S.kurse)) {
+    if (!ks || typeof ks !== "object") { S.kurse[id] = KURS_LEER(); continue; }
+    for (const [feld, leer] of Object.entries(KURS_LEER())) if (!ks[feld] || typeof ks[feld] !== "object") ks[feld] = leer;
+  }
 }
 /* Zusatzpakete gibt es seit 2026-12-19 nicht mehr (Daniels Entscheidung). Ältere Stände und Sicherungen können noch
    Einstellungen und Lernstand des Pakets »Dominikanisch« (IDs do-…) enthalten: still entfernen, damit nichts ins Leere zeigt.
@@ -485,7 +495,7 @@ function speichern(){
 }
 function K(){ return KURSE[S.kurs]; }
 function KS(){
-  if (!S.kurse[S.kurs]) S.kurse[S.kurs] = { karten:{}, lektionen:{}, grammatik:{}, mischrunden:{}, eingefuehrt:{}, tage:{} };
+  if (!S.kurse[S.kurs]) S.kurse[S.kurs] = KURS_LEER();
   return S.kurse[S.kurs];
 }
 let IDX = null;
@@ -637,7 +647,8 @@ async function sprich(text, langsam = false){
   if (!("speechSynthesis" in window)) return;
   const lauf = ++sprechLauf;
   speechSynthesis.cancel(); mitlesen(null);
-  const t = String(text).replace(/…/g, "").replace(/\s\/\s/g, ", ").trim();
+  // Klammern sind Hinweise für das Auge („(+ Adj.)“, „(15)“, „(hablar)“), keine Wörter zum Vorlesen
+  const t = String(text).replace(/\s*\([^)]*\)/g, "").replace(/…/g, "").replace(/\s\/\s/g, ", ").replace(/\s+([?!.,;:])/g, "$1").trim();
   if (!langsam) return sprichTeil(t, 0.9);
   const weiter = () => lauf === sprechLauf;
   const stufe = S.einstellungen.langsam || "sehr";
@@ -686,6 +697,7 @@ const ohneAkzent = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NF
 const norm = s => String(s).normalize("NFC").toLowerCase().replace(/[¿?¡!.,;:…"«»“”„‚‘’'()\-–—]/g, " ").replace(/\s+/g, " ").trim();
 const ARTIKEL = { el:["m","b"], la:["f","b"], los:["m","b"], las:["f","b"], un:["m","u"], una:["f","u"], unos:["m","u"], unas:["f","u"] };
 const ART_RE = /^(el|la|los|las|un|una|unos|unas)\s+/i;
+const EL_WEIBLICH = new Set(["agua","hambre","aguila","aula","alma","area","arma","hacha","hada","ala","ancla","asa","aguila","haba"]);
 // Wörter, bei denen der Akzent ein anderes Wort macht
 const AKZENT_BEDEUTUNG = new Set(["él","tú","mí","sí","sé","té","dé","más","aún","está","estás","esté","estén","ésta","éste","éstas","éstos"]);
 // Endbetonte Wörter, deren Form ohne Akzent kein anderes Wort ist
@@ -885,6 +897,10 @@ function pruefe(eingabe, loesung, opt = {}){
   const erste = bereinigt([].concat(loesung)[0] || "");
   const akzentErgebnis = (soll, korrekt) => {
     const ist = e.split(" "), woerter = [...new Set(soll.split(" ").filter(w => w !== ohneAkzent(w) && !ist.includes(w)))];
+    // Ein Akzent zu viel, der ein anderes Wort oder eine andere Form ergibt (habló statt hablo, está statt esta, él statt el)
+    const sollW = soll.split(" "), zuviel = [...new Set(ist.filter(w => w !== ohneAkzent(w) && !sollW.includes(w) && sollW.includes(ohneAkzent(w)) && bedeutungsAkzent(w)))];
+    if (zuviel.length) return { stufe:"fast", art:"akzent", akzentFehler:true, akzentZuviel:true, korrekt,
+      grund: "Hier ohne Akzent: " + zuviel.map(w => AKZENT_PAARE[w] ? AKZENT_PAARE[w] : `${ohneAkzent(w)}. ${w} mit Akzent ist eine andere Form`).join("; ") + "." };
     const genau = woerter.length ? woerter.join(", ") : "";
     const bedeutung = woerter.filter(bedeutungsAkzent);
     if (opt.akzentStreng) return { stufe:"fast", akzentFehler:true, grund:"Achte auf die Akzente und auf ñ.", korrekt };
@@ -927,6 +943,9 @@ function pruefe(eingabe, loesung, opt = {}){
       const restE = e.slice(ea[0].length), restV = v.n.slice(va[0].length);
       if (ohneAkzent(restE) !== ohneAkzent(restV) || ea[1] === va[1]) continue;
       const [gE, dE] = ARTIKEL[ea[1]], [gV, dV] = ARTIKEL[va[1]];
+      // el agua, el hambre: weiblich, aber vor betontem a im Singular mit el
+      if ((va[1] === "el" || va[1] === "un") && EL_WEIBLICH.has(ohneAkzent(restV))) return { stufe:"fast", art:"artikel", korrekt: v.roh,
+        grund:`Das Wort stimmt. ${restV} ist weiblich, bekommt im Singular aber „el“, weil es mit betontem a beginnt: „${v.roh}“ (Mehrzahl: las).` };
       const grund = gE === gV ? `Das Wort stimmt. Hier steht der ${dV === "b" ? "bestimmte" : "unbestimmte"} Artikel: „${v.roh}“`
         : `Das Wort stimmt, nur der Artikel nicht: ${restV} ist ${gV === "m" ? "männlich" : "weiblich"}, also „${v.roh}“`;
       return { stufe:"fast", art:"artikel", grund, korrekt: v.roh };
@@ -936,6 +955,20 @@ function pruefe(eingabe, loesung, opt = {}){
   return fehlerStufe(e, V, opt) || { stufe:"fehl" };
 }
 
+/* Gleiche deutsche Bedeutung (vielleicht = quizás / tal vez / a lo mejor): Die Abrufkarte sagt dazu, welches Wort sie
+   nicht meint, sofern du es schon kennst. Tippst du trotzdem das andere, ist das kein Fehler im Wissen: „Fast“, mit Erklärung. */
+let SYN = null;
+function synonyme(w){
+  if (!SYN || SYN.k !== index().kurs) { const m = new Map(); for (const x of K().woerter) { const d = norm(x.de); (m.get(d) || m.set(d, []).get(d)).push(x); } SYN = { k:index().kurs, m }; }
+  return (SYN.m.get(norm(w.de)) || []).filter(x => x.id !== w.id);
+}
+function synonymTreffer(wert, w){
+  if (!wert || !w || w.eigen) return null;
+  const x = synonyme(w).find(x => pruefe(wert, x.es).stufe === "gut"); if (!x) return null;
+  return { stufe:"fast", art:"synonym", korrekt: w.es, grund:`„${bereinigt(x.es)}“ heißt auch „${w.de}“, gesucht ist hier aber ein anderes Wort: ${bereinigt(w.es)}.` };
+}
+const synonymHinweis = w => { if (!w || w.eigen) return ""; const ks = KS(), bek = synonyme(w).filter(x => ks.eingefuehrt[x.id]);
+  return bek.length ? `<p class="leise klein">Nicht gemeint: ${bek.map(x => esc(bereinigt(x.es))).join(", ")}</p>` : ""; };
 const kopfText = (stufe, r = {}) => r.tipp ? "Richtig, nur vertippt." : { gut:"Richtig.", fast:"Fast richtig.", fehl:"Noch nicht." }[stufe];
 
 /* ---------- Hinweise beim ersten Auftreten ---------- */
@@ -1150,11 +1183,15 @@ function naechsteLektion(){
   return reihe.find(offen) || null;
 }
 function aktivKarte(id){ const [art, a] = id.split(":"), ix = index(); return art === "w" ? !!ix.w[a] : art === "g" ? !!ix.g[a] : art === "m" ? !!ix.m[a] : art === "e" ? !!eigenerSatz(a) : false; }
+/* Fällig wird eine Karte am Morgen ihres Tages, nicht erst zur Uhrzeit, zu der sie zuletzt dran war. Sonst kündigt Vokal
+   „morgen“ an, morgens ist aber noch nichts da. Nur die 10-Minuten-Wiederholung nach „Nicht gewusst“ bleibt auf die Minute. */
+const tagesBeginn = ms => { const d = new Date(ms); d.setHours(0,0,0,0); return d.getTime(); };
+const faelligAb = c => c.neu || (c.due - (c.last || 0)) >= TAG / 2 ? tagesBeginn(c.due) : c.due;
 function faellig(jetzt = Date.now()){
-  const ks = KS(); return Object.entries(ks.karten).filter(([id,c]) => c.due <= jetzt && !c.neu && aktivKarte(id)).sort((a,b) => a[1].due - b[1].due).map(([id]) => id);
+  const ks = KS(); return Object.entries(ks.karten).filter(([id,c]) => faelligAb(c) <= jetzt && !c.neu && aktivKarte(id)).sort((a,b) => a[1].due - b[1].due).map(([id]) => id);
 }
 function freigeschalteteNeue(jetzt = Date.now()){
-  const ks = KS(); return Object.entries(ks.karten).filter(([id,c]) => c.neu && c.due <= jetzt && aktivKarte(id)).map(([id]) => id);
+  const ks = KS(); return Object.entries(ks.karten).filter(([id,c]) => c.neu && faelligAb(c) <= jetzt && aktivKarte(id)).map(([id]) => id);
 }
 /* Tempo aus der Trefferquote (4D): Über die letzten drei Lerntage vor heute zählt Vokal, wie oft junge Karten
    (unter 7 Tage alt) gewusst wurden. Ziel sind etwa 85 %. Unter 70 % kommt ein Drittel weniger Neues und eine kurze
@@ -1173,6 +1210,16 @@ function neuProTag(M = S.einstellungen.minuten){
 }
 const TEMPO_TEXT = { langsam:"Heute etwas weniger Neues. Die Wörter der letzten Tage brauchen noch einen Durchgang.",
   schneller:"Die letzten Tage lief es gut. Heute kommt etwas mehr Neues." };
+function offeneWoerter(lid){ const ks = KS(); return (index().l[lid].woerter || []).filter(w => !ks.eingefuehrt[w]); }
+// Welche Wörter heute neu kommen: mindestens 3 (bei schwerem Tempo 2), sonst so viele, wie das Tagesmaß noch erlaubt
+function heuteNeueWoerter(lid, neuFrei){ return offeneWoerter(lid).slice(0, Math.max(tempo().stufe === "langsam" ? 2 : 3, neuFrei)); }
+// Grammatik und Sprechen erst, wenn alle Wörter der Lektion gezeigt sind oder heute noch drankommen
+function teileOhneVorgriff(lid, teile, neuFrei){
+  const iw = teile.indexOf("woerter");
+  const alleHeute = iw >= 0 ? heuteNeueWoerter(lid, neuFrei).length >= offeneWoerter(lid).length : !offeneWoerter(lid).length;
+  if (alleHeute) return teile;
+  return iw >= 0 ? teile.slice(0, iw + 1) : teile.filter(t => t !== "grammatik" && t !== "sprechen");
+}
 function planHeute(){
   const ks = KS(), M = S.einstellungen.minuten, tag = ks.tage[heute()] || { neu:0, wdh:0 };
   const lid = naechsteLektion();
@@ -1185,6 +1232,10 @@ function planHeute(){
     const st = ks.lektionen[lid] || { teile:{} }; const offen = lektionsTeile(lid).filter(t => !st.teile?.[t]);
     const anzahl = M <= 5 ? 1 : M <= 10 ? 2 : 4;
     teile = offen.slice(0, anzahl);
+    /* Regel (Daniel 2026-12-19): Nichts abfragen, was noch nicht gezeigt wurde. Grammatik und Sprechen brauchen die Wörter
+       der Lektion, darum kommen sie erst, wenn heute alle restlichen Wörter der Lektion drankommen. Sonst endet der Tag
+       nach „Neue Wörter“, und Grammatik folgt an einem der nächsten Tage. */
+    teile = teileOhneVorgriff(lid, teile, Math.max(0, neuProTag(M) - tag.neu));
   }
   const neuFrei = Math.max(0, neuProTag(M) - tag.neu);
   const minuten = Math.max(1, Math.round((wdh.length*12 + teile.length*180)/60));
@@ -1230,10 +1281,10 @@ function niveauWeiterHtml(){
 /* Wann kommt die nächste Wiederholung (nach heute)? */
 function naechsteWiederholung(abMs){
   const ks = KS(); let min = Infinity;
-  for (const [id, c] of Object.entries(ks.karten)) if (!c.neu && c.due > abMs && aktivKarte(id)) min = Math.min(min, c.due);
+  for (const [id, c] of Object.entries(ks.karten)) if (!c.neu && faelligAb(c) > abMs && aktivKarte(id)) min = Math.min(min, faelligAb(c));
   if (min === Infinity) return null;
   const tag = new Date(min); tag.setHours(23,59,59,999); const ende = tag.getTime(), anf = ende - TAG;
-  const n = Object.entries(ks.karten).filter(([id, c]) => !c.neu && c.due > Math.max(anf, abMs) && c.due <= ende && aktivKarte(id)).length;
+  const n = Object.entries(ks.karten).filter(([id, c]) => !c.neu && faelligAb(c) > Math.max(anf, abMs) && faelligAb(c) <= ende && aktivKarte(id)).length;
   return { datum: new Date(min), n };
 }
 function wannText(d){
@@ -1254,7 +1305,7 @@ function ablaufHeute(p){
   if (p.lid) { const l = ix.l[p.lid];
     for (const t of p.teile) {
       if (t === "dialog") z.push({ was:"Dialog", wie:"anhören und verstehen" });
-      if (t === "woerter") { const offen = l.woerter.filter(w => !ks.eingefuehrt[w]).length, n = Math.min(offen, Math.max(tempo().stufe === "langsam" ? 2 : 3, p.neuFrei));
+      if (t === "woerter") { const n = heuteNeueWoerter(p.lid, p.neuFrei).length;
         z.push({ was:"Neue Wörter", wie: n === 1 ? "1 Wort" : `${n} Wörter` }); }
       if (t === "grammatik") z.push({ was:"Grammatik", wie: ix.g[l.grammatik]?.titel || "" });
       if (t === "sprechen") z.push({ was:"Sprechen", wie: `${l.sprechen.length} ${l.sprechen.length === 1 ? "Satz" : "Sätze"}, dann den Dialog mitspielen` });
@@ -1357,7 +1408,7 @@ function baueSitzung(p){
   }
   if (p.lid) {
     const l = ix.l[p.lid];
-    for (const t of p.teile) {
+    for (const t of teileOhneVorgriff(p.lid, p.teile, p.neuFrei)) {
       if (t === "dialog") schritte.push({ typ:"dialog", lid:p.lid });
       if (t === "grammatik") {
         const g = ix.g[l.grammatik];
@@ -1367,8 +1418,7 @@ function baueSitzung(p){
         schritte.push({ typ:"teil-fertig", lid:p.lid, teil:"grammatik" });
       }
       if (t === "woerter") {
-        const ks = KS(); const offen = l.woerter.filter(w => !ks.eingefuehrt[w]);
-        const heuteNeu = offen.slice(0, Math.max(tempo().stufe === "langsam" ? 2 : 3, p.neuFrei));
+        const offen = offeneWoerter(p.lid), heuteNeu = heuteNeueWoerter(p.lid, p.neuFrei);
         heuteNeu.forEach(w => schritte.push({ typ:"einfuehrung", wid:w }));
         mischen(heuteNeu).forEach(w => schritte.push({ typ:"karte", id:`w:${w}:e`, erstmals:true }));
         if (heuteNeu.length === offen.length) schritte.push({ typ:"teil-fertig", lid:p.lid, teil:"woerter" });
@@ -1475,7 +1525,7 @@ function fehlerUebenSchritte(eintraege){
   for (const x of eintraege) {
     if (x.art === "wort" || x.art === "akzent") { const w = ix.w[x.ref];
       schritte.push({ typ:"uebung", g:{ id:"frei", titel: x.art === "akzent" ? "Akzente" : "Wortschatz" }, id:"frei", frei:true, fehlerRef:{ art:x.art, ref:x.ref },
-        u:{ typ:"uebersetzen", de:w.de, loesung:[w.es], hinweis:[w.notiz, w.beispiel ? `${w.beispiel.es} – ${w.beispiel.de}` : ""].filter(Boolean).join(" ") } }); }
+        u:{ typ:"uebersetzen", wid:w.id, de:w.de, loesung:[w.es], hinweis:[w.notiz, w.beispiel ? `${w.beispiel.es} – ${w.beispiel.de}` : ""].filter(Boolean).join(" ") } }); }
     if (x.art === "grammatik") { const g = ix.g[x.ref]; schritte.push({ typ:"erklaerung", gid:x.ref });
       mischen(g.uebungen.map((u, i) => i)).slice(0, 4).forEach(i => schritte.push({ typ:"uebung", gid:x.ref, i, frei:true, fehlerRef:{ art:"grammatik", ref:x.ref } })); }
     if (x.art === "hoeren") schritte.push({ typ:"hoeren", art:"diktat", es:x.ref, de:x.de || "" });
@@ -1566,7 +1616,7 @@ function schrittKarte(s, kopf){
   // „Heute nur aufdecken“: ein Link auf der Abrufkarte statt einer Einstellung, gilt bis Mitternacht
   const nurAufdecken = S.aufdeckenTag === heute();
   if (k.richtung === "e" || nurAufdecken && k.richtung === "a") {
-    const vorn = k.richtung === "e" ? `<p class="oben">Was bedeutet</p><p class="es">${esc(w.es)}</p>${lautKnoepfe(w.es)}` : `<p class="oben">Auf Spanisch</p><p class="es">${esc(w.de)}</p><p class="leise klein">Wie heißt das auf Spanisch?</p>${merkVorn(w)}`;
+    const vorn = k.richtung === "e" ? `<p class="oben">Was bedeutet</p><p class="es">${esc(w.es)}</p>${lautKnoepfe(w.es)}` : `<p class="oben">Auf Spanisch</p><p class="es">${esc(w.de)}</p><p class="leise klein">Wie heißt das auf Spanisch?</p>${synonymHinweis(w)}${merkVorn(w)}`;
     app(kopf + hinweis(k.richtung === "e" ? "erkennen" : "abrufen") + `<div class="karte wort-vorn">${vorn}</div><button class="knopf" id="auf">Aufdecken</button>`
       + (k.richtung === "a" ? `<button class="knopf text" id="tippen-wieder">Wieder eintippen</button>` : ""));
     if (k.richtung === "e") sprich(w.es);
@@ -1582,7 +1632,7 @@ function schrittKarte(s, kopf){
   const ks = KS();
   if (k.richtung === "a" && !w.eigen && (ks.haengt?.[s.id] || 0) >= 2 && !s.wieder) return schrittAuswahlKarte(s, kopf, w);
   // Abrufen mit Tippen
-  app(kopf + hinweis("abrufen") + `<div class="karte"><p class="es-m">${esc(w.de)}</p>${w.genus ? `<p class="leise klein">mit Artikel</p>` : ""}${merkVorn(w)}<p class="es-m hilfe-zeile" id="hilfe-zeile" hidden></p></div>
+  app(kopf + hinweis("abrufen") + `<div class="karte"><p class="es-m">${esc(w.de)}</p>${w.genus ? `<p class="leise klein">mit Artikel</p>` : ""}${synonymHinweis(w)}${merkVorn(w)}<p class="es-m hilfe-zeile" id="hilfe-zeile" hidden></p></div>
     <input class="eingabe" id="ein" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="es" placeholder="Auf Spanisch …">
     ${tasten(w.es)}<button class="knopf" id="pruef">Prüfen</button><div class="reihe"><button class="knopf zwei" id="hilfe-knopf">Kleine Hilfe</button><button class="knopf text" id="weiss-nicht">Weiß ich nicht</button></div>
     <button class="knopf text klein" id="nur-aufdecken" style="margin-top:0">Heute nur aufdecken, ohne Tippen</button>`);
@@ -1596,7 +1646,8 @@ function schrittKarte(s, kopf){
   tastenAn("#ein"); $("#ein").focus();
   $("#nur-aufdecken").onclick = () => { S.aufdeckenTag = heute(); speichern(); Sitzung.zeigen(); };
   const pruefen = (wert) => {
-    const r = wert == null ? { stufe:"fehl" } : pruefe(wert, w.es);
+    let r = wert == null ? { stufe:"fehl" } : pruefe(wert, w.es);
+    if (r.stufe === "fehl") r = synonymTreffer(wert, w) || r;
     const neu3 = r.stufe !== "fehl" && akzentLernen(wert, r.korrekt || w.es);
     if (r.akzentFehler || r.akzentStufe === 2) fehlerMerken("akzent", w.id, false);
     else if (r.stufe === "gut") fehlerMerken("akzent", w.id, true);
@@ -1625,8 +1676,8 @@ function hilfeMaske(loesung, stufe){
 function schrittAuswahlKarte(s, kopf, w){
   const ix = index(), ks = KS();
   const art = x => (x.es.match(ART_RE) || [""])[0] ? 1 : 0;
-  const pool = mischen(Object.keys(ks.eingefuehrt || {}).map(id => ix.w[id]).filter(x => x && x.id !== w.id && art(x) === art(w) && x.es !== w.es));
-  const andere = (pool.length >= 2 ? pool : mischen(K().woerter.filter(x => x.id !== w.id && art(x) === art(w)))).slice(0, 2);
+  const pool = mischen(Object.keys(ks.eingefuehrt || {}).map(id => ix.w[id]).filter(x => x && x.id !== w.id && art(x) === art(w) && x.es !== w.es && norm(x.de) !== norm(w.de)));
+  const andere = (pool.length >= 2 ? pool : mischen(K().woerter.filter(x => x.id !== w.id && art(x) === art(w) && norm(x.de) !== norm(w.de)))).slice(0, 2);
   const optionen = mischen([w.es, ...andere.map(x => x.es)]);
   ks.haengt[s.id] = 0; speichern();
   app(kopf + `<p class="oben">Auf Spanisch</p><div class="karte"><p class="es-m">${esc(w.de)}</p><p class="leise klein">Dieses Wort hat zuletzt zweimal gehakt. Heute einmal zur Auswahl, beim nächsten Mal wieder getippt.</p></div>`
@@ -1728,11 +1779,14 @@ function schrittErklaerung(s, kopf){
 function uebungFrageHtml(u){
   if (u.typ === "luecke") { const [a,b] = u.satz.split("___"); return `<p class="es-m">${esc(a)}<span class="luecke" id="luecke" aria-live="polite"></span>${esc(b)}</p>${u.de?`<p class="leise klein">${esc(u.de)}</p>`:""}`; }
   if (u.typ === "auswahl") return `<p class="es-m">${esc(u.frage)}</p>`;
-  if (u.typ === "uebersetzen") return `<p class="leise klein">Übersetze ins Spanische:</p><p class="es-m">${esc(u.de)}</p>`;
+  if (u.typ === "uebersetzen") return `<p class="leise klein">Übersetze ins Spanische:</p><p class="es-m">${esc(u.de)}</p>${u.wid ? synonymHinweis(index().w[u.wid]) : ""}`;
   if (u.typ === "bauen") return `<p class="leise klein">Bilde den Satz:</p><p class="es-m">${esc(u.de)}</p>`;
 }
+/* Der fertige Satz ohne Klammerhinweise: „Necesito ___ (1) taxi.“ → „Necesito un taxi.“ Sonst liest die Stimme
+   den Hinweis mit („un uno“) und die Lösungszeile zeigt ihn doppelt. */
+const ohneHinweis = t => String(t).replace(/\s*\([^)]*\)/g, "").replace(/\s+([?!.,;:])/g, "$1").replace(/\s{2,}/g, " ").trim();
 function loesungText(u){
-  if (u.typ === "luecke") return u.satz.replace("___", u.loesung[0]);
+  if (u.typ === "luecke") return ohneHinweis(u.satz.replace("___", u.loesung[0]));
   if (u.typ === "auswahl") return u.optionen[u.richtig];
   if (u.typ === "uebersetzen") return u.loesung[0];
   if (u.typ === "bauen") return u.loesung.join(" ");
@@ -1813,7 +1867,9 @@ function schrittUebung(s, kopf){
     if (lk) ein.addEventListener("input", () => { if (!lk.classList.contains("gut") && !lk.classList.contains("fast") && !lk.classList.contains("fehl")) lk.textContent = ein.value; });
     const loes = u.loesung;
     $("#pruef").onclick = () => {
-      const r = pruefe(ein.value, loes, { akzentStreng: s.fehlerRef?.art === "akzent", grammatik: !!(g.id && index().g[g.id]) && s.fehlerRef?.art !== "wort" });
+      let r = pruefe(ein.value, loes, { akzentStreng: s.fehlerRef?.art === "akzent", grammatik: !!(g.id && index().g[g.id]) && s.fehlerRef?.art !== "wort" });
+      const wortRef = u.wid || (s.test?.art === "wort" ? s.test.ref : s.fehlerRef?.art === "wort" ? s.fehlerRef.ref : null);
+      if (r.stufe === "fehl" && wortRef) r = synonymTreffer(ein.value, index().w[wortRef]) || r;
       if (r.stufe !== "fehl" && akzentLernen(ein.value, r.korrekt || bereinigt([].concat(loes)[0] || ""))) r.grund = ((r.grund || "") + " " + AKZENT_STUFE3_TEXT).trim();
       if (r.stufe === "fehl" && g.id && index().g[g.id] && !s.test) musterMerken("g:" + g.id);
       fertig(r.stufe, ein.value, r);
@@ -1862,8 +1918,11 @@ function zahlInWorte(n){
   if (n < 1000000) { const t = Math.floor(n / 1000); return (t === 1 ? "mil" : zahlInWorte(t) + " mil") + (n % 1000 ? " " + zahlInWorte(n % 1000) : ""); }
   return String(n);
 }
+// Ordnungszahlen, wie das iOS-Diktat sie schreibt: 1er, 1.º, 1º, 1ro, 3er, 2do …
+const ORDNUNG = ["", "primero", "segundo", "tercero", "cuarto", "quinto", "sexto", "séptimo", "octavo", "noveno", "décimo"];
 function ziffernInWorte(t){
   return String(t)
+    .replace(/\b(\d{1,2})\s*(?:\.?\s*[º°ª]|er|ro|do|to|vo|no|mo|ra|da|ta)(?![a-záéíóúñ])/gi, (m, n) => ORDNUNG[+n] ? " " + ORDNUNG[+n] + " " : m)
     .replace(/(\d{1,2}):(\d{2})/g, (_, h, m) => { h = +h; m = +m; const hh = zahlInWorte(h === 1 || h === 13 ? 1 : h % 12 || 12);
       return hh + (m === 0 ? "" : m === 15 ? " y cuarto" : m === 30 ? " y media" : " y " + zahlInWorte(m)); })
     .replace(/(\d+)\s*%/g, "$1 por ciento")
@@ -1871,7 +1930,7 @@ function ziffernInWorte(t){
     .replace(/(\d)[.\s](?=\d{3}\b)/g, "$1")
     .replace(/\d+/g, z => " " + zahlInWorte(+z) + " ");
 }
-const GLEICHWORT = { un:"uno", una:"uno", veintiun:"veintiuno", veintiuna:"veintiuno" };   // Diktat schreibt "1" für un/una/uno
+const GLEICHWORT = { un:"uno", una:"uno", veintiun:"veintiuno", veintiuna:"veintiuno", primer:"primero", primera:"primero", tercer:"tercero", tercera:"tercero" };   // Diktat schreibt "1" für un/una/uno
 function sprechWoerter(t){
   return ziffernInWorte(String(t).toLowerCase().normalize("NFC")).replace(/[¿?¡!.,;:"“”„«»()\-–—…]/g, " ").split(/\s+/).filter(Boolean)
     .map(w => { const o = ohneAkzent(w.replace(/ñ/g, "\u0001")).replace(/\u0001/g, "ñ");
@@ -1968,6 +2027,9 @@ function lautKlasse(z, g){
 /* Ausrichtung Zielwörter <-> gehörte Wörter wie ein Text-Vergleich. Zusätzlich dürfen zwei Wörter zu einem verschmelzen
    („a la“ ↔ „ala“, „a ver“ ↔ „haber“) oder eins in zwei zerfallen („porque“ ↔ „por que“), wenn es gleich klingt. */
 function sprechBewerten(ziel, gehoert){
+  // Das Diktat schreibt Geldbeträge als „$500“: das Zeichen steht für die Währung, die im Zielsatz genannt ist
+  const waehrung = (/\bd[oó]lar(es)?\b/i.exec(ziel) || /\bpesos?\b/i.exec(ziel) || ["pesos"])[0];
+  gehoert = String(gehoert).replace(/\$\s*([\d.,]+)/g, (m, z) => `${z} ${waehrung}`);
   const Z = sprechWoerter(ziel), G = sprechWoerter(gehoert), n = Z.length, m = G.length;
   const st = (z, g) => wortAehnlich(z, g);
   const kosten = (z, g) => { const a = st(z, g); return a === "ok" ? 0 : a === "fast" ? 0.6 : 2; };
@@ -2231,7 +2293,13 @@ function uhrzeitWort(h, m){
 const zufall = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 /* Freischaltung nach Lernstand: Zahlen 1–20 nach dem Thema „Zahlen 1 bis 20“, größere Zahlen und Preise nach „Zahlen bis 1000“,
    Uhrzeit nach „Uhrzeit und Wochentage“. Vorher gibt es diese Hörübungen nicht. */
-function zahlFreigabe(){ const g = KS().grammatik || {}; return { zahl: !!g.g07?.gesehen, gross: !!g.g14?.gesehen, uhr: !!g.g16?.gesehen && !!g.g07?.gesehen }; }
+/* Nichts abfragen, was noch nicht gezeigt wurde: Zahlen erst, wenn die Zahlwort-Karten dran waren (1–10: w051–w053,
+   11–20: z001–z003, größere Zahlen: alle Zahl-Karten der Lektion k05l2). Bis dahin kommen nur Zahlen bis 10. */
+const zahlKarten = lid => (index().l[lid]?.woerter || []).filter(w => index().w[w]?.wortart === "zahl");
+function zahlFreigabe(){ const ks = KS(), g = ks.grammatik || {}, e = ks.eingefuehrt || {}, da = w => e[w];
+  const bis10 = ["w051","w052","w053"].every(da), bis20 = bis10 && ["z001","z002","z003"].every(da);
+  const gross = bis20 && zahlKarten("k05l2").every(da);
+  return { zahl: !!g.g07?.gesehen && bis10, bis20, gross: !!g.g14?.gesehen && gross, uhr: !!g.g16?.gesehen && !!g.g07?.gesehen && bis20 }; }
 function zahlArtenFrei(){ const f = zahlFreigabe(); return { zahl: f.zahl, preis: f.zahl && f.gross, uhr: f.uhr }; }
 function zahlAufgabe(art){
   const fr = zahlFreigabe();
@@ -2239,7 +2307,7 @@ function zahlAufgabe(art){
     return { art, h, m, es: uhrzeitWort(h, m), loesung: `${h}:${String(m).padStart(2,"0")}` }; }
   if (art === "preis") { const n = [zufall(2, 20) * 5, zufall(3, 30) * 10, zufall(1, 19) * 50, zufall(1, 9) * 100 + zufall(0, 1) * 50, zufall(1, 5) * 1000 + zufall(0, 9) * 100][zufall(0, 4)];
     return { art, n, es: `${n === 1 ? "un peso" : zahlVorNomen(n) + " pesos"}`, loesung: String(n) }; }
-  const n = fr.gross ? [zufall(1, 20), zufall(21, 99), zufall(100, 999), zufall(1000, 1999)][zufall(0, 3)] : zufall(1, 20);
+  const n = fr.gross ? [zufall(1, 20), zufall(21, 99), zufall(100, 999), zufall(1000, 1999)][zufall(0, 3)] : zufall(1, fr.bis20 ? 20 : 10);
   return { art:"zahl", n, es: zahlWort(n), loesung: String(n) };
 }
 function zahlSchritte(anzahl, art){
@@ -2288,7 +2356,7 @@ function kapitelTestSchritte(kap){
   const ix = index(), schritte = [];
   const woerter = mischen([...new Set(kap.lektionen.flatMap(l => l.woerter || []))].filter(w => ix.w[w])).slice(0, 5);
   woerter.forEach(wid => { const w = ix.w[wid];
-    schritte.push({ typ:"uebung", g:{ id:"test", titel:"Wortschatz" }, u:{ typ:"uebersetzen", de:w.de, loesung:[w.es], hinweis:w.notiz || "" }, id:"test", test:{ kid:kap.id, art:"wort", ref:wid, text:`${w.es} – ${w.de}` } }); });
+    schritte.push({ typ:"uebung", g:{ id:"test", titel:"Wortschatz" }, u:{ typ:"uebersetzen", wid:w.id, de:w.de, loesung:[w.es], hinweis:w.notiz || "" }, id:"test", test:{ kid:kap.id, art:"wort", ref:wid, text:`${w.es} – ${w.de}` } }); });
   // Kapitel mit eigenem Abschlusstest (ab A2): diese Aufgaben statt Zufallsauswahl, dazu 2 Wörter und 2 Hörsätze
   if (kap.abschlusstest?.length) { schritte.splice(2);
     kap.abschlusstest.forEach((u, i) => schritte.push({ typ:"uebung", g:{ id:"test", titel:kap.titel }, u, id:"test", test:{ kid:kap.id, art:"kapitel", ref:String(i), text: loesungText(u).replace(/\s*\([^)]*\)/g, "") } })); }
@@ -2316,7 +2384,7 @@ function einstufungSchritte(n){
   for (const kap of kaps) {
     const woerter = mischen([...new Set(kap.lektionen.flatMap(l => l.woerter || []))].filter(w => ix.w[w])).slice(0, 3);
     woerter.forEach(wid => { const w = ix.w[wid];
-      schritte.push({ typ:"uebung", g:{ id:"test", titel:"Wortschatz" }, u:{ typ:"uebersetzen", de:w.de, loesung:[w.es], hinweis:w.notiz || "" }, id:"test", test:{ einstufung:true, kid:kap.id, art:"wort", ref:wid, text:`${w.es} – ${w.de}` } }); });
+      schritte.push({ typ:"uebung", g:{ id:"test", titel:"Wortschatz" }, u:{ typ:"uebersetzen", wid:w.id, de:w.de, loesung:[w.es], hinweis:w.notiz || "" }, id:"test", test:{ einstufung:true, kid:kap.id, art:"wort", ref:wid, text:`${w.es} – ${w.de}` } }); });
     if (kap.abschlusstest?.length) mischen(kap.abschlusstest.map((u, i) => i)).slice(0, 2).forEach(i => { const u = kap.abschlusstest[i];
       schritte.push({ typ:"uebung", g:{ id:"test", titel:kap.titel }, u, id:"test", test:{ einstufung:true, kid:kap.id, art:"kapitel", ref:String(i), text: loesungText(u) } }); });
     else { const pool = kap.lektionen.map(l => l.grammatik).filter(g => ix.g[g]?.uebungen?.length).flatMap(g => ix.g[g].uebungen.map((u, i) => [g, i]));
@@ -2417,7 +2485,7 @@ function standortSchritte(){
   const alt = mischen(woerter.filter(w => stab(w) > 21)), jung = mischen(woerter.filter(w => stab(w) <= 21));
   const wahl = [...alt.slice(0, 3), ...jung.slice(0, 3)]; for (const w of mischen(woerter)) { if (wahl.length >= 6) break; if (!wahl.includes(w)) wahl.push(w); }
   mischen(wahl).forEach(wid => { const w = ix.w[wid];
-    schritte.push({ typ:"uebung", g:{ id:"test", titel:"Wortschatz" }, u:{ typ:"uebersetzen", de:w.de, loesung:[w.es], hinweis:w.notiz || "" }, id:"test", test:{ art:"wort", ref:wid, text:`${w.es} – ${w.de}`, sicher: stab(wid) > 21 } }); });
+    schritte.push({ typ:"uebung", g:{ id:"test", titel:"Wortschatz" }, u:{ typ:"uebersetzen", wid:w.id, de:w.de, loesung:[w.es], hinweis:w.notiz || "" }, id:"test", test:{ art:"wort", ref:wid, text:`${w.es} – ${w.de}`, sicher: stab(wid) > 21 } }); });
   const gids = mischen(Object.keys(ks.grammatik).filter(g => ks.grammatik[g]?.fertig && ix.g[g]?.uebungen?.length)).slice(0, 4);
   gids.forEach(gid => { const g = ix.g[gid], i = Math.floor(Math.random() * g.uebungen.length);
     schritte.push({ typ:"uebung", gid, i, test:{ art:"grammatik", ref:gid, i, text:g.titel } }); });
@@ -2482,7 +2550,7 @@ function schrittTestEnde(s, kopf){
   $("#ueben")?.addEventListener("click", () => {
     const schritte = [];
     offenEindeutig.forEach(x => {
-      if (x.art === "wort") { const w = ix.w[x.ref]; schritte.push({ typ:"uebung", g:{ id:"frei", titel:"Wortschatz" }, u:{ typ:"uebersetzen", de:w.de, loesung:[w.es], hinweis:[w.notiz, w.beispiel ? `${w.beispiel.es} – ${w.beispiel.de}` : ""].filter(Boolean).join(" ") }, id:"frei", frei:true }); }
+      if (x.art === "wort") { const w = ix.w[x.ref]; schritte.push({ typ:"uebung", g:{ id:"frei", titel:"Wortschatz" }, u:{ typ:"uebersetzen", wid:w.id, de:w.de, loesung:[w.es], hinweis:[w.notiz, w.beispiel ? `${w.beispiel.es} – ${w.beispiel.de}` : ""].filter(Boolean).join(" ") }, id:"frei", frei:true }); }
       if (x.art === "grammatik") { schritte.push({ typ:"erklaerung", gid:x.ref }); schritte.push({ typ:"uebung", gid:x.ref, i:x.i, frei:true }); }
       if (x.art === "kapitel") schritte.push({ typ:"uebung", g:{ id:"frei", titel:kap.titel }, u:kap.abschlusstest[+x.ref], id:"frei", frei:true });
       if (x.art === "hoeren") { schritte.push({ typ:"hoeren", art:"diktat", es:x.ref, de: x.de || kap.lektionen.flatMap(l => l.dialog || []).find(z => z.es === x.ref)?.de || "" }); }
@@ -2708,6 +2776,8 @@ function schrittTeilFertig(s){
       if (ks.mischrunden[m.id]) continue;
       if (m.nach.every(g => ks.grammatik[g]?.fertig)) {
         ks.mischrunden[m.id] = heute();
+        // Karten gleich anlegen: Bricht man die Sitzung ab, kommt die Mischrunde morgen in der Wiederholung, statt verloren zu gehen
+        m.uebungen.forEach((u, i) => { const id = `m:${m.id}:${i}`; if (!ks.karten[id]) ks.karten[id] = { neu:true, due: Date.now() + TAG }; });
         const neu = [{ typ:"mischintro", mid:m.id }, ...mischen(m.uebungen.map((u,i) => ({ typ:"karte", id:`m:${m.id}:${i}` })))];
         Sitzung.schritte.splice(Sitzung.pos+1, 0, ...neu);
       }
@@ -3313,13 +3383,26 @@ function seiteEinstellungen(){
   $("#reise-weg").addEventListener("click", () => { $("#reise").value = ""; reiseSetzen(""); });
   diktatPruefer($("#einst-diktat"), "Hola, ¿cómo estás?");
   $("#export").onclick = async () => { $("#sich-msg").textContent = (await sichern()) ? "Gesichert. Am besten liegt die Datei in iCloud Drive, dann übersteht sie auch einen Gerätewechsel." : "Sicherung abgebrochen."; };
+  /* Laden ersetzt den Stand auf diesem Gerät. Darum erst zeigen, von wann die Sicherung ist und was drin ist, dann bestätigen. */
   $("#import").onchange = async ev => {
-    const f = ev.target.files[0]; if (!f) return;
-    try { const d = JSON.parse(await f.text()); if (d.app !== "vokal" || !d.zustand) throw 0; S = Object.assign(standardZustand(), d.zustand); S.einstellungen = Object.assign(standardZustand().einstellungen, S.einstellungen); altePaketeEntfernen(); IDX = null; speichern(); $("#sich-msg").textContent = `Sicherung vom ${new Date(d.datum).toLocaleString("de-DE", { dateStyle:"medium", timeStyle:"short" })} geladen.`; setTimeout(zeige, 800); }
-    catch(_){ $("#sich-msg").textContent = "Diese Datei ist keine Vokal-Sicherung."; }
+    const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
+    const msg = $("#sich-msg");
+    let d;
+    try { d = JSON.parse(await f.text()); if (d.app !== "vokal" || !d.zustand || typeof d.zustand !== "object") throw 0; }
+    catch(_){ msg.textContent = "Diese Datei ist keine Vokal-Sicherung."; return; }
+    const wann = isNaN(new Date(d.datum)) ? "unbekanntem Datum" : new Date(d.datum).toLocaleString("de-DE", { dateStyle:"medium", timeStyle:"short" });
+    const zahl = z => Object.keys(z?.kurse?.es?.karten || {}).length, n = zahl(d.zustand), jetzt = zahl(S);
+    msg.innerHTML = `<b>Sicherung vom ${esc(wann)}</b> mit ${n} Karten. Sie ersetzt deinen jetzigen Stand auf diesem Gerät (${jetzt} Karten).
+      <span class="reihe" style="margin-top:8px"><button class="knopf zwei" id="imp-nein">Abbrechen</button><button class="knopf" id="imp-ja">Sicherung laden</button></span>`;
+    $("#imp-nein").onclick = () => { msg.textContent = "Nichts geändert."; };
+    $("#imp-ja").onclick = () => {
+      S = Object.assign(standardZustand(), d.zustand); S.einstellungen = Object.assign(standardZustand().einstellungen, S.einstellungen);
+      altePaketeEntfernen(); vervollstaendigen(); IDX = null; BEKANNT = null; SYN = null; speichern();
+      msg.textContent = `Sicherung vom ${wann} geladen.`; setTimeout(zeige, 800);
+    };
   };
   let bestaetigt = false;
-  $("#reset").onclick = () => { if (!bestaetigt) { bestaetigt = true; $("#reset").textContent = "Wirklich alles löschen? Nochmal tippen."; return; } localStorage.removeItem(SPEICHER_SCHLUESSEL); laden(); IDX = null; zeige(); };
+  $("#reset").onclick = () => { if (!bestaetigt) { bestaetigt = true; $("#reset").textContent = "Wirklich alles löschen? Nochmal tippen."; return; } localStorage.removeItem(SPEICHER_SCHLUESSEL); laden(); IDX = null; obSchritt = 0; zeige(); };
 }
 
 /* ---------- Onboarding ---------- */
@@ -3355,7 +3438,8 @@ function onboarding(){
   if ($("#ob-diktat")) diktatPruefer($("#ob-diktat"), "Hola, ¿cómo estás?");
   $("#los")?.addEventListener("click", () => {
     e.onboarding = true; speicherSchuetzen(); speichern();
-    const erste = ["w001","w002","w007"];
+    // Wer in der Einstufung schon Wörter als bekannt markiert hat, bekommt die nächsten noch unbekannten Wörter der Lektion
+    const erste = [...new Set(["w001","w002","w007", ...offeneWoerter("k01l1")])].filter(w => !KS().eingefuehrt[w]).slice(0, 3);
     const schritte = [{ typ:"dialog", lid:"k01l1" }, ...erste.map(w => ({ typ:"einfuehrung", wid:w })), ...erste.map(w => ({ typ:"karte", id:`w:${w}:e`, erstmals:true })), { typ:"teil-fertig", lid:"k01l1", teil:"dialog" }, { typ:"abschluss" }];
     Sitzung.start(schritte);
   });
