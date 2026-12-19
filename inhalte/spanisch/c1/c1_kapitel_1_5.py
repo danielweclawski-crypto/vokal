@@ -3,7 +3,7 @@ from niveau_hilfen import K, Lek, L, A, U, B
 
 KAPITEL = [
     K(1, "Sprache und Identität", "Über Sprache, Zugehörigkeit und kulturelle Nuancen sprechen.",
-      "Die Dominikaner sind stolz auf ihr Spanisch, auch wenn es oft als schnell gilt. Im Cibao (Norden) spricht man das »r« am Silbenende teils wie »i« (»poique« statt »porque«), in der Hauptstadt wird es oft zu »l«. Wer als Ausländer Spanisch spricht, bekommt viel Anerkennung. Fragen wie »¿Y tú de dónde eres?« sind Neugier, keine Ausgrenzung.",
+      "Jedes Land ist stolz auf sein Spanisch, und überall klingt es etwas anders: In der Karibik verschluckt man oft das »s«, in Argentinien und Uruguay sagt man »vos« statt »tú«, in Mexiko ist die Aussprache eher deutlich. Wer als Ausländer Spanisch spricht, bekommt viel Anerkennung. Fragen wie »¿Y tú de dónde eres?« sind Neugier, keine Ausgrenzung.",
       [Lek(1, "Wann ist man angekommen?", "g01", """
             Ana | Daniel, ¿te sientes ya de aquí? | Daniel, fühlst du dich schon von hier?
             Daniel | A veces sí. El otro día me di cuenta de que pensaba en español. | Manchmal schon. Neulich merkte ich, dass ich auf Spanisch dachte.
@@ -90,7 +90,7 @@ KAPITEL = [
        B("Viele Familien kommen nicht über die Runden.", ["Muchas", "familias", "no", "llegan", "a", "fin", "de", "mes."], "llegar a fin de mes.")]),
 
     K(3, "Presse und öffentliche Meinung", "Zeitungssprache verstehen, Gerüchte und Fakten auseinanderhalten.",
-      "Die großen Tageszeitungen erscheinen in Santo Domingo, viele Menschen lesen sie online. Politische Satire im Fernsehen und in sozialen Netzwerken ist beliebt. Wie überall gilt: Schlagzeilen sind verkürzt, und der Konditional (»habría«) zeigt, dass etwas nicht bestätigt ist.",
+      "Die großen Tageszeitungen erscheinen in den Hauptstädten, viele Menschen lesen sie online. Politische Satire im Fernsehen und in sozialen Netzwerken ist beliebt. Wie überall gilt: Schlagzeilen sind verkürzt, und der Konditional (»habría«) zeigt, dass etwas nicht bestätigt ist.",
       [Lek(1, "Schlagzeilen lesen", "g07", """
             Daniel | Mira este titular: «Tras la aprobación de la reforma, protestas en la capital». | Schau dir diese Schlagzeile an: »Nach Verabschiedung der Reform Proteste in der Hauptstadt«.
             Ana | Es el típico estilo de la prensa: todo con sustantivos. | Das ist der typische Pressestil: alles mit Nomen.
@@ -134,7 +134,7 @@ KAPITEL = [
        B("Die Regierung dementierte die Nachricht.", ["El", "gobierno", "desmintió", "la", "noticia."], "desmentir.")]),
 
     K(4, "Umwelt und Wissenschaft", "Über Natur, Klima und Studien sprechen, Ursachen und Folgen darlegen.",
-      "Die Dominikanische Republik hat eine große Artenvielfalt: Mangroven, Korallenriffe, Nebelwälder und den Lago Enriquillo mit Krokodilen. Hurrikane (Juni bis November) und Sargassum-Algen an den Stränden sind wiederkehrende Themen. Viele Gemeinden engagieren sich für Strandreinigung und Aufforstung.",
+      "Lateinamerika gehört zu den artenreichsten Regionen der Welt: Amazonas-Regenwald, Anden, Galápagos, Korallenriffe und Mangroven. Wiederkehrende Themen sind Abholzung, Gletscherschwund in den Anden, Hurrikane in der Karibik und Sargassum-Algen an den Stränden. Viele Gemeinden engagieren sich für Aufforstung und saubere Strände.",
       [Lek(1, "Die Mangroven schützen", "g10", """
             Guía | Esta reserva natural se creó con el fin de proteger los manglares. | Dieses Naturschutzgebiet wurde geschaffen, um die Mangroven zu schützen.
             Daniel | ¿Por qué son tan importantes? | Warum sind sie so wichtig?

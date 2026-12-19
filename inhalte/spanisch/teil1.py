@@ -1,12 +1,11 @@
 # Kapitel 1 bis 3 des Spanischkurses: Wörter, Grammatik, Lektionen.
 # Erzeugt mit baue_kurs.py die Datei kurs.json.
 
-def W(id, es, de, wortart, bsp_es, bsp_de, genus=None, notiz=None, dom=False):
+def W(id, es, de, wortart, bsp_es, bsp_de, genus=None, notiz=None):
     w = {"id": id, "es": es, "de": de, "wortart": wortart,
          "beispiel": {"es": bsp_es, "de": bsp_de}}
     if genus: w["genus"] = genus
     if notiz: w["notiz"] = notiz
-    if dom: w["dominikanisch"] = True
     return w
 
 WOERTER = [
@@ -68,7 +67,7 @@ WOERTER = [
     W("w052", "cuatro, cinco, seis", "vier, fünf, sechs", "zahl", "Son cinco personas.", "Es sind fünf Personen."),
     W("w053", "siete, ocho, nueve, diez", "sieben, acht, neun, zehn", "zahl", "La habitación ocho, por favor.", "Zimmer acht, bitte."),
     W("w054", "¿Cuánto cuesta?", "Wie viel kostet das?", "wendung", "¿Cuánto cuesta el taxi al hotel?", "Wie viel kostet das Taxi zum Hotel?"),
-    W("w055", "el peso", "der Peso", "nomen", "Son quinientos pesos.", "Das macht fünfhundert Pesos.", genus="m", notiz="Währung: dominikanischer Peso, geschrieben RD$."),
+    W("w055", "el peso", "der Peso", "nomen", "Son quinientos pesos.", "Das macht fünfhundert Pesos.", genus="m", notiz="Peso heißt die Währung zum Beispiel in Mexiko, Kolumbien, Chile, Argentinien und der Dominikanischen Republik. Andere Länder haben eigene Namen, etwa Sol (Peru) oder Quetzal (Guatemala)."),
     W("w056", "el dólar", "der Dollar", "nomen", "¿Aceptan dólares?", "Nehmen Sie Dollar?", genus="m"),
     W("w057", "tengo", "ich habe", "verb", "Tengo una reserva.", "Ich habe eine Reservierung.", notiz="Form von tener (haben)."),
     W("w058", "necesito", "ich brauche", "verb", "Necesito ayuda, por favor.", "Ich brauche bitte Hilfe."),
@@ -80,7 +79,7 @@ WOERTER = [
     W("w064", "el desayuno", "das Frühstück", "nomen", "El desayuno es a las siete.", "Das Frühstück ist um sieben.", genus="m"),
 
     # Kapitel 3: Unterwegs
-    W("w065", "el autobús", "der Bus", "nomen", "El autobús para Santo Domingo sale a las ocho.", "Der Bus nach Santo Domingo fährt um acht.", genus="m",
+    W("w065", "el autobús", "der Bus", "nomen", "El autobús para Cartagena sale a las ocho.", "Der Bus nach Cartagena fährt um acht.", genus="m",
       notiz="Überall verständlich. Regional gibt es eigene Wörter, siehe Zusatzpakete."),
     W("w066", "el mototaxi", "das Motorradtaxi", "nomen", "Tomamos un mototaxi al pueblo.", "Wir nehmen ein Motorradtaxi ins Dorf.", genus="m",
       notiz="Preis immer vor der Fahrt ausmachen."),
@@ -95,7 +94,7 @@ WOERTER = [
     W("w074", "¿Cómo llego a…?", "Wie komme ich zu …?", "wendung", "¿Cómo llego a la playa?", "Wie komme ich zum Strand?"),
     W("w075", "el centro", "das Zentrum", "nomen", "El hotel está en el centro.", "Das Hotel ist im Zentrum.", genus="m"),
     W("w076", "la parada", "die Haltestelle", "nomen", "¿Dónde está la parada del autobús?", "Wo ist die Bushaltestelle?", genus="f"),
-    W("w077", "el boleto / el pasaje", "die Fahrkarte", "nomen", "Un boleto para Samaná, por favor.", "Eine Fahrkarte nach Samaná, bitte.", genus="m", notiz="In Spanien: el billete. »El billete« heißt in Lateinamerika der Geldschein."),
+    W("w077", "el boleto / el pasaje", "die Fahrkarte", "nomen", "Un boleto para Cusco, por favor.", "Eine Fahrkarte nach Cusco, bitte.", genus="m", notiz="In Spanien: el billete. »El billete« heißt in Lateinamerika der Geldschein."),
     W("w078", "tomar", "nehmen", "verb", "Tomo el autobús todos los días.", "Ich nehme jeden Tag den Bus.", notiz="Regelmäßig auf -ar: folgt dem Standardmuster (siehe Grammatik)."),
     W("w079", "hablar", "sprechen", "verb", "Hablo un poco de español.", "Ich spreche ein bisschen Spanisch.", notiz="Regelmäßig auf -ar: hablo, hablas, habla, hablamos, hablan."),
     W("w080", "un poco", "ein bisschen", "wendung", "Hablo un poco de español.", "Ich spreche ein bisschen Spanisch."),
@@ -137,7 +136,7 @@ GRAMMATIK = [
     G("g01", "Du oder Sie: tú und usted", "Wen duzt man, wen siezt man?",
       "Wie im Deutschen gibt es eine vertraute Form (**tú**) und eine höfliche (**usted**).\n\n"
       "Bei **usted** steht das Verb in der 3. Person, also so wie bei »er« oder »sie«: *usted es* (Sie sind), genau wie *él es* (er ist).\n\n"
-      "In der Dominikanischen Republik wird **usted** häufiger benutzt als in Spanien: gegenüber älteren Menschen, im Hotel, beim Taxifahrer, im Laden. Unter Gleichaltrigen und Freunden sagt man **tú**. Im Zweifel: **usted** – das ist nie unhöflich.\n\n"
+      "In Lateinamerika wird **usted** häufiger benutzt als in Spanien: gegenüber älteren Menschen, im Hotel, beim Taxifahrer, im Laden. Unter Gleichaltrigen und Freunden sagt man **tú**. Im Zweifel: **usted** – das ist nie unhöflich.\n\n"
       "Die Personalpronomen (*yo, tú, él* …) lässt man meistens weg, weil die Verbform schon zeigt, wer gemeint ist. *Soy Daniel* reicht, *Yo soy Daniel* betont das »ich«.",
       [("¿Cómo estás?", "Wie geht es dir?"), ("¿Cómo está usted?", "Wie geht es Ihnen?"), ("Soy de Alemania.", "Ich komme aus Deutschland.")],
       [A("Du sprichst eine ältere Dame im Hotel an. Was passt?", ["¿Cómo estás?", "¿Cómo está usted?"], 1, "Ältere Menschen und Personal spricht man mit usted an."),
@@ -152,10 +151,10 @@ GRAMMATIK = [
       "| | |\n|---|---|\n| yo **soy** | ich bin |\n| tú **eres** | du bist |\n| él / ella / usted **es** | er / sie / Sie ist/sind |\n| nosotros **somos** | wir sind |\n| ellos / ustedes **son** | sie / Sie (Mehrzahl) sind |\n\n"
       "Herkunft: **ser de** + Ort. *Soy de Alemania.* (wörtlich: Ich bin aus Deutschland.)\n\n"
       "Für Ort und Zustand gibt es ein zweites »sein«: **estar**. Das kommt in Kapitel 2.",
-      [("Soy Daniel.", "Ich bin Daniel."), ("Soy de Alemania.", "Ich komme aus Deutschland."), ("Ella es dominicana.", "Sie ist Dominikanerin."), ("Somos amigos.", "Wir sind Freunde.")],
+      [("Soy Daniel.", "Ich bin Daniel."), ("Soy de Alemania.", "Ich komme aus Deutschland."), ("Ella es mexicana.", "Sie ist Mexikanerin."), ("Somos amigos.", "Wir sind Freunde.")],
       [L("Yo ___ de Alemania.", "soy", "ich → soy", de="Ich komme aus Deutschland."),
        L("¿De dónde ___ tú?", "eres", "du → eres", de="Woher kommst du?"),
-       L("Carmen ___ dominicana.", "es", "eine Person (sie) → es", de="Carmen ist Dominikanerin."),
+       L("Lena ___ alemana.", "es", "eine Person (sie) → es", de="Lena ist Deutsche."),
        L("Nosotros ___ amigos.", "somos", "wir → somos", de="Wir sind Freunde."),
        U("Ich bin Deutscher.", ["Soy alemán.", "Yo soy alemán."], "Nationalität → ser. Kleingeschrieben: alemán."),
        B("Woher kommen Sie?", ["¿De", "dónde", "es", "usted?"], "Das Wörtchen de (»von, aus«) steht am Satzanfang, vor dónde.")],
@@ -221,7 +220,7 @@ GRAMMATIK = [
       "| hablar (sprechen) | |\n|---|---|\n| habl**o** | ich spreche |\n| habl**as** | du sprichst |\n| habl**a** | er / sie / Sie spricht/sprechen |\n| habl**amos** | wir sprechen |\n| habl**an** | sie / Sie sprechen |\n\n"
       "Genauso: *tomar* (nehmen), *buscar* (suchen), *llegar* (ankommen), *parar* (anhalten), *necesitar* (brauchen), *llamar* (rufen, anrufen) …\n\n"
       "Die Endung verrät die Person, deshalb fällt *yo, tú* usw. meist weg: *Hablo español* = Ich spreche Spanisch.\n\n"
-      "Hinweis: In Lateinamerika (auch in der Dominikanischen Republik) gibt es keine eigene »ihr«-Form im Alltag. Für »ihr« sagt man **ustedes** (das höfliche »Sie« für mehrere Personen) mit der *-an*-Form.",
+      "Hinweis: In ganz Lateinamerika gibt es keine eigene »ihr«-Form im Alltag. Für »ihr« sagt man **ustedes** (das höfliche »Sie« für mehrere Personen) mit der *-an*-Form.",
       [("Hablo un poco de español.", "Ich spreche ein bisschen Spanisch."), ("¿Tomas el autobús?", "Nimmst du den Bus?"), ("Llegamos a las ocho.", "Wir kommen um acht an.")],
       [L("Yo ___ (hablar) un poco de español.", "hablo", "ich → -o", de="Ich spreche ein bisschen Spanisch."),
        L("¿Tú ___ (buscar) la parada?", "buscas", "du → -as", de="Suchst du die Haltestelle?"),
@@ -232,7 +231,7 @@ GRAMMATIK = [
     G("g09", "»gehen, fahren« (ir)", "Wohin man geht: ir a = gehen nach / zu.",
       "**ir** heißt »gehen« oder »fahren«. Es ist unregelmäßig und sehr wichtig:\n\n"
       "| | |\n|---|---|\n| **voy** | ich gehe/fahre |\n| **vas** | du gehst |\n| **va** | er / sie / Sie geht |\n| **vamos** | wir gehen |\n| **van** | sie / Sie gehen |\n\n"
-      "Das Ziel kommt mit **a**: *Voy a Santo Domingo.*\n\n"
+      "Das Ziel kommt mit **a**: *Voy a Bogotá.*\n\n"
       "**a + el** verschmilzt zu **al**: *Voy al hotel* (Ich gehe zum Hotel; nicht *a el hotel*). Bei *la* passiert nichts: *Voy a la playa.*\n\n"
       "Spanisch unterscheidet nicht zwischen »gehen« und »fahren« – beides ist **ir**.",
       [("Voy a la playa.", "Ich gehe an den Strand."), ("¿Vas al centro?", "Fährst du ins Zentrum?"), ("¡Vamos!", "Los geht's!")],
@@ -240,7 +239,7 @@ GRAMMATIK = [
        L("¿Adónde ___ tú?", "vas", "du → vas", de="Wohin gehst du?"),
        L("Vamos ___ centro.", "al", "a + el → al", de="Wir gehen ins Zentrum."),
        L("Voy ___ la playa.", "a", "a + la bleibt a la.", de="Ich gehe an den Strand."),
-       U("Wir fahren nach Samaná.", ["Vamos a Samaná."], "wir → vamos, Ziel mit a.")],
+       U("Wir fahren nach Lima.", ["Vamos a Lima."], "wir → vamos, Ziel mit a.")],
       typische_fehler=["*Voy a el hotel* – es muss **al** heißen."]),
     G("g10", "Fragen stellen", "Fragewörter und die umgedrehten Zeichen.",
       "Spanische Fragen beginnen mit **¿** und enden mit **?** – so siehst du beim Vorlesen sofort, dass eine Frage kommt.\n\n"
@@ -259,7 +258,7 @@ def D(*zeilen):
 
 KAPITEL = [
     {"id": "k01", "titel": "Hallo und Vorstellen", "beschreibung": "Begrüßen, sich vorstellen, sagen, woher man kommt.",
-     "kultur": "Dominikaner begrüßen sich herzlich und nehmen sich Zeit dafür. Man grüßt beim Betreten eines Ladens, eines Busses oder eines Wartezimmers alle Anwesenden mit »Buenos días« oder »Buenas«. Wer ohne Gruß direkt zur Sache kommt, wirkt unhöflich.",
+     "kultur": "In Lateinamerika begrüßt man sich herzlich und nimmt sich Zeit dafür. Man grüßt beim Betreten eines Ladens, eines Busses oder eines Wartezimmers alle Anwesenden mit »Buenos días« oder »Buenas«. Wer ohne Gruß direkt zur Sache kommt, wirkt unhöflich.",
      "lektionen": [
         {"id": "k01l1", "titel": "Begrüßen", "grammatik": "g01", "woerter": ["w001","w002","w003","w004","w005","w006","w007","w008","w009","w010","w011","w032"],
          "dialog": D(("Rosa", "¡Buenos días!", "Guten Morgen!"), ("Daniel", "Buenos días. ¿Cómo está usted?", "Guten Morgen. Wie geht es Ihnen?"),
@@ -278,12 +277,12 @@ KAPITEL = [
          "sprechen": ["Soy de Alemania.", "¿De dónde eres?", "Más despacio, por favor."]},
      ]},
     {"id": "k02", "titel": "Ankommen", "beschreibung": "Flughafen, Taxi, Hotel: die ersten Stunden im Land.",
-     "kultur": "Taxis am Flughafen haben meist feste Preise, die an einer Tafel aushängen. Frag trotzdem vor dem Einsteigen: »¿Cuánto cuesta al hotel?« (Was kostet es bis zum Hotel?) Viele Preise im Tourismus werden in US-Dollar genannt, im Alltag zahlt man in Pesos (RD$). Die Klimaanlage (»el aire acondicionado«) heißt umgangssprachlich oft einfach »el aire«.",
+     "kultur": "Taxis am Flughafen haben meist feste Preise, die an einer Tafel aushängen. Frag trotzdem vor dem Einsteigen: »¿Cuánto cuesta al hotel?« (Was kostet es bis zum Hotel?) Viele Preise im Tourismus werden in US-Dollar genannt, im Alltag zahlt man in der Landeswährung (in vielen Ländern Pesos). Die Klimaanlage (»el aire acondicionado«) heißt umgangssprachlich oft einfach »el aire«.",
      "lektionen": [
         {"id": "k02l1", "titel": "Am Flughafen", "grammatik": "g04", "woerter": ["w033","w034","w035","w041","w042","w043","w044","w047","w048","w261","w262","w263"],
          "dialog": D(("Beamter", "Buenas tardes. Su pasaporte, por favor.", "Guten Tag. Ihren Pass, bitte."), ("Daniel", "Aquí está.", "Hier ist er."),
                      ("Beamter", "¿Usted está de vacaciones?", "Sind Sie im Urlaub?"), ("Daniel", "Sí, estoy de vacaciones.", "Ja, ich bin im Urlaub."),
-                     ("Beamter", "Bienvenido a la República Dominicana.", "Willkommen in der Dominikanischen Republik."),
+                     ("Beamter", "Bienvenido a México.", "Willkommen in Mexiko."),
                      ("Daniel", "Gracias. Perdón, ¿dónde está la salida?", "Danke. Entschuldigung, wo ist der Ausgang?"),
                      ("Beamter", "Está a la derecha.", "Rechts.")),
          "sprechen": ["Aquí está mi pasaporte.", "¿Dónde está la salida?", "Estoy de vacaciones."]},
@@ -311,11 +310,11 @@ KAPITEL = [
                      ("Daniel", "Muchas gracias.", "Vielen Dank."), ("Señora", "De nada.", "Gern geschehen.")),
          "sprechen": ["¿Cómo llego al centro?", "¿Está lejos?", "Muchas gracias."],},
         {"id": "k03l2", "titel": "Mit dem Bus", "grammatik": "g08", "woerter": ["w065","w076","w077","w078","w079","w080","w086","w087","w089","w092"],
-         "dialog": D(("Daniel", "Buenas. Busco el autobús para Samaná.", "Hallo. Ich suche den Bus nach Samaná."),
+         "dialog": D(("Daniel", "Buenas. Busco el autobús para el centro.", "Hallo. Ich suche den Bus ins Zentrum."),
                      ("Señor", "La parada está ahí. El autobús sale a las diez.", "Die Haltestelle ist dort. Der Bus fährt um zehn."),
-                     ("Daniel", "¿Cuándo llega a Samaná?", "Wann kommt er in Samaná an?"), ("Señor", "Más o menos a la una.", "Ungefähr um eins."),
+                     ("Daniel", "¿Cuándo llega al centro?", "Wann kommt er im Zentrum an?"), ("Señor", "Más o menos a la una.", "Ungefähr um eins."),
                      ("Daniel", "Gracias. ¿Y dónde compro el boleto?", "Danke. Und wo kaufe ich die Fahrkarte?"), ("Señor", "En el autobús, con el cobrador.", "Im Bus, beim Kassierer.")),
-         "sprechen": ["Busco el autobús para Samaná.", "¿Cuándo llega?", "Hablo un poco de español."]},
+         "sprechen": ["Busco el autobús para el centro.", "¿Cuándo llega?", "Hablo un poco de español."]},
         {"id": "k03l3", "titel": "Mototaxi und Sammeltaxi", "grammatik": "g10", "woerter": ["w066","w067","w081","w082","w083","w084","w085","w088","w090","w091","w267","w268"],
          "dialog": D(("Daniel", "Perdón, ¿cuánto es a la playa?", "Entschuldigung, wie viel kostet es zum Strand?"),
                      ("Conductor", "Cien pesos.", "Hundert Pesos."), ("Daniel", "Perdón, no entiendo. ¿Puede repetir más despacio?", "Entschuldigung, ich verstehe nicht. Können Sie das langsamer wiederholen?"),

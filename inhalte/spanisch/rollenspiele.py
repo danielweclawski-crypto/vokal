@@ -1,6 +1,6 @@
-# Zusatzpaket »Reise-Rollenspiele Dominikanische Republik«: optional, standardmäßig aus.
+# Reise-Rollenspiele: fester Teil des Kurses (in der Bibliothek), für Reisen in ganz Lateinamerika.
 # Die Sätze sind Standardspanisch (lateinamerikanisch neutral). Nur die Kästen »Vor Ort hörst du vielleicht«
-# zeigen, wie es dort umgangssprachlich klingen kann – zum Verstehen, nicht zum Lernen.
+# zeigen, wie es in manchen Ländern umgangssprachlich klingen kann – zum Verstehen, nicht zum Lernen.
 #
 # Ablauf einer Szene: Die App spricht die andere Person. Wenn du dran bist, steht auf Deutsch, was du sagen willst,
 # darunter drei Antworten. Eine passt, die anderen sind echte Sätze, die hier nicht passen; die Rückmeldung erklärt,
@@ -18,15 +18,15 @@ def D(aufgabe, *optionen):
 ROLLENSPIELE = [
     # ---------------- Taxi ----------------
     {"id": "rs-taxi1", "bereich": "Taxi", "titel": "Vom Flughafen ins Hotel",
-     "ziel": "Du kommst in Punta Cana an und nimmst ein Taxi zu deinem Hotel. Kläre den Preis vor der Fahrt.",
+     "ziel": "Du kommst am Flughafen an und nimmst ein Taxi zu deinem Hotel. Kläre den Preis vor der Fahrt.",
      "saetze": [("¿Cuánto cuesta ir a …?", "Wie viel kostet es nach …?"), ("¿Es precio fijo?", "Ist das ein Festpreis?"),
                 ("¿Acepta tarjeta?", "Nehmen Sie Karte?")],
-     "vor_ort": [("¿Pa' dónde va?", "= ¿Para dónde va? Wohin fahren Sie? Das »para« wird oft zu »pa'« verkürzt."),
-                 ("Son treinta dólares.", "Am Flughafen nennen Fahrer den Preis oft in US-Dollar. Frag ruhig nach Pesos.")],
+     "vor_ort": [("¿Pa' dónde va?", "= ¿Para dónde va? Wohin fahren Sie? Das »para« wird in vielen Ländern zu »pa'« verkürzt."),
+                 ("Son treinta dólares.", "In Ferienorten nennen Fahrer den Preis manchmal in US-Dollar. Frag ruhig nach dem Preis in Landeswährung.")],
      "schritte": [
          S("Taxista", "Buenas tardes. ¿Taxi?", "Guten Tag. Taxi?"),
-         D("Sag ja und dass du zum Hotel Coral in Bávaro willst.",
-           ("Sí, por favor. Al hotel Coral, en Bávaro.", "Ja, bitte. Zum Hotel Coral in Bávaro.", True, "Kurz und klar: Ziel und Ort."),
+         D("Sag ja und dass du zum Hotel Coral im Zentrum willst.",
+           ("Sí, por favor. Al hotel Coral, en el centro.", "Ja, bitte. Zum Hotel Coral im Zentrum.", True, "Kurz und klar: Ziel und Ort."),
            ("Sí, estoy en el hotel Coral.", "Ja, ich bin im Hotel Coral.", False, "»Estoy en« heißt »ich bin in«. Du willst aber erst dorthin: »al hotel«."),
            ("No, gracias. Voy a pie.", "Nein danke. Ich gehe zu Fuß.", False, "Damit lehnst du das Taxi ab.")),
          S("Taxista", "Muy bien. ¿Tiene equipaje?", "Sehr gut. Haben Sie Gepäck?"),
@@ -35,7 +35,7 @@ ROLLENSPIELE = [
            ("Sí, son dos horas.", "Ja, es sind zwei Stunden.", False, "»Horas« sind Stunden, nicht Koffer. Koffer heißt »maletas«."),
            ("Sí, hay dos hoteles.", "Ja, es gibt zwei Hotels.", False, "Das beantwortet die Frage nach dem Gepäck nicht.")),
          D("Frag nach dem Preis, bevor ihr losfahrt.",
-           ("¿Cuánto cuesta el viaje?", "Wie viel kostet die Fahrt?", True, "Vor der Fahrt fragen ist dort üblich und klug."),
+           ("¿Cuánto cuesta el viaje?", "Wie viel kostet die Fahrt?", True, "Vor der Fahrt fragen ist üblich und klug."),
            ("¿Cuánto tiempo tiene?", "Wie viel Zeit haben Sie?", False, "Das fragt nach seiner Zeit, nicht nach dem Preis."),
            ("¿Dónde está el viaje?", "Wo ist die Fahrt?", False, "»¿Dónde?« fragt nach dem Ort. Für den Preis: »¿Cuánto cuesta?«")),
          S("Taxista", "Son treinta dólares.", "Das sind dreißig Dollar."),
@@ -56,17 +56,17 @@ ROLLENSPIELE = [
          S("Taxista", "Perfecto. Vamos.", "Perfekt. Fahren wir."),
      ]},
     {"id": "rs-taxi2", "bereich": "Taxi", "titel": "In der Stadt unterwegs",
-     "ziel": "Du bist in Santo Domingo und willst zur Zona Colonial. Unterwegs bittest du den Fahrer, langsamer zu fahren, und am Ende um eine Quittung.",
+     "ziel": "Du bist in einer großen Stadt und willst in die Altstadt (»el centro histórico«). Unterwegs bittest du den Fahrer, langsamer zu fahren, und am Ende um eine Quittung.",
      "saetze": [("Lléveme a …, por favor.", "Bringen Sie mich bitte zu …"), ("Más despacio, por favor.", "Langsamer, bitte."),
                 ("Pare aquí, por favor.", "Halten Sie bitte hier."), ("¿Me da un recibo?", "Geben Sie mir eine Quittung?")],
-     "vor_ort": [("Ahorita llegamos.", "»Gleich sind wir da.« »Ahorita« kann in der Dominikanischen Republik fünf Minuten oder deutlich länger bedeuten."),
+     "vor_ort": [("Ahorita llegamos.", "»Gleich sind wir da.« »Ahorita« kann in vielen Ländern fünf Minuten oder deutlich länger bedeuten."),
                  ("¿Le dejo aquí?", "Soll ich Sie hier rauslassen? Ganz normales Spanisch, nur schnell gesprochen.")],
      "schritte": [
          S("Taxista", "Buenos días. ¿A dónde vamos?", "Guten Morgen. Wohin fahren wir?"),
-         D("Bitte ihn, dich zur Zona Colonial zu bringen.",
-           ("A la Zona Colonial, por favor.", "Zur Zona Colonial, bitte.", True, "Mehr braucht es nicht."),
-           ("Estoy en la Zona Colonial.", "Ich bin in der Zona Colonial.", False, "Das sagt, wo du bist, nicht wohin du willst."),
-           ("¿Dónde está la Zona Colonial?", "Wo ist die Zona Colonial?", False, "Eine Frage nach dem Weg. Dem Taxifahrer sagst du einfach das Ziel.")),
+         D("Bitte ihn, dich in die Altstadt zu bringen.",
+           ("Al centro histórico, por favor.", "In die Altstadt, bitte.", True, "Mehr braucht es nicht."),
+           ("Estoy en el centro histórico.", "Ich bin in der Altstadt.", False, "Das sagt, wo du bist, nicht wohin du willst."),
+           ("¿Dónde está el centro histórico?", "Wo ist die Altstadt?", False, "Eine Frage nach dem Weg. Dem Taxifahrer sagst du einfach das Ziel.")),
          D("Frag, wie lange die Fahrt ungefähr dauert.",
            ("¿Cuánto tiempo tarda más o menos?", "Wie lange dauert es ungefähr?", True, "»Tardar« heißt »dauern, brauchen«."),
            ("¿Cuánto cuesta más o menos?", "Wie viel kostet es ungefähr?", False, "Das fragt nach dem Preis, nicht nach der Zeit."),
@@ -98,7 +98,7 @@ ROLLENSPIELE = [
      "saetze": [("Una mesa para dos, por favor.", "Einen Tisch für zwei, bitte."), ("¿Qué me recomienda?", "Was empfehlen Sie mir?"),
                 ("Para mí, …", "Für mich …"), ("Sin hielo, por favor.", "Ohne Eis, bitte.")],
      "vor_ort": [("¿Qué va a querer?", "Was möchten Sie? So fragt die Bedienung oft nach der Bestellung."),
-                 ("La bandera dominicana", "Reis, Bohnen und Fleisch. Das Nationalgericht steht oft als »plato del día« auf der Karte.")],
+                 ("El plato del día", "Das Tagesgericht, oft Reis, Bohnen und Fleisch. In vielen Ländern günstig und gut.")],
      "schritte": [
          S("Mesero", "Buenas noches. ¿Cuántas personas?", "Guten Abend. Wie viele Personen?"),
          D("Sag, dass ihr zu zweit seid, und frag nach einem Tisch draußen.",
@@ -131,7 +131,7 @@ ROLLENSPIELE = [
      "ziel": "Beim Mittagessen sagst du, dass du keine Nüsse verträgst. Danach bezahlst du und gibst Trinkgeld.",
      "saetze": [("Soy alérgico a …", "Ich bin allergisch gegen …"), ("¿Lleva …?", "Ist … drin?"),
                 ("La cuenta, por favor.", "Die Rechnung, bitte."), ("¿Está incluida la propina?", "Ist das Trinkgeld inbegriffen?")],
-     "vor_ort": [("Ley", "Auf vielen Rechnungen steht »10 % ley«: ein gesetzlicher Servicezuschlag. Viele geben trotzdem noch etwas extra."),
+     "vor_ort": [("Servicio incluido", "In vielen Ländern stehen 10 % Service schon auf der Rechnung. Viele geben trotzdem noch etwas extra."),
                  ("¿Le traigo la cuenta?", "Soll ich Ihnen die Rechnung bringen? Ganz normales Spanisch.")],
      "schritte": [
          S("Mesera", "¿Ya saben qué van a pedir?", "Wissen Sie schon, was Sie bestellen?"),
@@ -204,7 +204,7 @@ ROLLENSPIELE = [
      "ziel": "Die Klimaanlage in deinem Zimmer funktioniert nicht. Du rufst an der Rezeption an und bittest um Hilfe.",
      "saetze": [("… no funciona.", "… funktioniert nicht."), ("¿Puede mandar a alguien?", "Können Sie jemanden schicken?"),
                 ("¿Es posible cambiar de habitación?", "Ist es möglich, das Zimmer zu wechseln?")],
-     "vor_ort": [("El aire", "Die Klimaanlage heißt dort meist kurz »el aire«, ausgeschrieben »el aire acondicionado«."),
+     "vor_ort": [("El aire", "Die Klimaanlage heißt in warmen Ländern oft kurz »el aire«, ausgeschrieben »el aire acondicionado«."),
                  ("Se fue la luz.", "Der Strom ist weg. Kurze Stromausfälle kommen vor, Hotels haben meist einen Generator.")],
      "schritte": [
          S("Recepcionista", "Recepción, buenas noches.", "Rezeption, guten Abend."),
@@ -238,7 +238,7 @@ ROLLENSPIELE = [
      "ziel": "Du hast einen Sonnenbrand und brauchst etwas Kühlendes und eine Sonnencreme mit hohem Schutz.",
      "saetze": [("Tengo una quemadura de sol.", "Ich habe einen Sonnenbrand."), ("¿Tiene algo para …?", "Haben Sie etwas gegen …?"),
                 ("¿Cada cuánto me lo pongo?", "Wie oft trage ich es auf?")],
-     "vor_ort": [("Bloqueador", "Sonnencreme heißt dort oft »bloqueador«, Standard ist »protector solar«. Beides wird verstanden."),
+     "vor_ort": [("Bloqueador", "Sonnencreme heißt in mehreren Ländern »bloqueador«, Standard ist »protector solar«. Beides wird verstanden."),
                  ("¿Qué le pasó?", "Was ist Ihnen passiert? Ganz normales Spanisch.")],
      "schritte": [
          S("Farmacéutica", "Buenas tardes. Dígame.", "Guten Tag. Was darf es sein?"),
@@ -303,6 +303,6 @@ ROLLENSPIELE = [
      ]},
 ]
 
-PAKET = {"id": "rollenspiele-do", "name": "Reise-Rollenspiele Dominikanische Republik",
+PAKET = {"id": "rollenspiele", "name": "Reise-Rollenspiele",
          "beschreibung": "Acht Gespräche in Standardspanisch: Taxi, Restaurant, Hotel, Apotheke. Du übernimmst deine Rolle, die App spricht die andere.",
          "szenen": ROLLENSPIELE}

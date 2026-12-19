@@ -15,7 +15,7 @@ def wtok(w):
     s=set(tok(W[w]["es"]))
     if W[w].get("beispiel"): s|=set(tok(W[w]["beispiel"]["es"]))
     return s
-lekt=[dict(l, _niv=c.get("niveau","A1")) for c in k["kapitel"] if not c.get("dialekt") for l in c["lektionen"] if not l.get("dialekt")]
+lekt=[dict(l, _niv=c.get("niveau","A1")) for c in k["kapitel"] for l in c["lektionen"]]
 wl={}
 for i,l in enumerate(lekt):
     for w in l["woerter"]:

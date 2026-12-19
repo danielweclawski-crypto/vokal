@@ -3,7 +3,7 @@ from niveau_hilfen import K, Lek, L, A, U, B
 
 KAPITEL = [
     K(1, "Lebenswege", "Über den eigenen Weg sprechen, Erziehung und Auswanderung.",
-      "Fast jede Familie in der Dominikanischen Republik hat Angehörige im Ausland, vor allem in New York, Miami oder Spanien. Viele schicken Geld nach Hause (»remesas«), das für viele Familien sehr wichtig ist. Wer zurückkehrt, wird oft gefragt, wie es »allá« (dort drüben) war. Auf Fragen nach dem Lebensweg antwortet man offen und gern ausführlich.",
+      "Viele Familien in Lateinamerika haben Angehörige im Ausland, vor allem in den USA und in Spanien. Viele schicken Geld nach Hause (»remesas«), das für viele Familien sehr wichtig ist. Wer zurückkehrt, wird oft gefragt, wie es »allá« (dort drüben) war. Auf Fragen nach dem Lebensweg antwortet man offen und gern ausführlich.",
       [Lek(1, "Was ich erreicht habe", "g01", """
             Carmen | ¡Daniel! Me alegra que hayas vuelto. ¿Cómo te fue en Alemania? | Daniel! Schön, dass du zurück bist. Wie war es in Deutschland?
             Daniel | Bien. Terminé un proyecto muy difícil. Fue un reto enorme. | Gut. Ich habe ein sehr schwieriges Projekt abgeschlossen. Es war eine riesige Herausforderung.
@@ -47,7 +47,7 @@ KAPITEL = [
        B("Ich vermisse meine Familie.", ["Echo", "de", "menos", "a", "mi", "familia."], "echar de menos a.")]),
 
     K(2, "Was wäre, wenn …", "Träume, verpasste Gelegenheiten und Vergleiche mit dem Unwirklichen.",
-      "Die Lotterie (»la lotería«) ist in der Dominikanischen Republik allgegenwärtig: An fast jeder Ecke steht eine »banca de lotería«. Über Lottoträume zu reden ist ein beliebtes Gesprächsthema – mit viel Humor. Häufig hört man: »Si Dios quiere« (so Gott will) bei Plänen und Wünschen.",
+      "Lotterien sind in vielen Ländern Lateinamerikas allgegenwärtig, Lose gibt es am Kiosk, im Laden an der Ecke oder bei Straßenverkäufern. Über Lottoträume zu reden ist ein beliebtes Gesprächsthema, mit viel Humor. Häufig hört man »Si Dios quiere« (so Gott will) bei Plänen und Wünschen.",
       [Lek(1, "Wenn ich im Lotto gewinnen würde", "g04", """
             Luis | ¿Qué harías si ganaras la lotería? | Was würdest du tun, wenn du im Lotto gewinnen würdest?
             Daniel | Primero me compraría una finca en las montañas. | Zuerst würde ich mir einen Hof in den Bergen kaufen.

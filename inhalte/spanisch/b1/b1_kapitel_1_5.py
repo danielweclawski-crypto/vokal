@@ -47,7 +47,7 @@ KAPITEL = [
        B("Ich wohne nicht mehr bei meinen Eltern.", ["Ya", "no", "vivo", "con", "mis", "padres."], "ya no = nicht mehr.")]),
 
     K(2, "Geschichten und Nachrichten", "Pannen auf der Reise erzählen, Nachrichten verstehen, über Dauer sprechen.",
-      "Die großen Tageszeitungen der Dominikanischen Republik und Lateinamerikas erscheinen online. Nachrichten hört man auch im Radio, im Laden an der Ecke oder im Taxi. Bei Hurrikanwarnungen informiert die Zivilschutzbehörde (»Defensa Civil«) über Radio und soziale Netzwerke. Für deine Reise wichtig: Fluggesellschaften müssen bei Annullierungen Hilfe leisten, frag am Schalter nach Hotel und Verpflegung.",
+      "Die großen Tageszeitungen Lateinamerikas erscheinen online, Nachrichten hört man auch im Radio, im Laden an der Ecke oder im Taxi. Bei Unwetter- oder Erdbebenwarnungen informiert der Zivilschutz (je nach Land »Defensa Civil« oder »Protección Civil«) über Radio und soziale Netzwerke. Für deine Reise wichtig: Fluggesellschaften müssen bei Annullierungen Hilfe leisten, frag am Schalter nach Hotel und Verpflegung.",
       [Lek(1, "Den Flug verpasst", "g04", """
             Luis | ¿Qué tal el viaje a Panamá? | Wie war die Reise nach Panama?
             Daniel | Un desastre. Cuando llegué al aeropuerto, el avión ya había salido. | Eine Katastrophe. Als ich am Flughafen ankam, war das Flugzeug schon weg.

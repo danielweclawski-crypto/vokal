@@ -91,7 +91,7 @@ KAPITEL = [
        B("Wir wollten gerade gehen.", ["Estábamos", "a", "punto", "de", "salir."], "estar a punto de.")]),
 
     K(8, "Gesellschaft und Debatte", "Missstände bewerten, Standpunkte vertreten, geschickt argumentieren.",
-      "Politik wird in der Dominikanischen Republik leidenschaftlich diskutiert, besonders vor Wahlen. Wahlplakate und Wahlkampfmusik prägen dann die Straßen. Als Gast hört man lieber zu und fragt nach, statt sich festzulegen. Themen wie Ungleichheit, Korruption oder Migration sind sensibel und werden ernst genommen.",
+      "Politik wird in Lateinamerika oft leidenschaftlich diskutiert, besonders vor Wahlen. Wahlplakate, Lautsprecherwagen und Wahlkampfmusik prägen dann die Straßen. Als Gast hört man lieber zu und fragt nach, statt sich festzulegen. Themen wie Ungleichheit, Korruption oder Migration sind sensibel und werden ernst genommen.",
       [Lek(1, "Was ich ungerecht finde", "g22", """
             Ana | ¿Viste la manifestación de ayer? Miles de personas protestaron. | Hast du die Demonstration gestern gesehen? Tausende Menschen haben protestiert.
             Daniel | Sí. ¿Por qué protestaban? | Ja. Warum haben sie protestiert?
@@ -135,7 +135,7 @@ KAPITEL = [
        B("Ich respektiere deinen Standpunkt.", ["Respeto", "tu", "postura."], "la postura.")]),
 
     K(9, "Geschichte und Kultur", "Geschichte erzählen, Kunst und Musik würdigen, Sagen und Romane nacherzählen.",
-      "Santo Domingo war die erste dauerhafte europäische Stadt in Amerika. Die Zona Colonial ist Weltkulturerbe. Die Kultur des Landes ist aus taínischen, afrikanischen und spanischen Wurzeln gewachsen. Merengue und Bachata wurden von der UNESCO als immaterielles Kulturerbe anerkannt. Die Unabhängigkeit wird am 27. Februar gefeiert.",
+      "Lateinamerika hat eine reiche Geschichte: Hochkulturen wie Maya, Azteken und Inka, die Kolonialzeit und die Unabhängigkeitskriege im 19. Jahrhundert. Viele Altstädte aus der Kolonialzeit sind Weltkulturerbe, etwa in Cartagena, Quito, Cusco oder Santo Domingo. Musik und Tanz wie Tango, Mariachi, Merengue oder Bachata stehen auf der UNESCO-Liste des immateriellen Kulturerbes.",
       [Lek(1, "In der Zona Colonial", "g25", """
             Guía | Bienvenidos a la Zona Colonial. Santo Domingo fue fundada en 1496. | Willkommen in der Zona Colonial. Santo Domingo wurde 1496 gegründet.
             Daniel | ¿Es la ciudad europea más antigua de América? | Ist es die älteste europäische Stadt Amerikas?

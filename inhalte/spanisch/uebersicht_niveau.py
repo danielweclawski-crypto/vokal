@@ -14,7 +14,7 @@ o = [f"# Kursübersicht: Spanisch {niv.upper()}", "",
      f"{len(kap)} Kapitel · {sum(len(c['lektionen']) for c in kap)} Lektionen · {nw} Wörter und Wendungen · "
      f"{len(gr)} Grammatikthemen · {sum(len(g['uebungen']) for g in gr)} Grammatikübungen · "
      f"{sum(len(c.get('abschlusstest', [])) for c in kap)} Abschlussfragen", "",
-     "Lateinamerikanisches Standardspanisch. Regionale Varianten stehen nur als Hinweis in den Notizen, Dialekte bleiben Zusatzpakete.", "",
+     "Lateinamerikanisches Standardspanisch. Regionale Varianten stehen nur als Hinweis in den Notizen.", "",
      f"Quelltext: `inhalte/spanisch/{niv}/` (teil1.py fügt die Dateien zusammen, `baue_kurs.py` liest sie ein).", ""]
 for c in kap:
     o += [f"## {c['titel']}", "", c["beschreibung"], "", f"> {c['kultur']}", ""]

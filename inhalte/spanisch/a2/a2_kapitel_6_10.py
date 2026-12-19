@@ -46,7 +46,7 @@ KAPITEL = [
        B("Meine Schwester ist älter als ich.", ["Mi", "hermana", "es", "mayor", "que", "yo."], "mayor que.")]),
 
     K(7, "Natur und Ausflüge", "Von Ausflügen erzählen, über das Wetter sprechen, Regeln im Nationalpark verstehen.",
-      "Die Dominikanische Republik hat Berge bis über 3.000 Meter, Wasserfälle, Höhlen mit Zeichnungen der Taínos und viele geschützte Gebiete. In Nationalparks zahlt man meist Eintritt, oft ist ein lokaler Führer vorgeschrieben. Von Januar bis März kommen Buckelwale zur Paarung in die Bucht von Samaná. Zwischen Juni und November ist Hurrikansaison: Wettervorhersagen ernst nehmen.",
+      "Lateinamerika hat Hochgebirge (die Anden mit Gipfeln über 6.000 Metern), Regenwald, Wüsten, Vulkane, Wasserfälle und viele geschützte Gebiete. In Nationalparks zahlt man meist Eintritt, oft ist ein lokaler Führer vorgeschrieben. Buckelwale ziehen je nach Küste zu anderen Zeiten vorbei, am Pazifik etwa Juli bis Oktober, in der Karibik etwa Januar bis März. In der Karibik und am Golf von Mexiko ist zwischen Juni und November Hurrikansaison: Wettervorhersagen ernst nehmen.",
       [Lek(1, "Der Ausflug in die Berge", "g19", """
             Luis | ¿Qué tal la excursión a Jarabacoa? | Wie war der Ausflug nach Jarabacoa?
             Daniel | ¡Increíble! El guía vino al hotel a las seis y fuimos en jeep. | Unglaublich! Der Führer kam um sechs ins Hotel und wir sind mit dem Jeep gefahren.

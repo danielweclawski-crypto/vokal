@@ -168,7 +168,7 @@ Grundlage: [recherche-ideen.md](recherche-ideen.md). Übernommen:
 - Kurze Hörgeschichten nur aus bekannten Wörtern.
 - Ziel-Erinnerungsquote einstellbar (85 bis 95 %), Lernzeit auch pro Woche statt pro Tag.
 
-## 14. Standardspanisch und Zusatzpakete (entschieden 2026-12-04)
+## 14. Standardspanisch und Zusatzpakete (entschieden 2026-12-04, Zusatzpakete am 2026-12-19 entfallen, siehe unten)
 
 Daniels Vorgabe: Vokal lehrt nur Standardspanisch. Dialekte gibt es nur, wenn er sie selbst einschaltet.
 
@@ -292,7 +292,7 @@ Daniels Rückmeldung: Die eigene Aussprache selbst zu bewerten ist für einen An
 - Suche nach Infinitiv, deutschem Wort oder gebeugter Form, auch ohne Akzente („fui“ → ir, ser, irse; „levanto“ → levantarse). Die Bibliothekssuche zeigt Verbtreffer als eigene Gruppe.
 - Daten in inhalte/spanisch/verben.py: Regeln plus ausdrückliche Ausnahmen, beim Bau erzeugt und von Hand durchgesehen. Reine Nachschlagehilfe, keine Abfrage, kein Einfluss auf FSRS.
 
-## 39. Reise-Rollenspiele Dominikanische Republik (2026-12-05, von Daniel freigegeben)
+## 39. Reise-Rollenspiele (2026-12-05 freigegeben; seit 2026-12-19 fester Teil des Kurses, siehe Abschnitt »Zusatzpakete entfallen«)
 - Optionales Zusatzpaket, standardmäßig aus: Einstellungen › Zusatzpakete › „Reise-Rollenspiele Dominikanische Republik“. Eingeschaltet erscheint es in der Bibliothek. Lektionen, Wiederholungen und FSRS bleiben unberührt.
 - Acht Gespräche in Standardspanisch: Taxi (Flughafen, Stadt), Restaurant (bestellen, Allergie und bezahlen), Hotel (Check-in, Problem im Zimmer), Apotheke (Sonnenbrand, Magen). Inhalte in inhalte/spanisch/rollenspiele_do.py.
 - Ablauf: Einführung mit nützlichen Sätzen und einem Kasten „Vor Ort hörst du vielleicht“ (umgangssprachliche Formen nur zum Verstehen). Die App spricht die andere Person, Deutsch auf Wunsch. Du wählst aus drei echten Sätzen; unpassende werden ruhig erklärt (gelb, nicht rot), dann wählst du nochmal. Die passende Antwort kannst du laut sagen und per Diktat Wort für Wort prüfen. Am Ende stehen deine Sätze zum Anhören. Keine Punkte; gespeichert wird nur, dass und wann eine Szene gespielt wurde.
@@ -432,3 +432,14 @@ Details und Begründung: konzept/aufbau-klarer.md.
 - „Zurück“ auf Unterseiten führt dorthin, woher man kam, samt Scrollstelle.
 - Sitzungskopf zeigt leise den Abschnitt (Wiederholen, Neu, Zum Schluss), wenn eine Sitzung mehrere hat.
 - Gespeicherter Fortschritt unverändert, nur die Darstellung ist neu.
+
+## Zusatzpakete entfallen (2026-12-19, Daniels Entscheidung)
+- Es gibt keine Zusatzpakete mehr: Paket »Dominikanisch« (dialekt_do.py) gelöscht, Karte »Zusatzpakete« in den Einstellungen und der ganze Code dazu (E(), Zusatzlektionen, Dialekt-Marken) entfernt. Kein Ersatz durch neue Schalter.
+- Die Reise-Rollenspiele waren schon Standardspanisch und stehen jetzt immer in der Bibliothek (inhalte/spanisch/rollenspiele.py, »Reise-Rollenspiele«). Orte neutral (Flughafen, Zentrum, Altstadt), »Vor Ort hörst du vielleicht« lateinamerikaweit formuliert.
+- Nichts ist mehr auf die Dominikanische Republik beschränkt: A1-Beispiele, Dialoge, Geschichte »En el avión« (jetzt Lima) und die Kulturtexte A1–C2 sind lateinamerikaweit; die DR bleibt eines von vielen Ländern in Beispielen.
+- Alte Stände und Sicherungen laden weiter: altePaketeEntfernen() löscht beim Laden und beim Import die Einstellungen dialekte/rollenspiele und Lernstand mit IDs do-…; gespielte Rollenspiele bleiben gespeichert.
+
+## Tägliche Erinnerung mit einem Knopf (2026-12-19)
+- Einstellungen › Tägliche Erinnerung: Uhrzeit wählen, »Erinnerung einrichten« öffnet das Kalender-Abo (webcal://…/erinnerung/HHMM.ics). Darunter genau ein Satz, was im Kalender zu tun ist; nach dem Einrichten »Eingerichtet für … Uhr«. Bei geänderter Uhrzeit nennt Vokal das alte Abo beim Namen (»Vokal 19:00«), der Kalendername enthält deshalb die Uhrzeit.
+- Unvermeidbar: iOS schaltet bei Abos »Alarme entfernen« standardmäßig ein; das muss man einmal ausschalten.
+- Kurzbefehle geprüft und verworfen: Persönliche Automationen lassen sich nicht teilen oder importieren, ein importierter Kurzbefehl bräuchte danach trotzdem 6–8 Schritte in der Kurzbefehle-App, und importierbare .shortcut-Dateien müssen auf einem Mac signiert werden.

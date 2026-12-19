@@ -1,8 +1,8 @@
 # Kursübersicht: Spanisch C2
 
-10 Kapitel · 30 Lektionen · 300 Wörter und Wendungen · 30 Grammatikthemen · 240 Grammatikübungen · 80 Abschlussfragen
+10 Kapitel · 30 Lektionen · 308 Wörter und Wendungen · 30 Grammatikthemen · 240 Grammatikübungen · 80 Abschlussfragen
 
-Lateinamerikanisches Standardspanisch. Regionale Varianten stehen nur als Hinweis in den Notizen, Dialekte bleiben Zusatzpakete.
+Lateinamerikanisches Standardspanisch. Regionale Varianten stehen nur als Hinweis in den Notizen.
 
 Quelltext: `inhalte/spanisch/c2/` (teil1.py fügt die Dateien zusammen, `baue_kurs.py` liest sie ein).
 
@@ -10,7 +10,7 @@ Quelltext: `inhalte/spanisch/c2/` (teil1.py fügt die Dateien zusammen, `baue_ku
 
 Andeutungen verstehen, Unangenehmes schonend sagen, sehr höflich bitten.
 
-> In der Dominikanischen Republik sagt man selten direkt Nein. »Vamos a ver«, »Si Dios quiere« oder »Déjame ver« bedeuten oft: eher nicht. Kritik wird verpackt, Konflikte werden mit Humor entschärft. Wer zu direkt ist, gilt schnell als unhöflich – wer zwischen den Zeilen liest, versteht viel mehr.
+> In vielen Ländern Lateinamerikas sagt man selten direkt Nein. »Vamos a ver«, »Si Dios quiere« oder »Déjame ver« bedeuten oft: eher nicht. Kritik wird verpackt, Konflikte werden mit Humor entschärft. Wer zu direkt ist, gilt schnell als unhöflich, wer zwischen den Zeilen liest, versteht viel mehr.
 
 ### Was nicht gesagt wird · Grammatik: Verneinte Gründe und leere Mengen: no porque sea, no hay quien
 
@@ -34,7 +34,7 @@ Andeutungen verstehen, Unangenehmes schonend sagen, sehr höflich bitten.
 
 ### Was ist ein gutes Leben? · Grammatik: Neutral über Ideen sprechen: ello, aquello, lo de
 
-*la ética* (die Ethik), *la virtud* (die Tugend), *la dicha* (das Glück (gehoben)), *ello* (es / dies (neutral, gehoben)), *aquello* (jenes), *lo de* (die Sache mit), *el sentido de la vida* (der Sinn des Lebens), *la plenitud* (die Erfüllung / die Fülle), *efímero* (vergänglich), *trascender* (überschreiten / bekannt werden)
+*la ética* (die Ethik), *la virtud* (die Tugend), *la dicha* (das Glück (gehoben)), *ello* (es / dies (neutral, gehoben)), *aquello* (jenes), *lo de* (die Sache mit), *el sentido de la vida* (der Sinn des Lebens), *la plenitud* (die Erfüllung / die Fülle), *efímero* (vergänglich), *trascender* (überschreiten / bekannt werden), *el evento* (die Veranstaltung), *el visado* (das Visum)
 
 ### Verpasste Chancen · Grammatik: Hätte, wäre – ohne si: de haberlo sabido, ¡haberlo dicho!
 
@@ -50,11 +50,11 @@ Andeutungen verstehen, Unangenehmes schonend sagen, sehr höflich bitten.
 
 Reden analysieren, gehobene Konnektoren nutzen, Verschleierung durchschauen.
 
-> Die Dominikanische Republik wählt alle vier Jahre Präsident und Parlament am selben Tag im Mai. Wahlkämpfe sind laut: Lautsprecherwagen, Fahnen in Parteifarben, Merengue-Wahlsongs. Der Wahlspruch des Landes, »Dios, Patria y Libertad«, steht auf Wappen und Flagge.
+> Wahlkämpfe in Lateinamerika sind oft laut: Lautsprecherwagen, Fahnen in Parteifarben, eigene Wahlkampflieder. In vielen Ländern herrscht Wahlpflicht, etwa in Argentinien, Brasilien oder Peru. Politische Reden greifen gern auf große Worte und Symbole zurück, Wahlsprüche und Nationalhelden inklusive.
 
 ### Die Rede · Grammatik: Rhetorische Mittel: Anapher, Antithese, Dreierfigur
 
-*el discurso* (die Rede), *el orador* (der Redner), *la elocuencia* (die Redegewandtheit), *la retórica* (die Rhetorik), *la pregunta retórica* (die rhetorische Frage), *apelar a* (appellieren an), *la ovación* (die Ovation / der Beifall), *enardecer* (anheizen / begeistern), *el lema* (das Motto / der Wahlspruch), *la tribuna* (die Rednertribüne)
+*el discurso* (die Rede), *el orador* (der Redner), *la elocuencia* (die Redegewandtheit), *la retórica* (die Rhetorik), *la pregunta retórica* (die rhetorische Frage), *apelar a* (appellieren an), *la ovación* (die Ovation / der Beifall), *enardecer* (anheizen / begeistern), *el lema* (das Motto / der Wahlspruch), *la tribuna* (die Rednertribüne), *la caridad* (die Barmherzigkeit / die Almosen)
 
 ### Die Analyse · Grammatik: Konnektoren der Feinarbeit: por ende, a saber, huelga decir
 
@@ -70,11 +70,11 @@ Reden analysieren, gehobene Konnektoren nutzen, Verschleierung durchschauen.
 
 Historische Ereignisse erzählen, Erinnerungen weitergeben, Vorausblicke formulieren.
 
-> Die Dominikanische Republik feiert zwei Unabhängigkeiten: am 27. Februar 1844 von Haiti und am 16. August 1863 den Beginn des Restaurationskriegs gegen die erneute spanische Herrschaft. Die Diktatur Rafael Trujillos (1930–1961) prägt bis heute das Gedächtnis vieler Familien. Ältere Menschen erzählen gern von »aquellos tiempos«.
+> Die meisten Länder Lateinamerikas wurden zwischen 1810 und 1825 unabhängig, Kuba erst 1898. Diktaturen im 20. Jahrhundert, etwa in Chile, Argentinien oder der Dominikanischen Republik, prägen bis heute das Gedächtnis vieler Familien. Ältere Menschen erzählen gern von »aquellos tiempos«.
 
 ### Der Restaurationskrieg · Grammatik: Kaum geschehen: terminada la guerra, dicho esto
 
-*la Restauración* (die Restauration (Unabhängigkeitskrieg 1863–1865)), *la anexión* (die Annexion), *la soberanía* (die Souveränität), *el prócer* (der Nationalheld / Gründervater), *sublevarse* (sich erheben / aufständisch werden), *una vez firmado* (sobald unterzeichnet), *dicho esto* (nachdem das gesagt ist), *la contienda* (der Kampf / die Auseinandersetzung), *el yugo* (das Joch), *la gesta* (die Heldentat)
+*la Restauración* (die Restauration (Unabhängigkeitskrieg 1863–1865)), *la anexión* (die Annexion), *la soberanía* (die Souveränität), *el prócer* (der Nationalheld / Gründervater), *sublevarse* (sich erheben / aufständisch werden), *una vez firmado* (sobald unterzeichnet), *dicho esto* (nachdem das gesagt ist), *la contienda* (der Kampf / die Auseinandersetzung), *el yugo* (das Joch), *la gesta* (die Heldentat), *la sesión* (die Sitzung)
 
 ### Die Erzählungen der Großmutter · Grammatik: Feine Periphrasen: venía diciendo, tengo leídos, lo dio por perdido
 
@@ -90,7 +90,7 @@ Historische Ereignisse erzählen, Erinnerungen weitergeben, Vorausblicke formuli
 
 Kunstwerke beschreiben, Filme besprechen, Konzerte bewerten.
 
-> Die Zona Colonial von Santo Domingo hat zahlreiche Galerien, das Museo de Arte Moderno liegt an der Plaza de la Cultura. Dominikanische Malerei verbindet europäische, afrikanische und indigene Einflüsse, oft in kräftigen Farben. Das Filmschaffen ist seit einem Filmförderungsgesetz von 2010 stark gewachsen.
+> Lateinamerikanische Kunst verbindet europäische, afrikanische und indigene Einflüsse, oft in kräftigen Farben: von den mexikanischen Wandmalern (Diego Rivera) über Frida Kahlo bis zu Fernando Botero (Kolumbien). Große Städte wie Mexiko-Stadt, Buenos Aires oder Bogotá haben eine lebendige Galerie- und Filmszene.
 
 ### In der Galerie · Grammatik: Fein steigern: de lo más, sumamente, a cual más
 
@@ -110,7 +110,7 @@ Kunstwerke beschreiben, Filme besprechen, Konzerte bewerten.
 
 Mit Fachärzten sprechen, Krankenhausalltag verstehen, über Vorsorge reden.
 
-> Das Gesundheitswesen der Dominikanischen Republik ist zweigeteilt: öffentliche Krankenhäuser sind günstig, aber oft überlastet; private Kliniken sind teuer und gut ausgestattet. Viele Menschen haben eine Krankenversicherung über die Arbeit (ARS). In Apotheken bekommt man vieles ohne Rezept, was in Deutschland verschreibungspflichtig ist – Vorsicht ist trotzdem geboten.
+> Das Gesundheitswesen ist in vielen Ländern zweigeteilt: öffentliche Krankenhäuser sind günstig, aber oft überlastet; private Kliniken sind teuer und gut ausgestattet. In Apotheken bekommt man vieles ohne Rezept, was in Deutschland verschreibungspflichtig ist, Vorsicht ist trotzdem geboten. Eine Reisekrankenversicherung ist sinnvoll.
 
 ### Beim Facharzt · Grammatik: Fachwörter entschlüsseln: griechische und lateinische Bausteine
 
@@ -170,7 +170,7 @@ Wortspiele verstehen, Endungen deuten, Sprichwörter passend einsetzen.
 
 Studien lesen, Quellen wiedergeben, längere Texte klar gliedern.
 
-> Die älteste Universität Amerikas ist nach eigener Darstellung die Universidad Autónoma de Santo Domingo, gegründet 1538 (der Anspruch ist historisch umstritten). Heute gibt es im Land zahlreiche Universitäten. Wissenschaftliche Arbeiten auf Spanisch folgen ähnlichen Regeln wie im Deutschen; zitiert wird meist nach APA.
+> Zu den ältesten Universitäten Amerikas gehören die Universidad Nacional Mayor de San Marcos in Lima (1551) und die Universidad Autónoma de Santo Domingo (1538, der Anspruch ist historisch umstritten). Wissenschaftliche Arbeiten auf Spanisch folgen ähnlichen Regeln wie im Deutschen; zitiert wird meist nach APA.
 
 ### Die Studie · Grammatik: Wissenschaftlich schreiben: cabe señalar, se observa, parece indicar
 
@@ -194,7 +194,7 @@ Studien lesen, Quellen wiedergeben, längere Texte klar gliedern.
 
 ### Lehnwörter · Grammatik: Lehnwörter: Genus, Mehrzahl und spanische Alternativen
 
-*el anglicismo* (der Anglizismus), *el préstamo lingüístico* (das Lehnwort), *el extranjerismo* (das Fremdwort), *el mitin* (die Kundgebung), *el espanglish* (das Spanglish), *castellanizar* (ins Spanische übertragen), *el calco* (die Lehnübersetzung), *la cursiva* (die Kursivschrift), *el taíno* (das Taíno (Sprache)), *el náhuatl* (das Nahuatl)
+*el anglicismo* (der Anglizismus), *el préstamo lingüístico* (das Lehnwort), *el extranjerismo* (das Fremdwort), *el mitin* (die Kundgebung), *el espanglish* (das Spanglish), *castellanizar* (ins Spanische übertragen), *el calco* (die Lehnübersetzung), *la cursiva* (die Kursivschrift), *el taíno* (das Taíno (Sprache)), *el náhuatl* (das Nahuatl), *el producto* (das Produkt), *el récord* (der Rekord), *europeo / europea* (europäisch), *mundial* (weltweit / Welt-)
 
 ### Normen und Wandel · Grammatik: Normen und Wandel: Rechtschreibreform, Berufsbezeichnungen, inklusive Sprache
 

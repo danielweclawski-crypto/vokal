@@ -1,8 +1,8 @@
 # Kursübersicht: Spanisch B1
 
-10 Kapitel · 30 Lektionen · 396 Wörter und Wendungen · 30 Grammatikthemen · 254 Grammatikübungen · 80 Abschlussfragen
+10 Kapitel · 30 Lektionen · 399 Wörter und Wendungen · 30 Grammatikthemen · 254 Grammatikübungen · 80 Abschlussfragen
 
-Lateinamerikanisches Standardspanisch. Regionale Varianten stehen nur als Hinweis in den Notizen, Dialekte bleiben Zusatzpakete.
+Lateinamerikanisches Standardspanisch. Regionale Varianten stehen nur als Hinweis in den Notizen.
 
 Quelltext: `inhalte/spanisch/b1/` (teil1.py fügt die Dateien zusammen, `baue_kurs.py` liest sie ein).
 
@@ -14,11 +14,11 @@ Von der Kindheit erzählen, Früher und Heute vergleichen, eine Geschichte erzä
 
 ### Als ich ein Kind war · Grammatik: Das imperfecto: Formen
 
-*la infancia* (die Kindheit), *de niño / de niña* (als Kind), *el niño / la niña* (das Kind / der Junge / das Mädchen), *jugar* (spielen), *el juguete* (das Spielzeug), *la bicicleta* (das Fahrrad), *el abuelo / la abuela* (der Großvater / die Großmutter), *la escuela* (die Schule), *crecer* (aufwachsen / wachsen), *el campo* (das Land (nicht Stadt) / das Feld), *travieso / traviesa* (frech / unartig (Kind)), *contar* (erzählen / zählen), *la historia* (die Geschichte), *mudarse* (umziehen)
+*la infancia* (die Kindheit), *de niño / de niña* (als Kind), *el niño / la niña* (das Kind / der Junge / das Mädchen), *jugar* (spielen), *el juguete* (das Spielzeug), *la bicicleta* (das Fahrrad), *el abuelo / la abuela* (der Großvater / die Großmutter), *la escuela* (die Schule), *crecer* (aufwachsen / wachsen), *el campo* (das Land (nicht Stadt) / das Feld), *travieso / traviesa* (frech / unartig (Kind)), *contar* (erzählen / zählen), *la historia* (die Geschichte), *mudarse* (umziehen), *la televisión* (das Fernsehen / der Fernseher)
 
 ### Früher war alles anders · Grammatik: Wie es früher war: das imperfecto für Gewohnheiten
 
-*antes* (früher / vorher), *en aquella época* (damals / zu jener Zeit), *hoy en día* (heutzutage), *ya no* (nicht mehr), *la costumbre* (die Gewohnheit / der Brauch), *acostumbrarse a* (sich gewöhnen an), *la carta* (der Brief), *la televisión* (das Fernsehen / der Fernseher), *la radio* (das Radio), *escuchar* ((zu)hören), *la tecnología* (die Technik / die Technologie), *la generación* (die Generation), *el pasado* (die Vergangenheit), *el futuro* (die Zukunft)
+*antes* (früher / vorher), *en aquella época* (damals / zu jener Zeit), *hoy en día* (heutzutage), *ya no* (nicht mehr), *la costumbre* (die Gewohnheit / der Brauch), *acostumbrarse a* (sich gewöhnen an), *la carta* (der Brief), *la radio* (das Radio), *escuchar* ((zu)hören), *la tecnología* (die Technik / die Technologie), *la generación* (die Generation), *el pasado* (die Vergangenheit), *el futuro* (die Zukunft)
 
 ### Die Nacht des Stromausfalls · Grammatik: imperfecto oder indefinido?
 
@@ -30,7 +30,7 @@ Von der Kindheit erzählen, Früher und Heute vergleichen, eine Geschichte erzä
 
 Pannen auf der Reise erzählen, Nachrichten verstehen, über Dauer sprechen.
 
-> Die großen Tageszeitungen der Dominikanischen Republik und Lateinamerikas erscheinen online. Nachrichten hört man auch im Radio, im Laden an der Ecke oder im Taxi. Bei Hurrikanwarnungen informiert die Zivilschutzbehörde (»Defensa Civil«) über Radio und soziale Netzwerke. Für deine Reise wichtig: Fluggesellschaften müssen bei Annullierungen Hilfe leisten, frag am Schalter nach Hotel und Verpflegung.
+> Die großen Tageszeitungen Lateinamerikas erscheinen online, Nachrichten hört man auch im Radio, im Laden an der Ecke oder im Taxi. Bei Unwetter- oder Erdbebenwarnungen informiert der Zivilschutz (je nach Land »Defensa Civil« oder »Protección Civil«) über Radio und soziale Netzwerke. Für deine Reise wichtig: Fluggesellschaften müssen bei Annullierungen Hilfe leisten, frag am Schalter nach Hotel und Verpflegung.
 
 ### Den Flug verpasst · Grammatik: Vorvergangenheit: había llegado
 
@@ -38,7 +38,7 @@ Pannen auf der Reise erzählen, Nachrichten verstehen, über Dauer sprechen.
 
 ### Was in der Zeitung steht · Grammatik: Das Passiv: fue construido, se anunció
 
-*la noticia* (die Nachricht / die Neuigkeit), *el periódico* (die Zeitung), *el gobierno* (die Regierung), *anunciar* (ankündigen / bekanntgeben), *construir* (bauen), *el puente* (die Brücke), *la carretera* (die Landstraße), *destruir* (zerstören), *el daño* (der Schaden), *el habitante* (der Einwohner), *la elección* (die Wahl), *el presidente / la presidenta* (der Präsident / die Präsidentin), *elegir* (wählen / auswählen), *según* (laut / gemäß), *el artículo* (der Artikel)
+*la noticia* (die Nachricht / die Neuigkeit), *el periódico* (die Zeitung), *el gobierno* (die Regierung), *anunciar* (ankündigen / bekanntgeben), *construir* (bauen), *el puente* (die Brücke), *la carretera* (die Landstraße), *destruir* (zerstören), *el daño* (der Schaden), *el habitante* (der Einwohner), *la elección* (die Wahl), *el presidente / la presidenta* (der Präsident / die Präsidentin), *elegir* (wählen / auswählen), *según* (laut / gemäß), *el artículo* (der Artikel), *el terremoto* (das Erdbeben), *la oposición* (die Opposition)
 
 ### Wie lange schon? · Grammatik: Wie lange schon? desde, hace, llevar
 
@@ -74,7 +74,7 @@ Gefühle ausdrücken, Veränderungen beschreiben, über Beziehungen sprechen.
 
 ### Wie fühlst du dich? · Grammatik: Gefühle: me alegra que, siento que
 
-*alegrarse* (sich freuen), *sentir* (bedauern / fühlen), *tener miedo* (Angst haben), *preocuparse* (sich Sorgen machen), *preocupado / preocupada* (besorgt), *sorprender* (überraschen), *dar pena* (leidtun / traurig machen), *dar igual* (egal sein), *el sentimiento* (das Gefühl), *orgulloso / orgullosa* (stolz), *celoso / celosa* (eifersüchtig), *la vergüenza* (die Scham / die Verlegenheit), *enfadarse* (sich ärgern / wütend werden)
+*alegrarse* (sich freuen), *sentir* (bedauern / fühlen), *tener miedo* (Angst haben), *preocuparse* (sich Sorgen machen), *preocupado / preocupada* (besorgt), *sorprender* (überraschen), *dar pena* (leidtun / traurig machen), *dar igual* (egal sein), *el sentimiento* (das Gefühl), *orgulloso / orgullosa* (stolz), *celoso / celosa* (eifersüchtig), *la vergüenza* (die Scham / die Verlegenheit), *enojarse* (sich ärgern / wütend werden)
 
 ### Menschen ändern sich · Grammatik: Werden: ponerse, volverse, hacerse, quedarse
 
@@ -114,11 +114,11 @@ Beim Arzt verstehen, was zu tun ist, über gesunde Gewohnheiten und Stress sprec
 
 ### Beim Arzt · Grammatik: Es ist wichtig, dass …: unpersönliche Ausdrücke
 
-*la consulta* (die Sprechstunde / die Praxis), *el síntoma* (das Symptom), *el análisis de sangre* (die Blutuntersuchung), *la sangre* (das Blut), *la presión* (der Blutdruck / der Druck), *el antibiótico* (das Antibiotikum), *la infección* (die Infektion / die Entzündung), *el dengue* (das Denguefieber), *la inyección* (die Spritze), *hace falta* (es ist nötig / man braucht), *es necesario* (es ist notwendig), *es mejor* (es ist besser), *respirar* (atmen), *el seguro médico* (die Krankenversicherung)
+*la consulta* (die Sprechstunde / die Praxis), *el síntoma* (das Symptom), *el análisis de sangre* (die Blutuntersuchung), *la sangre* (das Blut), *la presión* (der Blutdruck / der Druck), *el antibiótico* (das Antibiotikum), *la infección* (die Infektion / die Entzündung), *el dengue* (das Denguefieber), *la inyección* (die Spritze), *hace falta* (es ist nötig / man braucht), *es necesario* (es ist notwendig), *es mejor* (es ist besser), *respirar* (atmen), *el seguro médico* (die Krankenversicherung), *la grasa* (das Fett)
 
 ### Gesund leben · Grammatik: Befehle mit Pronomen: tómatelo, no lo hagas
 
-*la salud mental* (die seelische Gesundheit), *la dieta* (die Ernährung / die Diät), *sano / sana* (gesund), *la grasa* (das Fett), *el azúcar moreno* (der braune Zucker), *dejar* (lassen / verlassen / aufgeben), *el ejercicio* (die Bewegung / die Übung), *estirarse* (sich dehnen / sich strecken), *hidratarse* (genug trinken), *perder peso* (abnehmen), *subir de peso* (zunehmen), *el hábito* (die Gewohnheit), *fumar* (rauchen), *el alcohol* (der Alkohol), *el medicamento* (das Medikament)
+*la salud mental* (die seelische Gesundheit), *la dieta* (die Ernährung / die Diät), *sano / sana* (gesund), *el azúcar moreno* (der braune Zucker), *dejar* (lassen / verlassen / aufgeben), *el ejercicio* (die Bewegung / die Übung), *estirarse* (sich dehnen / sich strecken), *hidratarse* (genug trinken), *perder peso* (abnehmen), *subir de peso* (zunehmen), *el hábito* (die Gewohnheit), *fumar* (rauchen), *el alcohol* (der Alkohol), *el medicamento* (das Medikament)
 
 ### Stress und Entspannung · Grammatik: Adverbien auf -mente
 
@@ -150,11 +150,11 @@ Sich bewerben, im Team arbeiten, Termine und Fahrpläne verstehen.
 
 Über Tourismus und Umwelt diskutieren, abwägen, das Land und seine Kultur beschreiben.
 
-> Die Dominikanische Republik teilt die Insel Hispaniola mit Haiti. Die Kultur mischt taínische, spanische und afrikanische Einflüsse, hörbar in Merengue und Bachata. Am 27. Februar wird die Unabhängigkeit (1844) gefeiert, im Februar ist auch Karneval mit bunten Masken. Tourismus bringt Arbeit, aber auch Probleme: Korallenriffe und Mangroven stehen unter Druck, in Küstenorten steigen Mieten.
+> Lateinamerikas Kulturen mischen indigene, spanische und afrikanische Einflüsse, hörbar in Musik wie Cumbia, Salsa, Merengue oder Huayno. Fast jedes Land feiert im Jahr mehrere große Feste: Karneval, Día de Muertos in Mexiko, Inti Raymi in Peru. Tourismus bringt Arbeit, aber auch Probleme: Korallenriffe, Mangroven und Regenwald stehen unter Druck, in beliebten Orten steigen die Mieten.
 
 ### Tourismus und Umwelt · Grammatik: Zweifel und Vermutung: no creo que, quizás
 
-*el medio ambiente* (die Umwelt), *el turismo* (der Tourismus), *dudar* (zweifeln), *es posible* (es ist möglich), *a lo mejor* (vielleicht), *tal vez* (vielleicht), *el plástico* (das Plastik), *contaminar* (verschmutzen), *la contaminación* (die Verschmutzung), *reciclar* (recyceln), *el clima* (das Klima), *el cambio climático* (der Klimawandel), *afectar* (betreffen / beeinträchtigen), *la sequía* (die Dürre), *el coral* (die Koralle)
+*el medio ambiente* (die Umwelt), *el turismo* (der Tourismus), *dudar* (zweifeln), *es posible* (es ist möglich), *a lo mejor* (vielleicht), *tal vez* (vielleicht), *el plástico* (das Plastik), *contaminar* (verschmutzen), *la contaminación* (die Verschmutzung), *reciclar* (recyceln), *el clima* (das Klima), *el cambio climático* (der Klimawandel), *afectar* (betreffen / beeinträchtigen), *la sequía* (die Dürre), *el coral* (die Koralle), *el sitio* (der Platz / die Stelle)
 
 ### Pro und Contra · Grammatik: Argumentieren: aunque, por lo tanto, en cambio
 
@@ -178,7 +178,7 @@ Nachrichten weitergeben, bei Behörden fragen, eine Wohnung suchen.
 
 ### Bei der Behörde · Grammatik: Indirekte Fragen: no sé dónde, me preguntó si
 
-*preguntar si* (fragen, ob), *saber* (wissen / können (gelernt)), *averiguar* (herausfinden), *el formulario* (das Formular), *rellenar* (ausfüllen), *la oficina de migración* (die Einwanderungsbehörde), *la ventanilla de información* (der Informationsschalter), *la fotocopia* (die Kopie), *el sello* (der Stempel / die Briefmarke), *válido / válida* (gültig), *vencer* (ablaufen (Frist) / besiegen), *la visa* (das Visum), *la tarjeta de turista* (die Touristenkarte)
+*preguntar si* (fragen, ob), *saber* (wissen / können (gelernt)), *averiguar* (herausfinden), *el formulario* (das Formular), *llenar* (ausfüllen / füllen), *la oficina de migración* (die Einwanderungsbehörde), *la ventanilla de información* (der Informationsschalter), *la fotocopia* (die Kopie), *el sello* (der Stempel / die Briefmarke), *válido / válida* (gültig), *vencer* (ablaufen (Frist) / besiegen), *la visa* (das Visum), *la tarjeta de turista* (die Touristenkarte)
 
 ### Eine Wohnung suchen · Grammatik: Relativsätze mit Präposition
 

@@ -41,7 +41,7 @@ Es kommen **keine neuen Schalter** dazu. Es wird umgeordnet, zusammengelegt und 
 - Standortbestimmung bleibt als Angebot, aber nur hier und im Kurs.
 
 ### 2.5 Einstellungen sortiert
-- Gruppen in dieser Reihenfolge: **Lernen** (Lernzeit, Reise, Erinnerung), **Sprache und Stimme** (Stimme, Langsam, Diktat-Test, Zusatzpakete), **Daten** (Sicherung, Neu anfangen).
+- Gruppen in dieser Reihenfolge: **Lernen** (Lernzeit, Reise, Erinnerung), **Sprache und Stimme** (Stimme, Langsam, Diktat-Test; Zusatzpakete seit 2026-12-19 entfallen), **Daten** (Sicherung, Neu anfangen).
 - Erreichbar über ein Zahnrad oben rechts auf Heute und Rückblick. Die Tableiste hat weiter vier Einträge: **Heute · Kurs · Bibliothek · Rückblick**.
 
 ### 2.6 Sitzung und Übergänge

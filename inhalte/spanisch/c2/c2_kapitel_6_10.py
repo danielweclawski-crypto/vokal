@@ -3,7 +3,7 @@ from niveau_hilfen import K, Lek, L, A, U, B
 
 KAPITEL = [
     K(6, "Gesundheit und Fachsprache", "Mit Fachärzten sprechen, Krankenhausalltag verstehen, über Vorsorge reden.",
-      "Das Gesundheitswesen der Dominikanischen Republik ist zweigeteilt: öffentliche Krankenhäuser sind günstig, aber oft überlastet; private Kliniken sind teuer und gut ausgestattet. Viele Menschen haben eine Krankenversicherung über die Arbeit (ARS). In Apotheken bekommt man vieles ohne Rezept, was in Deutschland verschreibungspflichtig ist – Vorsicht ist trotzdem geboten.",
+      "Das Gesundheitswesen ist in vielen Ländern zweigeteilt: öffentliche Krankenhäuser sind günstig, aber oft überlastet; private Kliniken sind teuer und gut ausgestattet. In Apotheken bekommt man vieles ohne Rezept, was in Deutschland verschreibungspflichtig ist, Vorsicht ist trotzdem geboten. Eine Reisekrankenversicherung ist sinnvoll.",
       [Lek(1, "Beim Facharzt", "g16", """
             Doctora | Según sus análisis, padece usted hipertensión leve. | Laut Ihren Werten leiden Sie an leichtem Bluthochdruck.
             Daniel | ¿Es algo crónico? | Ist das etwas Chronisches?
@@ -134,7 +134,7 @@ KAPITEL = [
        B("Besser spät als nie.", ["Más", "vale", "tarde", "que", "nunca."], "Sprichwort.")]),
 
     K(9, "Wissenschaft und Schreiben", "Studien lesen, Quellen wiedergeben, längere Texte klar gliedern.",
-      "Die älteste Universität Amerikas ist nach eigener Darstellung die Universidad Autónoma de Santo Domingo, gegründet 1538 (der Anspruch ist historisch umstritten). Heute gibt es im Land zahlreiche Universitäten. Wissenschaftliche Arbeiten auf Spanisch folgen ähnlichen Regeln wie im Deutschen; zitiert wird meist nach APA.",
+      "Zu den ältesten Universitäten Amerikas gehören die Universidad Nacional Mayor de San Marcos in Lima (1551) und die Universidad Autónoma de Santo Domingo (1538, der Anspruch ist historisch umstritten). Wissenschaftliche Arbeiten auf Spanisch folgen ähnlichen Regeln wie im Deutschen; zitiert wird meist nach APA.",
       [Lek(1, "Die Studie", "g25", """
             Investigadora | Gracias por venir. Les presento los resultados del estudio sobre los arrecifes. | Danke fürs Kommen. Ich stelle Ihnen die Ergebnisse der Studie über die Korallenriffe vor.
             Daniel | ¿Cómo se eligió la muestra? | Wie wurde die Stichprobe ausgewählt?

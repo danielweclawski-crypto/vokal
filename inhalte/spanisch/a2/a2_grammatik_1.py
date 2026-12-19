@@ -35,7 +35,7 @@ GRAMMATIK = [
       "**ser** und **ir** haben genau dieselben Formen. Der Satz zeigt, was gemeint ist:\n- *Fui a la playa.* – Ich ging an den Strand. (ir, mit *a*)\n- *Fue increíble.* – Es war unglaublich. (ser)\n\n"
       "Diese Formen tragen **keinen Akzent**: *fui, fue, hice, hizo, tuvo*.\n\n"
       "Für Urteile über ein vergangenes Erlebnis nimmt man *fue*: *¿Qué tal el viaje? – Fue muy bonito.*",
-      [("Fuimos a Samaná en autobús.", "Wir sind mit dem Bus nach Samaná gefahren."), ("El viaje fue largo.", "Die Reise war lang."),
+      [("Fuimos a Cusco en autobús.", "Wir sind mit dem Bus nach Cusco gefahren."), ("El viaje fue largo.", "Die Reise war lang."),
        ("Estuve tres días en la capital.", "Ich war drei Tage in der Hauptstadt."), ("Tuvimos mucha suerte con el tiempo.", "Wir hatten viel Glück mit dem Wetter."),
        ("¿Qué hiciste ayer?", "Was hast du gestern gemacht?")],
       [L("Ayer ___ a la playa. (yo, ir)", "fui", "ir, yo → fui.", de="Gestern bin ich an den Strand gegangen."),
@@ -232,7 +232,7 @@ GRAMMATIK = [
       "**millón** ist ein Nomen: *un millón, dos millones*, und vor einem Nomen steht **de**: *un millón **de** pesos*. (Bei *mil* nicht: *mil pesos*.)\n\n"
       "Hunderter passen sich an weibliche Nomen an: *doscient**as** personas, quinient**as** libras*.\n\n"
       "Zusammensetzen: *2.450 = dos mil cuatrocientos cincuenta*. Das *y* steht nur zwischen Zehnern und Einern: *treinta **y** cinco*, aber *ciento cinco*.\n\n"
-      "Schreibweise: In der Karibik und Mexiko trennt man Tausender mit Komma und Dezimalen mit Punkt (RD$ 1,500.50). In Spanien und vielen Ländern Südamerikas ist es umgekehrt (1.500,50). Im Zweifel nachfragen.\n\n"
+      "Schreibweise: In Mexiko, Mittelamerika und der Karibik trennt man Tausender mit Komma und Dezimalen mit Punkt (1,500.50). In Spanien und vielen Ländern Südamerikas ist es umgekehrt (1.500,50). Im Zweifel nachfragen.\n\n"
       "Prozent: *el diez **por ciento***. Die Hälfte: *la mitad*.",
       [("El vuelo cuesta veinticinco mil pesos.", "Der Flug kostet 25.000 Pesos."), ("La ciudad tiene tres millones de habitantes.", "Die Stadt hat drei Millionen Einwohner."),
        ("Son mil quinientos pesos en total.", "Das sind insgesamt 1.500 Pesos."), ("Hay un descuento del veinte por ciento.", "Es gibt zwanzig Prozent Rabatt.")],

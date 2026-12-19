@@ -63,7 +63,7 @@ icon(180).save(ziel / "icon-180.png"); icon(512).save(ziel / "icon-512.png")
 print(f"docs/ gebaut, Version {version}, index.html {len(html)//1024} KB")
 
 # Tägliche Kalender-Erinnerung (ohne Server): je Uhrzeit eine .ics mit 7 wöchentlichen Terminen,
-# jeder Wochentag mit eigenem ruhigen spanischen Satz. Ortszeit ohne Zeitzone („floating“), Hinweis zur Startzeit.
+# jeder Wochentag mit eigenem ruhigen spanischen Satz. Kalendername mit Uhrzeit („Vokal 19:00“), damit ein altes Abo leicht zu finden ist. Ortszeit ohne Zeitzone („floating“), Hinweis zur Startzeit.
 SAETZE = [
     ("Poco a poco se va lejos.", "Schritt für Schritt kommt man weit."),
     ("Cada día aprendo algo nuevo.", "Jeden Tag lerne ich etwas Neues."),
@@ -94,5 +94,5 @@ for std in range(6, 23):
                 aus.append(b[:n].decode("utf-8")); b = b[n:]
             aus.append(b.decode("utf-8")); return "\r\n ".join(aus)
         ev = ["\r\n".join(falten(z) for z in e.split("\r\n")) for e in ev]
-        ics = "\r\n".join(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Vokal//Erinnerung//DE", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Vokal", *ev, "END:VCALENDAR"]) + "\r\n"
+        ics = "\r\n".join(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Vokal//Erinnerung//DE", "CALSCALE:GREGORIAN", f"X-WR-CALNAME:Vokal {std}:{minute:02d}", "REFRESH-INTERVAL;VALUE=DURATION:P1W", "X-PUBLISHED-TTL:P1W", *ev, "END:VCALENDAR"]) + "\r\n"
         (erinn / f"{hhmm}.ics").write_text(ics, encoding="utf-8", newline="")
