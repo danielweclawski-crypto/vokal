@@ -48,7 +48,7 @@ KAPITEL = [
        B("Sag es mir ohne Umschweife.", ["Dímelo", "sin", "rodeos."], "sin rodeos.")]),
 
     K(7, "Literatur", "Romane und Gedichte besprechen, literarische Formen erkennen, gehoben verbinden.",
-      "Die Dominikanische Republik hat bedeutende Autorinnen und Autoren: Pedro Mir (Nationaldichter), Juan Bosch (Erzähler und Präsident), Julia Álvarez (»In the Time of the Butterflies« über die Schwestern Mirabal). Die Schwestern Mirabal, die gegen die Trujillo-Diktatur kämpften, sind Nationalheldinnen; ihr Todestag, der 25. November, ist heute der internationale Tag gegen Gewalt an Frauen.",
+      "Lateinamerika hat große Erzählerinnen und Erzähler: Gabriela Mistral und Pablo Neruda (Chile, beide Nobelpreis), Juan Rulfo (Mexiko), Mario Vargas Llosa (Peru), Julia Álvarez (Dominikanische Republik und USA). Ihr Roman »In the Time of the Butterflies« erzählt von den Schwestern Mirabal; ihr Todestag, der 25. November, ist heute der internationale Tag gegen Gewalt an Frauen.",
       [Lek(1, "Ein Roman", "g19", """
             Ana | ¿Qué estás leyendo? | Was liest du gerade?
             Daniel | Una novela sobre la época de Trujillo. El relato transcurre en los años cincuenta. | Einen Roman über die Trujillo-Zeit. Die Erzählung spielt in den Fünfzigern.

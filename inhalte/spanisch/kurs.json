@@ -59,7 +59,7 @@
    "id": "k01",
    "titel": "Hallo und Vorstellen",
    "beschreibung": "Begrüßen, sich vorstellen, sagen, woher man kommt.",
-   "kultur": "Dominikaner begrüßen sich herzlich und nehmen sich Zeit dafür. Man grüßt beim Betreten eines Ladens, eines Busses oder eines Wartezimmers alle Anwesenden mit »Buenos días« oder »Buenas«. Wer ohne Gruß direkt zur Sache kommt, wirkt unhöflich.",
+   "kultur": "In Lateinamerika begrüßt man sich herzlich und nimmt sich Zeit dafür. Man grüßt beim Betreten eines Ladens, eines Busses oder eines Wartezimmers alle Anwesenden mit »Buenos días« oder »Buenas«. Wer ohne Gruß direkt zur Sache kommt, wirkt unhöflich.",
    "lektionen": [
     {
      "id": "k01l1",
@@ -239,7 +239,7 @@
    "id": "k02",
    "titel": "Ankommen",
    "beschreibung": "Flughafen, Taxi, Hotel: die ersten Stunden im Land.",
-   "kultur": "Taxis am Flughafen haben meist feste Preise, die an einer Tafel aushängen. Frag trotzdem vor dem Einsteigen: »¿Cuánto cuesta al hotel?« (Was kostet es bis zum Hotel?) Viele Preise im Tourismus werden in US-Dollar genannt, im Alltag zahlt man in Pesos (RD$). Die Klimaanlage (»el aire acondicionado«) heißt umgangssprachlich oft einfach »el aire«.",
+   "kultur": "Taxis am Flughafen haben meist feste Preise, die an einer Tafel aushängen. Frag trotzdem vor dem Einsteigen: »¿Cuánto cuesta al hotel?« (Was kostet es bis zum Hotel?) Viele Preise im Tourismus werden in US-Dollar genannt, im Alltag zahlt man in der Landeswährung (in vielen Ländern Pesos). Die Klimaanlage (»el aire acondicionado«) heißt umgangssprachlich oft einfach »el aire«.",
    "lektionen": [
     {
      "id": "k02l1",
@@ -282,8 +282,8 @@
       },
       {
        "sprecher": "Beamter",
-       "es": "Bienvenido a la República Dominicana.",
-       "de": "Willkommen in der Dominikanischen Republik."
+       "es": "Bienvenido a México.",
+       "de": "Willkommen in Mexiko."
       },
       {
        "sprecher": "Daniel",
@@ -502,8 +502,8 @@
      "dialog": [
       {
        "sprecher": "Daniel",
-       "es": "Buenas. Busco el autobús para Samaná.",
-       "de": "Hallo. Ich suche den Bus nach Samaná."
+       "es": "Buenas. Busco el autobús para el centro.",
+       "de": "Hallo. Ich suche den Bus ins Zentrum."
       },
       {
        "sprecher": "Señor",
@@ -512,8 +512,8 @@
       },
       {
        "sprecher": "Daniel",
-       "es": "¿Cuándo llega a Samaná?",
-       "de": "Wann kommt er in Samaná an?"
+       "es": "¿Cuándo llega al centro?",
+       "de": "Wann kommt er im Zentrum an?"
       },
       {
        "sprecher": "Señor",
@@ -532,7 +532,7 @@
       }
      ],
      "sprechen": [
-      "Busco el autobús para Samaná.",
+      "Busco el autobús para el centro.",
       "¿Cuándo llega?",
       "Hablo un poco de español."
      ]
@@ -600,8 +600,8 @@
   {
    "id": "k04",
    "titel": "Essen und Trinken",
-   "beschreibung": "Bestellen, dominikanisch essen, bezahlen.",
-   "kultur": "Mittags ist die Hauptmahlzeit, oft Reis, Bohnen, Fleisch und Salat. In vielen Restaurants sind 18 % Steuer und 10 % Service schon auf der Rechnung (als »ley« und »servicio« aufgeführt). Ein kleines Extra-Trinkgeld für gute Bedienung ist trotzdem üblich. Leitungswasser trinkt man nicht, man bestellt »agua de botella« (Wasser aus der Flasche).",
+   "beschreibung": "Bestellen, landestypisch essen, bezahlen.",
+   "kultur": "Mittags ist die Hauptmahlzeit, oft Reis, Bohnen, Fleisch und Salat. In vielen Restaurants stehen Steuer und Service schon auf der Rechnung (»impuesto«, »servicio« oder »propina incluida«). Ein kleines Extra-Trinkgeld für gute Bedienung ist trotzdem üblich. Leitungswasser trinkt man in den meisten Ländern nicht, man bestellt »agua de botella« (Wasser aus der Flasche).",
    "lektionen": [
     {
      "id": "k04l1",
@@ -777,7 +777,7 @@
    "id": "k05",
    "titel": "Einkaufen und Geld",
    "beschreibung": "Im Laden und auf dem Markt, Preise und Geld.",
-   "kultur": "Die kleinen Läden an der Ecke haben fast alles: Wasser, Brot, Eier, Rum, Handyguthaben. Viele liefern sogar nach Hause. Bei Straßenhändlern und auf dem Markt kann man freundlich nach einem besseren Preis fragen, besonders bei größeren Mengen oder Kunsthandwerk, im Supermarkt nicht. Geldautomaten findet man am sichersten in Banken und Einkaufszentren. Große Scheine (2000 Pesos) sind in kleinen Läden oft schwer zu wechseln.",
+   "kultur": "Die kleinen Läden an der Ecke haben fast alles: Wasser, Brot, Eier, Rum, Handyguthaben. Viele liefern sogar nach Hause. Bei Straßenhändlern und auf dem Markt kann man freundlich nach einem besseren Preis fragen, besonders bei größeren Mengen oder Kunsthandwerk, im Supermarkt nicht. Geldautomaten findet man am sichersten in Banken und Einkaufszentren. Große Scheine sind in kleinen Läden oft schwer zu wechseln.",
    "lektionen": [
     {
      "id": "k05l1",
@@ -956,7 +956,7 @@
    "id": "k06",
    "titel": "Zeit und Verabredungen",
    "beschreibung": "Uhrzeit, Tage, Pläne machen, sich verabreden.",
-   "kultur": "Pünktlichkeit wird in der Dominikanischen Republik entspannter gesehen. Bei Festen ist es normal, eine halbe Stunde später zu kommen. Busse mit Fahrplan und Ausflüge fahren aber meist pünktlich ab. Merengue und Bachata sind überall: Niemand erwartet, dass du gut tanzt, aber Mitmachen wird geschätzt.",
+   "kultur": "Pünktlichkeit wird in vielen Ländern Lateinamerikas entspannter gesehen. Bei Festen ist es normal, eine halbe Stunde später zu kommen. Busse mit Fahrplan und Ausflüge fahren aber meist pünktlich ab. Salsa, Cumbia, Merengue oder Bachata laufen fast überall: Niemand erwartet, dass du gut tanzt, aber Mitmachen wird geschätzt.",
    "lektionen": [
     {
      "id": "k06l1",
@@ -1037,8 +1037,8 @@
       },
       {
        "sprecher": "Carmen",
-       "es": "Mañana trabajo, pero el fin de semana voy a ir a Samaná.",
-       "de": "Morgen arbeite ich, aber am Wochenende fahre ich nach Samaná."
+       "es": "Mañana trabajo, pero el fin de semana voy a ir a la playa.",
+       "de": "Morgen arbeite ich, aber am Wochenende fahre ich an den Strand."
       },
       {
        "sprecher": "Daniel",
@@ -1085,8 +1085,8 @@
       },
       {
        "sprecher": "Luis",
-       "es": "A las nueve. Vamos a bailar merengue.",
-       "de": "Um neun. Wir werden Merengue tanzen."
+       "es": "A las nueve. Vamos a bailar salsa.",
+       "de": "Um neun. Wir werden Salsa tanzen."
       },
       {
        "sprecher": "Daniel",
@@ -1117,7 +1117,7 @@
    "id": "k07",
    "titel": "Smalltalk",
    "beschreibung": "Familie, Arbeit, Menschen beschreiben, Wetter.",
-   "kultur": "Dominikaner sind neugierig und offen. Fragen nach Familie, Kindern und Beziehung sind normal und freundlich gemeint. Ein Gespräch über Baseball (»el béisbol«) öffnet viele Türen: Es ist Nationalsport, noch vor Fußball. Ein Witz über das eigene Spanisch wird immer gut aufgenommen.",
+   "kultur": "Viele Menschen in Lateinamerika sind neugierig und offen. Fragen nach Familie, Kindern und Beziehung sind normal und freundlich gemeint. Ein Gespräch über Fußball (»el fútbol«) öffnet viele Türen, in der Karibik, Venezuela und Mexiko oft auch über Baseball (»el béisbol«). Ein Witz über das eigene Spanisch wird immer gut aufgenommen.",
    "lektionen": [
     {
      "id": "k07l1",
@@ -1204,8 +1204,8 @@
       },
       {
        "sprecher": "Luis",
-       "es": "Soy guía turístico. Trabajo en Samaná.",
-       "de": "Ich bin Reiseführer. Ich arbeite in Samaná."
+       "es": "Soy guía turístico. Trabajo en Cartagena.",
+       "de": "Ich bin Reiseführer. Ich arbeite in Cartagena."
       },
       {
        "sprecher": "Daniel",
@@ -1278,7 +1278,7 @@
    "id": "k08",
    "titel": "Strand und Freizeit",
    "beschreibung": "Am Strand, Ausflüge, Musik und Ausgehen.",
-   "kultur": "Alle Strände sind in der Dominikanischen Republik öffentlich, auch vor großen Hotels. Am Wochenende fahren Familien mit Musik, Essen und Kühlbox an den Strand oder Fluss. In der Bucht von Samaná kann man von etwa Januar bis März Buckelwale beobachten. Merengue und Bachata sind dominikanische Musikstile, man hört sie überall: im Colmado (kleiner Eckladen), im Bus, auf der Straße.",
+   "kultur": "In vielen Ländern sind Strände öffentlich, auch vor großen Hotels. Am Wochenende fahren Familien mit Musik, Essen und Kühlbox an den Strand, an den Fluss oder in den Park. Wale kann man je nach Küste zu verschiedenen Jahreszeiten beobachten. Musik hört man überall, je nach Land Salsa, Cumbia, Reggaetón, Merengue oder Bachata: im kleinen Laden an der Ecke, im Bus, auf der Straße.",
    "lektionen": [
     {
      "id": "k08l1",
@@ -1424,7 +1424,7 @@
    "id": "k09",
    "titel": "Gesundheit und Notfall",
    "beschreibung": "Apotheke, Beschwerden, Hilfe holen, Hitze.",
-   "kultur": "Die Notrufnummer ist 911. Für Touristen gibt es eine eigene Touristenpolizei (CESTUR) an vielen Stränden und in Ferienorten. Apotheken (»farmacias«) sind gut sortiert und liefern oft nach Hause. Gegen Mücken hilft Spray mit DEET. Trink viel Wasser aus Flaschen, die Sonne ist stärker, als man denkt.",
+   "kultur": "Die Notrufnummer ist je nach Land verschieden (zum Beispiel 911 in Mexiko, 123 in Kolumbien). Schau sie vor der Reise nach. In vielen Ferienorten gibt es eine Touristenpolizei (»policía de turismo«). Apotheken (»farmacias«) sind gut sortiert und liefern oft nach Hause. Gegen Mücken hilft Spray mit DEET. Trink viel Wasser aus Flaschen, die Sonne ist stärker, als man denkt.",
    "lektionen": [
     {
      "id": "k09l1",
@@ -1592,7 +1592,7 @@
    "id": "k10",
    "titel": "Probleme lösen",
    "beschreibung": "Etwas funktioniert nicht, etwas ist weg, Missverständnisse.",
-   "kultur": "Freundlichkeit und Geduld lösen in der Dominikanischen Republik fast jedes Problem schneller als Beschwerden. Ein »Perdón, tengo un problema« (Entschuldigung, ich habe ein Problem) mit einem Lächeln wirkt Wunder. Stromausfälle (»Se fue la luz« = der Strom ist weg) gehören in manchen Gegenden zum Alltag. Viele Hotels und Häuser haben Generatoren oder Inverter (Batteriespeicher).",
+   "kultur": "Freundlichkeit und Geduld lösen in Lateinamerika fast jedes Problem schneller als Beschwerden. Ein »Perdón, tengo un problema« (Entschuldigung, ich habe ein Problem) mit einem Lächeln wirkt Wunder. Stromausfälle (»Se fue la luz« = der Strom ist weg) gehören in manchen Gegenden zum Alltag. Viele Hotels und Häuser haben Generatoren oder Inverter (Batteriespeicher).",
    "lektionen": [
     {
      "id": "k10l1",
@@ -1747,7 +1747,7 @@
    "id": "a2k01",
    "titel": "Erzählen, was passiert ist",
    "beschreibung": "Von Ausflügen, der Anreise und früheren Reisen erzählen.",
-   "kultur": "Wer erzählt, wird gefragt: Dominikaner und Lateinamerikaner interessieren sich ehrlich dafür, wie dir das Land gefällt. »¿Y qué te ha parecido?« oder »¿Te gustó?« sind Einladungen zum Erzählen. Kurze, einfache Sätze reichen völlig. Wer nachfragt, ist willkommen: »¿Y tú? ¿Has viajado mucho?«",
+   "kultur": "Wer erzählt, wird gefragt: In ganz Lateinamerika interessieren sich die Leute ehrlich dafür, wie dir das Land gefällt. »¿Y qué te ha parecido?« oder »¿Te gustó?« sind Einladungen zum Erzählen. Kurze, einfache Sätze reichen völlig. Wer nachfragt, ist willkommen: »¿Y tú? ¿Has viajado mucho?«",
    "lektionen": [
     {
      "id": "a2k01l1",
@@ -2640,7 +2640,7 @@
    "id": "a2k04",
    "titel": "Eine Reise planen",
    "beschreibung": "Tickets buchen, Daten nennen, Pläne machen und über Geld sprechen.",
-   "kultur": "Für Fernstrecken gibt es in der Dominikanischen Republik bequeme Reisebusse mit Klimaanlage und festen Abfahrtszeiten. Tickets kauft man am Busbahnhof der jeweiligen Gesellschaft, oft auch online. Nimm eine Jacke mit: Die Klimaanlage ist meist sehr kalt eingestellt. In Mittel- und Südamerika gilt dasselbe für Nachtbusse.",
+   "kultur": "Für Fernstrecken gibt es in vielen Ländern Lateinamerikas bequeme Reisebusse mit Klimaanlage und festen Abfahrtszeiten, in Mexiko, Peru oder Argentinien auch Nachtbusse mit Liegesitzen. Tickets kauft man am Busbahnhof (»terminal de buses«) der jeweiligen Gesellschaft, oft auch online. Nimm eine Jacke mit: Die Klimaanlage ist meist sehr kalt eingestellt.",
    "lektionen": [
     {
      "id": "a2k04l1",
@@ -3543,7 +3543,7 @@
    "id": "a2k07",
    "titel": "Natur und Ausflüge",
    "beschreibung": "Von Ausflügen erzählen, über das Wetter sprechen, Regeln im Nationalpark verstehen.",
-   "kultur": "Die Dominikanische Republik hat Berge bis über 3.000 Meter, Wasserfälle, Höhlen mit Zeichnungen der Taínos und viele geschützte Gebiete. In Nationalparks zahlt man meist Eintritt, oft ist ein lokaler Führer vorgeschrieben. Von Januar bis März kommen Buckelwale zur Paarung in die Bucht von Samaná. Zwischen Juni und November ist Hurrikansaison: Wettervorhersagen ernst nehmen.",
+   "kultur": "Lateinamerika hat Hochgebirge (die Anden mit Gipfeln über 6.000 Metern), Regenwald, Wüsten, Vulkane, Wasserfälle und viele geschützte Gebiete. In Nationalparks zahlt man meist Eintritt, oft ist ein lokaler Führer vorgeschrieben. Buckelwale ziehen je nach Küste zu anderen Zeiten vorbei, am Pazifik etwa Juli bis Oktober, in der Karibik etwa Januar bis März. In der Karibik und am Golf von Mexiko ist zwischen Juni und November Hurrikansaison: Wettervorhersagen ernst nehmen.",
    "lektionen": [
     {
      "id": "a2k07l1",
@@ -5013,7 +5013,7 @@
    "id": "b1k02",
    "titel": "Geschichten und Nachrichten",
    "beschreibung": "Pannen auf der Reise erzählen, Nachrichten verstehen, über Dauer sprechen.",
-   "kultur": "Die großen Tageszeitungen der Dominikanischen Republik und Lateinamerikas erscheinen online. Nachrichten hört man auch im Radio, im Laden an der Ecke oder im Taxi. Bei Hurrikanwarnungen informiert die Zivilschutzbehörde (»Defensa Civil«) über Radio und soziale Netzwerke. Für deine Reise wichtig: Fluggesellschaften müssen bei Annullierungen Hilfe leisten, frag am Schalter nach Hotel und Verpflegung.",
+   "kultur": "Die großen Tageszeitungen Lateinamerikas erscheinen online, Nachrichten hört man auch im Radio, im Laden an der Ecke oder im Taxi. Bei Unwetter- oder Erdbebenwarnungen informiert der Zivilschutz (je nach Land »Defensa Civil« oder »Protección Civil«) über Radio und soziale Netzwerke. Für deine Reise wichtig: Fluggesellschaften müssen bei Annullierungen Hilfe leisten, frag am Schalter nach Hotel und Verpflegung.",
    "lektionen": [
     {
      "id": "b1k02l1",
@@ -6801,7 +6801,7 @@
    "id": "b1k08",
    "titel": "Gesellschaft und Umwelt",
    "beschreibung": "Über Tourismus und Umwelt diskutieren, abwägen, das Land und seine Kultur beschreiben.",
-   "kultur": "Die Dominikanische Republik teilt die Insel Hispaniola mit Haiti. Die Kultur mischt taínische, spanische und afrikanische Einflüsse, hörbar in Merengue und Bachata. Am 27. Februar wird die Unabhängigkeit (1844) gefeiert, im Februar ist auch Karneval mit bunten Masken. Tourismus bringt Arbeit, aber auch Probleme: Korallenriffe und Mangroven stehen unter Druck, in Küstenorten steigen Mieten.",
+   "kultur": "Lateinamerikas Kulturen mischen indigene, spanische und afrikanische Einflüsse, hörbar in Musik wie Cumbia, Salsa, Merengue oder Huayno. Fast jedes Land feiert im Jahr mehrere große Feste: Karneval, Día de Muertos in Mexiko, Inti Raymi in Peru. Tourismus bringt Arbeit, aber auch Probleme: Korallenriffe, Mangroven und Regenwald stehen unter Druck, in beliebten Orten steigen die Mieten.",
    "lektionen": [
     {
      "id": "b1k08l1",
@@ -7692,7 +7692,7 @@
    "id": "b2k01",
    "titel": "Lebenswege",
    "beschreibung": "Über den eigenen Weg sprechen, Erziehung und Auswanderung.",
-   "kultur": "Fast jede Familie in der Dominikanischen Republik hat Angehörige im Ausland, vor allem in New York, Miami oder Spanien. Viele schicken Geld nach Hause (»remesas«), das für viele Familien sehr wichtig ist. Wer zurückkehrt, wird oft gefragt, wie es »allá« (dort drüben) war. Auf Fragen nach dem Lebensweg antwortet man offen und gern ausführlich.",
+   "kultur": "Viele Familien in Lateinamerika haben Angehörige im Ausland, vor allem in den USA und in Spanien. Viele schicken Geld nach Hause (»remesas«), das für viele Familien sehr wichtig ist. Wer zurückkehrt, wird oft gefragt, wie es »allá« (dort drüben) war. Auf Fragen nach dem Lebensweg antwortet man offen und gern ausführlich.",
    "lektionen": [
     {
      "id": "b2k01l1",
@@ -7991,7 +7991,7 @@
    "id": "b2k02",
    "titel": "Was wäre, wenn …",
    "beschreibung": "Träume, verpasste Gelegenheiten und Vergleiche mit dem Unwirklichen.",
-   "kultur": "Die Lotterie (»la lotería«) ist in der Dominikanischen Republik allgegenwärtig: An fast jeder Ecke steht eine »banca de lotería«. Über Lottoträume zu reden ist ein beliebtes Gesprächsthema – mit viel Humor. Häufig hört man: »Si Dios quiere« (so Gott will) bei Plänen und Wünschen.",
+   "kultur": "Lotterien sind in vielen Ländern Lateinamerikas allgegenwärtig, Lose gibt es am Kiosk, im Laden an der Ecke oder bei Straßenverkäufern. Über Lottoträume zu reden ist ein beliebtes Gesprächsthema, mit viel Humor. Häufig hört man »Si Dios quiere« (so Gott will) bei Plänen und Wünschen.",
    "lektionen": [
     {
      "id": "b2k02l1",
@@ -9776,7 +9776,7 @@
    "id": "b2k08",
    "titel": "Gesellschaft und Debatte",
    "beschreibung": "Missstände bewerten, Standpunkte vertreten, geschickt argumentieren.",
-   "kultur": "Politik wird in der Dominikanischen Republik leidenschaftlich diskutiert, besonders vor Wahlen. Wahlplakate und Wahlkampfmusik prägen dann die Straßen. Als Gast hört man lieber zu und fragt nach, statt sich festzulegen. Themen wie Ungleichheit, Korruption oder Migration sind sensibel und werden ernst genommen.",
+   "kultur": "Politik wird in Lateinamerika oft leidenschaftlich diskutiert, besonders vor Wahlen. Wahlplakate, Lautsprecherwagen und Wahlkampfmusik prägen dann die Straßen. Als Gast hört man lieber zu und fragt nach, statt sich festzulegen. Themen wie Ungleichheit, Korruption oder Migration sind sensibel und werden ernst genommen.",
    "lektionen": [
     {
      "id": "b2k08l1",
@@ -10067,7 +10067,7 @@
    "id": "b2k09",
    "titel": "Geschichte und Kultur",
    "beschreibung": "Geschichte erzählen, Kunst und Musik würdigen, Sagen und Romane nacherzählen.",
-   "kultur": "Santo Domingo war die erste dauerhafte europäische Stadt in Amerika. Die Zona Colonial ist Weltkulturerbe. Die Kultur des Landes ist aus taínischen, afrikanischen und spanischen Wurzeln gewachsen. Merengue und Bachata wurden von der UNESCO als immaterielles Kulturerbe anerkannt. Die Unabhängigkeit wird am 27. Februar gefeiert.",
+   "kultur": "Lateinamerika hat eine reiche Geschichte: Hochkulturen wie Maya, Azteken und Inka, die Kolonialzeit und die Unabhängigkeitskriege im 19. Jahrhundert. Viele Altstädte aus der Kolonialzeit sind Weltkulturerbe, etwa in Cartagena, Quito, Cusco oder Santo Domingo. Musik und Tanz wie Tango, Mariachi, Merengue oder Bachata stehen auf der UNESCO-Liste des immateriellen Kulturerbes.",
    "lektionen": [
     {
      "id": "b2k09l1",
@@ -10661,7 +10661,7 @@
    "id": "c1k01",
    "titel": "Sprache und Identität",
    "beschreibung": "Über Sprache, Zugehörigkeit und kulturelle Nuancen sprechen.",
-   "kultur": "Die Dominikaner sind stolz auf ihr Spanisch, auch wenn es oft als schnell gilt. Im Cibao (Norden) spricht man das »r« am Silbenende teils wie »i« (»poique« statt »porque«), in der Hauptstadt wird es oft zu »l«. Wer als Ausländer Spanisch spricht, bekommt viel Anerkennung. Fragen wie »¿Y tú de dónde eres?« sind Neugier, keine Ausgrenzung.",
+   "kultur": "Jedes Land ist stolz auf sein Spanisch, und überall klingt es etwas anders: In der Karibik verschluckt man oft das »s«, in Argentinien und Uruguay sagt man »vos« statt »tú«, in Mexiko ist die Aussprache eher deutlich. Wer als Ausländer Spanisch spricht, bekommt viel Anerkennung. Fragen wie »¿Y tú de dónde eres?« sind Neugier, keine Ausgrenzung.",
    "lektionen": [
     {
      "id": "c1k01l1",
@@ -11242,7 +11242,7 @@
    "id": "c1k03",
    "titel": "Presse und öffentliche Meinung",
    "beschreibung": "Zeitungssprache verstehen, Gerüchte und Fakten auseinanderhalten.",
-   "kultur": "Die großen Tageszeitungen erscheinen in Santo Domingo, viele Menschen lesen sie online. Politische Satire im Fernsehen und in sozialen Netzwerken ist beliebt. Wie überall gilt: Schlagzeilen sind verkürzt, und der Konditional (»habría«) zeigt, dass etwas nicht bestätigt ist.",
+   "kultur": "Die großen Tageszeitungen erscheinen in den Hauptstädten, viele Menschen lesen sie online. Politische Satire im Fernsehen und in sozialen Netzwerken ist beliebt. Wie überall gilt: Schlagzeilen sind verkürzt, und der Konditional (»habría«) zeigt, dass etwas nicht bestätigt ist.",
    "lektionen": [
     {
      "id": "c1k03l1",
@@ -11533,7 +11533,7 @@
    "id": "c1k04",
    "titel": "Umwelt und Wissenschaft",
    "beschreibung": "Über Natur, Klima und Studien sprechen, Ursachen und Folgen darlegen.",
-   "kultur": "Die Dominikanische Republik hat eine große Artenvielfalt: Mangroven, Korallenriffe, Nebelwälder und den Lago Enriquillo mit Krokodilen. Hurrikane (Juni bis November) und Sargassum-Algen an den Stränden sind wiederkehrende Themen. Viele Gemeinden engagieren sich für Strandreinigung und Aufforstung.",
+   "kultur": "Lateinamerika gehört zu den artenreichsten Regionen der Welt: Amazonas-Regenwald, Anden, Galápagos, Korallenriffe und Mangroven. Wiederkehrende Themen sind Abholzung, Gletscherschwund in den Anden, Hurrikane in der Karibik und Sargassum-Algen an den Stränden. Viele Gemeinden engagieren sich für Aufforstung und saubere Strände.",
    "lektionen": [
     {
      "id": "c1k04l1",
@@ -12424,7 +12424,7 @@
    "id": "c1k07",
    "titel": "Literatur",
    "beschreibung": "Romane und Gedichte besprechen, literarische Formen erkennen, gehoben verbinden.",
-   "kultur": "Die Dominikanische Republik hat bedeutende Autorinnen und Autoren: Pedro Mir (Nationaldichter), Juan Bosch (Erzähler und Präsident), Julia Álvarez (»In the Time of the Butterflies« über die Schwestern Mirabal). Die Schwestern Mirabal, die gegen die Trujillo-Diktatur kämpften, sind Nationalheldinnen; ihr Todestag, der 25. November, ist heute der internationale Tag gegen Gewalt an Frauen.",
+   "kultur": "Lateinamerika hat große Erzählerinnen und Erzähler: Gabriela Mistral und Pablo Neruda (Chile, beide Nobelpreis), Juan Rulfo (Mexiko), Mario Vargas Llosa (Peru), Julia Álvarez (Dominikanische Republik und USA). Ihr Roman »In the Time of the Butterflies« erzählt von den Schwestern Mirabal; ihr Todestag, der 25. November, ist heute der internationale Tag gegen Gewalt an Frauen.",
    "lektionen": [
     {
      "id": "c1k07l1",
@@ -13579,7 +13579,7 @@
    "id": "c2k01",
    "titel": "Zwischen den Zeilen",
    "beschreibung": "Andeutungen verstehen, Unangenehmes schonend sagen, sehr höflich bitten.",
-   "kultur": "In der Dominikanischen Republik sagt man selten direkt Nein. »Vamos a ver«, »Si Dios quiere« oder »Déjame ver« bedeuten oft: eher nicht. Kritik wird verpackt, Konflikte werden mit Humor entschärft. Wer zu direkt ist, gilt schnell als unhöflich – wer zwischen den Zeilen liest, versteht viel mehr.",
+   "kultur": "In vielen Ländern Lateinamerikas sagt man selten direkt Nein. »Vamos a ver«, »Si Dios quiere« oder »Déjame ver« bedeuten oft: eher nicht. Kritik wird verpackt, Konflikte werden mit Humor entschärft. Wer zu direkt ist, gilt schnell als unhöflich, wer zwischen den Zeilen liest, versteht viel mehr.",
    "lektionen": [
     {
      "id": "c2k01l1",
@@ -14152,7 +14152,7 @@
    "id": "c2k03",
    "titel": "Politik und Rhetorik",
    "beschreibung": "Reden analysieren, gehobene Konnektoren nutzen, Verschleierung durchschauen.",
-   "kultur": "Die Dominikanische Republik wählt alle vier Jahre Präsident und Parlament am selben Tag im Mai. Wahlkämpfe sind laut: Lautsprecherwagen, Fahnen in Parteifarben, Merengue-Wahlsongs. Der Wahlspruch des Landes, »Dios, Patria y Libertad«, steht auf Wappen und Flagge.",
+   "kultur": "Wahlkämpfe in Lateinamerika sind oft laut: Lautsprecherwagen, Fahnen in Parteifarben, eigene Wahlkampflieder. In vielen Ländern herrscht Wahlpflicht, etwa in Argentinien, Brasilien oder Peru. Politische Reden greifen gern auf große Worte und Symbole zurück, Wahlsprüche und Nationalhelden inklusive.",
    "lektionen": [
     {
      "id": "c2k03l1",
@@ -14435,7 +14435,7 @@
    "id": "c2k04",
    "titel": "Geschichte und Erinnerung",
    "beschreibung": "Historische Ereignisse erzählen, Erinnerungen weitergeben, Vorausblicke formulieren.",
-   "kultur": "Die Dominikanische Republik feiert zwei Unabhängigkeiten: am 27. Februar 1844 von Haiti und am 16. August 1863 den Beginn des Restaurationskriegs gegen die erneute spanische Herrschaft. Die Diktatur Rafael Trujillos (1930–1961) prägt bis heute das Gedächtnis vieler Familien. Ältere Menschen erzählen gern von »aquellos tiempos«.",
+   "kultur": "Die meisten Länder Lateinamerikas wurden zwischen 1810 und 1825 unabhängig, Kuba erst 1898. Diktaturen im 20. Jahrhundert, etwa in Chile, Argentinien oder der Dominikanischen Republik, prägen bis heute das Gedächtnis vieler Familien. Ältere Menschen erzählen gern von »aquellos tiempos«.",
    "lektionen": [
     {
      "id": "c2k04l1",
@@ -14722,7 +14722,7 @@
    "id": "c2k05",
    "titel": "Kunst und Kritik",
    "beschreibung": "Kunstwerke beschreiben, Filme besprechen, Konzerte bewerten.",
-   "kultur": "Die Zona Colonial von Santo Domingo hat zahlreiche Galerien, das Museo de Arte Moderno liegt an der Plaza de la Cultura. Dominikanische Malerei verbindet europäische, afrikanische und indigene Einflüsse, oft in kräftigen Farben. Das Filmschaffen ist seit einem Filmförderungsgesetz von 2010 stark gewachsen.",
+   "kultur": "Lateinamerikanische Kunst verbindet europäische, afrikanische und indigene Einflüsse, oft in kräftigen Farben: von den mexikanischen Wandmalern (Diego Rivera) über Frida Kahlo bis zu Fernando Botero (Kolumbien). Große Städte wie Mexiko-Stadt, Buenos Aires oder Bogotá haben eine lebendige Galerie- und Filmszene.",
    "lektionen": [
     {
      "id": "c2k05l1",
@@ -15006,7 +15006,7 @@
    "id": "c2k06",
    "titel": "Gesundheit und Fachsprache",
    "beschreibung": "Mit Fachärzten sprechen, Krankenhausalltag verstehen, über Vorsorge reden.",
-   "kultur": "Das Gesundheitswesen der Dominikanischen Republik ist zweigeteilt: öffentliche Krankenhäuser sind günstig, aber oft überlastet; private Kliniken sind teuer und gut ausgestattet. Viele Menschen haben eine Krankenversicherung über die Arbeit (ARS). In Apotheken bekommt man vieles ohne Rezept, was in Deutschland verschreibungspflichtig ist – Vorsicht ist trotzdem geboten.",
+   "kultur": "Das Gesundheitswesen ist in vielen Ländern zweigeteilt: öffentliche Krankenhäuser sind günstig, aber oft überlastet; private Kliniken sind teuer und gut ausgestattet. In Apotheken bekommt man vieles ohne Rezept, was in Deutschland verschreibungspflichtig ist, Vorsicht ist trotzdem geboten. Eine Reisekrankenversicherung ist sinnvoll.",
    "lektionen": [
     {
      "id": "c2k06l1",
@@ -15859,7 +15859,7 @@
    "id": "c2k09",
    "titel": "Wissenschaft und Schreiben",
    "beschreibung": "Studien lesen, Quellen wiedergeben, längere Texte klar gliedern.",
-   "kultur": "Die älteste Universität Amerikas ist nach eigener Darstellung die Universidad Autónoma de Santo Domingo, gegründet 1538 (der Anspruch ist historisch umstritten). Heute gibt es im Land zahlreiche Universitäten. Wissenschaftliche Arbeiten auf Spanisch folgen ähnlichen Regeln wie im Deutschen; zitiert wird meist nach APA.",
+   "kultur": "Zu den ältesten Universitäten Amerikas gehören die Universidad Nacional Mayor de San Marcos in Lima (1551) und die Universidad Autónoma de Santo Domingo (1538, der Anspruch ist historisch umstritten). Wissenschaftliche Arbeiten auf Spanisch folgen ähnlichen Regeln wie im Deutschen; zitiert wird meist nach APA.",
    "lektionen": [
     {
      "id": "c2k09l1",
@@ -17012,7 +17012,7 @@
     "de": "Das macht fünfhundert Pesos."
    },
    "genus": "m",
-   "notiz": "Währung: dominikanischer Peso, geschrieben RD$."
+   "notiz": "Peso heißt die Währung zum Beispiel in Mexiko, Kolumbien, Chile, Argentinien und der Dominikanischen Republik. Andere Länder haben eigene Namen, etwa Sol (Peru) oder Quetzal (Guatemala)."
   },
   {
    "id": "w056",
@@ -17116,8 +17116,8 @@
    "de": "der Bus",
    "wortart": "nomen",
    "beispiel": {
-    "es": "El autobús para Santo Domingo sale a las ocho.",
-    "de": "Der Bus nach Santo Domingo fährt um acht."
+    "es": "El autobús para Cartagena sale a las ocho.",
+    "de": "Der Bus nach Cartagena fährt um acht."
    },
    "genus": "m",
    "notiz": "Überall verständlich. Regional gibt es eigene Wörter, siehe Zusatzpakete."
@@ -17249,8 +17249,8 @@
    "de": "die Fahrkarte",
    "wortart": "nomen",
    "beispiel": {
-    "es": "Un boleto para Samaná, por favor.",
-    "de": "Eine Fahrkarte nach Samaná, bitte."
+    "es": "Un boleto para Cusco, por favor.",
+    "de": "Eine Fahrkarte nach Cusco, bitte."
    },
    "genus": "m",
    "notiz": "In Spanien: el billete. »El billete« heißt in Lateinamerika der Geldschein."
@@ -17429,8 +17429,8 @@
    "de": "das Essen",
    "wortart": "nomen",
    "beispiel": {
-    "es": "La comida dominicana es muy rica.",
-    "de": "Das dominikanische Essen ist sehr lecker."
+    "es": "La comida aquí es muy rica.",
+    "de": "Das Essen hier ist sehr lecker."
    },
    "genus": "f"
   },
@@ -17512,7 +17512,7 @@
     "de": "Ein eiskaltes Bier, bitte."
    },
    "genus": "f",
-   "notiz": "»Bien fría« (eiskalt) ist in der Dominikanischen Republik fast Pflicht."
+   "notiz": "»Bien fría« (eiskalt) hört man in warmen Ländern ständig."
   },
   {
    "id": "w102",
@@ -17520,8 +17520,8 @@
    "de": "der Kaffee",
    "wortart": "nomen",
    "beispiel": {
-    "es": "El café dominicano es fuerte.",
-    "de": "Der dominikanische Kaffee ist stark."
+    "es": "El café colombiano es fuerte.",
+    "de": "Der kolumbianische Kaffee ist stark."
    },
    "genus": "m"
   },
@@ -17660,7 +17660,7 @@
     "es": "¿Es picante?",
     "de": "Ist es scharf?"
    },
-   "notiz": "Dominikanisches Essen ist meist nicht scharf."
+   "notiz": "Scharf isst man vor allem in Mexiko und Peru. In vielen anderen Ländern ist das Essen eher mild."
   },
   {
    "id": "w115",
@@ -18210,8 +18210,8 @@
    "de": "das Wochenende",
    "wortart": "nomen",
    "beispiel": {
-    "es": "El fin de semana vamos a Samaná.",
-    "de": "Am Wochenende fahren wir nach Samaná."
+    "es": "El fin de semana vamos a la playa.",
+    "de": "Am Wochenende fahren wir an den Strand."
    },
    "genus": "m"
   },
@@ -18265,8 +18265,8 @@
    "de": "tanzen",
    "wortart": "verb",
    "beispiel": {
-    "es": "¿Bailamos merengue?",
-    "de": "Tanzen wir Merengue?"
+    "es": "¿Bailamos salsa?",
+    "de": "Tanzen wir Salsa?"
    },
    "notiz": "Regelmäßig auf -ar."
   },
@@ -18671,11 +18671,11 @@
    "de": "die Wale",
    "wortart": "nomen",
    "beispiel": {
-    "es": "En Samaná se ven ballenas en invierno.",
-    "de": "In Samaná sieht man im Winter Wale."
+    "es": "En la costa se ven ballenas.",
+    "de": "An der Küste sieht man Wale."
    },
    "genus": "f",
-   "notiz": "Buckelwale in der Bucht von Samaná, etwa Januar bis März."
+   "notiz": "Buckelwale kommen je nach Region zu anderen Zeiten: an der Pazifikküste (Kolumbien, Ecuador, Costa Rica) etwa Juli bis Oktober, in der Karibik etwa Januar bis März."
   },
   {
    "id": "w205",
@@ -19372,8 +19372,8 @@
    "de": "gestern",
    "wortart": "adverb",
    "beispiel": {
-    "es": "Ayer llegué a Santo Domingo.",
-    "de": "Gestern bin ich in Santo Domingo angekommen."
+    "es": "Ayer llegué a Bogotá.",
+    "de": "Gestern bin ich in Bogotá angekommen."
    }
   },
   {
@@ -21088,8 +21088,8 @@
    "de": "reservieren / buchen",
    "wortart": "verb",
    "beispiel": {
-    "es": "Quiero reservar un vuelo a Punta Cana.",
-    "de": "Ich möchte einen Flug nach Punta Cana buchen."
+    "es": "Quiero reservar un vuelo a Cancún.",
+    "de": "Ich möchte einen Flug nach Cancún buchen."
    },
    "id": "a2w150"
   },
@@ -21196,8 +21196,8 @@
    "de": "bleiben",
    "wortart": "verb",
    "beispiel": {
-    "es": "Me quedaré tres días en Santo Domingo.",
-    "de": "Ich werde drei Tage in Santo Domingo bleiben."
+    "es": "Me quedaré tres días en Quito.",
+    "de": "Ich werde drei Tage in Quito bleiben."
    },
    "id": "a2w160"
   },
@@ -21248,8 +21248,8 @@
    "de": "die Hauptstadt",
    "wortart": "nomen",
    "beispiel": {
-    "es": "Santo Domingo es la capital del país.",
-    "de": "Santo Domingo ist die Hauptstadt des Landes."
+    "es": "Bogotá es la capital de Colombia.",
+    "de": "Bogotá ist die Hauptstadt Kolumbiens."
    },
    "genus": "f",
    "id": "a2w165"
@@ -21270,8 +21270,8 @@
    "de": "der Osten, der Westen",
    "wortart": "nomen",
    "beispiel": {
-    "es": "Punta Cana está en el este.",
-    "de": "Punta Cana liegt im Osten."
+    "es": "Cancún está en el este de México.",
+    "de": "Cancún liegt im Osten Mexikos."
    },
    "genus": "m",
    "id": "a2w167"
@@ -39830,7 +39830,7 @@
    "id": "g01",
    "titel": "Du oder Sie: tú und usted",
    "kurz": "Wen duzt man, wen siezt man?",
-   "erklaerung": "Wie im Deutschen gibt es eine vertraute Form (**tú**) und eine höfliche (**usted**).\n\nBei **usted** steht das Verb in der 3. Person, also so wie bei »er« oder »sie«: *usted es* (Sie sind), genau wie *él es* (er ist).\n\nIn der Dominikanischen Republik wird **usted** häufiger benutzt als in Spanien: gegenüber älteren Menschen, im Hotel, beim Taxifahrer, im Laden. Unter Gleichaltrigen und Freunden sagt man **tú**. Im Zweifel: **usted** – das ist nie unhöflich.\n\nDie Personalpronomen (*yo, tú, él* …) lässt man meistens weg, weil die Verbform schon zeigt, wer gemeint ist. *Soy Daniel* reicht, *Yo soy Daniel* betont das »ich«.",
+   "erklaerung": "Wie im Deutschen gibt es eine vertraute Form (**tú**) und eine höfliche (**usted**).\n\nBei **usted** steht das Verb in der 3. Person, also so wie bei »er« oder »sie«: *usted es* (Sie sind), genau wie *él es* (er ist).\n\nIn Lateinamerika wird **usted** häufiger benutzt als in Spanien: gegenüber älteren Menschen, im Hotel, beim Taxifahrer, im Laden. Unter Gleichaltrigen und Freunden sagt man **tú**. Im Zweifel: **usted** – das ist nie unhöflich.\n\nDie Personalpronomen (*yo, tú, él* …) lässt man meistens weg, weil die Verbform schon zeigt, wer gemeint ist. *Soy Daniel* reicht, *Yo soy Daniel* betont das »ich«.",
    "beispiele": [
     {
      "es": "¿Cómo estás?",
@@ -39913,8 +39913,8 @@
      "de": "Ich komme aus Deutschland."
     },
     {
-     "es": "Ella es dominicana.",
-     "de": "Sie ist Dominikanerin."
+     "es": "Ella es mexicana.",
+     "de": "Sie ist Mexikanerin."
     },
     {
      "es": "Somos amigos.",
@@ -39942,12 +39942,12 @@
     },
     {
      "typ": "luecke",
-     "satz": "Carmen ___ dominicana.",
+     "satz": "Lena ___ alemana.",
      "loesung": [
       "es"
      ],
      "hinweis": "eine Person (sie) → es",
-     "de": "Carmen ist Dominikanerin."
+     "de": "Lena ist Deutsche."
     },
     {
      "typ": "luecke",
@@ -40366,7 +40366,7 @@
    "id": "g08",
    "titel": "Verben auf -ar in der Gegenwart (Präsens)",
    "kurz": "Das Grundmuster der meisten Verben.",
-   "erklaerung": "Die meisten spanischen Verben enden in der Grundform (Infinitiv, z. B. *hablar* = sprechen) auf **-ar** und folgen einem festen Muster. Man nimmt **-ar** weg und hängt die Endung an:\n\n| hablar (sprechen) | |\n|---|---|\n| habl**o** | ich spreche |\n| habl**as** | du sprichst |\n| habl**a** | er / sie / Sie spricht/sprechen |\n| habl**amos** | wir sprechen |\n| habl**an** | sie / Sie sprechen |\n\nGenauso: *tomar* (nehmen), *buscar* (suchen), *llegar* (ankommen), *parar* (anhalten), *necesitar* (brauchen), *llamar* (rufen, anrufen) …\n\nDie Endung verrät die Person, deshalb fällt *yo, tú* usw. meist weg: *Hablo español* = Ich spreche Spanisch.\n\nHinweis: In Lateinamerika (auch in der Dominikanischen Republik) gibt es keine eigene »ihr«-Form im Alltag. Für »ihr« sagt man **ustedes** (das höfliche »Sie« für mehrere Personen) mit der *-an*-Form.",
+   "erklaerung": "Die meisten spanischen Verben enden in der Grundform (Infinitiv, z. B. *hablar* = sprechen) auf **-ar** und folgen einem festen Muster. Man nimmt **-ar** weg und hängt die Endung an:\n\n| hablar (sprechen) | |\n|---|---|\n| habl**o** | ich spreche |\n| habl**as** | du sprichst |\n| habl**a** | er / sie / Sie spricht/sprechen |\n| habl**amos** | wir sprechen |\n| habl**an** | sie / Sie sprechen |\n\nGenauso: *tomar* (nehmen), *buscar* (suchen), *llegar* (ankommen), *parar* (anhalten), *necesitar* (brauchen), *llamar* (rufen, anrufen) …\n\nDie Endung verrät die Person, deshalb fällt *yo, tú* usw. meist weg: *Hablo español* = Ich spreche Spanisch.\n\nHinweis: In ganz Lateinamerika gibt es keine eigene »ihr«-Form im Alltag. Für »ihr« sagt man **ustedes** (das höfliche »Sie« für mehrere Personen) mit der *-an*-Form.",
    "beispiele": [
     {
      "es": "Hablo un poco de español.",
@@ -40451,7 +40451,7 @@
    "id": "g09",
    "titel": "»gehen, fahren« (ir)",
    "kurz": "Wohin man geht: ir a = gehen nach / zu.",
-   "erklaerung": "**ir** heißt »gehen« oder »fahren«. Es ist unregelmäßig und sehr wichtig:\n\n| | |\n|---|---|\n| **voy** | ich gehe/fahre |\n| **vas** | du gehst |\n| **va** | er / sie / Sie geht |\n| **vamos** | wir gehen |\n| **van** | sie / Sie gehen |\n\nDas Ziel kommt mit **a**: *Voy a Santo Domingo.*\n\n**a + el** verschmilzt zu **al**: *Voy al hotel* (Ich gehe zum Hotel; nicht *a el hotel*). Bei *la* passiert nichts: *Voy a la playa.*\n\nSpanisch unterscheidet nicht zwischen »gehen« und »fahren« – beides ist **ir**.",
+   "erklaerung": "**ir** heißt »gehen« oder »fahren«. Es ist unregelmäßig und sehr wichtig:\n\n| | |\n|---|---|\n| **voy** | ich gehe/fahre |\n| **vas** | du gehst |\n| **va** | er / sie / Sie geht |\n| **vamos** | wir gehen |\n| **van** | sie / Sie gehen |\n\nDas Ziel kommt mit **a**: *Voy a Bogotá.*\n\n**a + el** verschmilzt zu **al**: *Voy al hotel* (Ich gehe zum Hotel; nicht *a el hotel*). Bei *la* passiert nichts: *Voy a la playa.*\n\nSpanisch unterscheidet nicht zwischen »gehen« und »fahren« – beides ist **ir**.",
    "beispiele": [
     {
      "es": "Voy a la playa.",
@@ -40505,9 +40505,9 @@
     },
     {
      "typ": "uebersetzen",
-     "de": "Wir fahren nach Samaná.",
+     "de": "Wir fahren nach Lima.",
      "loesung": [
-      "Vamos a Samaná."
+      "Vamos a Lima."
      ],
      "hinweis": "wir → vamos, Ziel mit a."
     }
@@ -40588,7 +40588,7 @@
    "id": "g11",
    "titel": "»wollen« und »haben« (querer, tener)",
    "kurz": "Wünsche äußern und sagen, was man hat.",
-   "erklaerung": "Zwei unregelmäßige Verben, die du ständig brauchst:\n\n| querer (wollen, möchten) | tener (haben) |\n|---|---|\n| qu**ie**ro | ten**go** |\n| qu**ie**res | t**ie**nes |\n| qu**ie**re | t**ie**ne |\n| queremos | tenemos |\n| qu**ie**ren | t**ie**nen |\n\nBei beiden wird aus **e** ein **ie** – aber nicht bei *wir* (*queremos*, *tenemos*).\n\n**Höflich bestellen:** *Quiero…* ist in der Dominikanischen Republik ganz normal. Noch höflicher ist **quisiera** (ich hätte gern). Sehr üblich ist auch einfach: *Un café, por favor.* (Einen Kaffee, bitte.)",
+   "erklaerung": "Zwei unregelmäßige Verben, die du ständig brauchst:\n\n| querer (wollen, möchten) | tener (haben) |\n|---|---|\n| qu**ie**ro | ten**go** |\n| qu**ie**res | t**ie**nes |\n| qu**ie**re | t**ie**ne |\n| queremos | tenemos |\n| qu**ie**ren | t**ie**nen |\n\nBei beiden wird aus **e** ein **ie** – aber nicht bei *wir* (*queremos*, *tenemos*).\n\n**Höflich bestellen:** *Quiero…* ist in Lateinamerika ganz normal. Noch höflicher ist **quisiera** (ich hätte gern). Sehr üblich ist auch einfach: *Un café, por favor.* (Einen Kaffee, bitte.)",
    "beispiele": [
     {
      "es": "Quiero un jugo.",
@@ -40692,12 +40692,12 @@
     },
     {
      "typ": "luecke",
-     "satz": "¿___ gusta la comida dominicana? (dir)",
+     "satz": "¿___ gusta la comida de aquí? (dir)",
      "loesung": [
       "Te"
      ],
      "hinweis": "dir → te.",
-     "de": "Magst du das dominikanische Essen?"
+     "de": "Magst du das Essen hier?"
     },
     {
      "typ": "luecke",
@@ -41040,8 +41040,8 @@
      "de": "Was machst du morgen?"
     },
     {
-     "es": "Vamos a ir a Samaná.",
-     "de": "Wir fahren nach Samaná."
+     "es": "Vamos a ir a la playa.",
+     "de": "Wir fahren an den Strand."
     }
    ],
    "uebungen": [
@@ -41654,8 +41654,8 @@
    "erklaerung": "Für abgeschlossene Ereignisse (gestern, letzte Woche) benutzt man das **pretérito indefinido**. Für den Anfang reichen die *ich*-Formen:\n\n| | -ar | -er / -ir |\n|---|---|---|\n| ich | lleg**é**, olvid**é**, pagu**é** | perd**í**, com**í**, escrib**í** |\n| er / sie / Sie | lleg**ó** | perdi**ó** |\n\nDie Verben: *llegar* (ankommen), *olvidar* (vergessen), *pagar* (bezahlen), *perder* (verlieren), *comer* (essen), *escribir* (schreiben).\n\nWichtige unregelmäßige Formen: **fui** (ich ging / war), **tuve** (ich hatte), **hice** (ich machte).\n\nAchtung Betonung: *llego* (ich komme an) – *llegó* (er kam an). Der Akzent ändert die Bedeutung!\n\nWo man im Deutschen »ich habe … verloren« sagt, nimmt man in Lateinamerika fast immer diese Form: *Perdí mi teléfono.* (Ich habe mein Handy verloren.)",
    "beispiele": [
     {
-     "es": "Ayer llegué a Santo Domingo.",
-     "de": "Gestern bin ich in Santo Domingo angekommen."
+     "es": "Ayer llegué a Bogotá.",
+     "de": "Gestern bin ich in Bogotá angekommen."
     },
     {
      "es": "Perdí mi cartera.",
@@ -41913,8 +41913,8 @@
    "erklaerung": "Die häufigsten Verben sind in der Vergangenheit unregelmäßig. Es lohnt sich, sie als ganze Formen zu lernen.\n\n| | ser / ir | estar | tener | hacer |\n|---|---|---|---|---|\n| yo | **fui** | **estuve** | **tuve** | **hice** |\n| tú | **fuiste** | **estuviste** | **tuviste** | **hiciste** |\n| él / ella / usted | **fue** | **estuvo** | **tuvo** | **hizo** |\n| nosotros | **fuimos** | **estuvimos** | **tuvimos** | **hicimos** |\n| ellos / ustedes | **fueron** | **estuvieron** | **tuvieron** | **hicieron** |\n\n**ser** und **ir** haben genau dieselben Formen. Der Satz zeigt, was gemeint ist:\n- *Fui a la playa.* – Ich ging an den Strand. (ir, mit *a*)\n- *Fue increíble.* – Es war unglaublich. (ser)\n\nDiese Formen tragen **keinen Akzent**: *fui, fue, hice, hizo, tuvo*.\n\nFür Urteile über ein vergangenes Erlebnis nimmt man *fue*: *¿Qué tal el viaje? – Fue muy bonito.*",
    "beispiele": [
     {
-     "es": "Fuimos a Samaná en autobús.",
-     "de": "Wir sind mit dem Bus nach Samaná gefahren."
+     "es": "Fuimos a Cusco en autobús.",
+     "de": "Wir sind mit dem Bus nach Cusco gefahren."
     },
     {
      "es": "El viaje fue largo.",
@@ -43032,7 +43032,7 @@
    "id": "a2g12",
    "titel": "Große Zahlen und Preise",
    "kurz": "mil, millón, Prozent, Kommabeträge.",
-   "erklaerung": "**mil** (tausend) bekommt kein *un* und keine Mehrzahl: *mil, dos mil, diez mil, cien mil*.\n\n**millón** ist ein Nomen: *un millón, dos millones*, und vor einem Nomen steht **de**: *un millón **de** pesos*. (Bei *mil* nicht: *mil pesos*.)\n\nHunderter passen sich an weibliche Nomen an: *doscient**as** personas, quinient**as** libras*.\n\nZusammensetzen: *2.450 = dos mil cuatrocientos cincuenta*. Das *y* steht nur zwischen Zehnern und Einern: *treinta **y** cinco*, aber *ciento cinco*.\n\nSchreibweise: In der Karibik und Mexiko trennt man Tausender mit Komma und Dezimalen mit Punkt (RD$ 1,500.50). In Spanien und vielen Ländern Südamerikas ist es umgekehrt (1.500,50). Im Zweifel nachfragen.\n\nProzent: *el diez **por ciento***. Die Hälfte: *la mitad*.",
+   "erklaerung": "**mil** (tausend) bekommt kein *un* und keine Mehrzahl: *mil, dos mil, diez mil, cien mil*.\n\n**millón** ist ein Nomen: *un millón, dos millones*, und vor einem Nomen steht **de**: *un millón **de** pesos*. (Bei *mil* nicht: *mil pesos*.)\n\nHunderter passen sich an weibliche Nomen an: *doscient**as** personas, quinient**as** libras*.\n\nZusammensetzen: *2.450 = dos mil cuatrocientos cincuenta*. Das *y* steht nur zwischen Zehnern und Einern: *treinta **y** cinco*, aber *ciento cinco*.\n\nSchreibweise: In Mexiko, Mittelamerika und der Karibik trennt man Tausender mit Komma und Dezimalen mit Punkt (1,500.50). In Spanien und vielen Ländern Südamerikas ist es umgekehrt (1.500,50). Im Zweifel nachfragen.\n\nProzent: *el diez **por ciento***. Die Hälfte: *la mitad*.",
    "beispiele": [
     {
      "es": "El vuelo cuesta veinticinco mil pesos.",
@@ -59941,12 +59941,12 @@
    "uebungen": [
     {
      "typ": "luecke",
-     "satz": "Carmen ___ dominicana.",
+     "satz": "Lena ___ alemana.",
      "loesung": [
       "es"
      ],
      "hinweis": "Nationalität → ser.",
-     "de": "Carmen ist Dominikanerin."
+     "de": "Lena ist Deutsche."
     },
     {
      "typ": "luecke",
@@ -63085,8 +63085,8 @@
      "de": "Lena kommt aus Deutschland."
     },
     {
-     "es": "Está en el avión a Santo Domingo.",
-     "de": "Sie ist im Flugzeug nach Santo Domingo."
+     "es": "Está en el avión a Lima.",
+     "de": "Sie ist im Flugzeug nach Lima."
     },
     {
      "es": "A su lado hay un señor muy simpático.",
@@ -63109,8 +63109,8 @@
      "de": "„Ich komme aus Deutschland, aus Berlin. Und du?“"
     },
     {
-     "es": "—Yo soy de Santo Domingo. ¡Bienvenida!",
-     "de": "„Ich bin aus Santo Domingo. Willkommen!“"
+     "es": "—Yo soy de Lima. ¡Bienvenida!",
+     "de": "„Ich bin aus Lima. Willkommen!“"
     },
     {
      "es": "Lena está contenta. Ya tiene un amigo.",
@@ -63124,8 +63124,7 @@
     "soy": "ich bin (ser)",
     "eres": "du bist (ser)",
     "berlín": "Berlin",
-    "santo": "Santo (Stadtname)",
-    "domingo": "Domingo (Stadtname); auch: Sonntag",
+    "lima": "Lima (Hauptstadt von Peru)",
     "bienvenida": "willkommen (zu einer Frau)",
     "contenta": "froh, zufrieden",
     "ya": "schon",
@@ -63146,7 +63145,7 @@
     {
      "frage": "Woher kommt Carlos?",
      "optionen": [
-      "Aus Santo Domingo",
+      "Aus Lima",
       "Aus Berlin",
       "Aus Mexiko"
      ],
@@ -63684,613 +63683,17 @@
    ]
   }
  ],
- "dialekte": [
-  {
-   "id": "do",
-   "name": "Dominikanisch",
-   "land": "Dominikanische Republik",
-   "beschreibung": "Ausdrücke, die man in der Dominikanischen Republik ständig hört, und wie man dort spricht. Ergänzt das Standardspanisch, ersetzt es nicht.",
-   "woerter": [
-    {
-     "id": "do-w01",
-     "es": "¿Qué lo que?",
-     "de": "Was geht? / Wie läuft's?",
-     "wortart": "wendung",
-     "beispiel": {
-      "es": "¡Hey! ¿Qué lo que?",
-      "de": "Hey! Was geht?"
-     },
-     "notiz": "Sehr locker, nur unter Freunden. In Nachrichten oft »klk«. Antwort z. B.: »Tranquilo.«",
-     "standard": "¿Qué tal?"
-    },
-    {
-     "id": "do-w02",
-     "es": "mi pana",
-     "de": "mein Kumpel",
-     "wortart": "wendung",
-     "beispiel": {
-      "es": "Él es mi pana.",
-      "de": "Er ist mein Kumpel."
-     },
-     "standard": "mi amigo"
-    },
-    {
-     "id": "do-w03",
-     "es": "¡Dale!",
-     "de": "Okay! / Los! / Abgemacht!",
-     "wortart": "wendung",
-     "beispiel": {
-      "es": "Nos vemos a las ocho. – ¡Dale!",
-      "de": "Wir sehen uns um acht. – Abgemacht!"
-     },
-     "standard": "¡De acuerdo!"
-    },
-    {
-     "id": "do-w04",
-     "es": "ahorita",
-     "de": "gleich / irgendwann bald",
-     "wortart": "adverb",
-     "beispiel": {
-      "es": "Ahorita vengo.",
-      "de": "Ich komme gleich."
-     },
-     "notiz": "Dehnbar: kann in fünf Minuten oder in zwei Stunden heißen.",
-     "standard": "ahora mismo / más tarde"
-    },
-    {
-     "id": "do-w05",
-     "es": "a la orden",
-     "de": "gern geschehen / zu Diensten",
-     "wortart": "wendung",
-     "beispiel": {
-      "es": "Gracias. – A la orden.",
-      "de": "Danke. – Gern geschehen."
-     },
-     "standard": "de nada"
-    },
-    {
-     "id": "do-w06",
-     "es": "chévere",
-     "de": "toll / cool",
-     "wortart": "adjektiv",
-     "beispiel": {
-      "es": "¡La fiesta está chévere!",
-      "de": "Die Party ist super!"
-     },
-     "standard": "genial"
-    },
-    {
-     "id": "do-w07",
-     "es": "nítido",
-     "de": "super / bestens",
-     "wortart": "adjektiv",
-     "beispiel": {
-      "es": "¿Cómo está todo? – ¡Nítido!",
-      "de": "Wie läuft alles? – Bestens!"
-     },
-     "standard": "perfecto"
-    },
-    {
-     "id": "do-w08",
-     "es": "tato",
-     "de": "alles klar / in Ordnung",
-     "wortart": "wendung",
-     "beispiel": {
-      "es": "Nos vemos a las ocho. – Tato.",
-      "de": "Wir sehen uns um acht. – Alles klar."
-     },
-     "notiz": "Zusammengezogen aus »todo está«.",
-     "standard": "todo bien"
-    },
-    {
-     "id": "do-w09",
-     "es": "la guagua",
-     "de": "der Bus",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "La guagua para Samaná sale a las diez.",
-      "de": "Der Bus nach Samaná fährt um zehn."
-     },
-     "genus": "f",
-     "standard": "el autobús"
-    },
-    {
-     "id": "do-w10",
-     "es": "el motoconcho",
-     "de": "das Motorradtaxi",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "Tomamos un motoconcho al pueblo.",
-      "de": "Wir nehmen ein Motorradtaxi ins Dorf."
-     },
-     "genus": "m",
-     "standard": "el mototaxi"
-    },
-    {
-     "id": "do-w11",
-     "es": "el concho",
-     "de": "das Sammeltaxi",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "El concho pasa por la calle principal.",
-      "de": "Das Sammeltaxi fährt über die Hauptstraße."
-     },
-     "genus": "m",
-     "standard": "el taxi colectivo"
-    },
-    {
-     "id": "do-w12",
-     "es": "la yipeta",
-     "de": "der Geländewagen / SUV",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "Tiene una yipeta nueva.",
-      "de": "Er hat einen neuen Geländewagen."
-     },
-     "genus": "f",
-     "notiz": "Von »Jeep«.",
-     "standard": "el todoterreno"
-    },
-    {
-     "id": "do-w13",
-     "es": "el colmado",
-     "de": "der kleine Laden an der Ecke",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "Voy al colmado a comprar agua.",
-      "de": "Ich gehe zum Laden, Wasser kaufen."
-     },
-     "genus": "m",
-     "notiz": "Laden und Treffpunkt in einem, oft mit Musik und Plastikstühlen davor.",
-     "standard": "la tienda"
-    },
-    {
-     "id": "do-w14",
-     "es": "la funda",
-     "de": "die Tüte",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "¿Me da una funda?",
-      "de": "Geben Sie mir eine Tüte?"
-     },
-     "genus": "f",
-     "standard": "la bolsa"
-    },
-    {
-     "id": "do-w15",
-     "es": "un chin",
-     "de": "ein kleines bisschen",
-     "wortart": "wendung",
-     "beispiel": {
-      "es": "Dame un chin de agua.",
-      "de": "Gib mir ein kleines bisschen Wasser."
-     },
-     "standard": "un poquito"
-    },
-    {
-     "id": "do-w16",
-     "es": "los cuartos",
-     "de": "das Geld",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "No tengo cuartos.",
-      "de": "Ich habe kein Geld."
-     },
-     "genus": "m",
-     "standard": "el dinero"
-    },
-    {
-     "id": "do-w17",
-     "es": "la chinola",
-     "de": "die Maracuja",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "Un jugo de chinola, por favor.",
-      "de": "Einen Maracujasaft, bitte."
-     },
-     "genus": "f",
-     "standard": "el maracuyá"
-    },
-    {
-     "id": "do-w18",
-     "es": "las habichuelas",
-     "de": "die Bohnen",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "Arroz con habichuelas, por favor.",
-      "de": "Reis mit Bohnen, bitte."
-     },
-     "genus": "f",
-     "standard": "los frijoles"
-    },
-    {
-     "id": "do-w19",
-     "es": "la bandera dominicana",
-     "de": "das dominikanische Nationalgericht",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "Hoy comemos la bandera dominicana.",
-      "de": "Heute essen wir das Nationalgericht."
-     },
-     "genus": "f",
-     "notiz": "Reis, Bohnen, Fleisch und Salat. Wörtlich: die dominikanische Flagge.",
-     "standard": "arroz, frijoles y carne"
-    },
-    {
-     "id": "do-w20",
-     "es": "el mangú",
-     "de": "das Kochbananenpüree",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "En el desayuno como mangú.",
-      "de": "Zum Frühstück esse ich Mangú."
-     },
-     "genus": "m",
-     "notiz": "Typisches Frühstück mit Zwiebeln, Salami, Käse und Ei.",
-     "standard": "puré de plátano"
-    },
-    {
-     "id": "do-w21",
-     "es": "el guineo",
-     "de": "die Banane",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "Un guineo maduro, por favor.",
-      "de": "Eine reife Banane, bitte."
-     },
-     "genus": "m",
-     "notiz": "Die süße Banane. el plátano ist in der DR die Kochbanane.",
-     "standard": "el plátano / la banana"
-    },
-    {
-     "id": "do-w22",
-     "es": "la lechoza",
-     "de": "die Papaya",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "El jugo de lechoza es muy rico.",
-      "de": "Papayasaft ist sehr lecker."
-     },
-     "genus": "f",
-     "standard": "la papaya"
-    },
-    {
-     "id": "do-w23",
-     "es": "la vaina",
-     "de": "das Ding / die Sache",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "¿Qué es esa vaina?",
-      "de": "Was ist das für ein Ding?"
-     },
-     "genus": "f",
-     "notiz": "Allzweckwort, sehr umgangssprachlich.",
-     "standard": "la cosa"
-    },
-    {
-     "id": "do-w24",
-     "es": "¡Qué vaina!",
-     "de": "So ein Mist! / Na so was!",
-     "wortart": "wendung",
-     "beispiel": {
-      "es": "Se fue la luz otra vez. ¡Qué vaina!",
-      "de": "Schon wieder kein Strom. So ein Mist!"
-     },
-     "standard": "¡Qué mala suerte!"
-    },
-    {
-     "id": "do-w25",
-     "es": "jevi",
-     "de": "cool / klasse",
-     "wortart": "adjektiv",
-     "beispiel": {
-      "es": "¡Qué jevi tu sombrero!",
-      "de": "Cooler Hut!"
-     },
-     "notiz": "Von engl. »heavy«.",
-     "standard": "genial"
-    },
-    {
-     "id": "do-w26",
-     "es": "el tíguere",
-     "de": "das Schlitzohr / der Lebenskünstler",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "Ese tipo es un tíguere.",
-      "de": "Der Typ ist ein Schlitzohr."
-     },
-     "genus": "m",
-     "notiz": "Kann bewundernd oder warnend gemeint sein.",
-     "standard": "el pícaro"
-    },
-    {
-     "id": "do-w27",
-     "es": "guapo / guapa",
-     "de": "wütend, schlecht gelaunt",
-     "wortart": "adjektiv",
-     "beispiel": {
-      "es": "No le hables, está guapo.",
-      "de": "Sprich ihn nicht an, er ist sauer."
-     },
-     "notiz": "Achtung: Im Standardspanisch heißt guapo »hübsch«.",
-     "standard": "enojado"
-    },
-    {
-     "id": "do-w28",
-     "es": "chulo / chula",
-     "de": "schön / niedlich",
-     "wortart": "adjektiv",
-     "beispiel": {
-      "es": "¡Qué chulo tu sombrero!",
-      "de": "Wie schön dein Hut ist!"
-     },
-     "standard": "bonito"
-    },
-    {
-     "id": "do-w29",
-     "es": "el zafacón",
-     "de": "der Mülleimer",
-     "wortart": "nomen",
-     "beispiel": {
-      "es": "Bótalo en el zafacón.",
-      "de": "Wirf es in den Mülleimer."
-     },
-     "genus": "m",
-     "standard": "la papelera / el basurero"
-    }
-   ],
-   "lektionen": [
-    {
-     "id": "do-l1",
-     "titel": "Begrüßen und Zustimmen",
-     "grammatik": null,
-     "woerter": [
-      "do-w01",
-      "do-w02",
-      "do-w03",
-      "do-w04",
-      "do-w05",
-      "do-w06",
-      "do-w07",
-      "do-w08"
-     ],
-     "dialog": [
-      {
-       "sprecher": "Luis",
-       "es": "¡Klk, Daniel! ¿Qué lo que?",
-       "de": "Hey Daniel! Was geht?"
-      },
-      {
-       "sprecher": "Daniel",
-       "es": "Tranquilo, mi pana. ¿Y tú?",
-       "de": "Entspannt, Kumpel. Und du?"
-      },
-      {
-       "sprecher": "Luis",
-       "es": "Nítido. ¿Vamos a la playa ahorita?",
-       "de": "Bestens. Gehen wir gleich an den Strand?"
-      },
-      {
-       "sprecher": "Daniel",
-       "es": "¡Dale! ¡Qué chévere!",
-       "de": "Okay! Wie cool!"
-      },
-      {
-       "sprecher": "Luis",
-       "es": "Tato. Nos vemos.",
-       "de": "Alles klar. Bis gleich."
-      }
-     ],
-     "sprechen": [
-      "¿Qué lo que?",
-      "¡Dale!",
-      "Tato."
-     ]
-    },
-    {
-     "id": "do-l2",
-     "titel": "Unterwegs auf Dominikanisch",
-     "grammatik": null,
-     "woerter": [
-      "do-w09",
-      "do-w10",
-      "do-w11",
-      "do-w12"
-     ],
-     "dialog": [
-      {
-       "sprecher": "Daniel",
-       "es": "Buenas. ¿Dónde para la guagua para Samaná?",
-       "de": "Hallo. Wo hält der Bus nach Samaná?"
-      },
-      {
-       "sprecher": "Señor",
-       "es": "Ahí en la esquina. O coge un concho hasta el centro.",
-       "de": "Da an der Ecke. Oder nimm ein Sammeltaxi bis ins Zentrum."
-      },
-      {
-       "sprecher": "Daniel",
-       "es": "¿Y un motoconcho a la playa?",
-       "de": "Und ein Motorradtaxi zum Strand?"
-      },
-      {
-       "sprecher": "Señor",
-       "es": "Cien pesos. Pero acuerda el precio antes.",
-       "de": "Hundert Pesos. Aber mach den Preis vorher aus."
-      }
-     ],
-     "sprechen": [
-      "¿Dónde para la guagua?",
-      "Un motoconcho a la playa, por favor."
-     ]
-    },
-    {
-     "id": "do-l3",
-     "titel": "Im Colmado und beim Essen",
-     "grammatik": null,
-     "woerter": [
-      "do-w13",
-      "do-w14",
-      "do-w15",
-      "do-w16",
-      "do-w17",
-      "do-w18",
-      "do-w19",
-      "do-w20",
-      "do-w21",
-      "do-w22"
-     ],
-     "dialog": [
-      {
-       "sprecher": "Daniel",
-       "es": "Buenas. Dos guineos y un jugo de chinola.",
-       "de": "Hallo. Zwei Bananen und einen Maracujasaft."
-      },
-      {
-       "sprecher": "Colmadero",
-       "es": "Aquí tiene. ¿Una funda?",
-       "de": "Bitte. Eine Tüte?"
-      },
-      {
-       "sprecher": "Daniel",
-       "es": "Sí, gracias. ¿Y dónde como una buena bandera?",
-       "de": "Ja, danke. Und wo esse ich eine gute Bandera?"
-      },
-      {
-       "sprecher": "Colmadero",
-       "es": "En el comedor de doña Ana. Arroz, habichuelas y pollo. Y mañana, mangú.",
-       "de": "Im Lokal von Doña Ana. Reis, Bohnen und Hähnchen. Und morgen früh Mangú."
-      },
-      {
-       "sprecher": "Daniel",
-       "es": "¡Nítido! ¿Cuánto es?",
-       "de": "Bestens! Was macht das?"
-      }
-     ],
-     "sprechen": [
-      "Un jugo de chinola.",
-      "¿Una funda?",
-      "Arroz con habichuelas."
-     ]
-    },
-    {
-     "id": "do-l4",
-     "titel": "Umgangssprache verstehen",
-     "grammatik": null,
-     "woerter": [
-      "do-w23",
-      "do-w24",
-      "do-w25",
-      "do-w26",
-      "do-w27",
-      "do-w28",
-      "do-w29"
-     ],
-     "dialog": [
-      {
-       "sprecher": "Luis",
-       "es": "¿Y esa vaina?",
-       "de": "Und was ist das für ein Ding?"
-      },
-      {
-       "sprecher": "Daniel",
-       "es": "Un sombrero nuevo.",
-       "de": "Ein neuer Hut."
-      },
-      {
-       "sprecher": "Luis",
-       "es": "¡Qué jevi! Muy chulo.",
-       "de": "Wie cool! Sehr schön."
-      },
-      {
-       "sprecher": "Daniel",
-       "es": "Pero el vendedor estaba guapo…",
-       "de": "Aber der Verkäufer war sauer …"
-      },
-      {
-       "sprecher": "Luis",
-       "es": "Ja, ese es un tíguere. ¡Qué vaina!",
-       "de": "Ha, der ist ein Schlitzohr. So ein Ding!"
-      }
-     ],
-     "sprechen": [
-      "¡Qué vaina!",
-      "¡Qué jevi!"
-     ],
-     "notiz": "Diese Wörter musst du nicht aktiv benutzen. Wenn du sie verstehst, verstehst du den Alltag."
-    }
-   ],
-   "aussprache": [
-    {
-     "id": "do-a1",
-     "titel": "Dominikanisch verstehen",
-     "text": "Im dominikanischen Alltag wird schnell gesprochen und viel verschluckt. Das s am Silben- oder Wortende fällt oft weg. »para« wird zu »pa'«. Aus -ado wird -ao. Im Norden (Cibao) klingt r oder l am Silbenende manchmal wie i: »poique« statt »porque«. Fragen behalten oft das Pronomen vor dem Verb: »¿Qué tú quieres?«. Du musst das nicht nachmachen, aber erkennen.",
-     "beispiele": [
-      "¿Cómo tú estás?",
-      "Vamos para la playa.",
-      "Estoy cansado.",
-      "porque"
-     ],
-     "hoeren": [
-      [
-       "¿Cómo tú 'tá?",
-       "¿Cómo estás?"
-      ],
-      [
-       "Vamo' pa' la playa.",
-       "Vamos para la playa."
-      ],
-      [
-       "Toy cansao.",
-       "Estoy cansado."
-      ],
-      [
-       "El pescao 'tá rico.",
-       "El pescado está rico."
-      ],
-      [
-       "¿Qué tú quieres?",
-       "¿Qué quieres?"
-      ],
-      [
-       "To' 'ta bien.",
-       "Todo está bien."
-      ],
-      [
-       "Yo no voy no.",
-       "No voy."
-      ]
-     ]
-    }
-   ],
-   "stolperfallen": [
-    {
-     "titel": "Dominikanisch: andere Bedeutung",
-     "eintraege": [
-      [
-       "guapo",
-       "in der DR meist wütend, im Standard hübsch"
-      ],
-      [
-       "el plátano",
-       "in der DR die Kochbanane, die süße Banane heißt guineo"
-      ]
-     ]
-    }
-   ]
-  }
- ],
  "rollenspiele": [
   {
-   "id": "rollenspiele-do",
-   "name": "Reise-Rollenspiele Dominikanische Republik",
+   "id": "rollenspiele",
+   "name": "Reise-Rollenspiele",
    "beschreibung": "Acht Gespräche in Standardspanisch: Taxi, Restaurant, Hotel, Apotheke. Du übernimmst deine Rolle, die App spricht die andere.",
    "szenen": [
     {
      "id": "rs-taxi1",
      "bereich": "Taxi",
      "titel": "Vom Flughafen ins Hotel",
-     "ziel": "Du kommst in Punta Cana an und nimmst ein Taxi zu deinem Hotel. Kläre den Preis vor der Fahrt.",
+     "ziel": "Du kommst am Flughafen an und nimmst ein Taxi zu deinem Hotel. Kläre den Preis vor der Fahrt.",
      "saetze": [
       [
        "¿Cuánto cuesta ir a …?",
@@ -64308,11 +63711,11 @@
      "vor_ort": [
       [
        "¿Pa' dónde va?",
-       "= ¿Para dónde va? Wohin fahren Sie? Das »para« wird oft zu »pa'« verkürzt."
+       "= ¿Para dónde va? Wohin fahren Sie? Das »para« wird in vielen Ländern zu »pa'« verkürzt."
       ],
       [
        "Son treinta dólares.",
-       "Am Flughafen nennen Fahrer den Preis oft in US-Dollar. Frag ruhig nach Pesos."
+       "In Ferienorten nennen Fahrer den Preis manchmal in US-Dollar. Frag ruhig nach dem Preis in Landeswährung."
       ]
      ],
      "schritte": [
@@ -64324,11 +63727,11 @@
       },
       {
        "typ": "du",
-       "aufgabe": "Sag ja und dass du zum Hotel Coral in Bávaro willst.",
+       "aufgabe": "Sag ja und dass du zum Hotel Coral im Zentrum willst.",
        "optionen": [
         {
-         "es": "Sí, por favor. Al hotel Coral, en Bávaro.",
-         "de": "Ja, bitte. Zum Hotel Coral in Bávaro.",
+         "es": "Sí, por favor. Al hotel Coral, en el centro.",
+         "de": "Ja, bitte. Zum Hotel Coral im Zentrum.",
          "passt": true,
          "rueck": "Kurz und klar: Ziel und Ort."
         },
@@ -64384,7 +63787,7 @@
          "es": "¿Cuánto cuesta el viaje?",
          "de": "Wie viel kostet die Fahrt?",
          "passt": true,
-         "rueck": "Vor der Fahrt fragen ist dort üblich und klug."
+         "rueck": "Vor der Fahrt fragen ist üblich und klug."
         },
         {
          "es": "¿Cuánto tiempo tiene?",
@@ -64502,7 +63905,7 @@
      "id": "rs-taxi2",
      "bereich": "Taxi",
      "titel": "In der Stadt unterwegs",
-     "ziel": "Du bist in Santo Domingo und willst zur Zona Colonial. Unterwegs bittest du den Fahrer, langsamer zu fahren, und am Ende um eine Quittung.",
+     "ziel": "Du bist in einer großen Stadt und willst in die Altstadt (»el centro histórico«). Unterwegs bittest du den Fahrer, langsamer zu fahren, und am Ende um eine Quittung.",
      "saetze": [
       [
        "Lléveme a …, por favor.",
@@ -64524,7 +63927,7 @@
      "vor_ort": [
       [
        "Ahorita llegamos.",
-       "»Gleich sind wir da.« »Ahorita« kann in der Dominikanischen Republik fünf Minuten oder deutlich länger bedeuten."
+       "»Gleich sind wir da.« »Ahorita« kann in vielen Ländern fünf Minuten oder deutlich länger bedeuten."
       ],
       [
        "¿Le dejo aquí?",
@@ -64540,23 +63943,23 @@
       },
       {
        "typ": "du",
-       "aufgabe": "Bitte ihn, dich zur Zona Colonial zu bringen.",
+       "aufgabe": "Bitte ihn, dich in die Altstadt zu bringen.",
        "optionen": [
         {
-         "es": "A la Zona Colonial, por favor.",
-         "de": "Zur Zona Colonial, bitte.",
+         "es": "Al centro histórico, por favor.",
+         "de": "In die Altstadt, bitte.",
          "passt": true,
          "rueck": "Mehr braucht es nicht."
         },
         {
-         "es": "Estoy en la Zona Colonial.",
-         "de": "Ich bin in der Zona Colonial.",
+         "es": "Estoy en el centro histórico.",
+         "de": "Ich bin in der Altstadt.",
          "passt": false,
          "rueck": "Das sagt, wo du bist, nicht wohin du willst."
         },
         {
-         "es": "¿Dónde está la Zona Colonial?",
-         "de": "Wo ist die Zona Colonial?",
+         "es": "¿Dónde está el centro histórico?",
+         "de": "Wo ist die Altstadt?",
          "passt": false,
          "rueck": "Eine Frage nach dem Weg. Dem Taxifahrer sagst du einfach das Ziel."
         }
@@ -64737,8 +64140,8 @@
        "Was möchten Sie? So fragt die Bedienung oft nach der Bestellung."
       ],
       [
-       "La bandera dominicana",
-       "Reis, Bohnen und Fleisch. Das Nationalgericht steht oft als »plato del día« auf der Karte."
+       "El plato del día",
+       "Das Tagesgericht, oft Reis, Bohnen und Fleisch. In vielen Ländern günstig und gut."
       ]
      ],
      "schritte": [
@@ -64925,8 +64328,8 @@
      ],
      "vor_ort": [
       [
-       "Ley",
-       "Auf vielen Rechnungen steht »10 % ley«: ein gesetzlicher Servicezuschlag. Viele geben trotzdem noch etwas extra."
+       "Servicio incluido",
+       "In vielen Ländern stehen 10 % Service schon auf der Rechnung. Viele geben trotzdem noch etwas extra."
       ],
       [
        "¿Le traigo la cuenta?",
@@ -65326,7 +64729,7 @@
      "vor_ort": [
       [
        "El aire",
-       "Die Klimaanlage heißt dort meist kurz »el aire«, ausgeschrieben »el aire acondicionado«."
+       "Die Klimaanlage heißt in warmen Ländern oft kurz »el aire«, ausgeschrieben »el aire acondicionado«."
       ],
       [
        "Se fue la luz.",
@@ -65508,7 +64911,7 @@
      "vor_ort": [
       [
        "Bloqueador",
-       "Sonnencreme heißt dort oft »bloqueador«, Standard ist »protector solar«. Beides wird verstanden."
+       "Sonnencreme heißt in mehreren Ländern »bloqueador«, Standard ist »protector solar«. Beides wird verstanden."
       ],
       [
        "¿Qué le pasó?",

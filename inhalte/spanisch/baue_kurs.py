@@ -54,13 +54,8 @@ m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 kurs["grundwoerter"] = m.GRUNDWOERTER
 kurs["geschichten"] = [{**g, "saetze": [{"es": es, "de": de} for es, de in g["saetze"]],
                         "fragen": [{"frage": f, "optionen": o, "richtig": r} for f, o, r in g["fragen"]]} for g in m.GESCHICHTEN]
-kurs["dialekte"] = []
-for datei in sorted(hier.glob("dialekt_*.py")):
-    spec = importlib.util.spec_from_file_location(datei.stem, datei)
-    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-    kurs["dialekte"].append(m.DIALEKT)
-# Reise-Rollenspiele (optionales Zusatzpaket, standardmäßig aus)
-spec = importlib.util.spec_from_file_location("rollenspiele_do", hier / "rollenspiele_do.py")
+# Reise-Rollenspiele (fester Teil des Kurses, in der Bibliothek)
+spec = importlib.util.spec_from_file_location("rollenspiele", hier / "rollenspiele.py")
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 kurs["rollenspiele"] = [m.PAKET]
 # Verbtabellen zum Nachschlagen

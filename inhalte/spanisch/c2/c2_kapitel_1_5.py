@@ -3,7 +3,7 @@ from niveau_hilfen import K, Lek, L, A, U, B
 
 KAPITEL = [
     K(1, "Zwischen den Zeilen", "Andeutungen verstehen, Unangenehmes schonend sagen, sehr höflich bitten.",
-      "In der Dominikanischen Republik sagt man selten direkt Nein. »Vamos a ver«, »Si Dios quiere« oder »Déjame ver« bedeuten oft: eher nicht. Kritik wird verpackt, Konflikte werden mit Humor entschärft. Wer zu direkt ist, gilt schnell als unhöflich – wer zwischen den Zeilen liest, versteht viel mehr.",
+      "In vielen Ländern Lateinamerikas sagt man selten direkt Nein. »Vamos a ver«, »Si Dios quiere« oder »Déjame ver« bedeuten oft: eher nicht. Kritik wird verpackt, Konflikte werden mit Humor entschärft. Wer zu direkt ist, gilt schnell als unhöflich, wer zwischen den Zeilen liest, versteht viel mehr.",
       [Lek(1, "Was nicht gesagt wird", "g01", """
             Ana | ¿Le preguntaste a tu jefe por el aumento? | Hast du deinen Chef nach der Gehaltserhöhung gefragt?
             Daniel | Sí, y me dijo: «Vamos a ver». ¿Eso es un sí? | Ja, und er sagte: »Mal sehen.« Ist das ein Ja?
@@ -90,7 +90,7 @@ KAPITEL = [
        B("Ich stehe am Scheideweg.", ["Estoy", "en", "una", "encrucijada."], "encrucijada.")]),
 
     K(3, "Politik und Rhetorik", "Reden analysieren, gehobene Konnektoren nutzen, Verschleierung durchschauen.",
-      "Die Dominikanische Republik wählt alle vier Jahre Präsident und Parlament am selben Tag im Mai. Wahlkämpfe sind laut: Lautsprecherwagen, Fahnen in Parteifarben, Merengue-Wahlsongs. Der Wahlspruch des Landes, »Dios, Patria y Libertad«, steht auf Wappen und Flagge.",
+      "Wahlkämpfe in Lateinamerika sind oft laut: Lautsprecherwagen, Fahnen in Parteifarben, eigene Wahlkampflieder. In vielen Ländern herrscht Wahlpflicht, etwa in Argentinien, Brasilien oder Peru. Politische Reden greifen gern auf große Worte und Symbole zurück, Wahlsprüche und Nationalhelden inklusive.",
       [Lek(1, "Die Rede", "g07", """
             Ana | ¿Escuchaste el discurso del candidato anoche? | Hast du gestern Abend die Rede des Kandidaten gehört?
             Daniel | Sí. Es un orador nato. «Queremos trabajo, queremos seguridad, queremos futuro.» | Ja. Er ist ein geborener Redner. »Wir wollen Arbeit, wir wollen Sicherheit, wir wollen Zukunft.«
@@ -132,7 +132,7 @@ KAPITEL = [
        B("Niemand übernahm die Verantwortung.", ["Nadie", "asumió", "la", "responsabilidad."], "asumir.")]),
 
     K(4, "Geschichte und Erinnerung", "Historische Ereignisse erzählen, Erinnerungen weitergeben, Vorausblicke formulieren.",
-      "Die Dominikanische Republik feiert zwei Unabhängigkeiten: am 27. Februar 1844 von Haiti und am 16. August 1863 den Beginn des Restaurationskriegs gegen die erneute spanische Herrschaft. Die Diktatur Rafael Trujillos (1930–1961) prägt bis heute das Gedächtnis vieler Familien. Ältere Menschen erzählen gern von »aquellos tiempos«.",
+      "Die meisten Länder Lateinamerikas wurden zwischen 1810 und 1825 unabhängig, Kuba erst 1898. Diktaturen im 20. Jahrhundert, etwa in Chile, Argentinien oder der Dominikanischen Republik, prägen bis heute das Gedächtnis vieler Familien. Ältere Menschen erzählen gern von »aquellos tiempos«.",
       [Lek(1, "Der Restaurationskrieg", "g10", """
             Guía | Estamos en Santiago, cuna de la Restauración. | Wir sind in Santiago, der Wiege der Restauration.
             Daniel | ¿Restauración de qué? | Restauration wovon?
@@ -177,7 +177,7 @@ KAPITEL = [
        B("Sein Vermächtnis besteht bis heute fort.", ["Su", "legado", "perdura", "hasta", "hoy."], "perdurar.")]),
 
     K(5, "Kunst und Kritik", "Kunstwerke beschreiben, Filme besprechen, Konzerte bewerten.",
-      "Die Zona Colonial von Santo Domingo hat zahlreiche Galerien, das Museo de Arte Moderno liegt an der Plaza de la Cultura. Dominikanische Malerei verbindet europäische, afrikanische und indigene Einflüsse, oft in kräftigen Farben. Das Filmschaffen ist seit einem Filmförderungsgesetz von 2010 stark gewachsen.",
+      "Lateinamerikanische Kunst verbindet europäische, afrikanische und indigene Einflüsse, oft in kräftigen Farben: von den mexikanischen Wandmalern (Diego Rivera) über Frida Kahlo bis zu Fernando Botero (Kolumbien). Große Städte wie Mexiko-Stadt, Buenos Aires oder Bogotá haben eine lebendige Galerie- und Filmszene.",
       [Lek(1, "In der Galerie", "g13", """
             Carmen | ¿Qué te parece la exposición? | Wie findest du die Ausstellung?
             Daniel | De lo más original. Mira estos lienzos: los trazos son sumamente expresivos. | Äußerst originell. Schau dir diese Leinwände an: Die Striche sind höchst ausdrucksstark.

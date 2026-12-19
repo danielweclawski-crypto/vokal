@@ -8,7 +8,7 @@ WOERTER = [
     # Kapitel 4: Essen und Trinken
     W("w093", "el comedor", "das einfache Restaurant / der Speisesaal", "nomen", "Comemos en un comedor cerca de la playa.", "Wir essen in einem einfachen Lokal am Strand.", genus="m",
       notiz="In Lateinamerika oft ein kleines, günstiges Lokal mit Tagesgerichten."),
-    W("w094", "la comida", "das Essen", "nomen", "La comida dominicana es muy rica.", "Das dominikanische Essen ist sehr lecker.", genus="f"),
+    W("w094", "la comida", "das Essen", "nomen", "La comida aquí es muy rica.", "Das Essen hier ist sehr lecker.", genus="f"),
     W("w095", "el menú", "die Speisekarte", "nomen", "¿Me trae el menú, por favor?", "Bringen Sie mir bitte die Speisekarte?", genus="m", notiz="Auch: la carta."),
     W("w096", "quiero", "ich möchte / ich will", "verb", "Quiero un jugo de maracuyá.", "Ich möchte einen Maracujasaft.", notiz="Form von querer. Höflicher: quisiera."),
     W("w097", "quisiera", "ich hätte gern", "verb", "Quisiera la cuenta, por favor.", "Ich hätte gern die Rechnung.", notiz="Höfliche Form von querer."),
@@ -16,8 +16,8 @@ WOERTER = [
     W("w099", "el jugo", "der Saft", "nomen", "El jugo es natural.", "Der Saft ist frisch gepresst.", genus="m", notiz="In Spanien: el zumo."),
     W("w100", "el maracuyá", "die Maracuja", "nomen", "El jugo de maracuyá es mi favorito.", "Maracujasaft ist mein Lieblingssaft.", genus="m"),
     W("w101", "la cerveza", "das Bier", "nomen", "Una cerveza bien fría, por favor.", "Ein eiskaltes Bier, bitte.", genus="f",
-      notiz="»Bien fría« (eiskalt) ist in der Dominikanischen Republik fast Pflicht."),
-    W("w102", "el café", "der Kaffee", "nomen", "El café dominicano es fuerte.", "Der dominikanische Kaffee ist stark.", genus="m"),
+      notiz="»Bien fría« (eiskalt) hört man in warmen Ländern ständig."),
+    W("w102", "el café", "der Kaffee", "nomen", "El café colombiano es fuerte.", "Der kolumbianische Kaffee ist stark.", genus="m"),
     W("w103", "el arroz", "der Reis", "nomen", "Arroz con frijoles, por favor.", "Reis mit Bohnen, bitte.", genus="m"),
     W("w104", "los frijoles", "die Bohnen", "nomen", "Los frijoles están muy buenos.", "Die Bohnen sind sehr gut.", genus="m",
       notiz="In Spanien: las judías oder las alubias."),
@@ -31,7 +31,7 @@ WOERTER = [
     W("w111", "beber", "trinken", "verb", "Bebo mucha agua.", "Ich trinke viel Wasser.", notiz="Regelmäßig auf -er. Im Alltag oft: tomar."),
     W("w112", "me gusta", "ich mag / mir gefällt", "wendung", "Me gusta el café.", "Ich mag Kaffee.", notiz="Bei Mehrzahl: me gustan (los plátanos)."),
     W("w113", "rico / rica", "lecker", "adjektiv", "¡Qué rico!", "Wie lecker!", notiz="Bei Essen: lecker. Bei Menschen: reich."),
-    W("w114", "picante", "scharf", "adjektiv", "¿Es picante?", "Ist es scharf?", notiz="Dominikanisches Essen ist meist nicht scharf."),
+    W("w114", "picante", "scharf", "adjektiv", "¿Es picante?", "Ist es scharf?", notiz="Scharf isst man vor allem in Mexiko und Peru. In vielen anderen Ländern ist das Essen eher mild."),
     W("w115", "la cuenta", "die Rechnung", "nomen", "La cuenta, por favor.", "Die Rechnung, bitte.", genus="f"),
     W("w116", "la propina", "das Trinkgeld", "nomen", "¿La propina está incluida?", "Ist das Trinkgeld inbegriffen?", genus="f"),
     W("w278", "el mesero / la mesera", "der Kellner / die Kellnerin", "nomen", "El mesero trae la cuenta.", "Der Kellner bringt die Rechnung.", genus="m/f", notiz="In Spanien: el camarero."),
@@ -89,12 +89,12 @@ WOERTER = [
     W("w159", "tarde", "spät", "adverb", "Es tarde.", "Es ist spät.", notiz="la tarde = der Nachmittag."),
     W("w160", "el lunes", "Montag", "nomen", "El lunes trabajo.", "Am Montag arbeite ich.", genus="m",
       notiz="Wochentage werden kleingeschrieben: lunes, martes, miércoles, jueves, viernes, sábado, domingo."),
-    W("w161", "el fin de semana", "das Wochenende", "nomen", "El fin de semana vamos a Samaná.", "Am Wochenende fahren wir nach Samaná.", genus="m"),
+    W("w161", "el fin de semana", "das Wochenende", "nomen", "El fin de semana vamos a la playa.", "Am Wochenende fahren wir an den Strand.", genus="m"),
     W("w162", "poder", "können", "verb", "¿Puedes venir mañana?", "Kannst du morgen kommen?", notiz="Unregelmäßig: puedo, puedes, puede, podemos, pueden."),
     W("w163", "¿Quedamos…?", "Treffen wir uns …?", "wendung", "¿Quedamos a las siete?", "Treffen wir uns um sieben?", notiz="In Lateinamerika oft auch: ¿Nos vemos a las …?"),
     W("w164", "venir", "kommen", "verb", "¿Vienes con nosotros?", "Kommst du mit uns?", notiz="Unregelmäßig: vengo, vienes, viene, venimos, vienen."),
     W("w165", "la fiesta", "die Party / das Fest", "nomen", "Hay una fiesta el sábado.", "Am Samstag gibt es eine Party.", genus="f"),
-    W("w166", "bailar", "tanzen", "verb", "¿Bailamos merengue?", "Tanzen wir Merengue?", notiz="Regelmäßig auf -ar."),
+    W("w166", "bailar", "tanzen", "verb", "¿Bailamos salsa?", "Tanzen wir Salsa?", notiz="Regelmäßig auf -ar."),
     W("w167", "¡Claro!", "Klar! / Natürlich!", "wendung", "¿Vienes? – ¡Claro!", "Kommst du? – Klar!"),
     W("w168", "¡De acuerdo!", "Einverstanden! / Abgemacht!", "wendung", "Nos vemos a las ocho. – ¡De acuerdo!", "Wir sehen uns um acht. – Abgemacht!"),
     W("w169", "nos vemos", "wir sehen uns", "wendung", "Nos vemos mañana.", "Wir sehen uns morgen."),
@@ -108,7 +108,7 @@ GRAMMATIK = [
       "Zwei unregelmäßige Verben, die du ständig brauchst:\n\n"
       "| querer (wollen, möchten) | tener (haben) |\n|---|---|\n| qu**ie**ro | ten**go** |\n| qu**ie**res | t**ie**nes |\n| qu**ie**re | t**ie**ne |\n| queremos | tenemos |\n| qu**ie**ren | t**ie**nen |\n\n"
       "Bei beiden wird aus **e** ein **ie** – aber nicht bei *wir* (*queremos*, *tenemos*).\n\n"
-      "**Höflich bestellen:** *Quiero…* ist in der Dominikanischen Republik ganz normal. Noch höflicher ist **quisiera** (ich hätte gern). Sehr üblich ist auch einfach: *Un café, por favor.* (Einen Kaffee, bitte.)",
+      "**Höflich bestellen:** *Quiero…* ist in Lateinamerika ganz normal. Noch höflicher ist **quisiera** (ich hätte gern). Sehr üblich ist auch einfach: *Un café, por favor.* (Einen Kaffee, bitte.)",
       [("Quiero un jugo.", "Ich möchte einen Saft."), ("¿Tiene agua fría?", "Haben Sie kaltes Wasser?"), ("Quisiera la cuenta.", "Ich hätte gern die Rechnung.")],
       [L("Yo ___ (querer) arroz con pollo.", "quiero", "querer: e → ie, ich → quiero.", de="Ich möchte Reis mit Hähnchen."),
        L("¿Usted ___ (tener) mesa para dos?", "tiene", "tener: usted → tiene.", de="Haben Sie einen Tisch für zwei?"),
@@ -123,7 +123,7 @@ GRAMMATIK = [
       [("Me gusta el café.", "Ich mag Kaffee."), ("Me gustan las playas.", "Ich mag die Strände."), ("¿Te gusta bailar?", "Tanzt du gern?")],
       [L("Me ___ el pescado.", "gusta", "eine Sache → gusta.", de="Ich mag Fisch."),
        L("Me ___ los plátanos.", "gustan", "mehrere Sachen → gustan.", de="Ich mag Kochbananen."),
-       L("¿___ gusta la comida dominicana? (dir)", "Te", "dir → te.", de="Magst du das dominikanische Essen?"),
+       L("¿___ gusta la comida de aquí? (dir)", "Te", "dir → te.", de="Magst du das Essen hier?"),
        L("No ___ gusta el café. (mir)", "me", "mir → me.", de="Ich mag keinen Kaffee."),
        A("Ich tanze gern.", ["Me gusta bailar.", "Me gustan bailar.", "Yo gusto bailar."], 0, "Tätigkeit → gusta (Einzahl)."),
        B("Magst du Bier?", ["¿Te", "gusta", "la", "cerveza?"], "Wem? te. Was? la cerveza (eine Sache → gusta).")],
@@ -175,7 +175,7 @@ GRAMMATIK = [
       "Die einfachste Art, über die Zukunft zu sprechen: **ir** + **a** + Grundform.\n\n"
       "- *Voy a comer.* – Ich werde essen. / Ich esse gleich.\n- *¿Vas a venir?* – Kommst du?\n- *Mañana vamos a bailar.* – Morgen gehen wir tanzen.\n\n"
       "Wie im Deutschen »Ich werde …« oder »Ich gehe gleich …«. Im Alltag reicht diese Form für fast alle Pläne.",
-      [("Voy a llamar a Carmen.", "Ich werde Carmen anrufen."), ("¿Qué vas a hacer mañana?", "Was machst du morgen?"), ("Vamos a ir a Samaná.", "Wir fahren nach Samaná.")],
+      [("Voy a llamar a Carmen.", "Ich werde Carmen anrufen."), ("¿Qué vas a hacer mañana?", "Was machst du morgen?"), ("Vamos a ir a la playa.", "Wir fahren an den Strand.")],
       [L("Mañana ___ a comprar un sombrero. (ich)", "voy", "ich → voy a …", de="Morgen kaufe ich einen Hut."),
        L("¿___ a venir a la fiesta? (du)", "Vas", "du → vas a …", de="Kommst du zur Party?"),
        L("Vamos ___ bailar.", "a", "ir + a + Grundform.", de="Wir gehen tanzen."),
@@ -194,8 +194,8 @@ GRAMMATIK = [
 ]
 
 KAPITEL = [
-    {"id": "k04", "titel": "Essen und Trinken", "beschreibung": "Bestellen, dominikanisch essen, bezahlen.",
-     "kultur": "Mittags ist die Hauptmahlzeit, oft Reis, Bohnen, Fleisch und Salat. In vielen Restaurants sind 18 % Steuer und 10 % Service schon auf der Rechnung (als »ley« und »servicio« aufgeführt). Ein kleines Extra-Trinkgeld für gute Bedienung ist trotzdem üblich. Leitungswasser trinkt man nicht, man bestellt »agua de botella« (Wasser aus der Flasche).",
+    {"id": "k04", "titel": "Essen und Trinken", "beschreibung": "Bestellen, landestypisch essen, bezahlen.",
+     "kultur": "Mittags ist die Hauptmahlzeit, oft Reis, Bohnen, Fleisch und Salat. In vielen Restaurants stehen Steuer und Service schon auf der Rechnung (»impuesto«, »servicio« oder »propina incluida«). Ein kleines Extra-Trinkgeld für gute Bedienung ist trotzdem üblich. Leitungswasser trinkt man in den meisten Ländern nicht, man bestellt »agua de botella« (Wasser aus der Flasche).",
      "lektionen": [
         {"id": "k04l1", "titel": "Im einfachen Lokal bestellen", "grammatik": "g11", "woerter": ["w093","w094","w095","w096","w097","w098","w099","w100","w101","w102","w265","w103","w105","w143","w279"],
          "dialog": D(("Mesera", "Buenas tardes. ¿Qué desea?", "Guten Tag. Was möchten Sie?"), ("Daniel", "Buenas. ¿Tiene el menú, por favor?", "Hallo. Haben Sie die Speisekarte?"),
@@ -215,7 +215,7 @@ KAPITEL = [
          "sprechen": ["La cuenta, por favor.", "¿La propina está incluida?", "Un café sin azúcar."]},
      ]},
     {"id": "k05", "titel": "Einkaufen und Geld", "beschreibung": "Im Laden und auf dem Markt, Preise und Geld.",
-     "kultur": "Die kleinen Läden an der Ecke haben fast alles: Wasser, Brot, Eier, Rum, Handyguthaben. Viele liefern sogar nach Hause. Bei Straßenhändlern und auf dem Markt kann man freundlich nach einem besseren Preis fragen, besonders bei größeren Mengen oder Kunsthandwerk, im Supermarkt nicht. Geldautomaten findet man am sichersten in Banken und Einkaufszentren. Große Scheine (2000 Pesos) sind in kleinen Läden oft schwer zu wechseln.",
+     "kultur": "Die kleinen Läden an der Ecke haben fast alles: Wasser, Brot, Eier, Rum, Handyguthaben. Viele liefern sogar nach Hause. Bei Straßenhändlern und auf dem Markt kann man freundlich nach einem besseren Preis fragen, besonders bei größeren Mengen oder Kunsthandwerk, im Supermarkt nicht. Geldautomaten findet man am sichersten in Banken und Einkaufszentren. Große Scheine sind in kleinen Läden oft schwer zu wechseln.",
      "lektionen": [
         {"id": "k05l1", "titel": "Im Laden", "grammatik": "g06", "woerter": ["w122","w123","w124","w125","w126","w127","w136","w137","w142"],
          "dialog": D(("Daniel", "Buenas. Dos botellas de agua, por favor.", "Hallo. Zwei Flaschen Wasser, bitte."), ("Vendedor", "Aquí tiene. ¿Algo más?", "Bitte. Sonst noch etwas?"),
@@ -236,7 +236,7 @@ KAPITEL = [
          "sprechen": ["Solo estoy mirando.", "¿Cuánto cuesta ese sombrero?", "¿Tiene una talla más grande?"]},
      ]},
     {"id": "k06", "titel": "Zeit und Verabredungen", "beschreibung": "Uhrzeit, Tage, Pläne machen, sich verabreden.",
-     "kultur": "Pünktlichkeit wird in der Dominikanischen Republik entspannter gesehen. Bei Festen ist es normal, eine halbe Stunde später zu kommen. Busse mit Fahrplan und Ausflüge fahren aber meist pünktlich ab. Merengue und Bachata sind überall: Niemand erwartet, dass du gut tanzt, aber Mitmachen wird geschätzt.",
+     "kultur": "Pünktlichkeit wird in vielen Ländern Lateinamerikas entspannter gesehen. Bei Festen ist es normal, eine halbe Stunde später zu kommen. Busse mit Fahrplan und Ausflüge fahren aber meist pünktlich ab. Salsa, Cumbia, Merengue oder Bachata laufen fast überall: Niemand erwartet, dass du gut tanzt, aber Mitmachen wird geschätzt.",
      "lektionen": [
         {"id": "k06l1", "titel": "Wie spät ist es?", "grammatik": "g16", "woerter": ["w149","w150","w151","w152","w153","w158","w159","w160","w171"],
          "dialog": D(("Daniel", "Perdón, ¿qué hora es?", "Entschuldigung, wie spät ist es?"), ("Señor", "Son las dos y media.", "Es ist halb drei."),
@@ -246,12 +246,12 @@ KAPITEL = [
          "sprechen": ["¿Qué hora es?", "Son las dos y media.", "¿A qué hora sale?"]},
         {"id": "k06l2", "titel": "Pläne für morgen", "grammatik": "g17", "woerter": ["w154","w155","w156","w157","w161","w170","w172"],
          "dialog": D(("Carmen", "¿Qué vas a hacer mañana?", "Was machst du morgen?"), ("Daniel", "Voy a ir a la playa. ¿Y tú?", "Ich gehe an den Strand. Und du?"),
-                     ("Carmen", "Mañana trabajo, pero el fin de semana voy a ir a Samaná.", "Morgen arbeite ich, aber am Wochenende fahre ich nach Samaná."),
+                     ("Carmen", "Mañana trabajo, pero el fin de semana voy a ir a la playa.", "Morgen arbeite ich, aber am Wochenende fahre ich an den Strand."),
                      ("Daniel", "¡Qué bien! ¿Cuándo vas a salir?", "Wie schön! Wann fährst du los?"), ("Carmen", "Más tarde te digo.", "Sag ich dir später.")),
          "sprechen": ["Voy a ir a la playa.", "¿Qué vas a hacer mañana?", "El fin de semana."]},
         {"id": "k06l3", "titel": "Sich verabreden", "grammatik": "g18", "woerter": ["w162","w163","w164","w165","w166","w167","w168","w169","w234"],
          "dialog": D(("Luis", "El sábado hay una fiesta en mi casa. ¿Puedes venir?", "Am Samstag gibt es eine Party bei mir. Kannst du kommen?"),
-                     ("Daniel", "¡Claro! ¿A qué hora?", "Klar! Um wie viel Uhr?"), ("Luis", "A las nueve. Vamos a bailar merengue.", "Um neun. Wir werden Merengue tanzen."),
+                     ("Daniel", "¡Claro! ¿A qué hora?", "Klar! Um wie viel Uhr?"), ("Luis", "A las nueve. Vamos a bailar salsa.", "Um neun. Wir werden Salsa tanzen."),
                      ("Daniel", "No bailo muy bien…", "Ich tanze nicht sehr gut …"), ("Luis", "¡No importa! ¿Quedamos a las ocho y media en la tienda?", "Egal! Treffen wir uns um halb neun am Laden?"),
                      ("Daniel", "¡De acuerdo! Nos vemos.", "Abgemacht! Wir sehen uns.")),
          "sprechen": ["¿Puedes venir?", "¿Quedamos a las ocho?", "¡De acuerdo! Nos vemos."]},

@@ -2,7 +2,7 @@
 
 10 Kapitel · 30 Lektionen · 476 Wörter und Wendungen · 30 Grammatikthemen · 239 Grammatikübungen · 80 Abschlussfragen
 
-Lateinamerikanisches Standardspanisch. Regionale Varianten stehen nur als Hinweis in den Notizen, Dialekte bleiben Zusatzpakete.
+Lateinamerikanisches Standardspanisch. Regionale Varianten stehen nur als Hinweis in den Notizen.
 
 Quelltext: `inhalte/spanisch/a2/` (teil1.py fügt die Dateien zusammen, `baue_kurs.py` liest sie ein).
 
@@ -10,7 +10,7 @@ Quelltext: `inhalte/spanisch/a2/` (teil1.py fügt die Dateien zusammen, `baue_ku
 
 Von Ausflügen, der Anreise und früheren Reisen erzählen.
 
-> Wer erzählt, wird gefragt: Dominikaner und Lateinamerikaner interessieren sich ehrlich dafür, wie dir das Land gefällt. »¿Y qué te ha parecido?« oder »¿Te gustó?« sind Einladungen zum Erzählen. Kurze, einfache Sätze reichen völlig. Wer nachfragt, ist willkommen: »¿Y tú? ¿Has viajado mucho?«
+> Wer erzählt, wird gefragt: In ganz Lateinamerika interessieren sich die Leute ehrlich dafür, wie dir das Land gefällt. »¿Y qué te ha parecido?« oder »¿Te gustó?« sind Einladungen zum Erzählen. Kurze, einfache Sätze reichen völlig. Wer nachfragt, ist willkommen: »¿Y tú? ¿Has viajado mucho?«
 
 ### Gestern am Strand · Grammatik: Vergangenheit: alle Formen der regelmäßigen Verben
 
@@ -22,7 +22,7 @@ Von Ausflügen, der Anreise und früheren Reisen erzählen.
 
 ### Wann war das? · Grammatik: Wann war das? Zeitangaben der Vergangenheit
 
-*hace (+ Zeitraum)* (vor (zeitlich)), *el año* (das Jahr), *el mes* (der Monat), *la vez* (das Mal), *primero* (zuerst), *después* (danach / später), *luego* (dann / danach), *entonces* (dann / also / damals), *de repente* (plötzlich), *durante* (während), *ya* (schon / bereits), *todavía* (noch), *el cumpleaños* (der Geburtstag), *nacer* (geboren werden)
+*hace tres días* (vor drei Tagen), *el año* (das Jahr), *el mes* (der Monat), *la vez* (das Mal), *primero* (zuerst), *después* (danach / später), *luego* (dann / danach), *entonces* (dann / also / damals), *de repente* (plötzlich), *durante* (während), *ya* (schon / bereits), *todavía* (noch), *el cumpleaños* (der Geburtstag), *nacer* (geboren werden)
 
 *Abschlusstest: 8 Fragen*
 
@@ -34,7 +34,7 @@ Eine Ferienwohnung mieten, sagen was fehlt, das Viertel beschreiben.
 
 ### Eine Ferienwohnung mieten · Grammatik: Vergleiche: más que, tan como, mejor
 
-*el apartamento* (die Wohnung / das Apartment), *la casa* (das Haus / das Zuhause), *el alquiler* (die Miete), *el dueño / la dueña* (der Eigentümer / die Eigentümerin), *la cocina* (die Küche), *el dormitorio* (das Schlafzimmer), *la sala* (das Wohnzimmer), *el balcón* (der Balkon), *la piscina* (das Schwimmbecken / der Pool), *el piso* (das Stockwerk / der Fußboden), *mejor* (besser), *peor* (schlechter), *más … que* (mehr … als / -er als), *tan … como* (so … wie), *limpio / limpia* (sauber), *sucio / sucia* (schmutzig)
+*el apartamento* (die Wohnung / das Apartment), *la casa* (das Haus / das Zuhause), *el alquiler* (die Miete), *el dueño / la dueña* (der Eigentümer / die Eigentümerin), *la cocina* (die Küche), *el dormitorio* (das Schlafzimmer), *la sala* (das Wohnzimmer), *el balcón* (der Balkon), *la piscina* (das Schwimmbecken / der Pool), *el piso* (das Stockwerk / der Fußboden), *mejor* (besser), *peor* (schlechter), *más … que* (mehr … als / -er als), *tan … como* (so … wie), *limpio / limpia* (sauber), *sucio / sucia* (schmutzig), *el ruido* (der Lärm / das Geräusch), *el barrio* (das Viertel / die Gegend)
 
 ### Was fehlt in der Wohnung? · Grammatik: Verneinung: nada, nadie, nunca, ninguno
 
@@ -42,7 +42,7 @@ Eine Ferienwohnung mieten, sagen was fehlt, das Viertel beschreiben.
 
 ### Mit den Nachbarn · Grammatik: Der Superlativ: der beste, sehr schön
 
-*el vecino / la vecina* (der Nachbar / die Nachbarin), *el ruido* (der Lärm / das Geräusch), *el barrio* (das Viertel / die Gegend), *la esquina* (die (Straßen-)Ecke), *el supermercado* (der Supermarkt), *la panadería* (die Bäckerei), *seguro / segura* (sicher), *peligroso / peligrosa* (gefährlich), *ruidoso / ruidosa* (laut (Ort, Gerät)), *famoso / famosa* (berühmt), *antiguo / antigua* (alt (historisch)), *moderno / moderna* (modern), *el edificio* (das Gebäude), *feo / fea* (hässlich), *lo mejor* (das Beste)
+*el vecino / la vecina* (der Nachbar / die Nachbarin), *la esquina* (die (Straßen-)Ecke), *el supermercado* (der Supermarkt), *la panadería* (die Bäckerei), *seguro / segura* (sicher), *peligroso / peligrosa* (gefährlich), *ruidoso / ruidosa* (laut (Ort, Gerät)), *famoso / famosa* (berühmt), *antiguo / antigua* (alt (historisch)), *moderno / moderna* (modern), *el edificio* (das Gebäude), *feo / fea* (hässlich), *lo mejor* (das Beste)
 
 *Abschlusstest: 8 Fragen*
 
@@ -50,7 +50,7 @@ Eine Ferienwohnung mieten, sagen was fehlt, das Viertel beschreiben.
 
 Auf dem Markt einkaufen, zusammen kochen, im Restaurant um etwas bitten.
 
-> Auf lokalen Märkten wird nach Gewicht oder Stück verkauft, oft in »libras«. Handeln ist bei Obst und Gemüse unüblich, bei Kunsthandwerk normal. Früchte gibt es je nach Saison: Mangos vor allem im Sommer, Avocados ab etwa Juni. Typisch zu Mittag ist ein Teller mit Reis, Bohnen, Fleisch und Salat. Das Mittagessen ist die Hauptmahlzeit.
+> Auf lokalen Märkten wird nach Gewicht oder Stück verkauft, oft in »libras«. Obst und Gemüse haben meist feste Preise, bei größeren Mengen gibt es oft einen kleinen Nachlass. Bei Kunsthandwerk ist Handeln normal. Früchte gibt es je nach Saison: Mangos vor allem im Sommer, Avocados ab etwa Juni. Typisch zu Mittag ist ein Teller mit Reis, Bohnen, Fleisch und Salat. Das Mittagessen ist die Hauptmahlzeit.
 
 ### Auf dem Markt · Grammatik: Mengen und Maße
 
@@ -70,7 +70,7 @@ Auf dem Markt einkaufen, zusammen kochen, im Restaurant um etwas bitten.
 
 Tickets buchen, Daten nennen, Pläne machen und über Geld sprechen.
 
-> Für Fernstrecken gibt es in der Dominikanischen Republik bequeme Reisebusse mit Klimaanlage und festen Abfahrtszeiten. Tickets kauft man am Busbahnhof der jeweiligen Gesellschaft, oft auch online. Nimm eine Jacke mit: Die Klimaanlage ist meist sehr kalt eingestellt. In Mittel- und Südamerika gilt dasselbe für Nachtbusse.
+> Für Fernstrecken gibt es in vielen Ländern Lateinamerikas bequeme Reisebusse mit Klimaanlage und festen Abfahrtszeiten, in Mexiko, Peru oder Argentinien auch Nachtbusse mit Liegesitzen. Tickets kauft man am Busbahnhof (»terminal de buses«) der jeweiligen Gesellschaft, oft auch online. Nimm eine Jacke mit: Die Klimaanlage ist meist sehr kalt eingestellt.
 
 ### Ein Busticket kaufen · Grammatik: Datum, Monate und Ordnungszahlen
 
@@ -78,7 +78,7 @@ Tickets buchen, Daten nennen, Pläne machen und über Geld sprechen.
 
 ### Was wir machen werden · Grammatik: Die Zukunft mit Endungen: hablaré
 
-*el plan* (der Plan), *quedarse* (bleiben), *viajar* (reisen), *recorrer* (bereisen / durchqueren), *el lugar* (der Ort / der Platz), *la ciudad* (die Stadt), *la capital* (die Hauptstadt), *el norte, el sur* (der Norden, der Süden), *el este, el oeste* (der Osten, der Westen), *próximo / próxima* (nächste(r)), *que viene* (nächste(r) (Zeit)), *probablemente* (wahrscheinlich), *quizás* (vielleicht), *algún día* (eines Tages / irgendwann), *el mundo* (die Welt)
+*el plan* (der Plan), *quedarse* (bleiben), *viajar* (reisen), *recorrer* (bereisen / durchqueren), *el lugar* (der Ort / der Platz), *la ciudad* (die Stadt), *la capital* (die Hauptstadt), *el norte, el sur* (der Norden, der Süden), *el este, el oeste* (der Osten, der Westen), *próximo / próxima* (nächste(r)), *que viene* (nächste(r) (Zeit)), *probablemente* (wahrscheinlich), *quizás* (vielleicht), *algún día* (eines Tages / irgendwann), *el mundo* (die Welt), *el museo* (das Museum)
 
 ### Preise und Budget · Grammatik: Große Zahlen und Preise
 
@@ -98,7 +98,7 @@ Tickets buchen, Daten nennen, Pläne machen und über Geld sprechen.
 
 ### Ein kleiner Unfall · Grammatik: Unregelmäßige Partizipien
 
-*caerse* (hinfallen), *romper* (kaputt machen / zerbrechen), *cortarse* (sich schneiden), *la herida* (die Wunde), *sangrar* (bluten), *la nariz* (die Nase), *la pierna* (das Bein), *el brazo* (der Arm), *la mano* (die Hand), *el pie* (der Fuß), *la espalda* (der Rücken), *el dedo* (der Finger / der Zeh), *el ojo* (das Auge), *el oído* (das Ohr (Gehör)), *la garganta* (der Hals (innen), die Kehle), *el diente* (der Zahn), *el accidente* (der Unfall)
+*caerse* (hinfallen), *romper* (kaputt machen / zerbrechen), *cortarse* (sich schneiden), *la herida* (die Wunde), *sangrar* (bluten), *la nariz* (die Nase), *la pierna* (das Bein), *el brazo* (der Arm), *la mano* (die Hand), *el pie* (der Fuß), *la espalda* (der Rücken), *el dedo* (der Finger / der Zeh), *el ojo* (das Auge), *el oído* (das Ohr (Gehör)), *la garganta* (der Hals (innen), die Kehle), *el diente* (der Zahn), *el accidente* (der Unfall), *la tortuga* (die Schildkröte), *el celular* (das Handy), *el mensaje* (die Nachricht)
 
 ### In der Apotheke · Grammatik: Zwei Pronomen zusammen: me lo, se lo
 
@@ -114,7 +114,7 @@ Kleidung kaufen und anprobieren, Meinungen dazu, Menschen beschreiben.
 
 ### Kleidung kaufen · Grammatik: Verben mit Stammwechsel
 
-*la ropa* (die Kleidung), *el pantalón* (die Hose), *los pantalones cortos* (die kurze Hose), *la camisa* (das Hemd), *el vestido* (das Kleid), *la falda* (der Rock), *los zapatos* (die Schuhe), *las sandalias* (die Sandalen), *la gorra* (die Kappe / die Schirmmütze), *las gafas de sol* (die Sonnenbrille), *el traje de baño* (die Badehose / der Badeanzug), *probarse* (anprobieren), *el probador* (die Umkleidekabine), *preferir* (vorziehen / lieber mögen), *el color* (die Farbe), *rojo, azul, verde* (rot, blau, grün), *blanco, negro, amarillo* (weiß, schwarz, gelb)
+*la ropa* (die Kleidung), *el pantalón* (die Hose), *los pantalones cortos* (die kurze Hose), *la camisa* (das Hemd), *el vestido* (das Kleid), *la falda* (der Rock), *los zapatos* (die Schuhe), *las sandalias* (die Sandalen), *la gorra* (die Kappe / die Schirmmütze), *los lentes de sol* (die Sonnenbrille), *el traje de baño* (die Badehose / der Badeanzug), *probarse* (anprobieren), *el probador* (die Umkleidekabine), *preferir* (vorziehen / lieber mögen), *el color* (die Farbe), *rojo, azul, verde* (rot, blau, grün), *blanco, negro, amarillo* (weiß, schwarz, gelb)
 
 ### Steht mir das? · Grammatik: Verben wie gustar: encantar, quedar, parecer
 
@@ -130,11 +130,11 @@ Kleidung kaufen und anprobieren, Meinungen dazu, Menschen beschreiben.
 
 Von Ausflügen erzählen, über das Wetter sprechen, Regeln im Nationalpark verstehen.
 
-> Die Dominikanische Republik hat Berge bis über 3.000 Meter, Wasserfälle, Höhlen mit Zeichnungen der Taínos und viele geschützte Gebiete. In Nationalparks zahlt man meist Eintritt, oft ist ein lokaler Führer vorgeschrieben. Von Januar bis März kommen Buckelwale zur Paarung in die Bucht von Samaná. Zwischen Juni und November ist Hurrikansaison: Wettervorhersagen ernst nehmen.
+> Lateinamerika hat Hochgebirge (die Anden mit Gipfeln über 6.000 Metern), Regenwald, Wüsten, Vulkane, Wasserfälle und viele geschützte Gebiete. In Nationalparks zahlt man meist Eintritt, oft ist ein lokaler Führer vorgeschrieben. Buckelwale ziehen je nach Küste zu anderen Zeiten vorbei, am Pazifik etwa Juli bis Oktober, in der Karibik etwa Januar bis März. In der Karibik und am Golf von Mexiko ist zwischen Juni und November Hurrikansaison: Wettervorhersagen ernst nehmen.
 
 ### Der Ausflug in die Berge · Grammatik: Vergangenheit: weitere unregelmäßige Verben
 
-*el río* (der Fluss), *el lago* (der See), *el bosque* (der Wald), *la selva* (der Regenwald / der Dschungel), *el sendero* (der Wanderweg / der Pfad), *el guía / la guía* (der Führer / die Führerin), *la cueva* (die Höhle), *la vista* (die Aussicht / der Blick), *bajar* (hinuntergehen / aussteigen / sinken), *el árbol* (der Baum), *la flor* (die Blume / die Blüte), *el pájaro* (der Vogel), *la tortuga* (die Schildkröte), *la naturaleza* (die Natur), *pedir* (bitten / bestellen / verlangen), *dormir* (schlafen), *decir* (sagen)
+*el río* (der Fluss), *el lago* (der See), *el bosque* (der Wald), *la selva* (der Regenwald / der Dschungel), *el sendero* (der Wanderweg / der Pfad), *el guía / la guía* (der Führer / die Führerin), *la cueva* (die Höhle), *la vista* (die Aussicht / der Blick), *bajar* (hinuntergehen / aussteigen / sinken), *el árbol* (der Baum), *la flor* (die Blume / die Blüte), *el pájaro* (der Vogel), *la naturaleza* (die Natur), *pedir* (bitten / bestellen / verlangen), *dormir* (schlafen), *decir* (sagen), *la película* (der Film)
 
 ### Wieder Regen · Grammatik: Gerade getan, wieder tun, aufhören
 
@@ -142,7 +142,7 @@ Von Ausflügen erzählen, über das Wetter sprechen, Regeln im Nationalpark vers
 
 ### Im Nationalpark · Grammatik: Man: das unpersönliche se
 
-*el parque nacional* (der Nationalpark), *la entrada* (der Eintritt / der Eingang / die Eintrittskarte), *prohibido / prohibida* (verboten), *se puede* (man kann / man darf), *no se permite* (es ist nicht erlaubt), *la basura* (der Müll), *tirar* ((weg)werfen / ziehen), *proteger* (schützen), *el animal* (das Tier), *el horario* (die Öffnungszeiten / der Fahrplan), *abierto / abierta* (offen / geöffnet), *cerrado / cerrada* (geschlossen), *el mapa* (die (Land-)Karte), *el barco* (das Boot / das Schiff), *el chaleco salvavidas* (die Schwimmweste), *el museo* (das Museum)
+*el parque nacional* (der Nationalpark), *la entrada* (der Eintritt / der Eingang / die Eintrittskarte), *prohibido / prohibida* (verboten), *se puede* (man kann / man darf), *no se permite* (es ist nicht erlaubt), *la basura* (der Müll), *tirar* ((weg)werfen / ziehen), *proteger* (schützen), *el animal* (das Tier), *el horario* (die Öffnungszeiten / der Fahrplan), *abierto / abierta* (offen / geöffnet), *cerrado / cerrada* (geschlossen), *el mapa* (die (Land-)Karte), *el barco* (das Boot / das Schiff), *el chaleco salvavidas* (die Schwimmweste)
 
 *Abschlusstest: 8 Fragen*
 
@@ -158,7 +158,7 @@ Den Tagesablauf beschreiben, sagen wie oft man etwas tut, über Beruf und Studiu
 
 ### Wie oft? · Grammatik: Wie oft? Häufigkeit und soler
 
-*siempre* (immer), *a veces* (manchmal), *casi nunca* (fast nie), *normalmente* (normalerweise), *todos los días* (jeden Tag), *de vez en cuando* (ab und zu), *soler* (gewöhnlich tun, pflegen zu), *el gimnasio* (das Fitnessstudio), *correr* (laufen / rennen / joggen), *leer* (lesen), *el libro* (das Buch), *ver* (sehen / anschauen), *la película* (der Film), *la serie* (die Serie), *el tiempo libre* (die Freizeit), *el cine* (das Kino)
+*siempre* (immer), *a veces* (manchmal), *casi nunca* (fast nie), *normalmente* (normalerweise), *todos los días* (jeden Tag), *de vez en cuando* (ab und zu), *soler* (gewöhnlich tun, pflegen zu), *el gimnasio* (das Fitnessstudio), *correr* (laufen / rennen / joggen), *leer* (lesen), *el libro* (das Buch), *ver* (sehen / anschauen), *la serie* (die Serie), *el tiempo libre* (die Freizeit), *el cine* (das Kino)
 
 ### Bei der Arbeit · Grammatik: Relativsätze: que, donde, lo que
 
@@ -178,7 +178,7 @@ Geld wechseln, Handy und Internet regeln, etwas reparieren oder waschen lassen.
 
 ### Handy und Internet · Grammatik: Wenn und falls: si und cuando
 
-*el celular* (das Handy), *el cargador* (das Ladegerät), *cargar* ((auf)laden), *la batería* (der Akku / die Batterie), *la tarjeta SIM* (die SIM-Karte), *la recarga* (das Aufladen (Guthaben)), *el saldo* (das Guthaben / der Kontostand), *los datos* (die mobilen Daten), *la contraseña* (das Passwort), *la señal* (das Signal / der Empfang), *descargar* (herunterladen), *el mensaje* (die Nachricht), *mandar* (schicken), *la aplicación* (die App), *funcionar* (funktionieren), *si* (wenn / falls / ob), *cuando* (wenn / als (Zeit))
+*el cargador* (das Ladegerät), *cargar* ((auf)laden), *la batería* (der Akku / die Batterie), *la tarjeta SIM* (die SIM-Karte), *la recarga* (das Aufladen (Guthaben)), *el saldo* (das Guthaben / der Kontostand), *los datos* (die mobilen Daten), *la contraseña* (das Passwort), *la señal* (das Signal / der Empfang), *descargar* (herunterladen), *mandar* (schicken), *la aplicación* (die App), *funcionar* (funktionieren), *si* (wenn / falls / ob), *cuando* (wenn / als (Zeit))
 
 ### Etwas reparieren lassen · Grammatik: Wie etwas gerade ist: estar + Partizip
 

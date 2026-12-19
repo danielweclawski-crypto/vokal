@@ -28,7 +28,7 @@ MISCHRUNDEN = [
     {"id": "m01", "titel": "Zweimal »sein«: ser oder estar?", "nach": ["g02", "g04"],
      "erkennen": "ser: was jemand oder etwas IST (Herkunft, Name, Beruf, Eigenschaft). estar: WO etwas ist und WIE es gerade ist.",
      "uebungen": [
-        L("Carmen ___ dominicana.", "es", "Nationalität → ser.", de="Carmen ist Dominikanerin."),
+        L("Lena ___ alemana.", "es", "Nationalität → ser.", de="Lena ist Deutsche."),
         L("Carmen ___ en la playa.", "está", "Ort → estar.", de="Carmen ist am Strand."),
         L("La comida ___ muy rica hoy.", "está", "Wie es gerade schmeckt → estar.", de="Das Essen ist heute sehr lecker."),
         L("Yo ___ alemán.", "soy", "Herkunft → ser.", de="Ich bin Deutscher."),

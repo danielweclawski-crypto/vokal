@@ -3,7 +3,7 @@ from niveau_hilfen import K, Lek, L, A, U, B
 
 KAPITEL = [
     K(1, "Erzählen, was passiert ist", "Von Ausflügen, der Anreise und früheren Reisen erzählen.",
-      "Wer erzählt, wird gefragt: Dominikaner und Lateinamerikaner interessieren sich ehrlich dafür, wie dir das Land gefällt. »¿Y qué te ha parecido?« oder »¿Te gustó?« sind Einladungen zum Erzählen. Kurze, einfache Sätze reichen völlig. Wer nachfragt, ist willkommen: »¿Y tú? ¿Has viajado mucho?«",
+      "Wer erzählt, wird gefragt: In ganz Lateinamerika interessieren sich die Leute ehrlich dafür, wie dir das Land gefällt. »¿Y qué te ha parecido?« oder »¿Te gustó?« sind Einladungen zum Erzählen. Kurze, einfache Sätze reichen völlig. Wer nachfragt, ist willkommen: »¿Y tú? ¿Has viajado mucho?«",
       [Lek(1, "Gestern am Strand", "g01", """
             Carmen | ¡Hola, Daniel! ¿Qué hiciste ayer? | Hallo, Daniel! Was hast du gestern gemacht?
             Daniel | Visité Las Terrenas. Pasé todo el día en la playa. | Ich habe Las Terrenas besucht. Ich war den ganzen Tag am Strand.
@@ -132,7 +132,7 @@ KAPITEL = [
        B("Ich gebe dem Kellner das Trinkgeld.", ["Le", "doy", "la", "propina", "al", "mesero."], "le + al mesero.")]),
 
     K(4, "Eine Reise planen", "Tickets buchen, Daten nennen, Pläne machen und über Geld sprechen.",
-      "Für Fernstrecken gibt es in der Dominikanischen Republik bequeme Reisebusse mit Klimaanlage und festen Abfahrtszeiten. Tickets kauft man am Busbahnhof der jeweiligen Gesellschaft, oft auch online. Nimm eine Jacke mit: Die Klimaanlage ist meist sehr kalt eingestellt. In Mittel- und Südamerika gilt dasselbe für Nachtbusse.",
+      "Für Fernstrecken gibt es in vielen Ländern Lateinamerikas bequeme Reisebusse mit Klimaanlage und festen Abfahrtszeiten, in Mexiko, Peru oder Argentinien auch Nachtbusse mit Liegesitzen. Tickets kauft man am Busbahnhof (»terminal de buses«) der jeweiligen Gesellschaft, oft auch online. Nimm eine Jacke mit: Die Klimaanlage ist meist sehr kalt eingestellt.",
       [Lek(1, "Ein Busticket kaufen", "g10", """
             Daniel | Buenos días. Quiero un pasaje para Puerto Plata. | Guten Morgen. Ich möchte ein Ticket nach Puerto Plata.
             Empleada | ¿Para qué fecha? | Für welches Datum?

@@ -39,8 +39,8 @@ WOERTER = [
     W("w201", "alquilar", "mieten", "verb", "Quiero alquilar una silla.", "Ich möchte einen Stuhl mieten."),
     W("w202", "el protector solar", "die Sonnencreme", "nomen", "Necesito protector solar.", "Ich brauche Sonnencreme.", genus="m"),
     W("w203", "la excursión", "der Ausflug", "nomen", "La excursión sale a las siete.", "Der Ausflug startet um sieben.", genus="f"),
-    W("w204", "las ballenas", "die Wale", "nomen", "En Samaná se ven ballenas en invierno.", "In Samaná sieht man im Winter Wale.", genus="f",
-      notiz="Buckelwale in der Bucht von Samaná, etwa Januar bis März."),
+    W("w204", "las ballenas", "die Wale", "nomen", "En la costa se ven ballenas.", "An der Küste sieht man Wale.", genus="f",
+      notiz="Buckelwale kommen je nach Region zu anderen Zeiten: an der Pazifikküste (Kolumbien, Ecuador, Costa Rica) etwa Juli bis Oktober, in der Karibik etwa Januar bis März."),
     W("w205", "la cascada", "der Wasserfall", "nomen", "Vamos a la cascada.", "Wir gehen zum Wasserfall.", genus="f", notiz="In der DR oft: el salto."),
     W("w206", "tener que", "müssen", "wendung", "Tengo que comprar agua.", "Ich muss Wasser kaufen.", notiz="tener que + Grundform."),
     W("w207", "levantarse", "aufstehen", "verb", "Mañana me levanto a las seis.", "Morgen stehe ich um sechs auf.", notiz="Verb mit »sich«: me levanto = ich stehe auf (wörtlich: ich erhebe mich)."),
@@ -111,7 +111,7 @@ WOERTER = [
     W("w240", "el teléfono", "das Telefon / Handy", "nomen", "¿Puedo cargar mi teléfono?", "Kann ich mein Handy laden?", genus="m", notiz="Auch: el celular."),
     W("w241", "la cartera", "die Brieftasche / Handtasche", "nomen", "No encuentro mi cartera.", "Ich finde meine Brieftasche nicht.", genus="f"),
     W("w242", "encontrar", "finden", "verb", "No encuentro la llave.", "Ich finde den Schlüssel nicht.", notiz="o → ue: encuentro, encuentras …"),
-    W("w243", "ayer", "gestern", "adverb", "Ayer llegué a Santo Domingo.", "Gestern bin ich in Santo Domingo angekommen."),
+    W("w243", "ayer", "gestern", "adverb", "Ayer llegué a Bogotá.", "Gestern bin ich in Bogotá angekommen."),
     W("w244", "olvidar", "vergessen", "verb", "Olvidé mi pasaporte en el hotel.", "Ich habe meinen Pass im Hotel vergessen."),
     W("w245", "cambiar", "wechseln / tauschen", "verb", "¿Puedo cambiar de habitación?", "Kann ich das Zimmer wechseln?"),
     W("w246", "¿Qué significa…?", "Was bedeutet …?", "wendung", "¿Qué significa «despacio»?", "Was bedeutet »despacio«?"),
@@ -210,7 +210,7 @@ GRAMMATIK = [
       "Die Verben: *llegar* (ankommen), *olvidar* (vergessen), *pagar* (bezahlen), *perder* (verlieren), *comer* (essen), *escribir* (schreiben).\n\nWichtige unregelmäßige Formen: **fui** (ich ging / war), **tuve** (ich hatte), **hice** (ich machte).\n\n"
       "Achtung Betonung: *llego* (ich komme an) – *llegó* (er kam an). Der Akzent ändert die Bedeutung!\n\n"
       "Wo man im Deutschen »ich habe … verloren« sagt, nimmt man in Lateinamerika fast immer diese Form: *Perdí mi teléfono.* (Ich habe mein Handy verloren.)",
-      [("Ayer llegué a Santo Domingo.", "Gestern bin ich in Santo Domingo angekommen."), ("Perdí mi cartera.", "Ich habe meine Brieftasche verloren."), ("Ayer fui a la playa.", "Gestern war ich am Strand.")],
+      [("Ayer llegué a Bogotá.", "Gestern bin ich in Bogotá angekommen."), ("Perdí mi cartera.", "Ich habe meine Brieftasche verloren."), ("Ayer fui a la playa.", "Gestern war ich am Strand.")],
       [L("Ayer ___ (llegar, ich) al hotel.", "llegué", "-ar, ich → -é (mit u: llegué).", de="Gestern kam ich im Hotel an."),
        L("___ (perder, ich) mi teléfono.", "Perdí", "-er, ich → -í.", de="Ich habe mein Handy verloren."),
        L("___ (olvidar, ich) la llave en la habitación.", "Olvidé", "-ar, ich → -é.", de="Ich habe den Schlüssel im Zimmer vergessen."),
@@ -230,7 +230,7 @@ GRAMMATIK = [
 
 KAPITEL = [
     {"id": "k07", "titel": "Smalltalk", "beschreibung": "Familie, Arbeit, Menschen beschreiben, Wetter.",
-     "kultur": "Dominikaner sind neugierig und offen. Fragen nach Familie, Kindern und Beziehung sind normal und freundlich gemeint. Ein Gespräch über Baseball (»el béisbol«) öffnet viele Türen: Es ist Nationalsport, noch vor Fußball. Ein Witz über das eigene Spanisch wird immer gut aufgenommen.",
+     "kultur": "Viele Menschen in Lateinamerika sind neugierig und offen. Fragen nach Familie, Kindern und Beziehung sind normal und freundlich gemeint. Ein Gespräch über Fußball (»el fútbol«) öffnet viele Türen, in der Karibik, Venezuela und Mexiko oft auch über Baseball (»el béisbol«). Ein Witz über das eigene Spanisch wird immer gut aufgenommen.",
      "lektionen": [
         {"id": "k07l1", "titel": "Familie", "grammatik": "g20", "woerter": ["w173","w174","w175","w176","w177","w178","w179","w180","w181","w277"],
          "dialog": D(("Doña Ana", "¿Tienes familia en Alemania?", "Hast du Familie in Deutschland?"), ("Daniel", "Sí, mis padres y mi hermana viven en Berlín.", "Ja, meine Eltern und meine Schwester wohnen in Berlin."),
@@ -240,7 +240,7 @@ KAPITEL = [
          "notiz": "»Doña« und »Don« vor dem Vornamen sind respektvolle Anreden für ältere Menschen."},
         {"id": "k07l2", "titel": "Arbeit und Menschen", "grammatik": "g19", "woerter": ["w182","w183","w184","w185","w186","w187","w188","w189","w190","w269","w270"],
          "dialog": D(("Luis", "¿A qué te dedicas, Daniel?", "Was machst du beruflich, Daniel?"), ("Daniel", "Trabajo en una oficina. ¿Y tú?", "Ich arbeite in einem Büro. Und du?"),
-                     ("Luis", "Soy guía turístico. Trabajo en Samaná.", "Ich bin Reiseführer. Ich arbeite in Samaná."), ("Daniel", "¡Qué genial! ¿Te gusta tu trabajo?", "Wie cool! Gefällt dir deine Arbeit?"),
+                     ("Luis", "Soy guía turístico. Trabajo en Cartagena.", "Ich bin Reiseführer. Ich arbeite in Cartagena."), ("Daniel", "¡Qué genial! ¿Te gusta tu trabajo?", "Wie cool! Gefällt dir deine Arbeit?"),
                      ("Luis", "Sí, mucho. La gente es simpática y el pueblo es muy tranquilo.", "Ja, sehr. Die Leute sind nett und der Ort ist sehr ruhig.")),
          "sprechen": ["¿A qué te dedicas?", "Trabajo en una oficina.", "¡Qué genial!"]},
         {"id": "k07l3", "titel": "Über das Wetter reden", "grammatik": "g21", "woerter": ["w191","w192","w193","w194","w195","w196","w271","w272"],
@@ -250,7 +250,7 @@ KAPITEL = [
          "sprechen": ["Hace mucho calor.", "Tengo calor.", "¿Va a llover?"]},
      ]},
     {"id": "k08", "titel": "Strand und Freizeit", "beschreibung": "Am Strand, Ausflüge, Musik und Ausgehen.",
-     "kultur": "Alle Strände sind in der Dominikanischen Republik öffentlich, auch vor großen Hotels. Am Wochenende fahren Familien mit Musik, Essen und Kühlbox an den Strand oder Fluss. In der Bucht von Samaná kann man von etwa Januar bis März Buckelwale beobachten. Merengue und Bachata sind dominikanische Musikstile, man hört sie überall: im Colmado (kleiner Eckladen), im Bus, auf der Straße.",
+     "kultur": "In vielen Ländern sind Strände öffentlich, auch vor großen Hotels. Am Wochenende fahren Familien mit Musik, Essen und Kühlbox an den Strand, an den Fluss oder in den Park. Wale kann man je nach Küste zu verschiedenen Jahreszeiten beobachten. Musik hört man überall, je nach Land Salsa, Cumbia, Reggaetón, Merengue oder Bachata: im kleinen Laden an der Ecke, im Bus, auf der Straße.",
      "lektionen": [
         {"id": "k08l1", "titel": "Am Strand", "grammatik": "g22", "woerter": ["w197","w198","w199","w200","w201","w202","w207","w205"],
          "dialog": D(("Vendedor", "¿Una sombrilla y dos sillas? Quinientos pesos todo el día.", "Ein Sonnenschirm und zwei Stühle? Fünfhundert Pesos für den ganzen Tag."),
@@ -270,7 +270,7 @@ KAPITEL = [
          "sprechen": ["Estoy comiendo.", "¡Salud!", "Me gusta la bachata."]},
      ]},
     {"id": "k09", "titel": "Gesundheit und Notfall", "beschreibung": "Apotheke, Beschwerden, Hilfe holen, Hitze.",
-     "kultur": "Die Notrufnummer ist 911. Für Touristen gibt es eine eigene Touristenpolizei (CESTUR) an vielen Stränden und in Ferienorten. Apotheken (»farmacias«) sind gut sortiert und liefern oft nach Hause. Gegen Mücken hilft Spray mit DEET. Trink viel Wasser aus Flaschen, die Sonne ist stärker, als man denkt.",
+     "kultur": "Die Notrufnummer ist je nach Land verschieden (zum Beispiel 911 in Mexiko, 123 in Kolumbien). Schau sie vor der Reise nach. In vielen Ferienorten gibt es eine Touristenpolizei (»policía de turismo«). Apotheken (»farmacias«) sind gut sortiert und liefern oft nach Hause. Gegen Mücken hilft Spray mit DEET. Trink viel Wasser aus Flaschen, die Sonne ist stärker, als man denkt.",
      "lektionen": [
         {"id": "k09l1", "titel": "In der Apotheke", "grammatik": "g25", "woerter": ["w216","w217","w218","w219","w220","w221","w223","w224","w225","w226"],
          "dialog": D(("Farmacéutica", "Buenas, ¿en qué le puedo ayudar?", "Hallo, wie kann ich Ihnen helfen?"), ("Daniel", "Me duele mucho la cabeza y tengo una quemadura de sol.", "Ich habe starke Kopfschmerzen und einen Sonnenbrand."),
@@ -294,7 +294,7 @@ KAPITEL = [
          "sprechen": ["Tengo calor.", "Tengo sed.", "¿El agua es potable?", "Vamos a la sombra."]},
      ]},
     {"id": "k10", "titel": "Probleme lösen", "beschreibung": "Etwas funktioniert nicht, etwas ist weg, Missverständnisse.",
-     "kultur": "Freundlichkeit und Geduld lösen in der Dominikanischen Republik fast jedes Problem schneller als Beschwerden. Ein »Perdón, tengo un problema« (Entschuldigung, ich habe ein Problem) mit einem Lächeln wirkt Wunder. Stromausfälle (»Se fue la luz« = der Strom ist weg) gehören in manchen Gegenden zum Alltag. Viele Hotels und Häuser haben Generatoren oder Inverter (Batteriespeicher).",
+     "kultur": "Freundlichkeit und Geduld lösen in Lateinamerika fast jedes Problem schneller als Beschwerden. Ein »Perdón, tengo un problema« (Entschuldigung, ich habe ein Problem) mit einem Lächeln wirkt Wunder. Stromausfälle (»Se fue la luz« = der Strom ist weg) gehören in manchen Gegenden zum Alltag. Viele Hotels und Häuser haben Generatoren oder Inverter (Batteriespeicher).",
      "lektionen": [
         {"id": "k10l1", "titel": "Etwas funktioniert nicht", "grammatik": "g28", "woerter": ["w235","w236","w237","w238","w245","w242"],
          "dialog": D(("Daniel", "Perdón, tengo un problema con la habitación.", "Entschuldigung, ich habe ein Problem mit dem Zimmer."), ("Recepción", "Dígame.", "Sagen Sie."),

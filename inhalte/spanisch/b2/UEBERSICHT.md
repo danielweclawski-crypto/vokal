@@ -1,8 +1,8 @@
 # Kursübersicht: Spanisch B2
 
-10 Kapitel · 30 Lektionen · 389 Wörter und Wendungen · 30 Grammatikthemen · 270 Grammatikübungen · 80 Abschlussfragen
+10 Kapitel · 30 Lektionen · 393 Wörter und Wendungen · 30 Grammatikthemen · 270 Grammatikübungen · 80 Abschlussfragen
 
-Lateinamerikanisches Standardspanisch. Regionale Varianten stehen nur als Hinweis in den Notizen, Dialekte bleiben Zusatzpakete.
+Lateinamerikanisches Standardspanisch. Regionale Varianten stehen nur als Hinweis in den Notizen.
 
 Quelltext: `inhalte/spanisch/b2/` (teil1.py fügt die Dateien zusammen, `baue_kurs.py` liest sie ein).
 
@@ -10,7 +10,7 @@ Quelltext: `inhalte/spanisch/b2/` (teil1.py fügt die Dateien zusammen, `baue_ku
 
 Über den eigenen Weg sprechen, Erziehung und Auswanderung.
 
-> Fast jede Familie in der Dominikanischen Republik hat Angehörige im Ausland, vor allem in New York, Miami oder Spanien. Viele schicken Geld nach Hause (»remesas«), das für viele Familien sehr wichtig ist. Wer zurückkehrt, wird oft gefragt, wie es »allá« (dort drüben) war. Auf Fragen nach dem Lebensweg antwortet man offen und gern ausführlich.
+> Viele Familien in Lateinamerika haben Angehörige im Ausland, vor allem in den USA und in Spanien. Viele schicken Geld nach Hause (»remesas«), das für viele Familien sehr wichtig ist. Wer zurückkehrt, wird oft gefragt, wie es »allá« (dort drüben) war. Auf Fragen nach dem Lebensweg antwortet man offen und gern ausführlich.
 
 ### Was ich erreicht habe · Grammatik: Subjuntivo der Vergangenheit I: haya hecho
 
@@ -30,7 +30,7 @@ Quelltext: `inhalte/spanisch/b2/` (teil1.py fügt die Dateien zusammen, `baue_ku
 
 Träume, verpasste Gelegenheiten und Vergleiche mit dem Unwirklichen.
 
-> Die Lotterie (»la lotería«) ist in der Dominikanischen Republik allgegenwärtig: An fast jeder Ecke steht eine »banca de lotería«. Über Lottoträume zu reden ist ein beliebtes Gesprächsthema – mit viel Humor. Häufig hört man: »Si Dios quiere« (so Gott will) bei Plänen und Wünschen.
+> Lotterien sind in vielen Ländern Lateinamerikas allgegenwärtig, Lose gibt es am Kiosk, im Laden an der Ecke oder bei Straßenverkäufern. Über Lottoträume zu reden ist ein beliebtes Gesprächsthema, mit viel Humor. Häufig hört man »Si Dios quiere« (so Gott will) bei Plänen und Wünschen.
 
 ### Wenn ich im Lotto gewinnen würde · Grammatik: Wenn ich hätte …: si tuviera, iría
 
@@ -42,7 +42,7 @@ Träume, verpasste Gelegenheiten und Vergleiche mit dem Unwirklichen.
 
 ### Als ob · Grammatik: Als ob: como si + Subjuntivo; ojalá + imperfecto
 
-*como si* (als ob), *fingir* (vortäuschen / so tun als ob), *hacerse el / la (+ Adj.)* (sich … stellen), *presumir* (angeben), *ojalá (+ imperf. Subj.)* (wenn doch nur), *la envidia* (der Neid), *envidiar* (beneiden), *a gusto* (wohl / behaglich), *tratar de tú* (duzen), *de verdad* (wirklich / echt), *aparentar* (vorgeben / jünger … wirken), *la apariencia* (der Anschein / das Aussehen), *ni que fuera* (als ob … wäre (ironisch))
+*como si* (als ob), *fingir* (vortäuschen / so tun als ob), *hacerse el / la (+ Adj.)* (sich … stellen), *presumir* (angeben), *ojalá (+ imperf. Subj.)* (wenn doch nur), *la envidia* (der Neid), *envidiar* (beneiden), *a gusto* (wohl / behaglich), *tratar de tú* (duzen), *de verdad* (wirklich / echt), *aparentar* (vorgeben / wirken (Alter)), *la apariencia* (der Anschein / das Aussehen), *ni que fuera* (als ob … wäre (ironisch))
 
 *Abschlusstest: 8 Fragen*
 
@@ -54,7 +54,7 @@ Nachrichten verstehen, Vermutungen anstellen, Falschmeldungen erkennen.
 
 ### Was in der Zeitung steht · Grammatik: Passiv und Zustand: fue construido – está construido
 
-*el titular* (die Schlagzeile), *la prensa* (die Presse), *el / la periodista* (der Journalist / die Journalistin), *publicar* (veröffentlichen), *el reportaje* (die Reportage), *la ola de calor* (die Hitzewelle), *el / la damnificado / damnificada* (der / die Geschädigte (Unwetter)), *inaugurar* (eröffnen / einweihen), *la obra* (das Bauwerk / die Baustelle / das Werk), *detener* (festnehmen / anhalten), *el / la portavoz* (der Sprecher / die Sprecherin), *herido / herida* (verletzt), *de acuerdo con* (laut / gemäß), *el comunicado* (die Mitteilung)
+*el titular* (die Schlagzeile), *la prensa* (die Presse), *el / la periodista* (der Journalist / die Journalistin), *publicar* (veröffentlichen), *el reportaje* (die Reportage), *la ola de calor* (die Hitzewelle), *el / la damnificado / damnificada* (der / die Geschädigte (Unwetter)), *inaugurar* (eröffnen / einweihen), *la obra* (das Bauwerk / die Baustelle / das Werk), *detener* (festnehmen / anhalten), *el / la portavoz* (der Sprecher / die Sprecherin), *herido / herida* (verletzt), *de acuerdo con* (laut / gemäß), *el comunicado* (die Mitteilung), *la inundación* (die Überschwemmung)
 
 ### Ein rätselhafter Fall · Grammatik: Vermutungen über Vergangenes: habrá salido, serían las diez
 
@@ -62,7 +62,7 @@ Nachrichten verstehen, Vermutungen anstellen, Falschmeldungen erkennen.
 
 ### Wahr oder falsch? · Grammatik: Das Gute daran: lo + Adjektiv, lo que
 
-*las redes sociales* (die sozialen Netzwerke), *la noticia falsa* (die Falschmeldung), *el bulo* (das Gerücht / die Falschmeldung), *comprobar* (überprüfen), *la fuente* (die Quelle / der Brunnen), *fiable* (zuverlässig), *compartir* (teilen), *el seguidor / la seguidora* (der Follower / die Anhängerin), *difundir* (verbreiten), *cierto / cierta* (wahr / gewiss), *engañar* (täuschen / betrügen), *la polémica* (die Kontroverse), *viral* (viral)
+*las redes sociales* (die sozialen Netzwerke), *la noticia falsa* (die Falschmeldung), *el rumor* (das Gerücht), *comprobar* (überprüfen), *la fuente* (die Quelle / der Brunnen), *confiable* (zuverlässig), *compartir* (teilen), *el seguidor / la seguidora* (der Follower / die Anhängerin), *difundir* (verbreiten), *cierto / cierta* (wahr / gewiss), *engañar* (täuschen / betrügen), *la polémica* (die Kontroverse), *viral* (viral)
 
 *Abschlusstest: 8 Fragen*
 
@@ -98,11 +98,11 @@ Behördengänge, Probleme im Viertel, Stadt und Land vergleichen.
 
 ### Probleme im Viertel · Grammatik: Folgen und Gegensätze im Text: así que, por consiguiente, no obstante
 
-*por consiguiente* (folglich), *de modo que* (sodass / also), *no obstante* (dennoch / jedoch), *inundarse* (überschwemmt werden), *la inundación* (die Überschwemmung), *el alcantarillado* (die Kanalisation), *el bache* (das Schlagloch), *la acera* (der Bürgersteig), *el alumbrado* (die Straßenbeleuchtung), *reclamar* (sich beschweren / einfordern), *la reclamación* (die Reklamation / die Beschwerde), *el servicio público* (die öffentliche Leistung), *mejorar* (verbessern / besser werden)
+*por consiguiente* (folglich), *de modo que* (sodass / also), *no obstante* (dennoch / jedoch), *inundarse* (überschwemmt werden), *el alcantarillado* (die Kanalisation), *el bache* (das Schlagloch), *la acera* (der Bürgersteig), *el alumbrado* (die Straßenbeleuchtung), *reclamar* (sich beschweren / einfordern), *la reclamación* (die Reklamation / die Beschwerde), *el servicio público* (die öffentliche Leistung), *mejorar* (verbessern / besser werden), *el timbre* (die Klingel)
 
 ### Stadt oder Land? · Grammatik: Vergleiche vertieft: cuanto más …, cada vez más, tanto … como
 
-*cuanto más … más* (je mehr … desto mehr), *cada vez más* (immer mehr), *cada vez menos* (immer weniger), *la calidad de vida* (die Lebensqualität), *el costo de vida* (die Lebenshaltungskosten), *la vivienda social* (die Sozialwohnung), *el / la habitante* (der Einwohner / die Einwohnerin), *la periferia* (der Stadtrand), *urbano / urbana* (städtisch), *rural* (ländlich), *el espacio verde* (die Grünfläche), *tanto … como* (sowohl … als auch / so viel … wie), *superior / inferior* (höher / niedriger)
+*cuanto más … más* (je mehr … desto mehr), *cada vez más* (immer mehr), *cada vez menos* (immer weniger), *la calidad de vida* (die Lebensqualität), *el costo de vida* (die Lebenshaltungskosten), *la vivienda social* (die Sozialwohnung), *la densidad de población* (die Bevölkerungsdichte), *la periferia* (der Stadtrand), *urbano / urbana* (städtisch), *rural* (ländlich), *el espacio verde* (die Grünfläche), *tanto … como* (sowohl … als auch / so viel … wie), *superior / inferior* (höher / niedriger)
 
 *Abschlusstest: 8 Fragen*
 
@@ -138,11 +138,11 @@ Verlorenes Gepäck, Botschaften weitergeben, Pannen meistern.
 
 ### Eine Nachricht weitergeben · Grammatik: Bitten weitergeben: me pidió que fuera puntual
 
-*encargar* (beauftragen / bestellen), *el encargo* (der Auftrag / die Besorgung), *recomendar que* (empfehlen, dass), *advertir* (warnen / hinweisen), *la advertencia* (die Warnung), *ordenar* (befehlen / aufräumen), *proponer que* (vorschlagen, dass), *hacer el favor de* (so freundlich sein), *el mandado* (die Besorgung), *transmitir* (weitergeben / übertragen), *dar recuerdos* (Grüße ausrichten), *el / la guía* (der Reiseleiter / die Reiseleiterin), *impuntual* (unpünktlich)
+*encargar* (beauftragen / bestellen), *el encargo* (der Auftrag / die Besorgung), *recomendar que* (empfehlen, dass), *advertir* (warnen / hinweisen), *la advertencia* (die Warnung), *ordenar* (befehlen / aufräumen), *proponer que* (vorschlagen, dass), *hacer el favor de* (so freundlich sein), *el mandado* (die Besorgung), *transmitir* (weitergeben / übertragen), *dar recuerdos* (Grüße ausrichten), *el itinerario* (der Reiseplan / die Route), *impuntual* (unpünktlich)
 
 ### Nichts klappt · Grammatik: Verbalperiphrasen: acabar de, volver a, dejar de, estar a punto de
 
-*acabar por* (schließlich (doch)), *volver a (+ Inf.)* (wieder … / noch einmal …), *seguir sin* (immer noch nicht), *estar a punto de* (kurz davor sein), *ponerse a* (anfangen zu), *llegar a* (es schaffen zu / so weit kommen), *echarse a reír* (loslachen), *tardar en* (lange brauchen, um), *tener que ver con* (zu tun haben mit), *el contratiempo* (das Missgeschick / der Zwischenfall), *el imprevisto* (das Unvorhergesehene), *solucionarse* (sich regeln / sich lösen), *perder la paciencia* (die Geduld verlieren)
+*acabar por* (schließlich (doch)), *a duras penas* (mit Mühe und Not), *seguir sin* (immer noch nicht), *estar a punto de* (kurz davor sein), *ponerse a* (anfangen zu), *llegar a* (es schaffen zu / so weit kommen), *echarse a reír* (loslachen), *tardar en* (lange brauchen, um), *tener que ver con* (zu tun haben mit), *el contratiempo* (das Missgeschick / der Zwischenfall), *el imprevisto* (das Unvorhergesehene), *solucionarse* (sich regeln / sich lösen), *perder la paciencia* (die Geduld verlieren)
 
 *Abschlusstest: 8 Fragen*
 
@@ -150,7 +150,7 @@ Verlorenes Gepäck, Botschaften weitergeben, Pannen meistern.
 
 Missstände bewerten, Standpunkte vertreten, geschickt argumentieren.
 
-> Politik wird in der Dominikanischen Republik leidenschaftlich diskutiert, besonders vor Wahlen. Wahlplakate und Wahlkampfmusik prägen dann die Straßen. Als Gast hört man lieber zu und fragt nach, statt sich festzulegen. Themen wie Ungleichheit, Korruption oder Migration sind sensibel und werden ernst genommen.
+> Politik wird in Lateinamerika oft leidenschaftlich diskutiert, besonders vor Wahlen. Wahlplakate, Lautsprecherwagen und Wahlkampfmusik prägen dann die Straßen. Als Gast hört man lieber zu und fragt nach, statt sich festzulegen. Themen wie Ungleichheit, Korruption oder Migration sind sensibel und werden ernst genommen.
 
 ### Was ich ungerecht finde · Grammatik: Bewerten: es lógico que, me parece bien que, no es que … sino que
 
@@ -162,7 +162,7 @@ Missstände bewerten, Standpunkte vertreten, geschickt argumentieren.
 
 ### Die Debatte · Grammatik: Kürzer sagen mit Infinitiv: al llegar, de seguir así
 
-*al (+ Infinitiv)* (als / beim), *de (+ Infinitiv)* (wenn (Bedingung)), *nada más (+ Infinitiv)* (gleich nachdem), *con (+ Infinitiv)* (allein dadurch, dass), *el debate* (die Debatte), *el argumento* (das Argument), *convencer* (überzeugen), *defender* (verteidigen), *el punto de partida* (der Ausgangspunkt), *rebatir* (widerlegen), *la postura* (die Haltung / der Standpunkt), *matizar* (präzisieren / einschränken)
+*al (+ Infinitiv)* (als / beim), *de (+ Infinitiv)* (wenn (Bedingung)), *nada más (+ Infinitiv)* (gleich nachdem), *con (+ Infinitiv)* (allein dadurch, dass), *el debate* (die Debatte), *el argumento* (das Argument), *convencer* (überzeugen), *defender* (verteidigen), *el punto de partida* (der Ausgangspunkt), *rebatir* (widerlegen), *la postura* (die Haltung / der Standpunkt), *matizar* (präzisieren / einschränken), *el desorden* (die Unordnung)
 
 *Abschlusstest: 8 Fragen*
 
@@ -170,7 +170,7 @@ Missstände bewerten, Standpunkte vertreten, geschickt argumentieren.
 
 Geschichte erzählen, Kunst und Musik würdigen, Sagen und Romane nacherzählen.
 
-> Santo Domingo war die erste dauerhafte europäische Stadt in Amerika. Die Zona Colonial ist Weltkulturerbe. Die Kultur des Landes ist aus taínischen, afrikanischen und spanischen Wurzeln gewachsen. Merengue und Bachata wurden von der UNESCO als immaterielles Kulturerbe anerkannt. Die Unabhängigkeit wird am 27. Februar gefeiert.
+> Lateinamerika hat eine reiche Geschichte: Hochkulturen wie Maya, Azteken und Inka, die Kolonialzeit und die Unabhängigkeitskriege im 19. Jahrhundert. Viele Altstädte aus der Kolonialzeit sind Weltkulturerbe, etwa in Cartagena, Quito, Cusco oder Santo Domingo. Musik und Tanz wie Tango, Mariachi, Merengue oder Bachata stehen auf der UNESCO-Liste des immateriellen Kulturerbes.
 
 ### In der Zona Colonial · Grammatik: Gerundio und Partizip als Satzverkürzung
 
@@ -182,7 +182,7 @@ Geschichte erzählen, Kunst und Musik würdigen, Sagen und Romane nacherzählen.
 
 ### Eine alte Sage · Grammatik: Erzählen mit allen Zeiten
 
-*la leyenda* (die Legende / die Sage), *el mito* (der Mythos), *el / la protagonista* (die Hauptfigur), *el personaje* (die Figur (Roman, Film)), *la trama* (die Handlung (Roman, Film)), *el desenlace* (der Ausgang / das Ende (Geschichte)), *narrar* (erzählen (literarisch)), *la novela* (der Roman), *el / la autor / autora* (der Autor / die Autorin), *érase una vez* (es war einmal), *de golpe* (auf einen Schlag), *a fin de cuentas* (letztendlich), *el fantasma* (das Gespenst)
+*la leyenda* (die Legende / die Sage), *el mito* (der Mythos), *el / la protagonista* (die Hauptfigur), *el personaje* (die Figur (Roman, Film)), *la trama* (die Handlung (Roman, Film)), *el desenlace* (der Ausgang / das Ende (Geschichte)), *narrar* (erzählen (literarisch)), *la novela* (der Roman), *el / la autor / autora* (der Autor / die Autorin), *érase una vez* (es war einmal), *de golpe* (auf einen Schlag), *a fin de cuentas* (letztendlich), *el fantasma* (das Gespenst), *el tesoro* (der Schatz), *el espíritu* (der Geist)
 
 *Abschlusstest: 8 Fragen*
 

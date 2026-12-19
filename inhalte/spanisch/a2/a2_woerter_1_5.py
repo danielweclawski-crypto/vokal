@@ -159,7 +159,7 @@ WOERTER = woerter("""
 4.1 | la fecha | das Datum | nomen f | ¿Qué fecha es hoy? | Welches Datum ist heute?
 4.1 | primero, segundo, tercero | erster, zweiter, dritter | zahl | Es mi segundo viaje a la isla. | Es ist meine zweite Reise auf die Insel. | Vor männlichem Nomen: primer, tercer (el primer día).
 4.1 | cuarto, quinto, sexto | vierter, fünfter, sechster | zahl | Vivo en el quinto piso. | Ich wohne im fünften Stock.
-4.1 | reservar | reservieren / buchen | verb | Quiero reservar un vuelo a Punta Cana. | Ich möchte einen Flug nach Punta Cana buchen.
+4.1 | reservar | reservieren / buchen | verb | Quiero reservar un vuelo a Cancún. | Ich möchte einen Flug nach Cancún buchen.
 4.1 | el pasaje | das Ticket (Flug, Fernbus) | nomen m | Ya compré el pasaje de avión. | Ich habe das Flugticket schon gekauft. | In Lateinamerika üblich, in Spanien eher el billete.
 4.1 | ida y vuelta | hin und zurück | wendung | Un pasaje de ida y vuelta, por favor. | Ein Ticket hin und zurück, bitte.
 4.1 | de ida | einfach (nur hin) | wendung | Solo necesito un boleto de ida. | Ich brauche nur eine einfache Fahrt.
@@ -169,14 +169,14 @@ WOERTER = woerter("""
 4.1 | salir | abfahren / hinausgehen / ausgehen | verb | El autobús sale a las seis y media. | Der Bus fährt um halb sieben ab. | Unregelmäßig: salgo.
 4.1 | volver | zurückkommen / zurückkehren | verb | ¿Cuándo vuelves a Alemania? | Wann fährst du nach Deutschland zurück? | Stammwechsel o→ue: vuelvo.
 4.2 | el plan | der Plan | nomen m | ¿Qué planes tienes para mañana? | Was hast du morgen vor?
-4.2 | quedarse | bleiben | verb | Me quedaré tres días en Santo Domingo. | Ich werde drei Tage in Santo Domingo bleiben.
+4.2 | quedarse | bleiben | verb | Me quedaré tres días en Quito. | Ich werde drei Tage in Quito bleiben.
 4.2 | viajar | reisen | verb | El año que viene viajaré a Colombia. | Nächstes Jahr werde ich nach Kolumbien reisen.
 4.2 | recorrer | bereisen / durchqueren | verb | Queremos recorrer el norte de la isla. | Wir wollen den Norden der Insel bereisen.
 4.2 | el lugar | der Ort / der Platz | nomen m | Es el lugar más bonito que conozco. | Das ist der schönste Ort, den ich kenne.
 4.2 | la ciudad | die Stadt | nomen f | La ciudad tiene un centro histórico muy bonito. | Die Stadt hat eine sehr schöne Altstadt.
-4.2 | la capital | die Hauptstadt | nomen f | Santo Domingo es la capital del país. | Santo Domingo ist die Hauptstadt des Landes.
+4.2 | la capital | die Hauptstadt | nomen f | Bogotá es la capital de Colombia. | Bogotá ist die Hauptstadt Kolumbiens.
 4.2 | el norte, el sur | der Norden, der Süden | nomen m | En el norte hay playas muy tranquilas. | Im Norden gibt es sehr ruhige Strände.
-4.2 | el este, el oeste | der Osten, der Westen | nomen m | Punta Cana está en el este. | Punta Cana liegt im Osten.
+4.2 | el este, el oeste | der Osten, der Westen | nomen m | Cancún está en el este de México. | Cancún liegt im Osten Mexikos.
 4.2 | próximo / próxima | nächste(r) | adjektiv | La próxima semana iremos a la montaña. | Nächste Woche fahren wir in die Berge.
 4.2 | que viene | nächste(r) (Zeit) | wendung | El mes que viene empiezo un curso. | Nächsten Monat fange ich einen Kurs an. | la semana que viene, el año que viene.
 4.2 | probablemente | wahrscheinlich | adverb | Probablemente llegaremos tarde. | Wir werden wahrscheinlich spät ankommen.

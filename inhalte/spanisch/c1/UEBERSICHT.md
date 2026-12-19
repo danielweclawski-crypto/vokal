@@ -1,8 +1,8 @@
 # Kursübersicht: Spanisch C1
 
-10 Kapitel · 30 Lektionen · 340 Wörter und Wendungen · 30 Grammatikthemen · 240 Grammatikübungen · 80 Abschlussfragen
+10 Kapitel · 30 Lektionen · 343 Wörter und Wendungen · 30 Grammatikthemen · 240 Grammatikübungen · 80 Abschlussfragen
 
-Lateinamerikanisches Standardspanisch. Regionale Varianten stehen nur als Hinweis in den Notizen, Dialekte bleiben Zusatzpakete.
+Lateinamerikanisches Standardspanisch. Regionale Varianten stehen nur als Hinweis in den Notizen.
 
 Quelltext: `inhalte/spanisch/c1/` (teil1.py fügt die Dateien zusammen, `baue_kurs.py` liest sie ein).
 
@@ -10,7 +10,7 @@ Quelltext: `inhalte/spanisch/c1/` (teil1.py fügt die Dateien zusammen, `baue_ku
 
 Über Sprache, Zugehörigkeit und kulturelle Nuancen sprechen.
 
-> Die Dominikaner sind stolz auf ihr Spanisch, auch wenn es oft als schnell gilt. Im Cibao (Norden) spricht man das »r« am Silbenende teils wie »i« (»poique« statt »porque«), in der Hauptstadt wird es oft zu »l«. Wer als Ausländer Spanisch spricht, bekommt viel Anerkennung. Fragen wie »¿Y tú de dónde eres?« sind Neugier, keine Ausgrenzung.
+> Jedes Land ist stolz auf sein Spanisch, und überall klingt es etwas anders: In der Karibik verschluckt man oft das »s«, in Argentinien und Uruguay sagt man »vos« statt »tú«, in Mexiko ist die Aussprache eher deutlich. Wer als Ausländer Spanisch spricht, bekommt viel Anerkennung. Fragen wie »¿Y tú de dónde eres?« sind Neugier, keine Ausgrenzung.
 
 ### Wann ist man angekommen? · Grammatik: Ein Verb, zwei Bedeutungen: decir que, sentir que, comprender que
 
@@ -50,7 +50,7 @@ Wirtschaftsthemen verstehen, Bedingungen verhandeln, Prognosen einordnen.
 
 Zeitungssprache verstehen, Gerüchte und Fakten auseinanderhalten.
 
-> Die großen Tageszeitungen erscheinen in Santo Domingo, viele Menschen lesen sie online. Politische Satire im Fernsehen und in sozialen Netzwerken ist beliebt. Wie überall gilt: Schlagzeilen sind verkürzt, und der Konditional (»habría«) zeigt, dass etwas nicht bestätigt ist.
+> Die großen Tageszeitungen erscheinen in den Hauptstädten, viele Menschen lesen sie online. Politische Satire im Fernsehen und in sozialen Netzwerken ist beliebt. Wie überall gilt: Schlagzeilen sind verkürzt, und der Konditional (»habría«) zeigt, dass etwas nicht bestätigt ist.
 
 ### Schlagzeilen lesen · Grammatik: Nominalstil: die Verabschiedung, der Anstieg
 
@@ -58,11 +58,11 @@ Zeitungssprache verstehen, Gerüchte und Fakten auseinanderhalten.
 
 ### Gerüchte · Grammatik: Unpersönlich sagen: se dice, se espera, se prevé
 
-*se dice que* (man sagt, dass), *se rumorea que* (man munkelt, dass), *dimitir* (zurücktreten), *el escándalo* (der Skandal), *salpicar* (bespritzen / mit hineinziehen), *se espera que* (man erwartet, dass), *se prevé* (es wird erwartet / vorgesehen), *la portada* (die Titelseite), *la columna de opinión* (die Meinungskolumne), *el editorial* (der Leitartikel), *la tirada* (die Auflage)
+*se dice que* (man sagt, dass), *se rumorea que* (man munkelt, dass), *dimitir* (zurücktreten), *el escándalo* (der Skandal), *salpicar* (bespritzen / mit hineinziehen), *se espera que* (man erwartet, dass), *se prevé* (es wird erwartet / vorgesehen), *la portada* (die Titelseite), *la columna de opinión* (die Meinungskolumne), *el editorial* (der Leitartikel), *la tirada* (die Auflage), *el ciclón* (der Wirbelsturm)
 
 ### Wer sagt was? · Grammatik: Zitieren und Abstand nehmen
 
-*al parecer* (anscheinend), *supuestamente* (angeblich), *presunto / presunta* (mutmaßlich), *fuentes cercanas a* (Kreise, die … nahestehen), *desmentir* (dementieren), *confirmar* (bestätigen), *el / la autor / autora (de un delito)* (der Täter / die Täterin), *atribuir* (zuschreiben), *la versión oficial* (die offizielle Darstellung), *citar* (zitieren / vorladen), *la declaración* (die Aussage / die Erklärung), *con reservas* (mit Vorbehalt)
+*al parecer* (anscheinend), *supuestamente* (angeblich), *presunto / presunta* (mutmaßlich), *fuentes cercanas a* (Kreise, die … nahestehen), *desmentir* (dementieren), *confirmar* (bestätigen), *el / la autor / autora (de un delito)* (der Täter / die Täterin), *atribuir* (zuschreiben), *la versión oficial* (die offizielle Darstellung), *citar* (zitieren / vorladen), *la declaración* (die Aussage / die Erklärung), *con reservas* (mit Vorbehalt), *la prisión* (das Gefängnis)
 
 *Abschlusstest: 8 Fragen*
 
@@ -70,19 +70,19 @@ Zeitungssprache verstehen, Gerüchte und Fakten auseinanderhalten.
 
 Über Natur, Klima und Studien sprechen, Ursachen und Folgen darlegen.
 
-> Die Dominikanische Republik hat eine große Artenvielfalt: Mangroven, Korallenriffe, Nebelwälder und den Lago Enriquillo mit Krokodilen. Hurrikane (Juni bis November) und Sargassum-Algen an den Stränden sind wiederkehrende Themen. Viele Gemeinden engagieren sich für Strandreinigung und Aufforstung.
+> Lateinamerika gehört zu den artenreichsten Regionen der Welt: Amazonas-Regenwald, Anden, Galápagos, Korallenriffe und Mangroven. Wiederkehrende Themen sind Abholzung, Gletscherschwund in den Anden, Hurrikane in der Karibik und Sargassum-Algen an den Stränden. Viele Gemeinden engagieren sich für Aufforstung und saubere Strände.
 
 ### Die Mangroven schützen · Grammatik: Ziel und Folge gehoben: a fin de que, con el fin de, de ahí que
 
-*a fin de que* (damit), *con el fin de* (um … zu), *de ahí que* (daher (+ Subj.)), *el manglar* (der Mangrovenwald), *la reserva natural* (das Naturschutzgebiet), *en peligro de extinción* (vom Aussterben bedroht), *la especie* (die Art), *el ecosistema* (das Ökosystem), *frágil* (zerbrechlich / empfindlich), *la deforestación* (die Abholzung), *la erosión* (die Erosion), *preservar* (bewahren / erhalten)
+*a fin de que* (damit), *con el fin de* (um … zu), *de ahí que* (daher (+ Subj.)), *el manglar* (der Mangrovenwald), *la reserva natural* (das Naturschutzgebiet), *en peligro de extinción* (vom Aussterben bedroht), *la especie* (die Art), *el ecosistema* (das Ökosystem), *frágil* (zerbrechlich / empfindlich), *la deforestación* (die Abholzung), *la erosión* (die Erosion), *preservar* (bewahren / erhalten), *la fauna* (die Tierwelt)
 
 ### Hurrikansaison · Grammatik: Folgen betonen: tan … que, de tal modo que
 
-*tan … que* (so …, dass), *de tal modo que* (derart, dass), *el nivel del mar* (der Meeresspiegel), *el calentamiento global* (die Erderwärmung), *el ciclón* (der Wirbelsturm), *la temporada ciclónica* (die Hurrikansaison), *el sargazo* (das Sargassum (Seetang)), *las emisiones* (die Emissionen), *la energía renovable* (die erneuerbare Energie), *agravarse* (sich verschlimmern), *evacuar* (evakuieren)
+*tan … que* (so …, dass), *de tal modo que* (derart, dass), *el nivel del mar* (der Meeresspiegel), *el calentamiento global* (die Erderwärmung), *la temporada ciclónica* (die Hurrikansaison), *el sargazo* (das Sargassum (Seetang)), *las emisiones* (die Emissionen), *la energía renovable* (die erneuerbare Energie), *agravarse* (sich verschlimmern), *evacuar* (evakuieren)
 
 ### Eine neue Studie · Grammatik: Vergleichen auf hohem Niveau: a medida que, más bien, en comparación con
 
-*a medida que* (in dem Maße, wie / während), *más bien* (eher / vielmehr), *el estudio* (die Studie), *demostrar* (beweisen / zeigen), *la muestra* (die Stichprobe / die Probe), *el hallazgo* (der Fund / die Entdeckung), *el / la investigador / investigadora* (der Forscher / die Forscherin), *concluir* (schließen / folgern), *la hipótesis de partida* (die Ausgangshypothese), *en comparación con* (im Vergleich zu), *el margen de error* (die Fehlertoleranz), *significativo / significativa* (bedeutsam / signifikant)
+*a medida que* (in dem Maße, wie / während), *más bien* (eher / vielmehr), *el estudio* (die Studie), *demostrar* (beweisen / zeigen), *la muestra* (die Stichprobe / die Probe), *el hallazgo* (der Fund / die Entdeckung), *el / la investigador / investigadora* (der Forscher / die Forscherin), *concluir* (schließen / folgern), *la hipótesis de partida* (die Ausgangshypothese), *en comparación con* (im Vergleich zu), *el margen de error* (die Fehlertoleranz), *significativo / significativa* (bedeutsam / signifikant), *enfadado / enfadada* (verärgert)
 
 *Abschlusstest: 8 Fragen*
 
@@ -130,7 +130,7 @@ Gefühle fein ausdrücken, Entwicklungen beschreiben, mit Taktgefühl kritisiere
 
 Romane und Gedichte besprechen, literarische Formen erkennen, gehoben verbinden.
 
-> Die Dominikanische Republik hat bedeutende Autorinnen und Autoren: Pedro Mir (Nationaldichter), Juan Bosch (Erzähler und Präsident), Julia Álvarez (»In the Time of the Butterflies« über die Schwestern Mirabal). Die Schwestern Mirabal, die gegen die Trujillo-Diktatur kämpften, sind Nationalheldinnen; ihr Todestag, der 25. November, ist heute der internationale Tag gegen Gewalt an Frauen.
+> Lateinamerika hat große Erzählerinnen und Erzähler: Gabriela Mistral und Pablo Neruda (Chile, beide Nobelpreis), Juan Rulfo (Mexiko), Mario Vargas Llosa (Peru), Julia Álvarez (Dominikanische Republik und USA). Ihr Roman »In the Time of the Butterflies« erzählt von den Schwestern Mirabal; ihr Todestag, der 25. November, ist heute der internationale Tag gegen Gewalt an Frauen.
 
 ### Ein Roman · Grammatik: Literarische Zeiten erkennen
 

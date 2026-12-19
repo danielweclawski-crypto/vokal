@@ -90,7 +90,7 @@ KAPITEL = [
        B("Die meisten Leute arbeiten vormittags.", ["La", "mayoría", "de", "la", "gente", "trabaja", "por", "la", "mañana."], "la mayoría de la gente + Einzahl.")]),
 
     K(8, "Gesellschaft und Umwelt", "Über Tourismus und Umwelt diskutieren, abwägen, das Land und seine Kultur beschreiben.",
-      "Die Dominikanische Republik teilt die Insel Hispaniola mit Haiti. Die Kultur mischt taínische, spanische und afrikanische Einflüsse, hörbar in Merengue und Bachata. Am 27. Februar wird die Unabhängigkeit (1844) gefeiert, im Februar ist auch Karneval mit bunten Masken. Tourismus bringt Arbeit, aber auch Probleme: Korallenriffe und Mangroven stehen unter Druck, in Küstenorten steigen Mieten.",
+      "Lateinamerikas Kulturen mischen indigene, spanische und afrikanische Einflüsse, hörbar in Musik wie Cumbia, Salsa, Merengue oder Huayno. Fast jedes Land feiert im Jahr mehrere große Feste: Karneval, Día de Muertos in Mexiko, Inti Raymi in Peru. Tourismus bringt Arbeit, aber auch Probleme: Korallenriffe, Mangroven und Regenwald stehen unter Druck, in beliebten Orten steigen die Mieten.",
       [Lek(1, "Tourismus und Umwelt", "g22", """
             Luis | ¿Crees que el turismo es bueno para el país? | Glaubst du, dass der Tourismus gut für das Land ist?
             Daniel | Creo que genera mucho empleo. Pero no creo que sea bueno para el medio ambiente. | Ich glaube, er schafft viele Arbeitsplätze. Aber ich glaube nicht, dass er gut für die Umwelt ist.
