@@ -316,7 +316,10 @@
       "w056",
       "w060",
       "w280",
-      "w281"
+      "w281",
+      "z001",
+      "z002",
+      "z003"
      ],
      "dialog": [
       {
@@ -497,7 +500,8 @@
       "w086",
       "w087",
       "w089",
-      "w092"
+      "w092",
+      "z004"
      ],
      "dialog": [
       {
@@ -622,7 +626,8 @@
       "w103",
       "w105",
       "w143",
-      "w279"
+      "w279",
+      "z005"
      ],
      "dialog": [
       {
@@ -676,7 +681,8 @@
       "w113",
       "w114",
       "w264",
-      "w266"
+      "w266",
+      "z006"
      ],
      "dialog": [
       {
@@ -851,7 +857,9 @@
       "w141",
       "w146",
       "w147",
-      "w148"
+      "w148",
+      "z040",
+      "z041"
      ],
      "dialog": [
       {
@@ -971,7 +979,10 @@
       "w158",
       "w159",
       "w160",
-      "w171"
+      "w171",
+      "w165",
+      "z007",
+      "z008"
      ],
      "dialog": [
       {
@@ -1065,7 +1076,6 @@
       "w162",
       "w163",
       "w164",
-      "w165",
       "w166",
       "w167",
       "w168",
@@ -1330,7 +1340,8 @@
       "w203",
       "w204",
       "w206",
-      "w273"
+      "w273",
+      "a2w320"
      ],
      "dialog": [
       {
@@ -1544,7 +1555,8 @@
       "w255",
       "w256",
       "w257",
-      "w258"
+      "w258",
+      "z009"
      ],
      "dialog": [
       {
@@ -1653,7 +1665,8 @@
       "w240",
       "w241",
       "w243",
-      "w244"
+      "w244",
+      "z010"
      ],
      "dialog": [
       {
@@ -2203,7 +2216,8 @@
       "a2w088",
       "a2w089",
       "a2w090",
-      "a2w091"
+      "a2w091",
+      "z011"
      ],
      "dialog": [
       {
@@ -2501,7 +2515,9 @@
       "a2w139",
       "a2w140",
       "a2w141",
-      "a2w142"
+      "a2w142",
+      "a2w266",
+      "a2w302"
      ],
      "dialog": [
       {
@@ -3098,7 +3114,9 @@
       "a2w232",
       "a2w233",
       "a2w234",
-      "a2w235"
+      "a2w235",
+      "a2w410",
+      "z012"
      ],
      "dialog": [
       {
@@ -3265,7 +3283,9 @@
       "a2w249",
       "a2w250",
       "a2w251",
-      "a2w252"
+      "a2w252",
+      "z013",
+      "z014"
      ],
      "dialog": [
       {
@@ -3334,7 +3354,6 @@
       "a2w263",
       "a2w264",
       "a2w265",
-      "a2w266",
       "a2w267"
      ],
      "dialog": [
@@ -3565,7 +3584,6 @@
       "a2w299",
       "a2w300",
       "a2w301",
-      "a2w302",
       "a2w362"
      ],
      "dialog": [
@@ -3690,7 +3708,6 @@
      "grammatik": "a2g21",
      "woerter": [
       "a2w319",
-      "a2w320",
       "a2w321",
       "a2w322",
       "a2w323",
@@ -3703,7 +3720,8 @@
       "a2w330",
       "a2w331",
       "a2w332",
-      "a2w333"
+      "a2w333",
+      "z015"
      ],
      "dialog": [
       {
@@ -3861,7 +3879,9 @@
       "a2w346",
       "a2w347",
       "a2w348",
-      "a2w349"
+      "a2w349",
+      "z016",
+      "z017"
      ],
      "dialog": [
       {
@@ -4233,7 +4253,6 @@
       "a2w406",
       "a2w407",
       "a2w408",
-      "a2w410",
       "a2w411",
       "a2w412",
       "a2w413",
@@ -4303,7 +4322,8 @@
       "a2w427",
       "a2w428",
       "a2w429",
-      "a2w430"
+      "a2w430",
+      "z018"
      ],
      "dialog": [
       {
@@ -4587,7 +4607,8 @@
       "a2w473",
       "a2w474",
       "a2w475",
-      "a2w476"
+      "a2w476",
+      "b1w029"
      ],
      "dialog": [
       {
@@ -4862,7 +4883,6 @@
      "titel": "Die Nacht des Stromausfalls",
      "grammatik": "b1g03",
      "woerter": [
-      "b1w029",
       "b1w030",
       "b1w031",
       "b1w032",
@@ -5105,7 +5125,9 @@
       "b1w070",
       "b1w071",
       "b1w398",
-      "b1w399"
+      "b1w399",
+      "z019",
+      "z020"
      ],
      "dialog": [
       {
@@ -5693,7 +5715,8 @@
       "b1w140",
       "b1w141",
       "b1w142",
-      "b1w143"
+      "b1w143",
+      "c2w150"
      ],
      "dialog": [
       {
@@ -6290,7 +6313,8 @@
       "b1w220",
       "b1w221",
       "b1w222",
-      "b1w223"
+      "b1w223",
+      "z021"
      ],
      "dialog": [
       {
@@ -6653,7 +6677,8 @@
       "b1w275",
       "b1w276",
       "b1w277",
-      "b1w278"
+      "b1w278",
+      "z022"
      ],
      "dialog": [
       {
@@ -6959,7 +6984,9 @@
       "b1w316",
       "b1w317",
       "b1w318",
-      "b1w319"
+      "b1w319",
+      "z023",
+      "z024"
      ],
      "dialog": [
       {
@@ -8306,7 +8333,8 @@
       "b2w090",
       "b2w091",
       "b2w092",
-      "b2w177"
+      "b2w177",
+      "b2w105"
      ],
      "dialog": [
       {
@@ -8378,8 +8406,7 @@
       "b2w101",
       "b2w102",
       "b2w103",
-      "b2w104",
-      "b2w105"
+      "b2w104"
      ],
      "dialog": [
       {
@@ -8448,7 +8475,9 @@
       "b2w115",
       "b2w116",
       "b2w117",
-      "b2w118"
+      "b2w118",
+      "z025",
+      "z026"
      ],
      "dialog": [
       {
@@ -9795,7 +9824,9 @@
       "b2w286",
       "b2w287",
       "b2w288",
-      "b2w289"
+      "b2w289",
+      "z027",
+      "z028"
      ],
      "dialog": [
       {
@@ -10236,7 +10267,8 @@
       "b2w351",
       "b2w352",
       "b2w390",
-      "b2w391"
+      "b2w391",
+      "z029"
      ],
      "dialog": [
       {
@@ -11101,7 +11133,8 @@
       "c1w067",
       "c1w068",
       "c1w069",
-      "c1w070"
+      "c1w070",
+      "z030"
      ],
      "dialog": [
       {
@@ -11395,7 +11428,8 @@
       "c1w102",
       "c1w103",
       "c1w104",
-      "c1w341"
+      "c1w341",
+      "z031"
      ],
      "dialog": [
       {
@@ -11685,7 +11719,8 @@
       "c1w137",
       "c1w138",
       "c1w139",
-      "c1w342"
+      "c1w342",
+      "z032"
      ],
      "dialog": [
       {
@@ -12863,7 +12898,8 @@
       "c1w272",
       "c1w273",
       "c1w274",
-      "c1w275"
+      "c1w275",
+      "z033"
      ],
      "dialog": [
       {
@@ -13151,7 +13187,8 @@
       "c1w305",
       "c1w306",
       "c1w307",
-      "c1w308"
+      "c1w308",
+      "z034"
      ],
      "dialog": [
       {
@@ -13661,7 +13698,8 @@
       "c2w017",
       "c2w018",
       "c2w019",
-      "c2w020"
+      "c2w020",
+      "z035"
      ],
      "dialog": [
       {
@@ -14299,7 +14337,8 @@
       "c2w087",
       "c2w088",
       "c2w089",
-      "c2w090"
+      "c2w090",
+      "z036"
      ],
      "dialog": [
       {
@@ -14738,7 +14777,8 @@
       "c2w127",
       "c2w128",
       "c2w129",
-      "c2w130"
+      "c2w130",
+      "z037"
      ],
      "dialog": [
       {
@@ -14868,8 +14908,7 @@
       "c2w146",
       "c2w147",
       "c2w148",
-      "c2w149",
-      "c2w150"
+      "c2w149"
      ],
      "dialog": [
       {
@@ -16226,7 +16265,8 @@
       "c2w287",
       "c2w288",
       "c2w289",
-      "c2w290"
+      "c2w290",
+      "z038"
      ],
      "dialog": [
       {
@@ -16292,7 +16332,8 @@
       "c2w297",
       "c2w298",
       "c2w299",
-      "c2w300"
+      "c2w300",
+      "z039"
      ],
      "dialog": [
       {
@@ -37840,13 +37881,14 @@
    "id": "c2w121"
   },
   {
-   "es": "de lo más",
-   "de": "äußerst",
-   "wortart": "wendung",
+   "es": "por demás",
+   "de": "überaus / allzu",
+   "wortart": "adverb",
    "beispiel": {
-    "es": "La exposición es de lo más original.",
-    "de": "Die Ausstellung ist äußerst originell."
+    "es": "Es un tema por demás delicado.",
+    "de": "Es ist ein überaus heikles Thema."
    },
+   "notiz": "Gehoben. de lo más kennst du schon aus C1.",
    "id": "c2w122"
   },
   {
@@ -39750,14 +39792,13 @@
    "id": "c2w301"
   },
   {
-   "es": "el visado",
-   "de": "das Visum",
-   "wortart": "nomen",
+   "es": "la residencia permanente",
+   "de": "die unbefristete Aufenthaltserlaubnis",
+   "wortart": "wendung",
    "beispiel": {
-    "es": "Necesito renovar mi visado.",
-    "de": "Ich muss mein Visum erneuern."
+    "es": "Por fin me dieron la residencia permanente.",
+    "de": "Endlich habe ich die unbefristete Aufenthaltserlaubnis bekommen."
    },
-   "genus": "m",
    "id": "c2w302"
   },
   {
@@ -39823,6 +39864,447 @@
     "de": "Es ist ein Weltrekord."
    },
    "id": "c2w308"
+  },
+  {
+   "id": "z001",
+   "es": "once, doce, trece",
+   "de": "elf, zwölf, dreizehn",
+   "wortart": "zahl",
+   "beispiel": {
+    "es": "La habitación doce, por favor.",
+    "de": "Zimmer zwölf, bitte."
+   }
+  },
+  {
+   "id": "z002",
+   "es": "catorce, quince, dieciséis",
+   "de": "vierzehn, fünfzehn, sechzehn",
+   "wortart": "zahl",
+   "beispiel": {
+    "es": "El taxi llega en quince minutos.",
+    "de": "Das Taxi kommt in fünfzehn Minuten."
+   }
+  },
+  {
+   "id": "z003",
+   "es": "diecisiete, dieciocho, diecinueve, veinte",
+   "de": "siebzehn, achtzehn, neunzehn, zwanzig",
+   "wortart": "zahl",
+   "beispiel": {
+    "es": "Son veinte pesos.",
+    "de": "Das macht zwanzig Pesos."
+   },
+   "notiz": "Von 16 bis 19 wird zusammengeschrieben: dieci + Zahl (dieciséis, diecisiete …)."
+  },
+  {
+   "id": "z004",
+   "es": "el tren",
+   "de": "der Zug",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El tren sale a las ocho.",
+    "de": "Der Zug fährt um acht ab."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "z005",
+   "es": "la leche",
+   "de": "die Milch",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Un café con leche, por favor.",
+    "de": "Einen Milchkaffee, bitte."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "z006",
+   "es": "el vino",
+   "de": "der Wein",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "¿Te gusta el vino tinto?",
+    "de": "Magst du Rotwein?"
+   },
+   "genus": "m"
+  },
+  {
+   "id": "z040",
+   "es": "ciento, trescientos, cuatrocientos",
+   "de": "hundert…, dreihundert, vierhundert",
+   "wortart": "zahl",
+   "beispiel": {
+    "es": "Son ciento veinte pesos.",
+    "de": "Das macht hundertzwanzig Pesos."
+   },
+   "notiz": "Genau 100 heißt cien, ab 101 ciento: ciento uno, ciento veinte."
+  },
+  {
+   "id": "z041",
+   "es": "seiscientos, setecientos, ochocientos, novecientos",
+   "de": "sechshundert, siebenhundert, achthundert, neunhundert",
+   "wortart": "zahl",
+   "beispiel": {
+    "es": "El hotel cuesta setecientos pesos.",
+    "de": "Das Hotel kostet siebenhundert Pesos."
+   },
+   "notiz": "Unregelmäßig: quinientos (500), setecientos (700), novecientos (900)."
+  },
+  {
+   "id": "z007",
+   "es": "martes, miércoles, jueves",
+   "de": "Dienstag, Mittwoch, Donnerstag",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "El jueves voy al museo.",
+    "de": "Am Donnerstag gehe ich ins Museum."
+   },
+   "notiz": "Wochentage stehen mit el und ohne »am«: el martes = am Dienstag."
+  },
+  {
+   "id": "z008",
+   "es": "viernes, sábado, domingo",
+   "de": "Freitag, Samstag, Sonntag",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "El sábado hay una fiesta.",
+    "de": "Am Samstag gibt es eine Party."
+   }
+  },
+  {
+   "id": "z009",
+   "es": "Tengo hambre.",
+   "de": "Ich habe Hunger.",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Tengo hambre. ¿Comemos algo?",
+    "de": "Ich habe Hunger. Essen wir etwas?"
+   },
+   "notiz": "Wie Tengo sed: Auf Spanisch »hat« man Hunger."
+  },
+  {
+   "id": "z010",
+   "es": "un momento",
+   "de": "einen Moment",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Un momento, por favor.",
+    "de": "Einen Moment, bitte."
+   }
+  },
+  {
+   "id": "z011",
+   "es": "el restaurante",
+   "de": "das Restaurant",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El restaurante de la esquina es muy bueno.",
+    "de": "Das Restaurant an der Ecke ist sehr gut."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "z012",
+   "es": "el dolor",
+   "de": "der Schmerz",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Tengo dolor de cabeza.",
+    "de": "Ich habe Kopfschmerzen."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "z013",
+   "es": "cerrar",
+   "de": "schließen / zumachen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "La tienda cierra a las siete.",
+    "de": "Der Laden schließt um sieben."
+   },
+   "notiz": "e → ie: cierro, cierras, cierra, cerramos, cierran."
+  },
+  {
+   "id": "z014",
+   "es": "oír",
+   "de": "hören",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "No te oigo bien.",
+    "de": "Ich höre dich nicht gut."
+   },
+   "notiz": "Unregelmäßig: oigo, oyes, oye, oímos, oyen."
+  },
+  {
+   "id": "z015",
+   "es": "vender",
+   "de": "verkaufen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Aquí venden cocos fríos.",
+    "de": "Hier verkaufen sie kalte Kokosnüsse."
+   }
+  },
+  {
+   "id": "z016",
+   "es": "el pan",
+   "de": "das Brot",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "En el desayuno como pan con queso.",
+    "de": "Zum Frühstück esse ich Brot mit Käse."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "z017",
+   "es": "delante de",
+   "de": "vor (räumlich)",
+   "wortart": "wendung",
+   "beispiel": {
+    "es": "Te espero delante del hotel.",
+    "de": "Ich warte vor dem Hotel auf dich."
+   },
+   "notiz": "Gegenteil: detrás de (hinter)."
+  },
+  {
+   "id": "z018",
+   "es": "aburrido / aburrida",
+   "de": "langweilig / gelangweilt",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "La película es muy aburrida.",
+    "de": "Der Film ist sehr langweilig."
+   },
+   "notiz": "ser aburrido = langweilig sein, estar aburrido = sich langweilen."
+  },
+  {
+   "id": "z019",
+   "es": "el arquitecto / la arquitecta",
+   "de": "der Architekt / die Architektin",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "La arquitecta diseñó el puente.",
+    "de": "Die Architektin hat die Brücke entworfen."
+   },
+   "genus": "m/f"
+  },
+  {
+   "id": "z020",
+   "es": "diseñar",
+   "de": "entwerfen / gestalten",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "¿Quién diseñó este edificio?",
+    "de": "Wer hat dieses Gebäude entworfen?"
+   }
+  },
+  {
+   "id": "z021",
+   "es": "cuidarse",
+   "de": "auf sich aufpassen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Cuídate mucho.",
+    "de": "Pass gut auf dich auf."
+   },
+   "notiz": "Zum Abschied oft: ¡Cuídate!"
+  },
+  {
+   "id": "z022",
+   "es": "el huésped / la huésped",
+   "de": "der Gast (im Hotel)",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El hotel tiene cien huéspedes.",
+    "de": "Das Hotel hat hundert Gäste."
+   },
+   "genus": "m/f",
+   "notiz": "Mehrzahl: los huéspedes."
+  },
+  {
+   "id": "z023",
+   "es": "guapo / guapa",
+   "de": "gut aussehend / hübsch",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "¡Qué guapa estás hoy!",
+    "de": "Wie hübsch du heute aussiehst!"
+   }
+  },
+  {
+   "id": "z024",
+   "es": "el concierto",
+   "de": "das Konzert",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El concierto es en el parque.",
+    "de": "Das Konzert findet im Park statt."
+   },
+   "genus": "m"
+  },
+  {
+   "id": "z025",
+   "es": "mantener",
+   "de": "beibehalten / bewahren",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Hay que mantener la calma.",
+    "de": "Man muss Ruhe bewahren."
+   },
+   "notiz": "Wie tener: mantengo, mantienes …"
+  },
+  {
+   "id": "z026",
+   "es": "la medianoche",
+   "de": "die Mitternacht",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "Llegamos a medianoche.",
+    "de": "Wir kamen um Mitternacht an."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "z027",
+   "es": "evidente",
+   "de": "offensichtlich",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "Es evidente que está cansado.",
+    "de": "Es ist offensichtlich, dass er müde ist."
+   }
+  },
+  {
+   "id": "z028",
+   "es": "mentir",
+   "de": "lügen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "No me mientas.",
+    "de": "Lüg mich nicht an."
+   },
+   "notiz": "e → ie: miento, mientes, miente …"
+  },
+  {
+   "id": "z029",
+   "es": "el príncipe / la princesa",
+   "de": "der Prinz / die Prinzessin",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "La princesa vivía en un castillo.",
+    "de": "Die Prinzessin lebte in einem Schloss."
+   },
+   "genus": "m/f"
+  },
+  {
+   "id": "z030",
+   "es": "aumentar",
+   "de": "steigen / erhöhen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Los precios aumentaron un diez por ciento.",
+    "de": "Die Preise sind um zehn Prozent gestiegen."
+   }
+  },
+  {
+   "id": "z031",
+   "es": "el acusado / la acusada",
+   "de": "der / die Angeklagte",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "El acusado negó los hechos.",
+    "de": "Der Angeklagte bestritt die Tat."
+   },
+   "genus": "m/f"
+  },
+  {
+   "id": "z032",
+   "es": "perezoso / perezosa",
+   "de": "faul",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "No seas perezoso.",
+    "de": "Sei nicht faul."
+   },
+   "notiz": "Umgangssprachlich auch: flojo, vago."
+  },
+  {
+   "id": "z033",
+   "es": "naranja",
+   "de": "orange (Farbe)",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "Llevaba una camiseta naranja.",
+    "de": "Er trug ein oranges T-Shirt."
+   },
+   "notiz": "Als Farbe unveränderlich: camisetas naranja."
+  },
+  {
+   "id": "z034",
+   "es": "satisfactorio / satisfactoria",
+   "de": "zufriedenstellend",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "El resultado fue muy satisfactorio.",
+    "de": "Das Ergebnis war sehr zufriedenstellend."
+   }
+  },
+  {
+   "id": "z035",
+   "es": "producirse",
+   "de": "geschehen / zustande kommen",
+   "wortart": "verb",
+   "beispiel": {
+    "es": "Se produjo un accidente en la carretera.",
+    "de": "Auf der Straße kam es zu einem Unfall."
+   },
+   "notiz": "Unregelmäßig im Indefinido: se produjo."
+  },
+  {
+   "id": "z036",
+   "es": "el tesorero / la tesorera",
+   "de": "der Kassenwart / die Kassenwartin",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "La tesorera presentó las cuentas.",
+    "de": "Die Kassenwartin legte die Abrechnung vor."
+   },
+   "genus": "m/f"
+  },
+  {
+   "id": "z037",
+   "es": "sobrevalorado / sobrevalorada",
+   "de": "überbewertet",
+   "wortart": "adjektiv",
+   "beispiel": {
+    "es": "Ese restaurante está sobrevalorado.",
+    "de": "Das Restaurant ist überbewertet."
+   }
+  },
+  {
+   "id": "z038",
+   "es": "la ciudadanía",
+   "de": "die Bürgerschaft / die Staatsbürgerschaft",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "La ciudadanía exige respuestas.",
+    "de": "Die Bürgerschaft verlangt Antworten."
+   },
+   "genus": "f"
+  },
+  {
+   "id": "z039",
+   "es": "la intención",
+   "de": "die Absicht",
+   "wortart": "nomen",
+   "beispiel": {
+    "es": "No fue mi intención ofenderte.",
+    "de": "Es war nicht meine Absicht, dich zu kränken."
+   },
+   "genus": "f"
   }
  ],
  "grammatik": [
@@ -55576,7 +56058,7 @@
     },
     {
      "typ": "luecke",
-     "satz": "¿Qué pasó con lo ___ tu visado?",
+     "satz": "¿Qué pasó con lo ___ tu visa?",
      "loesung": [
       "de"
      ],

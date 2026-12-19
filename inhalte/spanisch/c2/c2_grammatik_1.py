@@ -83,7 +83,7 @@ GRAMMATIK = [
        ("Aquello fue lo mejor que nos pudo pasar.", "Das war das Beste, was uns passieren konnte."),
        ("Para ello necesitamos más tiempo.", "Dafür brauchen wir mehr Zeit.")],
       [L("Llovió mucho; por ___, se canceló el evento.", ["ello", "eso"], "neutral, Schrift: por ello.", de="Es regnete viel; deshalb wurde die Veranstaltung abgesagt."),
-       L("¿Qué pasó con lo ___ tu visado?", "de", "lo de = die Sache mit.", de="Was ist aus der Sache mit deinem Visum geworden?"),
+       L("¿Qué pasó con lo ___ tu visa?", "de", "lo de = die Sache mit.", de="Was ist aus der Sache mit deinem Visum geworden?"),
        L("Queremos ahorrar. Para ___, hemos hecho un plan.", "ello", "gehoben: para ello.", de="Wir wollen sparen. Dafür haben wir einen Plan gemacht."),
        L("___ que dijiste ayer me hizo pensar.", "Lo", "lo que.", de="Das, was du gestern gesagt hast, hat mich nachdenklich gemacht."),
        L("A pesar de ___, seguimos adelante.", "ello", "nach Präposition: ello.", de="Trotzdem machten wir weiter."),

@@ -48,6 +48,10 @@ for m in module:
         kap[kid]["lektionen"] += lektionen
     for gid, (frage, optionen, richtig) in getattr(m, "DENKFRAGEN", {}).items():
         gr[gid]["denkfrage"] = {"frage": frage, "optionen": optionen, "richtig": richtig}
+# Ergänzungen nach der Regel „nichts abfragen, was noch nicht gezeigt wurde“ (2026-12-19)
+spec = importlib.util.spec_from_file_location("ergaenzungen", hier / "ergaenzungen.py")
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); m.anwenden(kurs)
+ids = [w["id"] for w in kurs["woerter"]]; assert len(ids) == len(set(ids)), "Wort-IDs doppelt nach Ergänzungen"
 # Geschichten zum Hören und Lesen
 spec = importlib.util.spec_from_file_location("geschichten", hier / "geschichten.py")
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)

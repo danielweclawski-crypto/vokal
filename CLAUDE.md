@@ -18,6 +18,7 @@ Jede Sprache ist ein eigener Kurs. Erster Kurs: lateinamerikanisches Standardspa
 - Wiederholung per FSRS, Details in konzept/lernkonzept.md.
 - Tägliche Erinnerung (2026-12-19): ein Knopf in den Einstellungen, Kalender-Abo (webcal) mit Uhrzeit-Auswahl. Kurzbefehle-Automation geprüft und verworfen: Automationen lassen sich nicht teilen oder aus einer Web-App anlegen.
 - Daniel will, dass Claude sich selbst organisiert: Details selbst entscheiden und begründen, nur bei Berührung der festen Regeln fragen.
+- Kein Wort und keine Form darf abgefragt werden, bevor sie gezeigt wurde (Regel 2026-12-19). Eine Erklärungstabelle allein zählt bei Wortschatz nicht als gezeigt. Vor jedem Bau `python3 werkzeuge/pruefe_reihenfolge.py` laufen lassen, es muss 0 Fundstellen melden. Die App schneidet Grammatik und Sprechen ab, solange Wörter der Lektion noch offen sind.
 - Ablage zusätzlich auf Daniels Mac unter ~/Downloads/Vokal.
 - Hosting: GitHub Pages aus dem öffentlichen Repo danielweclawski-crypto/vokal (Entscheidung 2026-12-04), Pages erst beim Bau einschalten. Fortschritt bleibt lokal auf dem iPhone.
 
