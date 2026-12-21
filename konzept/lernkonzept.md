@@ -443,3 +443,17 @@ Details und Begründung: konzept/aufbau-klarer.md.
 - Einstellungen › Tägliche Erinnerung: Uhrzeit wählen, »Erinnerung einrichten« öffnet das Kalender-Abo (webcal://…/erinnerung/HHMM.ics). Darunter genau ein Satz, was im Kalender zu tun ist; nach dem Einrichten »Eingerichtet für … Uhr«. Bei geänderter Uhrzeit nennt Vokal das alte Abo beim Namen (»Vokal 19:00«), der Kalendername enthält deshalb die Uhrzeit.
 - Unvermeidbar: iOS schaltet bei Abos »Alarme entfernen« standardmäßig ein; das muss man einmal ausschalten.
 - Kurzbefehle geprüft und verworfen: Persönliche Automationen lassen sich nicht teilen oder importieren, ein importierter Kurzbefehl bräuchte danach trotzdem 6–8 Schritte in der Kurzbefehle-App, und importierbare .shortcut-Dateien müssen auf einem Mac signiert werden.
+
+## 55. Ideenrunde vom 21.12.2026 (von Daniel komplett freigegeben)
+
+Grundlage: [verbesserungen-2026-12-21.md](verbesserungen-2026-12-21.md). Keine neue Einstellung.
+
+- **Geschlecht leise sichtbar:** Der Artikel trägt die Farbe (blau männlich, beerenrot weiblich), auf Karten, in der Wortliste, im Wörterbuch und bei Verwandten. „el agua“ ist rot, weil das Wort weiblich ist. Unter dem Wort steht „männlich/weiblich“ mit Farbpunkt. Einmaliger Hinweis beim ersten neuen Nomen.
+- **Betonte Silbe:** Unter dem Wort steht es in Silben, die betonte Silbe kräftig (tra·**ba**·jo). Regel: Akzentstrich, sonst Vokal/n/s am Ende → vorletzte, sonst letzte Silbe. Nur für Einträge mit bis zu drei Wörtern.
+- **Lernwort im Beispielsatz:** vorab beim Bau markiert (inhalte/spanisch/beispiel_markieren.py: Form, Mehrzahl, Geschlecht, Verbformen aus den Verbtabellen, Stamm mit e→ie/o→ue). 2.236 von 2.242 Beispielsätzen; was nicht sicher gefunden wird, bleibt unmarkiert.
+- **Zeitstrahl:** kleine Zeichnung über 14 Erklärungen der Zeiten (inhalte/spanisch/zeitstrahl.py): Punkt = Ereignis, Welle = Hintergrund/Gewohnheit, Fläche = Zeitraum bis jetzt, gestrichelt = Bezugspunkt, Pfeil = Blick nach vorn.
+- **Frage oder Aussage?** Bekannte Ja/Nein-Fragen mit Verb, ohne Fragewort; daraus wird die Aussage mit denselben Wörtern. Nur normales Tempo (das langsame Vorlesen in Wortgruppen zerstört die Melodie). Etwa jeden zweiten Tag eine Karte „Zum Schluss“, in der Bibliothek als eigene Runde mit 8 Sätzen.
+- **Alltagstexte lesen:** 10 Texte (A1/A2): Schilder, Speisekarte, Kassenbon, Fahrplan, Chat, Aushänge, Anzeige, Rezept. Gezeichnet im echten Format, jedes Wort antippbar, 1–3 Fragen auf Deutsch ohne Note, Übersetzung auf Wunsch. Frei nach einer Lektion; neuer Text als „Außerdem“ auf Heute.
+- **Wortfamilien:** 113 Familien (inhalte/spanisch/wortfamilien.py). Auf der Karte „Verwandt: …“, beim neuen Wort „Du kennst schon: …“, immer nur mit schon gezeigten Wörtern.
+- **Durchsagen und Sprachnachrichten:** 12 Hörtexte (A1/A2), ohne Schrift, gefragt ist die wichtige Information (Ausgang, Uhrzeit, Ort). Danach Text und Übersetzung. Etwa jeden dritten Tag eine „Zum Schluss“ (nicht bei 5 Minuten Lernzeit), dazu in der Bibliothek.
+- **Regel „nichts vor dem Zeigen“:** pruefe_reihenfolge.py prüft jetzt auch Alltagstexte und Durchsagen gegen den Wortschatz bis zu ihrer Lektion.

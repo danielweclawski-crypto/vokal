@@ -157,6 +157,7 @@ def pruefe(u, wo, niveau, gid):
         frage = u.get("satz") or u.get("frage") or u.get("de") or ""
         funde.append((niveau, wo, gid, sorted(set(fehlend)), frage))
 
+stand = {}   # Lektion → (gezeigt, grundformen, Niveau) nach ihrem Ende
 misch = {m["id"]: m for m in k.get("mischrunden", [])}
 fertige_themen = set(); misch_erledigt = set()
 for kap in k["kapitel"]:
@@ -177,7 +178,30 @@ for kap in k["kapitel"]:
                 misch_erledigt.add(mid)
                 for i, u in enumerate(m["uebungen"]): pruefe(u, f"Mischrunde {mid} Aufgabe {i + 1} (nach {l['id']})", niv, mid)
         for s in l.get("sprechen", []): lerne(s)
+        stand[l["id"]] = (set(gezeigt), set(grundformen), niv)
     for i, u in enumerate(kap.get("abschlusstest") or []): pruefe(u, f"{kap['id']} Abschlusstest {i + 1}", niv, "test")
+
+# Lesen und Hören (2026-12-21): Alltagstexte und Durchsagen dürfen nur Wörter enthalten, die bis zu ihrer Lektion gezeigt wurden.
+def texte_von(x):
+    t = []
+    for a in ("kopf", "fuss", "text"): t.append(x.get(a, ""))
+    t += [s[0] for s in x.get("schilder", [])] + x.get("zeilen", []) if x.get("art") != "bon" else [s[0] for s in x.get("schilder", [])]
+    if x.get("art") == "bon": t += [p[0] for p in x.get("posten", [])] + [x["summe"][0]] + [z[0] for z in x.get("zeilen", [])]
+    for g in x.get("gruppen", []): t += [g["name"]] + [p[0] for p in g["posten"]]
+    t += x.get("spalten", []) + [m[1] for m in x.get("nachrichten", [])] + [u[0] for u in x.get("uebersetzung", [])]
+    return [s if not isinstance(s, list) else " ".join(map(str, s)) for s in t]
+for x in k.get("alltagstexte", []) + k.get("durchsagen", []):
+    gez, grund, niv = stand[x["nach"]]
+    erlaubt = {ohne_akzent(n.lower()) for n in x.get("namen", [])}
+    fehlend = []
+    for text in texte_von(x):
+        for t in woerter(text.lower()):
+            a = ohne_akzent(t)
+            if a in gez or a in erlaubt or t in FUNKTION or form_von(t, gez) or zahlwort(t, gez): continue
+            if FORM.get(t) and FORM[t] & grund: continue
+            if stamm_bekannt(t, grund) or verb_gezeigt(t, gez) or ableitung_bekannt(t, gez): continue
+            fehlend.append(t)
+    if fehlend: funde.append((niv, f"{x['id']} ({'Durchsage' if 'ort' in x else 'Alltagstext'}, nach {x['nach']})", "lesen", sorted(set(fehlend)), x.get("titel") or x.get("ort")))
 
 zahl = collections.Counter(f[0] for f in funde)
 print("Abgefragt, bevor gezeigt (Regel vom 19.12.2026):")
