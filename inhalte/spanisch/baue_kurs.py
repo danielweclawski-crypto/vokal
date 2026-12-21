@@ -1,5 +1,6 @@
 """Baut kurs.json für den Spanischkurs aus den Teil-Dateien."""
-import json, pathlib, importlib.util
+import json, pathlib, importlib.util, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
 hier = pathlib.Path(__file__).parent
 kurs = {
     "meta": {"id": "es", "name": "Spanisch", "sprache": "es",
@@ -66,4 +67,23 @@ kurs["rollenspiele"] = [m.PAKET]
 spec = importlib.util.spec_from_file_location("verben", hier / "verben.py")
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 kurs["verbtabellen"] = m.tabellen()
+# Ideenrunde 2026-12-21: Alltagstexte, Durchsagen, Zeitstrahl, Wortfamilien, markiertes Wort im Beispielsatz
+def lade(name):
+    s = importlib.util.spec_from_file_location(name, hier / f"{name}.py"); mm = importlib.util.module_from_spec(s); s.loader.exec_module(mm); return mm
+lids = {l["id"] for k in kurs["kapitel"] for l in k["lektionen"]}
+kurs["alltagstexte"] = lade("alltagstexte").ALLTAGSTEXTE
+kurs["durchsagen"] = lade("durchsagen").DURCHSAGEN
+for x in kurs["alltagstexte"] + kurs["durchsagen"]:
+    assert x["nach"] in lids, f"{x['id']}: unbekannte Lektion {x['nach']}"
+    for f in x["fragen"]: assert 0 <= f["richtig"] < len(f["optionen"]), f"{x['id']}: richtig außerhalb"
+for gid, z in lade("zeitstrahl").ZEITSTRAHL.items():
+    assert gid in gr, f"Zeitstrahl: unbekanntes Thema {gid}"; gr[gid]["zeitstrahl"] = z
+nach_es = {}
+for w in kurs["woerter"]: nach_es.setdefault(w["es"], []).append(w["id"])
+kurs["familien"] = []
+for fam in lade("wortfamilien").FAMILIEN:
+    fehlt = [e for e in fam if e not in nach_es]; assert not fehlt, f"Wortfamilie: nicht im Wortschatz: {fehlt}"
+    kurs["familien"].append([i for e in fam for i in nach_es[e]])
+import beispiel_markieren
+beispiel_markieren.markieren(kurs)
 (hier / "kurs.json").write_text(json.dumps(kurs, ensure_ascii=False, indent=1), encoding="utf-8")

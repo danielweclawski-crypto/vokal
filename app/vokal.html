@@ -425,6 +425,82 @@ details.anpassung summary{cursor:pointer;color:var(--ak);font-size:.92rem;font-w
   ::view-transition-group(*){animation-duration:0s!important}
   ::view-transition-old(*){animation:vt-aus 120ms ease-out both!important}
   ::view-transition-new(*){animation:vt-ein 160ms ease-in both!important}}
+
+/* ---------- Ideenrunde 2026-12-21 ---------- */
+/* Geschlecht leise sichtbar: der Artikel trägt die Farbe (blau männlich, beerenrot weiblich) */
+:root{--gen-m:#3d6a99;--gen-f:#a24a6e}
+@media (prefers-color-scheme:dark){:root{--gen-m:#93b8de;--gen-f:#e3a0bd}}
+.art-m,.art-f{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+.art-m{color:var(--gen-m);text-decoration-color:color-mix(in srgb,var(--gen-m) 45%,transparent)}
+.art-f{color:var(--gen-f);text-decoration-color:color-mix(in srgb,var(--gen-f) 45%,transparent)}
+.gen-zeichen{display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-right:.35em;vertical-align:.08em}
+.gen-zeichen.m{background:var(--gen-m)} .gen-zeichen.f{background:var(--gen-f)}
+/* Betonte Silbe */
+.silben{font-family:var(--serif);font-size:1.05rem;color:var(--tx2);letter-spacing:.02em;margin:-.15em 0 .6em}
+.silben b{color:var(--tx);font-weight:700}
+.silben .punkt{color:var(--tx3);padding:0 .08em}
+/* Lernwort im Beispielsatz */
+.hl{font-weight:650;color:var(--tx);background:linear-gradient(transparent 62%,var(--ak3) 62%);border-radius:2px;padding:0 .05em}
+/* Wortfamilie */
+.familie{font-size:.92rem;color:var(--tx2);margin:.7em 0 .2em}
+.familie .es-k{color:var(--tx)}
+/* Zeitstrahl */
+.zeitstrahl{margin:14px 0 6px}
+.zeitstrahl svg{display:block;width:100%;height:auto;overflow:visible}
+.zeitstrahl .achse{stroke:var(--tx3);stroke-width:1.5}
+.zeitstrahl .jetzt{stroke:var(--warm);stroke-width:2}
+.zeitstrahl .jetzt-text{fill:var(--warm);font-size:11px;font-weight:650;letter-spacing:.06em}
+.zeitstrahl .rand-text{fill:var(--tx3);font-size:10.5px}
+.zeitstrahl .el{stroke:var(--ak);fill:var(--ak)}
+.zeitstrahl .el-linie{stroke:var(--ak);stroke-width:4;fill:none;stroke-linecap:round}
+.zeitstrahl .el-bereich{fill:var(--ak2);stroke:none}
+.zeitstrahl .el-bezug{stroke:var(--tx2);stroke-width:1.5;stroke-dasharray:3 3}
+.zeitstrahl .el-text{fill:var(--tx);font-size:12.5px;font-family:var(--serif)}
+.zeitstrahl .pfeil{stroke:var(--ak);stroke-width:1.8;fill:none}
+.zeitstrahl p{margin:.4em 0 0}
+/* Alltagstexte: echte Formate, ruhig gezeichnet */
+.alltag{margin:14px 0;font-family:var(--schrift)}
+.schilder{display:grid;gap:10px}
+.schild{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1f5f4a;color:#fff;border-radius:8px;padding:12px 16px;font-weight:700;letter-spacing:.06em;font-size:.98rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75),var(--schatten)}
+.schild .pfeil-z{font-size:1.4rem;line-height:1}
+.schild.warn{background:#e8b928;color:#2a2209;box-shadow:inset 0 0 0 2px rgba(0,0,0,.55),var(--schatten)}
+.karte-papier{background:#fffaf0;color:#2a241c;border-radius:6px;padding:18px 18px 16px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px -12px rgba(60,45,25,.35);font-family:var(--serif)}
+@media (prefers-color-scheme:dark){.karte-papier{background:#2a251e;color:#efe5d6}}
+.karte-papier h3{text-align:center;font-size:1.25rem;margin:0 0 .2em}
+.karte-papier .gruppe{text-transform:uppercase;letter-spacing:.1em;font-size:.76rem;font-family:var(--schrift);font-weight:650;color:var(--warm);margin:14px 0 4px;text-align:center}
+.posten{display:flex;align-items:baseline;gap:8px;margin:5px 0}
+.posten .linie{flex:1;border-bottom:1.5px dotted currentColor;opacity:.35;transform:translateY(-4px)}
+.karte-papier .fuss{text-align:center;font-style:italic;margin:14px 0 0;opacity:.85}
+.bon{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.88rem;max-width:290px;margin:0 auto;border-radius:2px;padding:16px 16px 22px;
+  background:#fdfdfb linear-gradient(transparent 0) ;color:#222;box-shadow:0 1px 2px rgba(0,0,0,.1),0 10px 22px -12px rgba(0,0,0,.4);
+  -webkit-mask:radial-gradient(circle at 6px 100%,transparent 5px,#000 5.5px) 0 0/12px 100% repeat-x;mask:radial-gradient(circle at 6px 100%,transparent 5px,#000 5.5px) 0 0/12px 100% repeat-x}
+@media (prefers-color-scheme:dark){.bon{background:#e9e6de;color:#1d1b18}}
+.bon .kopf-b{text-align:center;font-weight:700;margin-bottom:10px}
+.bon .z{display:flex;justify-content:space-between;gap:8px}
+.bon .strich{border-top:1px dashed #888;margin:8px 0}
+.bon .summe{font-weight:700}
+.fahrplan{background:#1d2a33;color:#f3d37a;border-radius:10px;padding:14px 14px 12px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.9rem;box-shadow:var(--schatten)}
+.fahrplan .kopf-f{color:#fff;font-family:var(--schrift);font-weight:650;margin-bottom:8px;font-size:.95rem}
+.fahrplan table{width:100%;border-collapse:collapse}
+.fahrplan th{color:#9fb3c0;font-weight:500;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;padding:4px 6px}
+.fahrplan td{padding:6px;border-top:1px solid rgba(255,255,255,.1)}
+.fahrplan .fuss{color:#cfd8de;font-family:var(--schrift);font-size:.85rem;margin-top:10px}
+.chat{background:var(--bg2);border-radius:var(--r-klein);padding:12px 10px}
+.chat .name{text-align:center;font-size:.8rem;color:var(--tx3);margin:0 0 8px}
+.blase{max-width:78%;padding:8px 12px;border-radius:18px;margin:4px 0;line-height:1.35;width:fit-content}
+.blase.sie{background:var(--fl);border-bottom-left-radius:6px}
+.blase.ich{background:var(--ak);color:var(--ak-tx);margin-left:auto;border-bottom-right-radius:6px}
+.aushang{background:#fffef6;color:#2a241c;border-radius:3px;padding:20px 18px 16px;font-family:var(--serif);box-shadow:0 1px 2px rgba(0,0,0,.1),0 10px 22px -12px rgba(0,0,0,.35);position:relative;transform:rotate(-.6deg)}
+.aushang:before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#c0533d;box-shadow:0 2px 3px rgba(0,0,0,.3)}
+@media (prefers-color-scheme:dark){.aushang{background:#2b2720;color:#efe5d6}}
+.aushang h3{margin:0 0 .5em}
+.aushang p{margin:.3em 0}
+.alltag .tw{font:inherit;color:inherit;letter-spacing:inherit}
+.nw{white-space:nowrap}
+/* Frage oder Aussage, Durchsagen */
+.wahl-zwei{display:flex;gap:10px}.wahl-zwei .wahl{flex:1;text-align:center;font-weight:600}
+.durchsage-kopf{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:6px;color:var(--tx2)}
+.durchsage-kopf svg{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -636,6 +712,55 @@ function silben(wort){
   erg.push(teile.slice(start).map(x => x.t).join(""));
   return erg.filter(Boolean);
 }
+/* ---------- Ideenrunde 2026-12-21 (konzept/verbesserungen-2026-12-21.md) ----------
+   Geschlecht leise sichtbar (1), betonte Silbe (2), Lernwort im Beispielsatz (3), Wortfamilien (7). */
+// Der Artikel trägt die Farbe des Geschlechts. Bei „el agua“ ist das Wort weiblich, darum die weibliche Farbe.
+function genusMarkiert(html, genus){
+  if (!genus) return html;
+  return html.replace(/(^|\/ )(el|la|los|las)(?= )/g, (m, vor, art) =>
+    `${vor}<span class="art-${genus === "m/f" ? (/^(el|los)$/.test(art) ? "m" : "f") : genus}">${art}</span>`);
+}
+// Spanische Betonungsregel: Akzentstrich gewinnt; sonst endet das Wort auf Vokal, n oder s → vorletzte Silbe, sonst letzte.
+function betonteSilbe(teile, wort){
+  const i = teile.findIndex(s => /[áéíóú]/i.test(s));
+  if (i >= 0) return i;
+  return /[aeiouns]$/i.test(wort) ? teile.length - 2 : teile.length - 1;
+}
+function betonungHtml(es){
+  const v = String(es || "").split(" / ")[0].replace(/\([^)]*\)|…|\.\.\./g, " ").replace(/[¿?¡!.,;:]/g, " ").trim();
+  let w = v.split(/\s+/).filter(Boolean);
+  if (w.length > 1 && /^(el|la|los|las)$/i.test(w[0])) w = w.slice(1);
+  if (!w.length || w.length > 3 || w.some(x => /[^A-Za-zÁÉÍÓÚÑÜáéíóúñü]/.test(x))) return "";
+  let mehr = false;
+  const teile = w.map(x => {
+    const s = silben(x); if (s.length < 2) return esc(x);
+    mehr = true; const b = betonteSilbe(s, x);
+    return s.map((t, i) => i === b ? `<b>${esc(t)}</b>` : esc(t)).join('<span class="punkt">·</span>');
+  });
+  return mehr ? `<p class="silben" aria-label="Betonung">${teile.join("&ensp;")}</p>` : "";
+}
+// Lernwort im Beispielsatz: die Stellen kommen vorab aus den Kursdaten (beispiel.hl), auch für gebeugte Formen.
+function beispielHtml(b){
+  if (!b) return "";
+  if (!b.hl?.length) return esc(b.es);
+  let aus = "", pos = 0;
+  for (const [a, e] of b.hl) { if (a < pos) continue; aus += esc(b.es.slice(pos, a)) + `<b class="hl">${esc(b.es.slice(a, e))}</b>`; pos = e; }
+  return aus + esc(b.es.slice(pos));
+}
+// Wortfamilien: nur Verwandte, die schon gezeigt wurden.
+let FAM = null;
+function familieVon(wid){
+  if (!FAM || FAM.k !== K()) { const m = {}; (K().familien || []).forEach(f => f.forEach(id => { m[id] = f; })); FAM = { k:K(), m }; }
+  return (FAM.m[wid] || []).filter(id => id !== wid);
+}
+function familieHtml(w, neu){
+  if (!w || w.eigen) return "";
+  const ix = index(), ks = KS(), schon = new Set([w.es]);
+  const v = familieVon(w.id).filter(id => ks.eingefuehrt[id] && ix.w[id]).map(id => ix.w[id])
+    .filter(x => !schon.has(x.es) && schon.add(x.es));
+  if (!v.length) return "";
+  return `<p class="familie">${neu ? "Du kennst schon" : "Verwandt"}: ${v.slice(0, 4).map(x => `<span class="es-k">${genusMarkiert(esc(x.es), x.genus)}</span> <span class="leise">(${esc(x.de)})</span>`).join(" · ")}</p>`;
+}
 /* Mitlesen: zeigt beim langsamen Vorlesen, welcher Teil gerade gesprochen wird */
 function mitlesen(teile, aktiv){
   let m = $("#mitlesen");
@@ -676,7 +801,9 @@ const ICON = {
   langsam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M10 2h4"/></svg>',
   zu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   mikro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
-  stopp:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>'
+  stopp:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>',
+  durchsage:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l7 4V6L6 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>',
+  nachricht:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9.5v2M12 8.5v4M15 9.5v2"/></svg>'
 };
 const lautKnopf = (text, langsam = false, nurIcon = false) => `<button class="laut${nurIcon ? " nur-icon" : ""}" data-sprich="${esc(text)}"${langsam ? ' data-langsam="1"' : ""} aria-label="${langsam ? "Langsam hören" : "Hören"}">${langsam ? ICON.langsam : ICON.laut}${nurIcon ? "" : (langsam ? "Langsam" : "Hören")}</button>`;
 const lautKnoepfe = (text) => lautKnopf(text) + lautKnopf(text, true);
@@ -987,6 +1114,9 @@ const HINWEISE = {
   sprechdiktat:"Beim Sprechen nutzt Vokal das Diktat deiner iPhone-Tastatur. Steht die Tastatur auf Español, versteht das iPhone Spanisch, auch ohne Internet. Grün heißt erkannt, Orange ähnlich, Rot nicht gehört. Es gibt keine Punkte und keine Note.",
   uebung:"Grammatik-Übungen kommen später in der Wiederholung zurück, damit die Regel sitzt.",
   mischrunde:"Eine Mischrunde: Hier kommen Dinge gemischt, die man leicht verwechselt. So lernst du, sie auseinanderzuhalten.",
+  genus:"Die Farbe am Artikel zeigt das Geschlecht: blau ist männlich (el), beerenrot weiblich (la). So merkt sich das Auge den Artikel mit. Bei „el agua“ ist das Wort weiblich und bekommt trotzdem el, darum ist es beerenrot.",
+  melodie:"Frage oder Aussage: Im Spanischen klingen „Tienes agua.“ und „¿Tienes agua?“ gleich, nur die Melodie ist anders. Bei einer Frage geht die Stimme am Ende nach oben.",
+  durchsage:"Durchsagen und Sprachnachrichten: Du hörst einen längeren Text ohne Schrift. Du musst nicht jedes Wort verstehen. Achte auf das Wichtige, zum Beispiel Uhrzeit, Nummer oder Ort. Danach siehst du den Text.",
   problem:"Dieses Wort hat sich schon öfter versteckt. Schau es dir in Ruhe noch einmal an, bevor die Abfrage kommt."
 };
 const hinweisJetzt = new Set();   // in diesem Schritt schon gezeigt: bleibt beim Neuzeichnen stehen
@@ -1315,6 +1445,8 @@ function ablaufHeute(p){
   if (z.length) {
     if (hoerPool().length >= 4) schluss.push("Hören");
     if ((!ks.zahlen || (new Date(heute()) - new Date(ks.zahlen)) / TAG >= 3) && zahlArtenFrei().zahl) schluss.push("Zahlen");
+    if (melodieHeute()) schluss.push("Frage oder Aussage");
+    if (M > 5 && durchsageHeute()) schluss.push("eine Durchsage");
   }
   return { z, schluss };
 }
@@ -1343,6 +1475,8 @@ function ausserdemHeute(p, leer){
     const w = wocheDaten(gestern); if (w.lerntage) return { art:"woche", montag, w, html: `<div class="karte ausserdem"><p class="oben">Außerdem · Deine Woche</p><p class="klein" style="margin:.2em 0 .8em">Eine neue Woche beginnt. Magst du kurz zurückschauen, was du letzte Woche gelernt hast?</p><div class="reihe"><button class="knopf zwei" id="woche-zu">Später</button><button class="knopf" id="woche-auf">Ansehen</button></div></div>` }; }
   const neueG = (K().geschichten || []).find(g => geschichteFrei(g) && !ks.geschichten?.[g.id]);
   if (neueG) return { art:"geschichte", html: `<div class="karte ausserdem"><p class="oben">Außerdem · Neue Geschichte</p><p class="klein" style="margin:.2em 0 .8em"><span class="es-k">„${esc(neueG.titel)}“</span> ist frei. Eine kurze Geschichte zum Hören und Lesen, mit Wörterbuch zum Antippen.</p><button class="knopf zwei" id="neue-g" data-g="${neueG.id}">Geschichte öffnen</button></div>` };
+  const neuA = (K().alltagstexte || []).find(x => alltagFrei(x) && !ks.alltag?.[x.id]);
+  if (neuA) return { art:"alltag", html: `<div class="karte ausserdem"><p class="oben">Außerdem · Etwas zum Lesen</p><p class="klein" style="margin:.2em 0 .8em">„${esc(neuA.titel)}“: ein kurzer Text aus dem Alltag, so wie er dir unterwegs begegnet. Dazu zwei, drei Fragen, ohne Note.</p><button class="knopf zwei" id="neu-alltag" data-a="${neuA.id}">Text ansehen</button></div>` };
   return null;
 }
 function seiteHeute(){
@@ -1386,6 +1520,7 @@ function seiteHeute(){
   $("#woche-auf")?.addEventListener("click", () => { KS().wocheGesehen = mehr.montag; speichern(); aktualisieren(); wocheBlatt(mehr.w); });
   $("#woche-zu")?.addEventListener("click", () => { KS().wocheGesehen = mehr.montag; speichern(); aktualisieren(); });
   $("#neue-g")?.addEventListener("click", ev => { ansicht = "bibliothek"; unterVerlauf = []; unterAnsicht = "gesch:" + ev.currentTarget.dataset.g; zeige(); });
+  $("#neu-alltag")?.addEventListener("click", ev => { ansicht = "bibliothek"; unterVerlauf = []; unterAnsicht = "alltag:" + ev.currentTarget.dataset.a; zeige(); });
   $("#kap-test")?.addEventListener("click", ev => kapitelTestStarten(K().kapitel.find(k => k.id === ev.currentTarget.dataset.kid), "heute"));
   $("#standort-auf")?.addEventListener("click", () => standortStarten("heute"));
   $("#standort-spaeter")?.addEventListener("click", () => { const ks = KS(); ks.standort = { ...(ks.standort || {}), spaeter: heute() }; speichern(); aktualisieren(); });
@@ -1434,7 +1569,10 @@ function baueSitzung(p){
   if (schritte.length) { const M = S.einstellungen.minuten; schritte.push(...hoerSchritte(M <= 5 ? 1 : M <= 10 ? 2 : 3));
     // Zahlen, Preise, Uhrzeit: etwa jeden dritten Tag zwei kurze Aufgaben, sobald die ersten Lektionen geschafft sind
     const ks = KS(), fertig = Object.values(ks.lektionen).filter(l => l.fertig).length;
-    if ((!ks.zahlen || (new Date(heute()) - new Date(ks.zahlen)) / TAG >= 3)) schritte.push(...zahlSchritte(M <= 5 ? 1 : 2)); }
+    if ((!ks.zahlen || (new Date(heute()) - new Date(ks.zahlen)) / TAG >= 3)) schritte.push(...zahlSchritte(M <= 5 ? 1 : 2));
+    // Frage oder Aussage etwa jeden zweiten Tag, eine Durchsage etwa jeden dritten Tag (vermerkt erst, wenn sie gehört wurde)
+    if (melodieHeute()) schritte.push(...melodieSchritte(1));
+    if (M > 5 && durchsageHeute()) schritte.push(...durchsageSchritte(1)); }
   schritte.slice(vorSchluss).forEach(x => x.abschnitt = "Zum Schluss");
   schritte.push({ typ:"abschluss" });
   return schritte;
@@ -1470,7 +1608,7 @@ const Sitzung = {
     const ab = mehrere && s.typ !== "abschluss" ? abschnittBei(this.pos) : "", abNeu = ab && this.pos > 0 && abschnittBei(this.pos - 1) !== ab;
     const kopf = `<div class="kopf"><button class="schliessen" id="abbrechen" aria-label="Sitzung beenden">${ICON.zu}</button><div class="fortschritt-balken"><i style="width:${anteil}%"></i></div>${ab ? `<span class="abschnitt ${abNeu ? "neu" : ""}">${ab}</span>` : ""}</div>`;
     const f = { karte:schrittKarte, dialog:schrittDialog, denkfrage:schrittDenkfrage, erklaerung:schrittErklaerung, uebung:schrittUebung,
-                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss, zeit:schrittZeit, hoeren:schrittHoeren, zahl:schrittZahl, testintro:schrittTestIntro, testende:schrittTestEnde, mitspielen:schrittMitspielen, rollenspiel:schrittRollenspiel, einstufungintro:schrittEinstufungIntro, einstufungcheck:schrittEinstufungCheck, einstufungende:schrittEinstufungEnde }[s.typ];
+                einfuehrung:schrittEinfuehrung, sprechen:schrittSprechen, "teil-fertig":schrittTeilFertig, mischintro:schrittMischIntro, abschluss:schrittAbschluss, zeit:schrittZeit, hoeren:schrittHoeren, zahl:schrittZahl, testintro:schrittTestIntro, testende:schrittTestEnde, mitspielen:schrittMitspielen, rollenspiel:schrittRollenspiel, melodie:schrittMelodie, durchsage:schrittDurchsage, einstufungintro:schrittEinstufungIntro, einstufungcheck:schrittEinstufungCheck, einstufungende:schrittEinstufungEnde }[s.typ];
     f(s, kopf);
     erstkontakt();
     $("#abbrechen")?.addEventListener("click", () => this.ende());
@@ -1569,7 +1707,9 @@ function nachBewertung(s, g){
   speichern(); Sitzung.weiter();
 }
 function wortZusatz(w){
-  return `${w.genus ? `<span class="leise klein">${{m:"männlich",f:"weiblich","m/f":"männlich / weiblich"}[w.genus]}</span> ` : ""}`;
+  if (!w.genus) return "";
+  const punkt = g => `<span class="gen-zeichen ${g}" aria-hidden="true"></span>`;
+  return `<span class="leise klein">${w.genus === "m/f" ? `${punkt("m")}männlich / ${punkt("f")}weiblich` : `${punkt(w.genus)}${w.genus === "m" ? "männlich" : "weiblich"}`}</span> `;
 }
 /* ---------- Eigene Merkhilfe ----------
    Pro Wort (beide Richtungen) ein kurzer eigener Text, z. B. eine Eselsbrücke. Lokal in ks.merkhilfen, damit in der Sicherung.
@@ -1598,12 +1738,12 @@ document.addEventListener("click", e => {
   else if (e.target.closest("[data-merk-zeigen]")) box.outerHTML = `<div class="kasten merk-kasten"><span class="oben">Deine Merkhilfe</span><br>${esc(merkhilfe(wid))}</div>`;
 });
 function merkVorn(w){ return merkhilfe(w.id) ? `<div data-merk="${esc(w.id)}"><button type="button" class="knopf text klein" data-merk-zeigen>Meine Merkhilfe zeigen</button></div>` : ""; }
-function wortRueckseite(w, markiere = false){
+function wortRueckseite(w, markiere = false, neu = false){
   if (w.eigen) return `<p class="es">${esc(w.es)}</p><p>${esc(w.de)}</p><p><span class="eigen-marke">eigener Satz · nicht geprüft</span></p>${lautKnoepfe(w.es)}${merkhilfeHtml(w.id)}`;
-  return `<p class="es">${markiere ? akzentMarkiert(w.es) : esc(w.es)}</p><p>${esc(w.de)}</p><p>${wortZusatz(w)}</p>${lautKnoepfe(w.es)}
-    <div class="kasten"><span class="es-m">${esc(w.beispiel.es)}</span><br><span class="leise">${esc(w.beispiel.de)}</span><br>${lautKnoepfe(w.beispiel.es)}</div>
+  return `<p class="es">${genusMarkiert(markiere ? akzentMarkiert(w.es) : esc(w.es), w.genus)}</p>${betonungHtml(w.es)}<p>${esc(w.de)}</p><p>${wortZusatz(w)}</p>${lautKnoepfe(w.es)}
+    <div class="kasten"><span class="es-m">${beispielHtml(w.beispiel)}</span><br><span class="leise">${esc(w.beispiel.de)}</span><br>${lautKnoepfe(w.beispiel.es)}</div>
     ${w.standard ? `<p class="klein">Standardspanisch: <b>${esc(w.standard)}</b></p>` : ""}
-    ${w.notiz ? `<p class="klein leise">${esc(w.notiz)}</p>` : ""}${merkhilfeHtml(w.id)}`;
+    ${w.notiz ? `<p class="klein leise">${esc(w.notiz)}</p>` : ""}${familieHtml(w, neu)}${merkhilfeHtml(w.id)}`;
 }
 function schrittKarte(s, kopf){
   const k = kartenInhalt(s.id); if (!k) return Sitzung.weiter();
@@ -1616,7 +1756,7 @@ function schrittKarte(s, kopf){
   // „Heute nur aufdecken“: ein Link auf der Abrufkarte statt einer Einstellung, gilt bis Mitternacht
   const nurAufdecken = S.aufdeckenTag === heute();
   if (k.richtung === "e" || nurAufdecken && k.richtung === "a") {
-    const vorn = k.richtung === "e" ? `<p class="oben">Was bedeutet</p><p class="es">${esc(w.es)}</p>${lautKnoepfe(w.es)}` : `<p class="oben">Auf Spanisch</p><p class="es">${esc(w.de)}</p><p class="leise klein">Wie heißt das auf Spanisch?</p>${synonymHinweis(w)}${merkVorn(w)}`;
+    const vorn = k.richtung === "e" ? `<p class="oben">Was bedeutet</p><p class="es">${genusMarkiert(esc(w.es), w.genus)}</p>${lautKnoepfe(w.es)}` : `<p class="oben">Auf Spanisch</p><p class="es">${esc(w.de)}</p><p class="leise klein">Wie heißt das auf Spanisch?</p>${synonymHinweis(w)}${merkVorn(w)}`;
     app(kopf + hinweis(k.richtung === "e" ? "erkennen" : "abrufen") + `<div class="karte wort-vorn">${vorn}</div><button class="knopf" id="auf">Aufdecken</button>`
       + (k.richtung === "a" ? `<button class="knopf text" id="tippen-wieder">Wieder eintippen</button>` : ""));
     if (k.richtung === "e") sprich(w.es);
@@ -1724,7 +1864,7 @@ function tastenAn(sel){
 /* --- Einführung eines neuen Wortes --- */
 function schrittEinfuehrung(s, kopf){
   const w = index().w[s.wid];
-  app(kopf + `<p class="oben">Neues Wort</p><div class="karte">${wortRueckseite(w)}</div><button class="knopf" id="ok">Weiter</button>`);
+  app(kopf + (w.genus ? hinweis("genus") : "") + `<p class="oben">Neues Wort</p><div class="karte">${wortRueckseite(w, false, true)}</div><button class="knopf" id="ok">Weiter</button>`);
   sprich(w.es);
   $("#ok").onclick = () => { const ks = KS(); const t = ks.tage[heute()] = ks.tage[heute()] || { neu:0, wdh:0 }; t.neu++; Sitzung.stat.neu++; speichern(); Sitzung.weiter(); };
 }
@@ -1766,7 +1906,7 @@ function erklaerungBlatt(g){
 }
 function grammatikHtml(g){
   const br = (K().bruecken||[]).filter(b => b.nach === g.id);
-  return `<h2>${esc(g.titel)}</h2><p class="leise">${esc(g.kurz)}</p><div class="karte md">${md(g.erklaerung)}</div>
+  return `<h2>${esc(g.titel)}</h2><p class="leise">${esc(g.kurz)}</p>${zeitstrahlHtml(g.zeitstrahl)}<div class="karte md">${md(g.erklaerung)}</div>
     <div class="karte">${g.beispiele.map(b => `<div class="dialog-zeile"><div class="es-m">${esc(b.es)}</div><div class="leise klein">${esc(b.de)}</div>${lautKnopf(b.es, false, true)}</div>`).join("")}</div>
     ${br.map(b => `<div class="kasten"><b>Das kannst du schon: ${esc(b.muster)}</b><p class="klein">${esc(b.erklaerung)}</p>${b.beispiele.map(([de,es]) => `<div class="klein">${esc(de)} → <span class="es-m">${esc(es)}</span></div>`).join("")}</div>`).join("")}
     ${g.typische_fehler ? `<div class="kasten"><b>Typische Fehler</b><div class="md klein">${g.typische_fehler.map(f => md(f)).join("")}</div></div>` : ""}`;
@@ -2347,6 +2487,159 @@ function schrittZahl(s, kopf){
   sprich(s.es);
 }
 
+/* ---------- Zeitstrahl (Idee 4) ----------
+   Kleine Zeichnung über den Erklärungen der Zeiten: links früher, rechts später, „jetzt“ markiert.
+   Punkt = abgeschlossenes Ereignis, Strecke = dauert eine Weile (wellig: Hintergrund/Gewohnheit),
+   Fläche = Zeitraum bis jetzt, gestrichelt = Bezugspunkt in der Vergangenheit, Pfeil = Blick nach vorn. */
+function zeitstrahlHtml(z){
+  if (!z?.elemente) return "";
+  const X = x => 12 + x * 2.96, Y = 78, JETZT = 62;
+  const textY = e => Y - 22 - (e.ebene || 0) * 19;
+  let unten = "", oben = "", texte = "";
+  const text = (x, e) => {
+    const px = Math.min(300, Math.max(20, X(x)));
+    const anker = px < 70 ? "start" : px > 260 ? "end" : "middle";
+    texte += `<text class="el-text" x="${anker === "start" ? Math.max(4, px - 14) : anker === "end" ? Math.min(316, px + 14) : px}" y="${textY(e)}" text-anchor="${anker}">${esc(e.text)}</text>`;
+  };
+  for (const e of z.elemente) {
+    if (e.art === "bereich") { unten += `<rect class="el-bereich" x="${X(e.von)}" y="${Y - 11}" width="${X(e.bis) - X(e.von)}" height="22" rx="5"/>`; if (e.text) texte += `<text class="rand-text" x="${(X(e.von) + X(e.bis)) / 2}" y="${Y + 26}" text-anchor="middle">${esc(e.text)}</text>`; }
+    if (e.art === "strecke") {
+      if (e.wellig) { let d = `M${X(e.von)},${Y}`, r = -1; for (let x = X(e.von); x < X(e.bis) - 1; x += 8) { d += ` q4,${7 * r} 8,0`; r = -r; } oben += `<path class="el-linie" d="${d}" style="stroke-width:3"/>`; }
+      else oben += `<line class="el-linie" x1="${X(e.von)}" y1="${Y}" x2="${X(e.bis)}" y2="${Y}"/>`;
+      if (e.text) text((e.von + e.bis) / 2, e);
+    }
+    if (e.art === "punkt") { oben += `<circle class="el" cx="${X(e.x)}" cy="${Y}" r="6.5"/>`; if (e.text) text(e.x, e); }
+    if (e.art === "bezug") { oben += `<line class="el-bezug" x1="${X(e.x)}" y1="${Y - 15}" x2="${X(e.x)}" y2="${Y + 15}"/><circle cx="${X(e.x)}" cy="${Y}" r="5" fill="var(--fl)" stroke="var(--tx2)" stroke-width="1.5"/>`; if (e.text) text(e.x, e); }
+    if (e.art === "pfeil") { const a = X(e.von), b = X(e.bis), y = Y - 11; oben += `<path class="pfeil" d="M${a},${y} L${b},${y} M${b - 6},${y - 4} L${b},${y} L${b - 6},${y + 4}"/>`; }
+  }
+  const j = X(JETZT);
+  return `<div class="zeitstrahl karte" role="img" aria-label="Zeitstrahl: ${esc(z.unter || "")}"><svg viewBox="0 0 320 112">${unten}
+    <line class="achse" x1="6" y1="${Y}" x2="312" y2="${Y}"/><path class="achse" d="M306,${Y - 4} L312,${Y} L306,${Y + 4}" fill="none"/>
+    <line class="jetzt" x1="${j}" y1="${Y - 14}" x2="${j}" y2="${Y + 14}"/><text class="jetzt-text" x="${j}" y="${Y + 40}" text-anchor="middle">JETZT</text>
+    <text class="rand-text" x="6" y="${Y + 40}">früher</text><text class="rand-text" x="312" y="${Y + 40}" text-anchor="end">später</text>
+    ${oben}${texte}</svg>${z.unter ? `<p class="klein leise">${esc(z.unter)}</p>` : ""}</div>`;
+}
+
+/* ---------- Frage oder Aussage? (Idee 5) ----------
+   Ja/Nein-Fragen unterscheiden sich im Spanischen nur durch die Melodie. Vokal nimmt bekannte Fragen ohne Fragewort
+   und macht daraus die Aussage mit denselben Wörtern. Vorgelesen wird nur in normalem Tempo, weil das langsame
+   Vorlesen in Wortgruppen die Melodie zerstört. */
+const FRAGEWORT_AM_ANFANG = /^(y\s+)?(qué|quién|quiénes|cuál|cuáles|cómo|dónde|adónde|cuándo|cuánto|cuánta|cuántos|cuántas|por qué|de dónde|a qué|para qué|con quién|a dónde|de qué)(?=[\s,?]|$)/i;
+let VERBFORMEN = null;   // alle Formen aus den Verbtabellen: eine Frage braucht ein Verb, sonst ist die Aussage kein Satz
+function verbformen(){
+  if (VERBFORMEN?.k === K()) return VERBFORMEN.s;
+  const s = new Set();
+  for (const v of K().verbtabellen?.verben || []) for (const [z, x] of Object.entries(v)) if (!["inf","de","art","abw"].includes(z)) [].concat(x).forEach(f => typeof f === "string" && tokensVon(f).forEach(t => s.add(t)));
+  ["hay","gusta","gustan","duele","llamo","llamas","llama"].forEach(t => s.add(t));
+  VERBFORMEN = { k:K(), s }; return s;
+}
+function melodiePool(){
+  const V = verbformen();
+  return hoerPool().filter(x => /^¿[^¿?]+\?$/.test(x.es) && !FRAGEWORT_AM_ANFANG.test(x.es.slice(1)) && !/^¿y\s/i.test(x.es)
+    && tokensVon(x.es).length >= 3 && tokensVon(x.es).length <= 8 && tokensVon(x.es).some(t => V.has(t)));
+}
+function melodieSchritte(n){
+  const pool = melodiePool(); if (pool.length < 3) return [];
+  return mischen(pool).slice(0, n).map(x => ({ typ:"melodie", frage:x.es, aussage:x.es.slice(1, -1).trim() + ".", de:x.de, istFrage: Math.random() < .5 }));
+}
+const tageSeitDatum = d => d ? (new Date(heute()) - new Date(d)) / TAG : 999;
+function melodieHeute(){ return tageSeitDatum(KS().melodieTag) >= 2 && melodiePool().length >= 3; }
+function schrittMelodie(s, kopf){
+  const text = s.istFrage ? s.frage : s.aussage, ks = KS();
+  app(kopf + hinweis("melodie") + `<div class="karte wort-vorn" style="padding:26px 20px 18px"><p class="oben">Frage oder Aussage?</p><p class="leise" style="margin:0 0 10px">Hör auf die Melodie am Ende des Satzes.</p><div style="display:flex;justify-content:center;margin:6px 0 2px">${lautKnopf(text)}</div></div>
+    <div class="wahl-zwei"><button class="wahl" data-m="1">Frage</button><button class="wahl" data-m="0">Aussage</button></div><div id="aus"></div>`);
+  sprich(text);
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
+    const ok = (b.dataset.m === "1") === s.istFrage;
+    document.querySelectorAll("[data-m]").forEach(x => { x.disabled = true; if ((x.dataset.m === "1") === s.istFrage) x.classList.add("richtig"); });
+    if (!ok) b.classList.add("falsch");
+    ks.melodieTag = heute(); speichern(); Sitzung.stat.wdh++; if (ok) Sitzung.stat.richtig++;
+    $("#aus").innerHTML = `<div class="rueck ${ok ? "gut" : "fehl"}">${ok ? "Richtig." : "Noch nicht."} ${s.istFrage ? "Es war die Frage: Die Stimme geht am Ende nach oben." : "Es war die Aussage: Die Stimme geht am Ende nach unten."}</div>
+      <div class="kasten"><div class="zeile"><span><span class="leise klein">Frage</span><br><span class="es-m">${esc(s.frage)}</span><br><span class="leise klein">${esc(s.de)}</span></span>${lautKnopf(s.frage, false, true)}</div>
+      <div class="zeile"><span><span class="leise klein">Aussage</span><br><span class="es-m">${esc(s.aussage)}</span></span>${lautKnopf(s.aussage, false, true)}</div></div>
+      <button class="knopf zwei" id="beide">Beide nacheinander hören</button><button class="knopf" id="ok">Weiter</button>`;
+    $("#beide").onclick = async () => { await sprich(s.frage); await pause(600); await sprich(s.aussage); };
+    $("#ok").onclick = () => Sitzung.weiter();
+  });
+}
+
+/* ---------- Durchsagen und Sprachnachrichten (Idee 8) ----------
+   Längere Hörtexte ohne Schrift; gefragt ist die eine wichtige Information. Frei nach einer bestimmten Lektion. */
+function durchsageFrei(d){ return !!KS().lektionen[d.nach]?.fertig; }
+function durchsageSchritte(n, id){
+  const ks = KS(), alle = (K().durchsagen || []).filter(durchsageFrei);
+  const wahl = id ? alle.filter(d => d.id === id) : mischen(alle).sort((a, b) => (ks.durchsagen?.[a.id] || "").localeCompare(ks.durchsagen?.[b.id] || "")).slice(0, n);
+  return wahl.map(d => ({ typ:"durchsage", id:d.id }));
+}
+function durchsageHeute(){ return tageSeitDatum(KS().durchsageTag) >= 3 && (K().durchsagen || []).some(durchsageFrei); }
+function schrittDurchsage(s, kopf){
+  const d = (K().durchsagen || []).find(x => x.id === s.id); if (!d) return Sitzung.weiter();
+  const nachricht = d.art === "nachricht";
+  app(kopf + hinweis("durchsage") + `<div class="karte wort-vorn" style="padding:24px 20px 18px"><div class="durchsage-kopf">${nachricht ? ICON.nachricht : ICON.durchsage}<span class="oben" style="margin:0">${nachricht ? "Sprachnachricht" : "Durchsage"}</span></div>
+    <p style="margin:0 0 4px"><b>${esc(d.ort)}</b></p><p class="leise klein" style="margin:0 0 10px">Hör zu. Du musst nicht jedes Wort verstehen, nur das Wichtige.</p>${hoerKnoepfe(d.text)}</div>
+    ${d.fragen.map((f, i) => `<div class="g-frage"><p style="margin:.9em 0 .4em"><b>${esc(f.frage)}</b></p>${mischen(f.optionen.map((o, j) => j)).map(j => `<button class="wahl" data-df="${i}" data-do="${j}">${esc(f.optionen[j])}</button>`).join("")}</div>`).join("")}<div id="aus"></div>`);
+  sprich(d.text);
+  const beantwortet = new Set(); let richtig = 0;
+  document.querySelectorAll("[data-df]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.df, f = d.fragen[i]; if (beantwortet.has(i)) return; beantwortet.add(i);
+    document.querySelectorAll(`[data-df="${i}"]`).forEach(x => { x.disabled = true; if (+x.dataset.do === f.richtig) x.classList.add("richtig"); });
+    if (+b.dataset.do !== f.richtig) b.classList.add("falsch"); else richtig++;
+    if (beantwortet.size < d.fragen.length) return;
+    const ks = KS(); ks.durchsagen = ks.durchsagen || {}; ks.durchsagen[d.id] = heute(); ks.durchsageTag = heute(); speichern();
+    Sitzung.stat.wdh++; if (richtig === d.fragen.length) Sitzung.stat.richtig++;
+    window.speechSynthesis?.cancel();
+    $("#aus").innerHTML = `<div class="kasten"><p class="oben">Das wurde gesagt</p><p class="es-m" style="margin:.2em 0">${esc(d.text)}</p><p class="leise klein">${esc(d.de)}</p>${lautKnoepfe(d.text)}</div><button class="knopf" id="ok">Weiter</button>`;
+    $("#ok").onclick = () => Sitzung.weiter();
+  });
+}
+function durchsagenListeHtml(){
+  const ix = index(), ks = KS();
+  return `<div class="karte">${(K().durchsagen || []).map(d => durchsageFrei(d)
+    ? `<button class="liste-knopf" data-ds="${d.id}"><span>${esc(d.ort)}<br><span class="leise klein">${d.art === "nachricht" ? "Sprachnachricht" : "Durchsage"}</span></span><span class="leise klein">${ks.durchsagen?.[d.id] ? "gehört" : "neu"}</span></button>`
+    : `<div class="liste-knopf gesperrt"><span>${esc(d.ort)}<br><span class="leise klein">frei nach „${esc(ix.l[d.nach]?.titel || d.nach)}“</span></span><span class="leise klein">später</span></div>`).join("")}</div>`;
+}
+
+/* ---------- Alltagstexte lesen (Idee 6) ----------
+   Speisekarte, Fahrplan, Schild, Kassenbon, Chat, Aushang: echte Formate, gezeichnet, jedes Wort antippbar. */
+function alltagFrei(x){ return !!KS().lektionen[x.nach]?.fertig; }
+function twText(s){ return esc(s).replace(/([¿¡]?)([A-Za-zÁÉÍÓÚÑÜáéíóúñü]+)([?!.,:]*)/g, (m, vor, w, nach) => `<span class="nw">${vor}<button class="tw" data-tw="${w}">${w}</button>${nach}</span>`); }
+function alltagInhalt(x){
+  const tw = twText;
+  if (x.art === "schild") return `<div class="schilder">${x.schilder.map(([s, p]) => `<div class="schild${/CUIDADO|PROHIBIDO|^NO |NO POTABLE|NO SE/.test(s) ? " warn" : ""}"><span>${tw(s)}</span>${p ? `<span class="pfeil-z" aria-hidden="true">${esc(p)}</span>` : ""}</div>`).join("")}</div>`;
+  if (x.art === "speisekarte") return `<div class="karte-papier"><h3>${tw(x.kopf)}</h3>${x.gruppen.map(g => `<p class="gruppe">${tw(g.name)}</p>${g.posten.map(([a, b]) => `<div class="posten"><span>${tw(a)}</span><span class="linie"></span><span>${esc(b)}</span></div>`).join("")}`).join("")}${x.fuss ? `<p class="fuss">${tw(x.fuss)}</p>` : ""}</div>`;
+  if (x.art === "fahrplan") return `<div class="fahrplan"><div class="kopf-f">${tw(x.kopf)}</div><table><thead><tr>${x.spalten.map(s => `<th>${tw(s)}</th>`).join("")}</tr></thead><tbody>${x.zeilen.map(z => `<tr>${z.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>${x.fuss ? `<div class="fuss">${tw(x.fuss)}</div>` : ""}</div>`;
+  if (x.art === "bon") return `<div class="bon"><div class="kopf-b">${tw(x.kopf)}</div>${x.posten.map(([w, m, pr]) => `<div class="z"><span>${esc(m)} × ${tw(w)}</span><span>${esc(pr)}</span></div>`).join("")}<div class="strich"></div><div class="z summe"><span>${tw(x.summe[0])}</span><span>${esc(x.summe[1])}</span></div>${(x.zeilen || []).map(([a, b]) => `<div class="z"><span>${tw(a)}</span><span>${esc(b)}</span></div>`).join("")}<div class="strich"></div><div style="text-align:center">${tw(x.fuss || "")}</div></div>`;
+  if (x.art === "chat") return `<div class="chat"><p class="name">${esc(x.name)}</p>${x.nachrichten.map(([wer, s]) => `<div class="blase ${wer === "ich" ? "ich" : "sie"}">${tw(s)}</div>`).join("")}</div>`;
+  return `<div class="aushang"><h3>${tw(x.kopf || "")}</h3>${(x.zeilen || []).map(z => `<p>${tw(z)}</p>`).join("")}</div>`;
+}
+function alltagListeHtml(){
+  const ix = index(), ks = KS();
+  return `<div class="karte">${(K().alltagstexte || []).map(x => alltagFrei(x)
+    ? `<button class="liste-knopf" data-u="alltag:${x.id}"><span>${esc(x.titel)}</span><span class="leise klein">${ks.alltag?.[x.id] ? "gelesen" : "neu"}</span></button>`
+    : `<div class="liste-knopf gesperrt"><span>${esc(x.titel)}<br><span class="leise klein">frei nach „${esc(ix.l[x.nach]?.titel || x.nach)}“</span></span><span class="leise klein">später</span></div>`).join("")}</div>`;
+}
+function alltagHtml(x){
+  return `<h1 style="margin-bottom:4px">${esc(x.titel)}</h1><p class="leise" style="margin-top:0">Lies in Ruhe. Tippe auf ein Wort, wenn du es nachschlagen möchtest.</p>
+    <div class="alltag">${alltagInhalt(x)}</div>
+    <div class="karte"><p class="oben">Was steht da?</p>${x.fragen.map((f, i) => `<div class="g-frage"><p style="margin:.9em 0 .4em"><b>${esc(f.frage)}</b></p>
+      ${mischen(f.optionen.map((o, j) => j)).map(j => `<button class="wahl" data-af="${i}" data-ao="${j}">${esc(f.optionen[j])}</button>`).join("")}</div>`).join("")}<p id="a-ende" class="klein" hidden></p></div>
+    <button class="knopf zwei" id="a-de">Übersetzung zeigen</button>
+    <div class="karte" id="a-ueb" hidden>${(x.uebersetzung || []).map(([es, de]) => `<div class="zeile"><span class="es-m">${esc(es)}</span><span class="leise klein" style="text-align:right">${esc(de)}</span></div>`).join("")}</div>`;
+}
+function alltagBinden(x){
+  document.querySelectorAll(".alltag .tw").forEach(b => b.onclick = () => wortBlatt(b.dataset.tw, null, "Zurück zum Text"));
+  $("#a-de").onclick = () => { const u = $("#a-ueb"); u.hidden = !u.hidden; $("#a-de").textContent = u.hidden ? "Übersetzung zeigen" : "Übersetzung ausblenden"; };
+  const beantwortet = new Set();
+  document.querySelectorAll("[data-af]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.af, f = x.fragen[i]; if (beantwortet.has(i)) return; beantwortet.add(i);
+    document.querySelectorAll(`[data-af="${i}"]`).forEach(y => { y.disabled = true; if (+y.dataset.ao === f.richtig) y.classList.add("richtig"); });
+    if (+b.dataset.ao !== f.richtig) b.classList.add("falsch");
+    if (beantwortet.size === x.fragen.length) {
+      const ks = KS(); ks.alltag = ks.alltag || {}; ks.alltag[x.id] = heute(); speichern();
+      const e = $("#a-ende"); e.hidden = false; e.textContent = "Gut gemacht. Solche Texte begegnen dir unterwegs ständig, meist reicht es, die eine wichtige Zahl oder Zeile zu finden.";
+    }
+  });
+}
 /* ---------- Kapitelrückblick (Abschlusstest ohne Note) ----------
    Nach dem letzten Teil eines Kapitels: etwa 10 Aufgaben aus Wörtern, Grammatik und Dialogen des Kapitels.
    Keine Punkte, keine Note. Am Ende steht, was sitzt und was du dir noch einmal ansehen kannst. Die Antworten
@@ -2623,13 +2916,13 @@ function geschichteBinden(g){
     }
   });
 }
-function wortBlatt(form, g){
+function wortBlatt(form, g, zurueckText = "Zurück zur Geschichte"){
   const t = wortNachschlagen(form, g);
   const o = document.createElement("div"); o.className = "blatt"; o.setAttribute("role", "dialog");
-  o.innerHTML = `<div class="blatt-innen"><p class="oben">Wörterbuch</p><p class="es" style="margin:.2em 0">${esc(t ? t.es : form)}</p>
+  o.innerHTML = `<div class="blatt-innen"><p class="oben">Wörterbuch</p><p class="es" style="margin:.2em 0">${t?.wort ? genusMarkiert(esc(t.es), t.wort.genus) : esc(t ? t.es : form)}</p>
     <p style="font-size:1.15rem">${t ? esc(t.de) : "Dieses Wort steht noch nicht im Wörterbuch."}</p>
     ${t?.wort ? `<p class="klein leise">Aus deinem Kurswortschatz.${t.wort.beispiel ? ` Beispiel: <span class="es-k">${esc(t.wort.beispiel.es)}</span>` : ""}</p>${merkhilfe(t.wort.id) ? `<div class="kasten merk-kasten klein"><span class="oben">Deine Merkhilfe</span><br>${esc(merkhilfe(t.wort.id))}</div>` : ""}` : ""}
-    <div style="display:flex;gap:8px;margin:10px 0 16px">${lautKnopf(form)}${lautKnopf(form, true)}</div><button class="knopf" data-zu>Zurück zur Geschichte</button></div>`;
+    <div style="display:flex;gap:8px;margin:10px 0 16px">${lautKnopf(form)}${lautKnopf(form, true)}</div><button class="knopf" data-zu>${esc(zurueckText)}</button></div>`;
   o.addEventListener("click", e => { if (e.target === o || e.target.closest("[data-zu]")) o.remove(); });
   document.body.appendChild(o);
   sprich(form);
@@ -3102,14 +3395,24 @@ function seiteBibliothek(){
         <button class="liste-knopf" id="hoertraining" ${hoerOk ? "" : "disabled"}>Hörtraining <span class="leise klein">${hoerOk ? "10 Sätze" : "nach den ersten Dialogen"}</span></button>
         <button class="liste-knopf" data-u="zahlen">Zahlen, Preise, Uhrzeit</button>
         <button class="liste-knopf" data-u="geschichten">Geschichten zum Hören und Lesen <span class="leise klein">${gFrei} von ${gAlle}</span></button>
+        <button class="liste-knopf" data-u="alltag">Alltagstexte lesen <span class="leise klein">${(K().alltagstexte||[]).filter(alltagFrei).length} von ${(K().alltagstexte||[]).length}</span></button>
+        <button class="liste-knopf" data-u="durchsagen">Durchsagen und Sprachnachrichten <span class="leise klein">${(K().durchsagen||[]).filter(durchsageFrei).length} von ${(K().durchsagen||[]).length}</span></button>
+        <button class="liste-knopf" id="melodie" ${melodiePool().length >= 3 ? "" : "disabled"}>Frage oder Aussage? <span class="leise klein">${melodiePool().length >= 3 ? "Satzmelodie hören" : "nach den ersten Fragen"}</span></button>
         ${rsPakete().map(p => `<button class="liste-knopf" data-u="rollen:${p.id}">${esc(p.name)} <span class="leise klein">${p.szenen.length} Gespräche</span></button>`).join("")}
       </div>
       <p class="klein leise" style="text-align:center;margin:4px 0 0">Kapitel, Lektionen und Niveaus findest du im <button class="knopf text inline-link" data-tab="kurs">Kurs</button>.</p></div>`);
     binden(); bibSucheBinden();
     $("#fehler-ueben")?.addEventListener("click", () => fehlerUeben(fl.slice(0, 8)));
     $("#hoertraining").onclick = () => { const h = hoerSchritte(10); if (h.length) Sitzung.start([...h, { typ:"abschluss" }], ansicht); };
+    $("#melodie").onclick = () => { const m = melodieSchritte(8); if (m.length) Sitzung.start([...m, { typ:"abschluss" }], ansicht); };
     return;
   }
+  if (u === "alltag") { app(zurueck + `<h1>Alltagstexte lesen</h1><p class="leise">Speisekarte, Fahrplan, Schilder, Kassenbon, Nachrichten: echte Formate mit Wörtern, die du schon kennst. Jeder Text wird nach einer bestimmten Lektion frei.</p>` + alltagListeHtml()); return binden(); }
+  if (u.startsWith("alltag:")) { const x = (K().alltagstexte || []).find(y => y.id === u.slice(7)); if (!x) { unterAnsicht = "alltag"; return zeige(); }
+    app(`<button class="knopf text" id="zurueck" style="width:auto;padding:6px 0">‹ ${unterVerlauf.length ? esc(zurueckName()) : "Alltagstexte"}</button>` + alltagHtml(x));
+    $("#zurueck").onclick = () => zurueckGehen("alltag"); return alltagBinden(x); }
+  if (u === "durchsagen") { app(zurueck + `<h1>Durchsagen und Sprachnachrichten</h1><p class="leise">Du hörst einen längeren Text ohne Schrift und suchst die eine wichtige Information heraus. Danach siehst du den Text mit Übersetzung.</p>` + durchsagenListeHtml()); binden();
+    document.querySelectorAll("[data-ds]").forEach(b => b.onclick = () => Sitzung.start([...durchsageSchritte(1, b.dataset.ds), { typ:"abschluss" }], ansicht)); return; }
   if (u === "geschichten") { app(zurueck + `<h1>Geschichten</h1><p class="leise">Kurze Geschichten mit Wörtern, die du schon kennst. Jede wird nach einer bestimmten Lektion frei.</p>` + geschichtenListeHtml()); return binden(); }
   if (u.startsWith("gesch:")) { const g = (K().geschichten||[]).find(x => x.id === u.slice(6));
     app(`<button class="knopf text" id="zurueck" style="width:auto;padding:6px 0">‹ ${unterVerlauf.length ? esc(zurueckName()) : "Geschichten"}</button>` + geschichteHtml(g));
@@ -3207,7 +3510,7 @@ function seiteBibliothek(){
 function wortZeile(w){
   const c = KS().karten[`w:${w.id}:e`];
   const status = !c || c.neu ? "" : c.s > 21 ? "sicher" : "in Arbeit";
-  return `<div class="zeile"><span><span class="es-m">${esc(w.es)}</span><br><span class="leise klein">${esc(w.de)}</span></span>
+  return `<div class="zeile"><span><span class="es-m">${genusMarkiert(esc(w.es), w.genus)}</span><br><span class="leise klein">${esc(w.de)}</span></span>
     <span style="text-align:right"><span class="leise klein">${status}</span><br>${lautKnopf(w.es, false, true)}</span></div>`;
 }
 
